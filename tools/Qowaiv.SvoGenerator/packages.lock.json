@@ -156,14 +156,14 @@
         "type": "Project",
         "dependencies": {
           "Newtonsoft.Json": "[13.0.4, )",
-          "Qowaiv": "[11.0.0-rc.1, )",
-          "Qowaiv.Validation.DataAnnotations": "[11.0.0-rc.1, )"
+          "Qowaiv": "[11.0.1, )",
+          "Qowaiv.Validation.DataAnnotations": "[11.0.1, )"
         }
       },
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.0.0-rc.1, )"
+          "Qowaiv": "[11.0.1, )"
         }
       },
       "qowaiv.validation.abstractions": {
@@ -172,16 +172,16 @@
       "qowaiv.validation.dataannotations": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.0.0-rc.1, )",
-          "Qowaiv.Validation.Abstractions": "[11.0.0-rc.1, )"
+          "Qowaiv": "[11.0.1, )",
+          "Qowaiv.Validation.Abstractions": "[11.0.1, )"
         }
       },
       "specs.shared": {
         "type": "Project",
         "dependencies": {
           "AwesomeAssertions": "[9.6.0, )",
-          "Qowaiv.TestTools": "[11.0.0-rc.1, )",
-          "TUnit.Core": "[1.87.12, )"
+          "Qowaiv.TestTools": "[11.0.1, )",
+          "TUnit.Core": "[1.90.0, )"
         }
       },
       "Newtonsoft.Json": {
@@ -192,9 +192,9 @@
       },
       "TUnit.Core": {
         "type": "CentralTransitive",
-        "requested": "[1.87.12, )",
-        "resolved": "1.87.12",
-        "contentHash": "++7fLI7pTnFbdchOkcJ4siVRtcRpTqyS+XjjWO+zPeL1yZ05xjpcloFzNe0tz7+BuZCAbQ6JyVh1hzb9GH7lNQ=="
+        "requested": "[1.90.0, )",
+        "resolved": "1.90.0",
+        "contentHash": "JjR4AqyA5NvXdG+qS6KF1nYcWpg/34emzvdKp+raZhH4zDhvOdrQphv8u1lej45ZiSGKdfJncb3IeePPWtcObA=="
       }
     }
   }

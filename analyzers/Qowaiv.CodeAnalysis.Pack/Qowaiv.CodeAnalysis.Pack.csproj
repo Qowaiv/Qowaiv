@@ -4,6 +4,7 @@
   
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <IncludeAnalyzer>false</IncludeAnalyzer>
     <PackageId>Qowaiv.Analyzers.CSharp</PackageId>
   </PropertyGroup>
 

@@ -4,6 +4,7 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <RootNamespace>Qowaiv.CodeAnalysis.CodeFixes</RootNamespace>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IncludeAnalyzer>false</IncludeAnalyzer>
   </PropertyGroup>
 
   <ItemGroup>

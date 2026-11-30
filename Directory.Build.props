@@ -13,6 +13,7 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Shared code">
+    <IncludeAnalyzer>true</IncludeAnalyzer>
     <IncludeGuard>true</IncludeGuard>
     <IncludeDiagnostics>true</IncludeDiagnostics>
     <IncludeLock>true</IncludeLock>

@@ -64,9 +64,9 @@
       },
       "TUnit.Core": {
         "type": "Direct",
-        "requested": "[1.87.12, )",
-        "resolved": "1.87.12",
-        "contentHash": "++7fLI7pTnFbdchOkcJ4siVRtcRpTqyS+XjjWO+zPeL1yZ05xjpcloFzNe0tz7+BuZCAbQ6JyVh1hzb9GH7lNQ==",
+        "requested": "[1.90.0, )",
+        "resolved": "1.90.0",
+        "contentHash": "JjR4AqyA5NvXdG+qS6KF1nYcWpg/34emzvdKp+raZhH4zDhvOdrQphv8u1lej45ZiSGKdfJncb3IeePPWtcObA==",
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "9.0.10",
           "Microsoft.CSharp": "4.7.0",
@@ -145,7 +145,7 @@
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.0.0-rc.1, )"
+          "Qowaiv": "[11.0.1, )"
         }
       },
       "Microsoft.CSharp": {
@@ -238,9 +238,9 @@
       },
       "TUnit.Core": {
         "type": "Direct",
-        "requested": "[1.87.12, )",
-        "resolved": "1.87.12",
-        "contentHash": "++7fLI7pTnFbdchOkcJ4siVRtcRpTqyS+XjjWO+zPeL1yZ05xjpcloFzNe0tz7+BuZCAbQ6JyVh1hzb9GH7lNQ=="
+        "requested": "[1.90.0, )",
+        "resolved": "1.90.0",
+        "contentHash": "JjR4AqyA5NvXdG+qS6KF1nYcWpg/34emzvdKp+raZhH4zDhvOdrQphv8u1lej45ZiSGKdfJncb3IeePPWtcObA=="
       },
       "qowaiv": {
         "type": "Project"
@@ -248,7 +248,7 @@
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.0.0-rc.1, )"
+          "Qowaiv": "[11.0.1, )"
         }
       }
     },
@@ -303,9 +303,9 @@
       },
       "TUnit.Core": {
         "type": "Direct",
-        "requested": "[1.87.12, )",
-        "resolved": "1.87.12",
-        "contentHash": "++7fLI7pTnFbdchOkcJ4siVRtcRpTqyS+XjjWO+zPeL1yZ05xjpcloFzNe0tz7+BuZCAbQ6JyVh1hzb9GH7lNQ=="
+        "requested": "[1.90.0, )",
+        "resolved": "1.90.0",
+        "contentHash": "JjR4AqyA5NvXdG+qS6KF1nYcWpg/34emzvdKp+raZhH4zDhvOdrQphv8u1lej45ZiSGKdfJncb3IeePPWtcObA=="
       },
       "qowaiv": {
         "type": "Project"
@@ -313,7 +313,7 @@
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.0.0-rc.1, )"
+          "Qowaiv": "[11.0.1, )"
         }
       }
     }

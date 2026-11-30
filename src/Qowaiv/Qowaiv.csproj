@@ -26,7 +26,7 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
-- ?
+- Added DateOnly overloads for Subtract.
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

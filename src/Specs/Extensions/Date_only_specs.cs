@@ -23,6 +23,17 @@ public class Can_be_adjusted_with
         => Svo.DateOnly.Add(8.Years()).Should().Be(new DateOnly(2025, 06, 11));
 }
 
+public class Can_be_subtracted
+{
+    [Test]
+    public void Date_span()
+        => Svo.DateOnly.Subtract(new DateSpan(2, 20)).Should().Be(new DateOnly(2017, 03, 22));
+
+    [Test]
+    public void two_dates_returns_TimeSpan()
+        => Svo.DateOnly.Subtract(new DateOnly(2017, 06, 09)).Should().Be(TimeSpan.FromDays(2));
+}
+
 public class Can_not_be_adjusted_with
 {
     [Test]

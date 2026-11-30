@@ -136,6 +136,12 @@ public readonly struct AowLeeftijd :
     public static AowLeeftijd Geboortedatum(Date geboortedatum)
         => Entries[Entries.AsSpan().BinarySearch(new Comparer(geboortedatum))];
 
+#if !NETSTANDARD2_0
+    /// <inheritdoc cref="Geboortedatum(Date)" />
+    [Pure]
+    public static AowLeeftijd Geboortedatum(DateOnly geboortedatum) => Geboortedatum((Date)geboortedatum);
+#endif
+
     /// <summary>Compares a date with the inclusive range of a defined value, for binary search.</summary>
     private readonly struct Comparer(Date date) : IComparable<AowLeeftijd>
     {

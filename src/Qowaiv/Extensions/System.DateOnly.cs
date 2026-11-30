@@ -88,6 +88,16 @@ public static class QowaivDateOnly
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public DateOnly Add(YearSpan value) => date.AddYears((int)value);
 
+        /// <inheritdoc cref="Date.Subtract(Date)" />
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public TimeSpan Subtract(DateOnly value) => ((Date)date).Subtract((Date)value);
+
+        /// <inheritdoc cref="Date.Subtract(DateSpan)" />
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public DateOnly Subtract(DateSpan value) => date.Add(-value);
+
         /// <summary>Returns true if the date is in the specified month, otherwise false.</summary>
         /// <param name="month">
         /// The <see cref="Month" /> the date should be in.

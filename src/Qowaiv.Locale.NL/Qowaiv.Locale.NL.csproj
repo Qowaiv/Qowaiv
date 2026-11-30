@@ -25,11 +25,11 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <!--<PackageValidationBaselineVersion>11.0.0</PackageValidationBaselineVersion>-->
+    <PackageValidationBaselineVersion>11.0.0</PackageValidationBaselineVersion>
     <ToBeReleased>
       <![CDATA[
-v11.*
-- ?
+v11.1.0
+- Added DateOnly overloads.
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

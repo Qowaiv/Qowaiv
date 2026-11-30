@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Dependencies/">
+    <Project Path="src/Qowaiv.DomainModel/Qowaiv.DomainModel.csproj" />
+    <Project Path="src/Qowaiv.Validation.Abstractions/Qowaiv.Validation.Abstractions.csproj" />
+    <Project Path="src/Qowaiv.Validation.DataAnnotations/Qowaiv.Validation.DataAnnotations.csproj" />
+    <Project Path="src/Qowaiv.Validation.Guarding/Qowaiv.Validation.Guarding.csproj" />
+    <Project Path="src/Qowaiv/Qowaiv.csproj" />
+  </Folder>
+  <Project Path=".net.csproj" />
+  <Project Path="analyzers/Qowaiv.CodeAnalysis.CSharp/Qowaiv.CodeAnalysis.CSharp.csproj" />
+  <Project Path="analyzers/Qowaiv.CodeAnalysis.CSharp.CodeFixes/Qowaiv.CodeAnalysis.CSharp.CodeFixes.csproj" />
+  <Project Path="analyzers/Qowaiv.CodeAnalysis.Pack/Qowaiv.CodeAnalysis.Pack.csproj" />
+  <Project Path="analyzers/Specs.CodeAnalysis/Specs.CodeAnalysis.csproj" />
+</Solution>

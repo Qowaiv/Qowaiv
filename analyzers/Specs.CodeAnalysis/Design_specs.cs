@@ -4,15 +4,18 @@ namespace Design_specs;
 
 public class Rules
 {
-    [TestCaseSource(nameof(Types))]
+    [Test]
+    [MethodDataSource(nameof(Types))]
     public void in_Qowaiv_CodeAnalysis_Rules_namespace(Type type)
         => type.Namespace.Should().Be("Qowaiv.CodeAnalysis.Rules");
 
-    [TestCaseSource(nameof(Types))]
+    [Test]
+    [MethodDataSource(nameof(Types))]
     public void inherits_from_CodeFix(Type type)
        => type.Should().BeAssignableTo<Qowaiv.CodeAnalysis.Diagnostics.CodingRule>();
 
-    [TestCaseSource(nameof(Types))]
+    [Test]
+    [MethodDataSource(nameof(Types))]
     public void for_CSharp(Type type)
         => type.GetCustomAttribute<DiagnosticAnalyzerAttribute>()!
         .Languages.Should().BeEquivalentTo("C#");
@@ -24,15 +27,18 @@ public class Rules
 
 public class CodeFixes
 {
-    [TestCaseSource(nameof(Types))]
+    [Test]
+    [MethodDataSource(nameof(Types))]
     public void in_Qowaiv_CodeAnalysis_Rules_namespace(Type type)
         => type.Namespace.Should().Be("Qowaiv.CodeAnalysis.CodeFixes");
 
-    [TestCaseSource(nameof(Types))]
+    [Test]
+    [MethodDataSource(nameof(Types))]
     public void inherits_from_CodeFix(Type type)
         => type.Should().BeAssignableTo<Qowaiv.CodeAnalysis.CodeFixes.Diagnostics.CodeFix>();
 
-    [TestCaseSource(nameof(Types))]
+    [Test]
+    [MethodDataSource(nameof(Types))]
     public void for_CSharp(Type type)
         => type.GetCustomAttribute<ExportCodeFixProviderAttribute>()!
         .Languages.Should().BeEquivalentTo("C#");

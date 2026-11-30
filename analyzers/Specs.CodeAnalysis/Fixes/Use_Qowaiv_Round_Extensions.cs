@@ -17,11 +17,12 @@ public class Fixes
 
 public class Rounding
 {
-    [TestCase(MidpointRounding.ToEven, DecimalRounding.ToEven)]
-    [TestCase(MidpointRounding.ToZero, DecimalRounding.DirectTowardsZero)]
-    [TestCase(MidpointRounding.AwayFromZero, DecimalRounding.AwayFromZero)]
-    [TestCase(MidpointRounding.ToPositiveInfinity, DecimalRounding.Ceiling)]
-    [TestCase(MidpointRounding.ToNegativeInfinity, DecimalRounding.Floor)]
+    [Test]
+    [Arguments(MidpointRounding.ToEven, DecimalRounding.ToEven)]
+    [Arguments(MidpointRounding.ToZero, DecimalRounding.DirectTowardsZero)]
+    [Arguments(MidpointRounding.AwayFromZero, DecimalRounding.AwayFromZero)]
+    [Arguments(MidpointRounding.ToPositiveInfinity, DecimalRounding.Ceiling)]
+    [Arguments(MidpointRounding.ToNegativeInfinity, DecimalRounding.Floor)]
     public void Are_equivalent(MidpointRounding midpointRounding, DecimalRounding decimalRounding)
         => numbers.Should().AllSatisfy(n => n.Round(0, decimalRounding).Should().Be(Math.Round(n, midpointRounding), because: $"{n}"));
 

@@ -2,9 +2,10 @@ namespace Rules.Use_file_scoped_namespace_declarations_specs;
 
 public class Not_before
 {
-    [TestCase(LanguageVersion.CSharp7)]
-    [TestCase(LanguageVersion.CSharp8)]
-    [TestCase(LanguageVersion.CSharp9)]
+    [Test]
+    [Arguments(LanguageVersion.CSharp7)]
+    [Arguments(LanguageVersion.CSharp8)]
+    [Arguments(LanguageVersion.CSharp9)]
     public void CSharp_10(LanguageVersion version)
        => new UseFileScopedNamespaceDeclarations()
         .ForCS()

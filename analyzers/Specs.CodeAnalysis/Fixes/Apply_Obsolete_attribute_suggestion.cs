@@ -2,8 +2,9 @@ namespace Fixes.Apply_Obsolete_attribute_suggestion;
 
 public class Finds
 {
-    [TestCase("Use Clock.UtcNow() instead.", "Clock.UtcNow()")]
-    [TestCase("Date.Today will be dropped. Use Clock.Today() instead.", "Clock.Today()")]
+    [Test]
+    [Arguments("Use Clock.UtcNow() instead.", "Clock.UtcNow()")]
+    [Arguments("Date.Today will be dropped. Use Clock.Today() instead.", "Clock.Today()")]
     public void Suggestion(string obsoleteMessage, string suggestion)
         => ApplyObsoleteSuggestion.Suggestion(obsoleteMessage).Should().Be(suggestion);
 }

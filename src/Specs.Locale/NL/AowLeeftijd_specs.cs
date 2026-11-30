@@ -60,6 +60,13 @@ public class Selects
             Leeftijd = leeftijd,
             Definitief = definitief,
         });
+
+#if !NET48
+    [Test]
+    public void Has_DateOnly_overload()
+        => AowLeeftijd.Geboortedatum(new DateOnly(1980, 02, 14))
+        .Should().Be(AowLeeftijd.Geboortedatum(new Date(1980, 02, 14)));
+#endif
 }
 
 public class Is_equal_by_value

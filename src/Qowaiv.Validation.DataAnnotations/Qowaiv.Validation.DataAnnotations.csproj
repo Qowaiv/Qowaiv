@@ -30,7 +30,7 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
--
+- Treat Uri values as leaves during recursive validation. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

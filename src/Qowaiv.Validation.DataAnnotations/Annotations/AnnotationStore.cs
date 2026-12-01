@@ -22,6 +22,7 @@ internal sealed class AnnotationStore
         None<DateTime>(),
         None<DateTimeOffset>(),
         None<Version>(),
+        None<Uri>(),
 
         .. typeof(Date).Assembly.GetExportedTypes().Where(tp => tp.IsValueType).Select(None)
     ]);

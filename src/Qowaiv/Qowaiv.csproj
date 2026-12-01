@@ -27,6 +27,7 @@
       <![CDATA[
 v11.*
 - Added DateOnly overloads for Subtract.
+- Fix validation of relative Uri values. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

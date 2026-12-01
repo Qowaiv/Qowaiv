@@ -14,7 +14,7 @@
     <ApiCompatEnableRuleAttributesMustMatch>true</ApiCompatEnableRuleAttributesMustMatch>
     <ApiCompatEnableRuleCannotChangeParameterName>true</ApiCompatEnableRuleCannotChangeParameterName>
     <PackageIcon>package-icon.png</PackageIcon>
-    <PackageIconUrl>https://github.com/Qowaiv/Qowaiv/blob/master/design/package-icon.png</PackageIconUrl>
+    <PackageIconUrl>https://github.com/Qowaiv/Qowaiv/blob/master/design/$(PackageIcon)</PackageIconUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>http://www.github.com/Qowaiv/Qowaiv</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -44,7 +44,7 @@
 
   <ItemGroup Label="Analyzers">
     <PackageReference PrivateAssets="all" Include="Microsoft.Sbom.Targets" />
-    <PackageReference PrivateAssets="all" Include="StyleCop.Analyzers.Unstable" />
+    <PackageReference PrivateAssets="all" Include="StyleCop.Analyzers" />
   </ItemGroup>
 
   <ItemGroup>

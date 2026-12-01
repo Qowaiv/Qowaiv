@@ -3,6 +3,12 @@
     <Project Path="example/ConquerClub.Domain/ConquerClub.Domain.csproj" />
     <Project Path="example/Specs.ConquerClub/Specs.ConquerClub.csproj" />
   </Folder>
+  <Folder Name="/analyzers/">
+    <Project Path="analyzers/Qowaiv.CodeAnalysis.CSharp/Qowaiv.CodeAnalysis.CSharp.csproj" />
+    <Project Path="analyzers/Qowaiv.CodeAnalysis.CSharp.CodeFixes/Qowaiv.CodeAnalysis.CSharp.CodeFixes.csproj" />
+    <Project Path="analyzers/Qowaiv.CodeAnalysis.Pack/Qowaiv.CodeAnalysis.Pack.csproj" />
+    <Project Path="analyzers/Specs.CodeAnalysis/Specs.CodeAnalysis.csproj" />
+  </Folder>
   <Folder Name="/Generation/">
     <Project Path="src/Qowaiv.CodeGeneration.SingleValueObjects/Qowaiv.CodeGeneration.SingleValueObjects.csproj" />
     <Project Path="src/Qowaiv.CodeGeneration/Qowaiv.CodeGeneration.csproj" />

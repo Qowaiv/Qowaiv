@@ -1,0 +1,13 @@
+global using AwesomeAssertions;
+global using CodeAnalysis.TestTools;
+global using Microsoft.CodeAnalysis;
+global using Microsoft.CodeAnalysis.CodeFixes;
+global using Microsoft.CodeAnalysis.CSharp;
+global using Microsoft.CodeAnalysis.Diagnostics;
+global using Qowaiv.CodeAnalysis;
+global using Qowaiv.CodeAnalysis.CodeFixes;
+global using Qowaiv.CodeAnalysis.Rules;
+global using Specs.TestTools;
+global using System;
+global using System.Collections.Generic;
+global using System.Linq;

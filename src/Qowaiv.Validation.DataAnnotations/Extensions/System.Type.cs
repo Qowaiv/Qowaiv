@@ -22,6 +22,22 @@ internal static class TypeExtensions
                 iface.GetGenericTypeDefinition() == typeof(IEnumerable<>))?
             .GetGenericArguments()[0];
 
+        /// <summary>Gets the element type of an array, an <see cref="ArraySegment{T}"/> or an <c>ImmutableArray&lt;T&gt;</c>.</summary>
+        /// <remarks>
+        /// <c>ImmutableArray&lt;T&gt;</c> is matched by name, as System.Collections.Immutable
+        /// is not part of netstandard2.0.
+        /// </remarks>
+        [Pure]
+        public Type? GetArrayElementType() => type switch
+        {
+            { IsArray: true } => type.GetElementType(),
+            { IsGenericType: true } when type.GetGenericTypeDefinition() is var definition
+                && (definition == typeof(ArraySegment<>)
+                || definition is { Name: "ImmutableArray`1", Namespace: "System.Collections.Immutable" })
+                => type.GetGenericArguments()[0],
+            _ => null,
+        };
+
         /// <summary>True if the type implements <see cref="IValidatableObject"/>.</summary>
         [Pure]
         public bool ImplementsIValidatableObject() => typeof(IValidatableObject).IsAssignableFrom(type);

@@ -23,7 +23,7 @@ internal sealed class AnnotationStore
         None<DateTimeOffset>(),
         None<Version>(),
 
-        .. typeof(Date).Assembly.GetExportedTypes().Where(tp => tp.IsValueType).Select(None)
+        ..typeof(Date).Assembly.GetExportedTypes().Where(tp => tp.IsValueType).Select(None),
     ]);
 
     /// <summary>Gets the annotations for the type, allocating the visited set only on a cache miss.</summary>
@@ -32,7 +32,7 @@ internal sealed class AnnotationStore
     {
         var t when LackAnnotations(t) => null,
         var t when Annotations.TryGetValue(t, out var annotations) => annotations,
-        _ => Annotate(type, [type]),
+        _ => Get(type, []),
     };
 
     [Pure]
@@ -40,6 +40,8 @@ internal sealed class AnnotationStore
     {
         var t when LackAnnotations(t) => null,
         var t when Annotations.TryGetValue(t, out var annotations) => annotations,
+        var t when t.GetArrayElementType() is { } element
+            => Get(element, visited) is { } ? TypeAnnotations.SealedCollection : null,
         var t when visited.Add(t) => Annotate(t, visited),
         _ => null,
     };
@@ -49,13 +51,13 @@ internal sealed class AnnotationStore
     {
         if (type.GetCustomAttribute<SkipValidationAttribute>() is { }) return null;
 
-        MemberAnnotations[] members =
+        MemberAnnotations[] members = 
         [
             .. type
-                .GetPublicInstanceMembers()
-                .Where(Include)
-                .Select(i => Annotate(i, visited))
-                .OfType<MemberAnnotations>()
+            .GetPublicInstanceMembers()
+            .Where(Include)
+            .Select(i => Annotate(i, visited))
+            .OfType<MemberAnnotations>(),
         ];
 
         var checks = AnnotationCheck.New(type) | (members is { Length: 0 } ? default : AnnotationChecks.Members);
@@ -135,7 +137,9 @@ internal sealed class AnnotationStore
     /// higher up the call stack (a cyclic reference), and thus not cached (yet).</summary>
     [Pure]
     private bool IsInProgress(Type type, HashSet<Type> visited)
-        => !LackAnnotations(type)
+        => type.GetArrayElementType() is { } element
+        ? IsInProgress(element, visited)
+        : !LackAnnotations(type)
         && !Annotations.ContainsKey(type)
         && visited.Contains(type);
 

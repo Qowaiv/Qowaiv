@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <Import Project="../../props/package-validation.props" />
 
@@ -30,7 +30,7 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
--
+- Exclude Array (like) types from nested validation when element type is not annotated. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

@@ -1,7 +1,8 @@
-using ValidationSeverity = Qowaiv.Validation.Abstractions.ValidationSeverity;
-using Specs.DataAnnotations.Stubs;
-using System.ComponentModel.DataAnnotations;
 using Qowaiv.Validation.DataAnnotations;
+using Specs.DataAnnotations.Stubs;
+using System.Collections.Immutable;
+using System.ComponentModel.DataAnnotations;
+using ValidationSeverity = Qowaiv.Validation.Abstractions.ValidationSeverity;
 
 namespace Data_annotations.Validator_specs;
 
@@ -98,6 +99,30 @@ public class Supports
     }
 
     [Test]
+    public void models_with_not_annotated_arrays_that_would_throw()
+    {
+        var model = new Uri("relative/", UriKind.Relative);
+        model.ValidateWith(new AnnotatedModelValidator<Uri>())
+            .Should().BeValid();
+    }
+
+    [Test]
+    public void models_with_not_annotated_immutable_arrays_that_would_throw()
+    {
+        var model = new WithImmutableArray();
+        model.ValidateWith(new AnnotatedModelValidator<WithImmutableArray>())
+            .Should().BeValid();
+    }
+
+    [Test]
+    public void models_with_not_annotated_array_segments_that_would_throw()
+    {
+        var model = new WithArraySegment();
+        model.ValidateWith(new AnnotatedModelValidator<WithArraySegment>())
+            .Should().BeValid();
+    }
+
+    [Test]
     [Arguments(ValidationSeverity.Info)]
     [Arguments(ValidationSeverity.Warning)]
     [Arguments(ValidationSeverity.Error)]
@@ -144,6 +169,17 @@ public class Supports
     {
         public ChildRecord[]? Records { get; set; }
     }
+
+    internal class WithImmutableArray
+    {
+        public ImmutableArray<string> Items { get; init; }
+    }
+
+    internal class WithArraySegment
+    {
+        public ArraySegment<string> Items { get; init; }
+    }
+
     internal sealed record ChildRecord([property: Mandatory]int? Value);
 
     internal sealed record AnswerService(int Answer);

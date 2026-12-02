@@ -26,11 +26,13 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
-- Added DateOnly overloads for Subtract.
+- ?
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>
       <![CDATA[
+v11.1.0
+- Added DateOnly overloads for Subtract.
 v11.0.1
 - ModifyTypeInfo.IgnoreEmptySvos uses HasValue instead of comparing with default. (BUG)
 - NextFraction() stays within its specified boundaries. (BUG)

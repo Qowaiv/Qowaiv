@@ -400,6 +400,13 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public static Fraction Create(decimal number) => Create(number, MinimumError);
 
+    /// <summary>Creates a fraction based on a <see cref="long" />.</summary>
+    /// <param name="number">
+    /// The long value to represent as a fraction.
+    /// </param>
+    [Pure]
+    public static Fraction Create(long number) => number == 0 ? Zero : New(number, 1);
+
     /// <summary>Creates a fraction based on a <see cref="double" />.</summary>
     /// <param name="number">
     /// The double value to represent as a fraction.
@@ -412,13 +419,6 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
 
     private const double Decimal_MinValue = (double)decimal.MinValue;
     private const double Decimal_MaxValue = (double)decimal.MaxValue;
-
-    /// <summary>Creates a fraction based on a <see cref="long" />.</summary>
-    /// <param name="number">
-    /// The long value to represent as a fraction.
-    /// </param>
-    [Pure]
-    public static Fraction Create(long number) => number == 0 ? Zero : New(number, 1);
 
     /// <summary>Initializes a new instance of the <see cref="Fraction" /> class.</summary>
     /// <exception cref="OverflowException">
@@ -493,7 +493,7 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
         [FluentSyntax]
         public Data Simplify()
         {
-            var negative = numerator < 0 ^ denominator < 0;
+            var negative = (numerator < 0) ^ (denominator < 0);
             numerator = Math.Abs(numerator);
             denominator = Math.Abs(denominator);
 

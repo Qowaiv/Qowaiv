@@ -30,7 +30,7 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
--
+- Exclude Array (like) types from nested validation when element type is not annotated. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

@@ -51,7 +51,7 @@ internal sealed class AnnotationStore
     {
         if (type.GetCustomAttribute<SkipValidationAttribute>() is { }) return null;
 
-        MemberAnnotations[] members = 
+        MemberAnnotations[] members =
         [
             .. type
             .GetPublicInstanceMembers()
@@ -138,10 +138,10 @@ internal sealed class AnnotationStore
     [Pure]
     private bool IsInProgress(Type type, HashSet<Type> visited)
         => type.GetArrayElementType() is { } element
-        ? IsInProgress(element, visited)
-        : !LackAnnotations(type)
-        && !Annotations.ContainsKey(type)
-        && visited.Contains(type);
+            ? IsInProgress(element, visited)
+            : !LackAnnotations(type)
+            && !Annotations.ContainsKey(type)
+            && visited.Contains(type);
 
     [Pure]
     private static bool IsFixedType(Type type)

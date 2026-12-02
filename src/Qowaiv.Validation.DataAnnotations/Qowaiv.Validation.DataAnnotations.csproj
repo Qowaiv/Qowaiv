@@ -30,11 +30,13 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
-- Exclude Array (like) types from nested validation when element type is not annotated. (BUG)
+-
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>
       <![CDATA[
+v11.1.0
+- Exclude Array (like) types from nested validation when element type is not annotated. (BUG)
 v11.0.0
 - Add .NET 11.0 target.
 - Drop .NET 8.0 targets. (BREAKING)

@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <Import Project="../../props/package-analyzers.props" />
   
@@ -6,6 +6,7 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <IncludeAnalyzer>false</IncludeAnalyzer>
     <PackageId>Qowaiv.Analyzers.CSharp</PackageId>
+    <IncludeSymbols>false</IncludeSymbols>
   </PropertyGroup>
 
   <PropertyGroup Label="Build conditions">
@@ -16,8 +17,6 @@
 
   <ItemGroup Label="Package files">
     <None Pack="true" PackagePath="/" Update="tools/*.ps1" />
-    <None Pack="true" PackagePath="/" Include="../../design/package-icon.png" />
-    <None Pack="true" PackagePath="/" Include="README.md" />
     <None Pack="true" PackagePath="analyzers/" Include="$(OutputPath)/Qowaiv.CodeAnalysis.CSharp.dll" Link="analyzers/Qowaiv.CodeAnalysis.CSharp.dll" />
     <None Pack="true" PackagePath="analyzers/" Include="$(OutputPath)/Qowaiv.CodeAnalysis.CSharp.CodeFixes.dll" Link="analyzers/Qowaiv.CodeAnalysis.CSharp.CodeFixes.dll" />
     <None Pack="true" PackagePath="build/" Include="Qowaiv.Analyzers.CSharp.targets" />
@@ -42,19 +41,21 @@
   </Target>
 
   <PropertyGroup Label="Version and release notes">
-    <Version>2.8.0</Version>
+    <Version>2.9.0</Version>
     <ToBeReleased>
       <![CDATA[
 v2.*
+-
+      ]]>
+    </ToBeReleased>
+    <PackageReleaseNotes>
+      <![CDATA[
+v2.9.0
 - QW0003: Early exit on void and obsolete. (PEFORMANCE)
 - QW0010, QW0019, QW0020: Early exit on name mismatch. (PERFORMANCE)
 - QW0029: Do not report on properties on structs. (FP)
 - QW0031: Do not report on obsolete code. (FP)
 - Change documentation URL to https://qowaiv.org/rules.
-      ]]>
-    </ToBeReleased>
-    <PackageReleaseNotes>
-      <![CDATA[
 v2.8.0
 - QW0032: Round converted double values. (NEW RULE)
 v2.7.2

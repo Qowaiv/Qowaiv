@@ -149,20 +149,20 @@
       "qowaiv.locale.nl": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.0.1, )"
+          "Qowaiv": "[11.1.0, )"
         }
       },
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.0.1, )"
+          "Qowaiv": "[11.1.0, )"
         }
       },
       "specs.shared": {
         "type": "Project",
         "dependencies": {
           "AwesomeAssertions": "[9.6.0, )",
-          "Qowaiv.TestTools": "[11.0.1, )",
+          "Qowaiv.TestTools": "[11.1.0, )",
           "TUnit.Core": "[1.90.1, )"
         }
       },
@@ -321,20 +321,20 @@
       "qowaiv.locale.nl": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.0.1, )"
+          "Qowaiv": "[11.1.0, )"
         }
       },
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.0.1, )"
+          "Qowaiv": "[11.1.0, )"
         }
       },
       "specs.shared": {
         "type": "Project",
         "dependencies": {
           "AwesomeAssertions": "[9.6.0, )",
-          "Qowaiv.TestTools": "[11.0.1, )",
+          "Qowaiv.TestTools": "[11.1.0, )",
           "TUnit.Core": "[1.90.1, )"
         }
       },

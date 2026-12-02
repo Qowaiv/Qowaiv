@@ -179,7 +179,7 @@ public class Odds
     {
         var sb = new StringBuilder();
         sb
-            .AppendLine($"/// <remarks>+{outcome.Win / (decimal)outcome.Total:0.0%} ={outcome.Draw / (decimal)outcome.Total:0.0%} -{outcome.Loss / (decimal)outcome.Total:0.0%} E: {(outcome.Win + outcome.Draw / 2m) / outcome.Total:0.0%}</remarks>")
+            .AppendLine($"/// <remarks>+{outcome.Win / (decimal)outcome.Total:0.0%} ={outcome.Draw / (decimal)outcome.Total:0.0%} -{outcome.Loss / (decimal)outcome.Total:0.0%} E: {(outcome.Win + (outcome.Draw / 2m)) / outcome.Total:0.0%}</remarks>")
             .AppendLine($"private static int Roll{suffix}(IGenerator rnd)")
             .AppendLine(@"{")
             .AppendLine($"    var threshold = rnd.Next({outcome.Win} + {outcome.Draw} + {outcome.Loss});")

@@ -213,7 +213,7 @@ public static class QowaivRandom
         {
             var number = rnd.NextInt64();
             var delta = maxValue - minValue;
-            return minValue + number % delta;
+            return minValue + (number % delta);
         }
     }
 

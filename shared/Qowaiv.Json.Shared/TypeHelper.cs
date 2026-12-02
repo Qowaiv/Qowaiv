@@ -6,7 +6,6 @@ internal static class TypeHelper
     extension(Type type)
     {
         /// <summary>Gets the not null-able type if it is a null-able, otherwise the provided type.</summary>
-        [Pure]
         public Type NotNullable
             => Nullable.GetUnderlyingType(type)
             ?? type;
@@ -22,15 +21,18 @@ internal static class TypeHelper
 
     [Pure]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static Type? GetCandidateType(Type? type) => type is
-    {
-        NotNullable:
+    public static Type? GetCandidateType(Type? type)
+        => type is
         {
-            IsAbstract: false,
-            IsGenericTypeDefinition: false,
-            ContainsGenericParameters: false,
-            IsGenericTypeDefinition: false,
-        } tp
-    }
-    ? tp : null;
+            NotNullable:
+            {
+                IsAbstract: false,
+                IsGenericTypeDefinition: false,
+                ContainsGenericParameters: false,
+                IsGenericTypeDefinition: false,
+            }
+            tp,
+        }
+            ? tp
+            : null;
 }

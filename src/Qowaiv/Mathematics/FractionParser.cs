@@ -153,7 +153,7 @@ internal static class FractionParser
     [Pure]
     private static bool PotentialPercentage(string str) => str.Any("%‰‱".Contains);
 
-    private const NumberStyles IntegerStyle = NumberStyles.Integer | NumberStyles.AllowThousands ^ NumberStyles.AllowTrailingSign;
+    private const NumberStyles IntegerStyle = NumberStyles.Integer | (NumberStyles.AllowThousands ^ NumberStyles.AllowTrailingSign);
     private const NumberStyles DecimalStyle = IntegerStyle | NumberStyles.AllowDecimalPoint | NumberStyles.AllowTrailingSign;
 
     private static readonly Dictionary<char, Fraction> Vulgars = new()

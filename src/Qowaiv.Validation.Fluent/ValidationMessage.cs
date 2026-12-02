@@ -29,15 +29,15 @@ public class ValidationMessage : ValidationFailure, IValidationMessage
     [Pure]
     public static ValidationMessage For(ValidationFailure failure)
         => Guard.NotNull(failure) is ValidationMessage message
-        ? message
-        : new(failure.PropertyName, failure.ErrorMessage)
-        {
-            AttemptedValue = failure.AttemptedValue,
-            CustomState = failure.CustomState,
-            ErrorCode = failure.ErrorCode,
-            FormattedMessagePlaceholderValues = failure.FormattedMessagePlaceholderValues,
-            Severity = failure.Severity,
-        };
+            ? message
+            : new(failure.PropertyName, failure.ErrorMessage)
+            {
+                AttemptedValue = failure.AttemptedValue,
+                CustomState = failure.CustomState,
+                ErrorCode = failure.ErrorCode,
+                FormattedMessagePlaceholderValues = failure.FormattedMessagePlaceholderValues,
+                Severity = failure.Severity,
+            };
 
     /// <summary>Creates an error message.</summary>
     [Pure]

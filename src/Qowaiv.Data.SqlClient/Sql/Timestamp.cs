@@ -148,6 +148,6 @@ public readonly partial struct Timestamp : IXmlSerializable, IFormattable, IEqua
     [Pure]
     public static Timestamp Create(byte[] bytes)
         => Guard.HasAny(bytes).Length == 8
-        ? Create(BitConverter.ToUInt64(bytes, 0))
-        : throw new ArgumentException(QowaivMessages.ArgumentException_TimestampArrayShouldHaveSize8, nameof(bytes));
+            ? Create(BitConverter.ToUInt64(bytes, 0))
+            : throw new ArgumentException(QowaivMessages.ArgumentException_TimestampArrayShouldHaveSize8, nameof(bytes));
 }

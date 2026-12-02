@@ -55,8 +55,8 @@ public abstract class DateTypeConverter<T> : TypeConverter where T : struct, IFo
     [Pure]
     private static object? ConverToDefault(Type destinationType)
         => destinationType.IsNullable
-        ? null
-        : Activator.CreateInstance(destinationType);
+            ? null
+            : Activator.CreateInstance(destinationType);
 
     [Pure]
     private object ConvertToConvertable(object? value, Type destinationType)

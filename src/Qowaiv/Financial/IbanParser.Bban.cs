@@ -17,7 +17,7 @@ internal readonly record struct Bban(string Iso, ushort Mod, Chars.Categories[] 
 
     [Pure]
     internal static ushort Calc(string country) => (ushort)(0
-        + (country[0] - 'A' + 10) * 100
+        + ((country[0] - 'A' + 10) * 100)
         + (country[1] - 'A' + 10));
 
     public CountryId Id => CountryId.Iso(Iso);

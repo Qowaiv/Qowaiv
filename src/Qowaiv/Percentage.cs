@@ -178,8 +178,8 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
     [Pure]
     public Percentage Round(int decimals, DecimalRounding mode)
         => decimals is >= -26 and <= 26
-        ? new(m_Value.Round(decimals + 2, mode))
-        : throw new ArgumentOutOfRangeException(nameof(decimals), QowaivMessages.ArgumentOutOfRange_PercentageRound);
+            ? new(m_Value.Round(decimals + 2, mode))
+            : throw new ArgumentOutOfRangeException(nameof(decimals), QowaivMessages.ArgumentOutOfRange_PercentageRound);
 
     /// <summary>Rounds the percentage to a specified multiple of the specified percentage.</summary>
     /// <param name="multipleOf">
@@ -367,8 +367,8 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
     [Pure]
     public static Percentage Create(decimal val)
         => val is >= MinDecimal and <= MaxDecimal
-        ? new(val)
-        : throw new ArgumentOutOfRangeException(QowaivMessages.ArgumentOutOfRange_Percentage, (Exception?)null);
+            ? new(val)
+            : throw new ArgumentOutOfRangeException(QowaivMessages.ArgumentOutOfRange_Percentage, (Exception?)null);
 
     /// <summary>Creates a Percentage from a Double.
     /// <example>E.g:

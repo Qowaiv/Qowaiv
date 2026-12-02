@@ -140,8 +140,8 @@ internal sealed class AnnotationStore
         => type.GetArrayElementType() is { } element
             ? IsInProgress(element, visited)
             : !LackAnnotations(type)
-            && !Annotations.ContainsKey(type)
-            && visited.Contains(type);
+                && !Annotations.ContainsKey(type)
+                && visited.Contains(type);
 
     [Pure]
     private static bool IsFixedType(Type type)

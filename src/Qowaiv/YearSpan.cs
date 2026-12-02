@@ -107,8 +107,8 @@ public readonly partial struct YearSpan : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : m_Value.ToString(format, formatProvider);
+            ? formatted
+            : m_Value.ToString(format, formatProvider);
 
     /// <summary>Gets an XML string representation of the year span.</summary>
     [Pure]
@@ -175,8 +175,8 @@ public readonly partial struct YearSpan : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public static YearSpan Create(int years)
         => TryCreate(years, out var yearSpan)
-        ? yearSpan
-        : throw new ArgumentOutOfRangeException(nameof(years), QowaivMessages.FormatExceptionYearSpan);
+            ? yearSpan
+            : throw new ArgumentOutOfRangeException(nameof(years), QowaivMessages.FormatExceptionYearSpan);
 
     /// <summary>Tries to Create a year span from.</summary>
     public static bool TryCreate(long? years, out YearSpan yearSpan)

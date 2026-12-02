@@ -48,6 +48,6 @@ public abstract class BaseGenerator<TParameters> : IIncrementalGenerator
     [Pure]
     protected static string FullName(ITypeSymbol symbol)
         => symbol.ContainingType is ITypeSymbol containing
-        ? $"{FullName(containing)}.{symbol.Name}"
-        : $"{symbol.ContainingNamespace}.{symbol.Name}";
+            ? $"{FullName(containing)}.{symbol.Name}"
+            : $"{symbol.ContainingNamespace}.{symbol.Name}";
 }

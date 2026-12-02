@@ -136,8 +136,8 @@ public readonly struct EventBuffer<TId> : IReadOnlyCollection<object>, ICollecti
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     internal string DebuggerDisplay
         => Version == CommittedVersion
-        ? $"Version: {Version}, Aggregate: {AggregateId}"
-        : $"Version: {Version} (Committed: {CommittedVersion}), Aggregate: {AggregateId}";
+            ? $"Version: {Version}, Aggregate: {AggregateId}"
+            : $"Version: {Version} (Committed: {CommittedVersion}), Aggregate: {AggregateId}";
 
     /// <inheritdoc />
     bool ICollection<object>.IsReadOnly => true;

@@ -13,8 +13,8 @@ internal static class HttpMethodParser
     [Pure]
     public static HttpMethod? Parse(string? str)
         => str is { Length: > 0 }
-        ? HttpMethod.Parse(str)
-        : null;
+            ? HttpMethod.Parse(str)
+            : null;
 #else
     /// <summary>Parses an <see cref="HttpMethod"/>.</summary>
     [Pure]

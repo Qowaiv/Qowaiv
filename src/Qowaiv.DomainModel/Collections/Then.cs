@@ -51,8 +51,8 @@ public sealed class Then : IReadOnlyCollection<object>
     [Pure]
     public If ElseIf(bool condition)
         => Done
-        ? new If(IfState.Done, Items)
-        : new If(condition, Items);
+            ? new If(IfState.Done, Items)
+            : new If(condition, Items);
 
     /// <summary>Creates a new <see cref="ImmutableCollection"/> with the item(s) to add
     /// if the condition was not met.</summary>
@@ -68,8 +68,8 @@ public sealed class Then : IReadOnlyCollection<object>
     [Pure]
     public ImmutableCollection Else<TElseItem>(Func<TElseItem> item) where TElseItem : class
         => Done || item is null
-        ? new(Items)
-        : new(Items.Add(item()));
+            ? new(Items)
+            : new(Items.Add(item()));
 
     /// <inheritdoc cref="IEnumerable{T}.GetEnumerator()" />
     [Pure]

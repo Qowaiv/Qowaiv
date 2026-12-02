@@ -63,14 +63,14 @@ public class DateTypeConverter : DateTypeConverter<Date>
     [Pure]
     public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object? value)
         => value is DateOnly date
-        ? (Date)date
-        : base.ConvertFrom(context, culture, value);
+            ? (Date)date
+            : base.ConvertFrom(context, culture, value);
 
     /// <inheritdoc />
     [Pure]
     public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
         => value is Date date && Reflection.QowaivType.GetNotNullableType(destinationType) == typeof(DateOnly)
-        ? (DateOnly)date
-        : base.ConvertTo(context, culture, value, destinationType);
+            ? (DateOnly)date
+            : base.ConvertTo(context, culture, value, destinationType);
 #endif
 }

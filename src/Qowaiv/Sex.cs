@@ -139,8 +139,8 @@ public readonly partial struct Sex :
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
 
     /// <summary>The format token instructions.</summary>
     private static readonly Dictionary<char, Func<Sex, IFormatProvider, string>> FormatTokens = new()
@@ -207,8 +207,8 @@ public readonly partial struct Sex :
     [Pure]
     public static Sex Create(int? val)
         => TryCreate(val, out Sex result)
-        ? result
-        : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionSex);
+            ? result
+            : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionSex);
 
     /// <summary>Creates a Sex from a int.
     /// A return value indicates whether the conversion succeeded.

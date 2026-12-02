@@ -135,8 +135,8 @@ public readonly partial struct BagId : IXmlSerializable, IFormattable, IEquatabl
     [Pure]
     public static BagId? TryCreate(long value)
         => TryCreate(value, out var bag)
-        ? bag
-        : null;
+            ? bag
+            : null;
 
     private static bool TryCreate(long value, out BagId result)
     {
@@ -303,6 +303,6 @@ public readonly partial struct BagId : ISpanParsable<BagId>, ISpanFormattable
     [Pure]
     public static BagId Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
         => TryParse(s, provider, out var svo)
-        ? svo
-        : throw Unparsable.ForValue<BagId>(s.ToString(), QowaivMessages.FormatExceptionBagId);
+            ? svo
+            : throw Unparsable.ForValue<BagId>(s.ToString(), QowaivMessages.FormatExceptionBagId);
 }

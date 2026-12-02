@@ -79,8 +79,8 @@ public readonly partial struct EmailAddress : IXmlSerializable, IFormattable, IE
     [Pure]
     private ReadOnlySpan<char> GetDomain()
         => m_Value is { Length: > 1 }
-        ? m_Value.AsSpan(m_Value.LastIndexOf('@') + 1)
-        : string.Empty;
+            ? m_Value.AsSpan(m_Value.LastIndexOf('@') + 1)
+            : string.Empty;
 
     /// <summary>Gets the email address with a (prefix) display name.</summary>
     /// <param name="displayName">
@@ -131,8 +131,8 @@ public readonly partial struct EmailAddress : IXmlSerializable, IFormattable, IE
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
 
     /// <summary>Gets an XML string representation of the email address.</summary>
     [Pure]

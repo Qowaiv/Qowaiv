@@ -30,8 +30,8 @@ public abstract class SvoTypeConverter<TSvo, TRaw> : SvoTypeConverter<TSvo>
     [Pure]
     public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object? value)
         => value is TRaw raw
-        ? FromRaw(raw)
-        : base.ConvertFrom(context, culture, value);
+            ? FromRaw(raw)
+            : base.ConvertFrom(context, culture, value);
 
     /// <inheritdoc />
     [Pure]

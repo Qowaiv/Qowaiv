@@ -14,6 +14,6 @@ internal static partial class Guard
     [DebuggerStepThrough]
     public static Type ImplementsIFormattable(Type parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => NotNull(parameter, paramName).GetInterfaces().Contains(typeof(IFormattable))
-        ? parameter
-        : throw new ArgumentException(QowaivMessages.ArgumentException_NotIFormattable, paramName);
+            ? parameter
+            : throw new ArgumentException(QowaivMessages.ArgumentException_NotIFormattable, paramName);
 }

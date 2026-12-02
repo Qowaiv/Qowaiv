@@ -14,7 +14,7 @@ public static class ValidationContextExtensions
         [Pure]
         internal string[] MemberNames()
             => validationContext.MemberName is { Length: > 0 }
-            ? [validationContext.MemberName]
-            : [];
+                ? [validationContext.MemberName]
+                : [];
     }
 }

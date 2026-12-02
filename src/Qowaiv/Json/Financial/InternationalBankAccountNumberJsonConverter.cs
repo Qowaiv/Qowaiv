@@ -33,8 +33,8 @@ internal sealed class InternationalBankAccountNumberJsonConverter : JsonConverte
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static InternationalBankAccountNumber ReadString(ref Utf8JsonReader reader)
         => InternationalBankAccountNumber.TryParse(reader.GetString(), null, out var iban)
-        ? iban
-        : throw new JsonException(QowaivMessages.FormatExceptionInternationalBankAccountNumber);
+            ? iban
+            : throw new JsonException(QowaivMessages.FormatExceptionInternationalBankAccountNumber);
 }
 
 #endif

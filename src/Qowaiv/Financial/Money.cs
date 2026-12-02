@@ -517,8 +517,8 @@ public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatabl
     [Pure]
     public int CompareTo(Money other)
         => m_Currency.CompareTo(other.m_Currency) is var compare && compare == 0
-        ? m_Value.CompareTo(other.m_Value)
-        : compare;
+            ? m_Value.CompareTo(other.m_Value)
+            : compare;
 
     /// <summary>Casts Money to a decimal.</summary>
     public static explicit operator Amount(Money val) => (Amount)val.m_Value;

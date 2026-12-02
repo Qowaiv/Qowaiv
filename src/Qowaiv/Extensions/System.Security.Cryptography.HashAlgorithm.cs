@@ -15,7 +15,7 @@ public static class QowaivHashAlgorithm
         [Pure]
         public CryptographicSeed ComputeCryptographicSeed(byte[]? buffer)
             => buffer is { }
-            ? CryptographicSeed.Create(Guard.NotNull(algorithm).ComputeHash(buffer))
-            : CryptographicSeed.Empty;
+                ? CryptographicSeed.Create(Guard.NotNull(algorithm).ComputeHash(buffer))
+                : CryptographicSeed.Empty;
     }
 }

@@ -35,14 +35,14 @@ public class Int64IdBehavior : IdBehavior<long>
     [Pure]
     public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
         => value is long id
-        ? destinationType switch
-        {
-            var t when t == typeof(string) => ToString(id, null, culture),
-            var t when t == typeof(int) => (int)id,
-            var t when t == typeof(long) => id,
-            _ => base.ConvertTo(context, culture, value, destinationType),
-        }
-        : base.ConvertTo(context, culture, value, destinationType);
+            ? destinationType switch
+            {
+                var t when t == typeof(string) => ToString(id, null, culture),
+                var t when t == typeof(int) => (int)id,
+                var t when t == typeof(long) => id,
+                _ => base.ConvertTo(context, culture, value, destinationType),
+            }
+            : base.ConvertTo(context, culture, value, destinationType);
 
     /// <inheritdoc />
     [Pure]

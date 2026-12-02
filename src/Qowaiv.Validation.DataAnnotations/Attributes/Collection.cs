@@ -2,7 +2,6 @@ using Qowaiv.Validation.DataAnnotations.Reflection;
 
 namespace Qowaiv.Validation.DataAnnotations;
 
-/// <summary>Validation attributes on the size of the collection.</summary>
 public static partial class Collection
 {
     [Pure]

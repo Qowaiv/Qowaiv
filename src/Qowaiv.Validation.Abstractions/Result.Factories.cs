@@ -31,6 +31,6 @@ public partial class Result
     [Pure]
     public static Result<TModel> WithMessages<TModel>(params IEnumerable<IValidationMessage> messages)
         => new Result<TModel>(ValidationMessages.New(messages)) is { IsValid: false } model
-        ? model
-        : throw NoValue.For<TModel>();
+            ? model
+            : throw NoValue.For<TModel>();
 }

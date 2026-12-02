@@ -82,8 +82,8 @@ public readonly struct Secret : IEquatable<Secret>, IEmpty<Secret>
     [Pure]
     public static Secret Parse(string? str)
         => str is not { Length: > 0 }
-        ? Empty
-        : new(str);
+            ? Empty
+            : new(str);
 
     /// <summary>Creates a secret from a JSON string node.</summary>
     [Pure]

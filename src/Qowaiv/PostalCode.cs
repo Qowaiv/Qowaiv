@@ -64,8 +64,8 @@ public readonly partial struct PostalCode : IXmlSerializable, IFormattable, IEqu
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : ToString(Country.TryParse(format) ?? default);
+            ? formatted
+            : ToString(Country.TryParse(format) ?? default);
 
     /// <summary>Returns a formatted <see cref="string" /> that represents the current postal code.</summary>
     /// <param name="country">

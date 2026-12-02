@@ -24,8 +24,8 @@ internal sealed class DateJsonConverter : JsonConverter<Date>
     [Pure]
     private static Date Read(ref Utf8JsonReader reader)
         => reader.TryGetDateTime(out var date)
-        ? (Date)date
-        : throw new JsonException(QowaivMessages.FormatExceptionDate);
+            ? (Date)date
+            : throw new JsonException(QowaivMessages.FormatExceptionDate);
 
     /// <inheritdoc />
     public override void Write(Utf8JsonWriter writer, Date value, JsonSerializerOptions options)

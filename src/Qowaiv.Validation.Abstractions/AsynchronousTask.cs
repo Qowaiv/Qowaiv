@@ -31,8 +31,8 @@ public static class AsynchronousTask
 
             async Task<Result<TOut>> Execute()
                 => await promise.ConfigureAwait(continueOnCapturedContext) is { } result
-                ? result.Act(action)
-                : Result.WithMessages<TOut>();
+                    ? result.Act(action)
+                    : Result.WithMessages<TOut>();
 
             return Execute();
         }
@@ -60,8 +60,8 @@ public static class AsynchronousTask
 
             async Task<Result<TOut>> Execute()
                 => await promise.ConfigureAwait(continueOnCapturedContext) is { } result
-                ? result.Act(action)
-                : Result.WithMessages<TOut>();
+                    ? result.Act(action)
+                    : Result.WithMessages<TOut>();
 
             return Execute();
         }
@@ -89,8 +89,8 @@ public static class AsynchronousTask
 
             async Task<Result<TOut>> Execute()
                 => await promise.ConfigureAwait(continueOnCapturedContext) is { } result
-                ? await result.ActAsync(action, continueOnCapturedContext).ConfigureAwait(continueOnCapturedContext)
-                : Result.Null<TOut>();
+                    ? await result.ActAsync(action, continueOnCapturedContext).ConfigureAwait(continueOnCapturedContext)
+                    : Result.Null<TOut>();
 
             return Execute();
         }
@@ -115,8 +115,8 @@ public static class AsynchronousTask
 
             async Task<Result<TModel>> Execute()
                 => await promise.ConfigureAwait(continueOnCapturedContext) is { } result
-                ? result.Act(action)
-                : Result.Null<TModel>();
+                    ? result.Act(action)
+                    : Result.Null<TModel>();
 
             return Execute();
         }
@@ -141,8 +141,8 @@ public static class AsynchronousTask
 
             async Task<Result<TModel>> Execute()
                 => await promise.ConfigureAwait(continueOnCapturedContext) is { } result
-                ? await result.ActAsync(action, continueOnCapturedContext).ConfigureAwait(continueOnCapturedContext)
-                : Result.Null<TModel>();
+                    ? await result.ActAsync(action, continueOnCapturedContext).ConfigureAwait(continueOnCapturedContext)
+                    : Result.Null<TModel>();
 
             return Execute();
         }
@@ -209,8 +209,8 @@ public static class AsynchronousTask
 
             async Task<Result<TModel>> Execute()
                 => await promise.ConfigureAwait(continueOnCapturedContext) is { } result
-                 ? await result.ActAsync(action, update, continueOnCapturedContext).ConfigureAwait(continueOnCapturedContext)
-                : Result.WithMessages<TModel>();
+                    ? await result.ActAsync(action, update, continueOnCapturedContext).ConfigureAwait(continueOnCapturedContext)
+                    : Result.WithMessages<TModel>();
 
             return Execute();
         }
@@ -243,8 +243,8 @@ public static class AsynchronousTask
 
             async Task<Result<TModel>> Execute()
                 => await promise.ConfigureAwait(continueOnCapturedContext) is { } result
-                ? result.Act(action, update)
-                : Result.WithMessages<TModel>();
+                    ? result.Act(action, update)
+                    : Result.WithMessages<TModel>();
 
             return Execute();
         }
@@ -277,8 +277,8 @@ public static class AsynchronousTask
 
             async Task<Result<TModel>> Execute()
                 => await promise.ConfigureAwait(continueOnCapturedContext) is { } result
-                ? await result.ActAsync(action, update, continueOnCapturedContext).ConfigureAwait(continueOnCapturedContext)
-                : Result.WithMessages<TModel>();
+                    ? await result.ActAsync(action, update, continueOnCapturedContext).ConfigureAwait(continueOnCapturedContext)
+                    : Result.WithMessages<TModel>();
 
             return Execute();
         }

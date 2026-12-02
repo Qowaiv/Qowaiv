@@ -180,7 +180,7 @@ public class Rounds
     [Test]
     public void Round_ALotOf3s_WithoutIssues()
     {
-        var value = 9_876_543_210m + 1m / 3m;
+        var value = 9_876_543_210m + (1m / 3m);
         var rounded = DecimalMath.Round(value, -9);
         var expected = 10_000_000_000m;
 

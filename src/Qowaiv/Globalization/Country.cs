@@ -173,8 +173,8 @@ public readonly partial struct Country : IXmlSerializable, IFormattable, IEquata
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("n"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("n"), formatProvider, FormatTokens);
 
     /// <summary>Gets an XML string representation of the country.</summary>
     [Pure]

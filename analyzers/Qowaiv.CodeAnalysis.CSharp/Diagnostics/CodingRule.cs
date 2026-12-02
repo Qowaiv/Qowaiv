@@ -34,12 +34,12 @@ public abstract class CodingRule(DescriptorContainer supportedDiagnostic, params
 
     private Action<SyntaxNodeAnalysisContext> Action(Action<SyntaxNodeAnalysisContext> action)
         => AnalyzeTestCode
-        ? action
-        : c =>
-        {
-            if (!c.IsTestCode)
+            ? action
+            : c =>
             {
-                action(c);
-            }
-        };
+                if (!c.IsTestCode)
+                {
+                    action(c);
+                }
+            };
 }

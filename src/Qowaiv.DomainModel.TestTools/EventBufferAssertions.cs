@@ -21,8 +21,8 @@ public class EventBufferAssertions<TId>(EventBuffer<TId> subject)
     [DebuggerStepThrough]
     public EventBufferAssertions<TId> HaveCount(int count)
         => Subject.Count == count
-        ? this
-        : throw new AssertionFailed($"Expected {count} events, but got {Subject.Count}.");
+            ? this
+            : throw new AssertionFailed($"Expected {count} events, but got {Subject.Count}.");
 
     /// <summary>Verifies that the <see cref="Aggregate{TAggregate}"/> has the expected uncommitted events.</summary>
     /// <param name="uncommitted">

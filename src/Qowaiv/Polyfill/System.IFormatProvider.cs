@@ -7,13 +7,13 @@ internal static class FormatProviderExtensions
         [Pure]
         public string NegativeSign()
             => (provider is CultureInfo culture
-            ? culture.NumberFormat.NegativeSign
-            : provider?.GetFormat<NumberFormatInfo>()?.NegativeSign) ?? "-";
+                ? culture.NumberFormat.NegativeSign
+                : provider?.GetFormat<NumberFormatInfo>()?.NegativeSign) ?? "-";
 
         [Pure]
         public string PositiveSign()
             => (provider is CultureInfo culture
-            ? culture.NumberFormat.PositiveSign
-            : provider?.GetFormat<NumberFormatInfo>()?.PositiveSign) ?? "+";
+                ? culture.NumberFormat.PositiveSign
+                : provider?.GetFormat<NumberFormatInfo>()?.PositiveSign) ?? "+";
     }
 }

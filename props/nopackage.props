@@ -3,6 +3,7 @@
   <PropertyGroup>
     <IsPackable>false</IsPackable>
     <IsTestCode>true</IsTestCode>
+    <NoWarn>$(NoWarn);QW0003;QW0005;QW0011;QW0012;QW0016</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

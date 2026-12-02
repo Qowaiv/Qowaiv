@@ -91,14 +91,14 @@ public readonly partial struct Unknown : IEquatable<Unknown>
         [Impure]
         public bool Contains(IFormatProvider? formatProvider, string value)
             => (formatProvider ?? CultureInfo.CurrentCulture) is CultureInfo { Name.Length: > 0 } culture
-            ? Local(culture).Contains(value)
-            : Invariant.Contains(value);
+                ? Local(culture).Contains(value)
+                : Invariant.Contains(value);
 
         [Impure]
         private FrozenSet<string> Local(CultureInfo culture)
             => TryGetValue(culture, out var existing)
-            ? existing
-            : Ancestors(culture);
+                ? existing
+                : Ancestors(culture);
 
         [Impure]
         private FrozenSet<string> Ancestors(CultureInfo culture)
@@ -120,8 +120,8 @@ public readonly partial struct Unknown : IEquatable<Unknown>
         private static string[]? Translations(CultureInfo culture)
             => ResourceManager.Contains(culture)
             && ResourceManager.GetString("Values", culture) is { Length: > 0 } values
-            ? [.. values.Split(';').Select(v => v.ToUpper(culture))]
-            : null;
+                ? [.. values.Split(';').Select(v => v.ToUpper(culture))]
+                : null;
     }
 }
 
@@ -187,8 +187,8 @@ public readonly partial struct Unknown : ISpanParsable<Unknown>
     [Pure]
     public static Unknown Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
         => TryParse(s, provider, out var result)
-        ? result
-        : throw Unparsable.ForValue<Unknown>(s.ToString(), QowaivMessages.FormatExceptionUnknown);
+            ? result
+            : throw Unparsable.ForValue<Unknown>(s.ToString(), QowaivMessages.FormatExceptionUnknown);
 
     /// <summary>Tries to parse a string into unknown.</summary>
     /// <param name="s">

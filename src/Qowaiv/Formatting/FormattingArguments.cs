@@ -72,8 +72,8 @@ public readonly struct FormattingArguments : IEquatable<FormattingArguments>
     [return: NotNullIfNotNull(nameof(obj))]
     public string? ToString(object? obj)
         => obj is IFormattable formattable
-        ? ToString(formattable)
-        : obj?.ToString();
+            ? ToString(formattable)
+            : obj?.ToString();
 
     /// <summary>Returns a <see cref="string" /> that represents the current formatting arguments for debug purposes.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]

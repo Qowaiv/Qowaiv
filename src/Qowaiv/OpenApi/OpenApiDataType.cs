@@ -109,15 +109,15 @@ public sealed record OpenApiDataType
     [Pure]
     public static OpenApiDataType? FromType(Type type)
         => Guard.NotNull(type).GetCustomAttributes<OpenApiDataTypeAttribute>().FirstOrDefault() is { } attr
-        ? new(
-            dataType: type,
-            description: attr.Description,
-            type: attr.Type,
-            example: attr.Example,
-            format: attr.Format,
-            pattern: attr.Pattern,
-            @enum: attr.Enum ?? DefinedValues(type))
-        : null;
+            ? new(
+                dataType: type,
+                description: attr.Description,
+                type: attr.Type,
+                example: attr.Example,
+                format: attr.Format,
+                pattern: attr.Pattern,
+                @enum: attr.Enum ?? DefinedValues(type))
+            : null;
 
     // This is a convenience helper for specifying Open API specs. Failing to resolve the
     // defined values should not crash the generation of those specs, hence no exception is thrown.

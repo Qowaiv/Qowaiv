@@ -43,8 +43,8 @@ public readonly struct Hash : IEquatable<Hash>
     [Pure]
     public Hash And<T>(T? item)
         => Equals(default(T), item)
-        ? this
-        : new(Combine(Value, HashCode(item)));
+            ? this
+            : new(Combine(Value, HashCode(item)));
 
     /// <summary>Implicitly casts a <see cref="Hash" /> to an <see cref="int" />.</summary>
     public static implicit operator int(Hash hash) => hash.Value;
@@ -53,8 +53,8 @@ public readonly struct Hash : IEquatable<Hash>
     [Pure]
     public static Hash Code<T>(T item)
         => Equals(default(T), item)
-        ? default
-        : new(Combine(Randomized, HashCode(item)));
+            ? default
+            : new(Combine(Randomized, HashCode(item)));
 
     /// <summary>Indicates that hashing is not supported by the type.</summary>
     [DoesNotReturn]

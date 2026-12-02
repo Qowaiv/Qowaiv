@@ -165,8 +165,8 @@ public readonly partial struct Elo : IXmlSerializable, IFormattable, IEquatable<
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : m_Value.ToString(format, formatProvider);
+            ? formatted
+            : m_Value.ToString(format, formatProvider);
 
     /// <summary>Gets an XML string representation of the Elo.</summary>
     [Pure]
@@ -231,6 +231,6 @@ public readonly partial struct Elo : IXmlSerializable, IFormattable, IEquatable<
     [Pure]
     public static Elo Create(double val)
         => double.IsNaN(val) || double.IsInfinity(val)
-        ? throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.ArgumentOutOfRange_Elo)
-        : new Elo(val);
+            ? throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.ArgumentOutOfRange_Elo)
+            : new Elo(val);
 }

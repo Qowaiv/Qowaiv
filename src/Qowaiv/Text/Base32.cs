@@ -89,8 +89,8 @@ public static class Base32
     [Pure]
     public static byte[] GetBytes(string? s)
         => TryGetBytes(s, out byte[] bytes)
-        ? bytes
-        : throw Unparsable.ForValue(s, QowaivMessages.FormatExceptionBase32, typeof(Base32));
+            ? bytes
+            : throw Unparsable.ForValue(s, QowaivMessages.FormatExceptionBase32, typeof(Base32));
 
     /// <summary>Tries to get the corresponding bytes of the Base32 string.</summary>
     /// <param name="s">

@@ -16,8 +16,8 @@ public static class QowaivIFormattable
         [return: NotNullIfNotNull(nameof(formattable))]
         public string? ToString(FormattingArguments arguments)
             => formattable is { }
-            ? arguments.ToString(formattable)
-            : null;
+                ? arguments.ToString(formattable)
+                : null;
 
         /// <summary>Formats the object using the formatting arguments collection.</summary>
         /// <param name="argumentsCollection">
@@ -30,7 +30,7 @@ public static class QowaivIFormattable
         [return: NotNullIfNotNull(nameof(formattable))]
         public string? ToString(FormattingArgumentsCollection? argumentsCollection)
             => formattable is { }
-            ? (argumentsCollection ?? []).ToString(formattable)
-            : null;
+                ? (argumentsCollection ?? []).ToString(formattable)
+                : null;
     }
 }

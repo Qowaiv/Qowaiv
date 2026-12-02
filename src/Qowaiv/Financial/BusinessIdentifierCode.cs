@@ -54,20 +54,20 @@ public readonly partial struct BusinessIdentifierCode : IXmlSerializable, IForma
     /// <summary>Gets the institution code or business code.</summary>
     public string Business
         => m_Value is { Length: >= 4 } && !IsUnknown()
-        ? m_Value[..4]
-        : string.Empty;
+            ? m_Value[..4]
+            : string.Empty;
 
     /// <summary>Gets the country info of the country code.</summary>
     public Country Country
         => m_Value is { Length: >= 6 }
-        ? Country.Parse(m_Value[4..6], CultureInfo.InvariantCulture)
-        : Country.Empty;
+            ? Country.Parse(m_Value[4..6], CultureInfo.InvariantCulture)
+            : Country.Empty;
 
     /// <summary>Gets the location code.</summary>
     public string Location
         => m_Value is { Length: >= 8 } && !IsUnknown()
-        ? m_Value[6..8]
-        : string.Empty;
+            ? m_Value[6..8]
+            : string.Empty;
 
     /// <summary>Gets the branch code.</summary>
     /// <remarks>

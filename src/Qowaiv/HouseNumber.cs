@@ -166,8 +166,8 @@ public readonly partial struct HouseNumber : IXmlSerializable, IFormattable, IEq
     [Pure]
     public static HouseNumber Create(int? val)
         => TryCreate(val, out HouseNumber result)
-        ? result
-        : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionHouseNumber);
+            ? result
+            : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionHouseNumber);
 
     /// <summary>Creates a house number from an <see cref="int" />.</summary>
     /// <param name="val">
@@ -179,8 +179,8 @@ public readonly partial struct HouseNumber : IXmlSerializable, IFormattable, IEq
     [Pure]
     public static HouseNumber TryCreate(int? val)
         => TryCreate(val, out HouseNumber result)
-        ? result
-        : Empty;
+            ? result
+            : Empty;
 
     /// <summary>Creates a house number from an <see cref="int" />.
     /// A return value indicates whether the creation succeeded.

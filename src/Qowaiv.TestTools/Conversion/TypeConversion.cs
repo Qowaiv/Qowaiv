@@ -22,8 +22,8 @@ public sealed class TypeConversion : IEquatable<TypeConversion>
         lazyConverter = new(()
             => TypeDescriptor.GetConverter(targetType) is { } converter
             && converter.CanConvertFrom(sourceType)
-            ? converter
-            : null);
+                ? converter
+                : null);
     }
 
     /// <summary>The type of the source.</summary>

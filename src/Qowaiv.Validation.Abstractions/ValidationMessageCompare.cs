@@ -14,8 +14,8 @@ public static class ValidationMessageCompare
         [Pure]
         public bool Equals(IValidationMessage? x, IValidationMessage? y)
             => x is null || y is null
-            ? ReferenceEquals(x, y)
-            : Same(x, y);
+                ? ReferenceEquals(x, y)
+                : Same(x, y);
 
         [Pure]
         public int GetHashCode(IValidationMessage obj) => obj is null ? 0 : Hash(obj);

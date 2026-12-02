@@ -48,7 +48,7 @@ internal static class AnnotationCheck
         [Pure]
         private AnnotationChecks And(AnnotationChecks and)
             => checks is AnnotationChecks.None
-            ? checks
-            : checks | and;
+                ? checks
+                : checks | and;
     }
 }

@@ -5,7 +5,6 @@ using System.IO;
 
 namespace Qowaiv.Validation.DataAnnotations;
 
-/// <summary>Validation attributes on the size of a value.</summary>
 public static partial class Size
 {
     [Pure]

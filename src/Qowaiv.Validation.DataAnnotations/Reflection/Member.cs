@@ -41,8 +41,8 @@ internal abstract class Member
 
         return attributes.Any(a => a.FullName == "System.Runtime.CompilerServices.RequiredMemberAttribute")
             && !attributes.Any(a => a.FullName == "System.Runtime.CompilerServices.NullableAttribute")
-            ? RequiredMember
-            : null;
+                ? RequiredMember
+                : null;
     }
 
     private static readonly RequiredMemberAttribute RequiredMember = new();

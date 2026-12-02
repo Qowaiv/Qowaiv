@@ -148,8 +148,8 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("M"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("M"), formatProvider, FormatTokens);
 
     /// <summary>The format token instructions.</summary>
     private static readonly Dictionary<char, Func<InternationalBankAccountNumber, IFormatProvider, string>> FormatTokens = new()

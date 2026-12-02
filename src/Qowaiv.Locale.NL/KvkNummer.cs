@@ -283,6 +283,6 @@ public readonly partial struct KvkNummer : ISpanParsable<KvkNummer>, ISpanFormat
     [Pure]
     public static KvkNummer Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
         => TryParse(s, provider, out var svo)
-        ? svo
-        : throw Unparsable.ForValue<KvkNummer>(s.ToString(), QowaivMessages.FormatExceptionKvkNummer);
+            ? svo
+            : throw Unparsable.ForValue<KvkNummer>(s.ToString(), QowaivMessages.FormatExceptionKvkNummer);
 }

@@ -187,8 +187,8 @@ public readonly partial struct WeekDate : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault(@"y-\Ww-d"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault(@"y-\Ww-d"), formatProvider, FormatTokens);
 
     /// <summary>The format token instructions.</summary>
     private static readonly Dictionary<char, Func<WeekDate, IFormatProvider, string>> FormatTokens = new()

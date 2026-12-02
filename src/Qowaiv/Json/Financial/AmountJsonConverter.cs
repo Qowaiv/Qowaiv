@@ -13,8 +13,8 @@ internal sealed class AmountJsonConverter : SvoJsonConverter<Amount>
     public override Amount Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         => Utf8Parser.TryParse(reader.ValueSpan, out decimal dec, out int consumed)
         && reader.ValueSpan.Length == consumed
-        ? Amount.Create(dec)
-        : base.Read(ref reader, typeToConvert, options);
+            ? Amount.Create(dec)
+            : base.Read(ref reader, typeToConvert, options);
 
     /// <inheritdoc />
     public override void Write(Utf8JsonWriter writer, Amount value, JsonSerializerOptions options)

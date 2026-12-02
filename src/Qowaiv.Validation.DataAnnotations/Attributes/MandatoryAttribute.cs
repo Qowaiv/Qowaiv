@@ -24,8 +24,8 @@ public sealed class MandatoryAttribute : RequiredAttribute
     [Pure]
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
         => this.PostValidate(Check(value, validationContext))
-        ? null
-        : ValidationMessage.Error(FormatErrorMessage(validationContext.DisplayName), validationContext.MemberNames());
+            ? null
+            : ValidationMessage.Error(FormatErrorMessage(validationContext.DisplayName), validationContext.MemberNames());
 
     /// <summary>Returns true if the value is not null and value types are
     /// not equal to their default value, otherwise false.
@@ -91,8 +91,8 @@ public sealed class MandatoryAttribute : RequiredAttribute
         [Pure]
         public static Member? New(ValidationContext? ctx)
             => ctx is { ObjectType: { } declaring, MemberName: { Length: > 0 } name }
-            ? new(declaring, name)
-            : null;
+                ? new(declaring, name)
+                : null;
     }
 
     private static readonly ConcurrentDictionary<Member, bool> Members = [];

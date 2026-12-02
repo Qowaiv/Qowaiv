@@ -159,8 +159,8 @@ internal ref struct DecCalc
     [Pure]
     public static DecCalc New(decimal d)
         => BitConverter.IsLittleEndian
-        ? Unsafe.As<decimal, EndianLittle>(ref d).ToCalc()
-        : Unsafe.As<decimal, EndianBig>(ref d).ToCalc();
+            ? Unsafe.As<decimal, EndianLittle>(ref d).ToCalc()
+            : Unsafe.As<decimal, EndianBig>(ref d).ToCalc();
 
     /// <summary>Maps to a <see cref="decimal" /> with Big Endian architecture.</summary>
     [StructLayout(LayoutKind.Explicit)]

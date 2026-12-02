@@ -31,8 +31,8 @@ internal static class FractionParser
         && Integer(fractional.TrimRight(), provider, out var integer) is var number
         && Sign(number ?? fractional, provider, out var sign)
         && Calculate(sign, integer, fraction.Numerator, fraction.Denominator, out var numerator)
-        ? numerator.DividedBy(fraction.Denominator)
-        : null;
+            ? numerator.DividedBy(fraction.Denominator)
+            : null;
 #pragma warning restore S1067 // Expressions should not be too complex
 
     private static CharSpan? Fractional(CharSpan span, IFormatProvider? provider, out Fraction fraction)

@@ -35,14 +35,14 @@ public class GuidBehavior : IdBehavior<Guid>
     [Pure]
     public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
         => value is Guid guid
-        ? destinationType switch
-        {
-            var t when t == typeof(Guid) => guid,
-            var t when t == typeof(Uuid) => (Uuid)guid,
-            var t when t == typeof(string) => ToString(guid, null, culture),
-            _ => base.ConvertTo(context, culture, value, destinationType),
-        }
-        : base.ConvertTo(context, culture, value, destinationType);
+            ? destinationType switch
+            {
+                var t when t == typeof(Guid) => guid,
+                var t when t == typeof(Uuid) => (Uuid)guid,
+                var t when t == typeof(string) => ToString(guid, null, culture),
+                _ => base.ConvertTo(context, culture, value, destinationType),
+            }
+            : base.ConvertTo(context, culture, value, destinationType);
 
     /// <inheritdoc />
     [Pure]

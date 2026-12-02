@@ -94,17 +94,17 @@ public readonly partial struct Uuid : IXmlSerializable, IFormattable, IEquatable
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : format.WithDefault("S") switch
-        {
-            _ when !HasValue => string.Empty,
-            "s" or "S" => Base64.ToString(m_Value),
-            "h" => Base32.ToString(ToByteArray(), true),
-            "H" => Base32.ToString(ToByteArray(), false),
-            "N" or "D" or "B" or "P" => m_Value.ToString(format, formatProvider).ToUpperInvariant(),
-            "X" => m_Value.ToString(format, formatProvider).ToUpperInvariant().Replace('X', 'x'),
-            _ => m_Value.ToString(format, formatProvider),
-        };
+            ? formatted
+            : format.WithDefault("S") switch
+            {
+                _ when !HasValue => string.Empty,
+                "s" or "S" => Base64.ToString(m_Value),
+                "h" => Base32.ToString(ToByteArray(), true),
+                "H" => Base32.ToString(ToByteArray(), false),
+                "N" or "D" or "B" or "P" => m_Value.ToString(format, formatProvider).ToUpperInvariant(),
+                "X" => m_Value.ToString(format, formatProvider).ToUpperInvariant().Replace('X', 'x'),
+                _ => m_Value.ToString(format, formatProvider),
+            };
 
     /// <summary>Gets an XML string representation of the UUID.</summary>
     [Pure]

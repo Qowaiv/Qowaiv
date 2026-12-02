@@ -85,8 +85,8 @@ public readonly struct CryptographicSeed : IEquatable<CryptographicSeed>, IEmpty
     [Pure]
     public static CryptographicSeed Parse(string? str)
         => TryParse(str, out var seed)
-        ? seed
-        : throw Unparsable.ForValue<CryptographicSeed>(str, QowaivMessages.FormatExceptionCryptographicSeed);
+            ? seed
+            : throw Unparsable.ForValue<CryptographicSeed>(str, QowaivMessages.FormatExceptionCryptographicSeed);
 
     /// <summary>Converts the string to a cryptographic seed.
     /// A return value indicates whether the conversion succeeded.
@@ -119,8 +119,8 @@ public readonly struct CryptographicSeed : IEquatable<CryptographicSeed>, IEmpty
     [Pure]
     public static CryptographicSeed Create(params byte[] val)
         => val == null || val.Length == 0
-        ? Empty
-        : new CryptographicSeed([.. val]);
+            ? Empty
+            : new CryptographicSeed([.. val]);
 
     /// <summary>Creates a cryptographic seed from a JSON string node.</summary>
     [Pure]

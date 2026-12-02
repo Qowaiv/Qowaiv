@@ -50,9 +50,9 @@ public sealed partial class PostalCodeCountryInfo
     [Pure]
     public bool IsValid(string? postalcode)
         => HasPostalCode
-        ? !string.IsNullOrEmpty(postalcode)
-            && postalcode.Unify().Matches(ValidationPattern!)
-        : string.IsNullOrEmpty(postalcode);
+            ? !string.IsNullOrEmpty(postalcode)
+                && postalcode.Unify().Matches(ValidationPattern!)
+            : string.IsNullOrEmpty(postalcode);
 
     /// <summary>Formats the postal code.</summary>
     /// <param name="postalcode">
@@ -81,8 +81,8 @@ public sealed partial class PostalCodeCountryInfo
     [Pure]
     public string GetSingleValue()
         => IsSingleValue && FormattingReplacePattern is { }
-        ? FormattingReplacePattern
-        : string.Empty;
+            ? FormattingReplacePattern
+            : string.Empty;
 
     /// <summary>Returns a <see cref="string" /> that represents the current postal code country info for debug purposes.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -135,8 +135,8 @@ public sealed partial class PostalCodeCountryInfo
     [Pure]
     public static PostalCodeCountryInfo GetInstance(Country country)
         => Instances.TryGetValue(country, out var instance)
-        ? instance
-        : new(country, null, null, null, false);
+            ? instance
+            : new(country, null, null, null, false);
 
     /// <summary>Creates a new instance.</summary>
     /// <remarks>

@@ -90,15 +90,15 @@ public readonly partial struct Month :
     [Pure]
     public string GetFullName(IFormatProvider? formatProvider)
         => IsEmptyOrUnknown()
-        ? ToDefaultString()
-        : (formatProvider as CultureInfo ?? CultureInfo.CurrentCulture).DateTimeFormat.GetMonthName(m_Value);
+            ? ToDefaultString()
+            : (formatProvider as CultureInfo ?? CultureInfo.CurrentCulture).DateTimeFormat.GetMonthName(m_Value);
 
     /// <summary>Gets the short name of the month.</summary>
     [Pure]
     public string GetShortName(IFormatProvider? formatProvider)
         => IsEmptyOrUnknown()
-        ? ToDefaultString()
-        : (formatProvider as CultureInfo ?? CultureInfo.CurrentCulture).DateTimeFormat.GetAbbreviatedMonthName(m_Value);
+            ? ToDefaultString()
+            : (formatProvider as CultureInfo ?? CultureInfo.CurrentCulture).DateTimeFormat.GetAbbreviatedMonthName(m_Value);
 
     /// <summary>Returns the number of days for the month.</summary>
     /// <param name="year">
@@ -110,8 +110,8 @@ public readonly partial struct Month :
     [Pure]
     public int Days(Year year)
         => IsKnown && year.IsKnown
-        ? DateTime.DaysInMonth((int)year, m_Value)
-        : -1;
+            ? DateTime.DaysInMonth((int)year, m_Value)
+            : -1;
 
     /// <summary>Deserializes the month from a JSON number.</summary>
     /// <param name="json">
@@ -162,8 +162,8 @@ public readonly partial struct Month :
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
 
     /// <summary>Gets an XML string representation of the month.</summary>
     [Pure]
@@ -254,8 +254,8 @@ public readonly partial struct Month :
     [Pure]
     public static Month Create(int? val)
         => TryCreate(val, out Month result)
-        ? result
-        : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionMonth);
+            ? result
+            : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionMonth);
 
     /// <summary>Creates a month from a Byte.
     /// A return value indicates whether the conversion succeeded.
@@ -269,8 +269,8 @@ public readonly partial struct Month :
     [Pure]
     public static Month TryCreate(int? val)
         => TryCreate(val, out Month result)
-        ? result
-        : default;
+            ? result
+            : default;
 
     /// <summary>Creates a month from a Byte.
     /// A return value indicates whether the creation succeeded.

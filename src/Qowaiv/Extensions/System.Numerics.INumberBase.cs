@@ -14,8 +14,8 @@ public static class QowaivINumberBase
         [Pure]
         public TSelf ZeroIfNull()
             => number is TSelf value
-            ? value
-            : TSelf.Zero;
+                ? value
+                : TSelf.Zero;
     }
 }
 #endif

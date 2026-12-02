@@ -12,8 +12,8 @@ internal abstract class DefinedEnums<TEnum> : DefinedEnums
     public static DefinedEnums<TEnum> New(bool onlyAllowDefinedFlags)
         => onlyAllowDefinedFlags
         || !typeof(TEnum).GetCustomAttributes<FlagsAttribute>().Any()
-        ? new Frozen()
-        : new Flags();
+            ? new Frozen()
+            : new Flags();
 
     [Pure]
     public sealed override bool Contains(object value) => Contains((TEnum)value);

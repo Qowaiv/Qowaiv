@@ -60,8 +60,8 @@ internal readonly struct CountryId(int index) : IEquatable<CountryId>
     [Pure]
     public override string ToString()
         => Index is >= 0 and < Regular
-        ? $"{(char)((Index / 26) + 'A')}{(char)((Index % 26) + 'A')}"
-        : Index.ToString();
+            ? $"{(char)((Index / 26) + 'A')}{(char)((Index % 26) + 'A')}"
+            : Index.ToString();
 
     public static explicit operator int(CountryId id) => id.Index;
 
@@ -118,8 +118,8 @@ internal readonly struct CountryId(int index) : IEquatable<CountryId>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static CountryId? TryIso(char f, char s)
         => IsLetter(f) && IsLetter(s)
-        ? Iso(f, s)
-        : null;
+            ? Iso(f, s)
+            : null;
 
     [Pure]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

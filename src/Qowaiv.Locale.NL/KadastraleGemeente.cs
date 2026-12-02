@@ -40,8 +40,8 @@ public readonly partial struct KadastraleGemeente : IXmlSerializable, IFormattab
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : m_Value ?? string.Empty;
+            ? formatted
+            : m_Value ?? string.Empty;
 
     /// <summary>Gets an XML string representation of the kadastrale gemeente.</summary>
     [Pure]
@@ -179,6 +179,6 @@ public readonly partial struct KadastraleGemeente : ISpanParsable<KadastraleGeme
     [Pure]
     public static KadastraleGemeente Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
         => TryParse(s, provider, out var svo)
-        ? svo
-        : throw Unparsable.ForValue<KadastraleGemeente>(s.ToString(), QowaivMessages.FormatExceptionKadastraleGemeente);
+            ? svo
+            : throw Unparsable.ForValue<KadastraleGemeente>(s.ToString(), QowaivMessages.FormatExceptionKadastraleGemeente);
 }

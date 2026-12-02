@@ -141,8 +141,8 @@ public readonly partial struct Currency : IXmlSerializable, IFormattable, IForma
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("n"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("n"), formatProvider, FormatTokens);
 
     /// <summary>The format token instructions.</summary>
     private static readonly Dictionary<char, Func<Currency, IFormatProvider, string>> FormatTokens = new()
@@ -163,8 +163,8 @@ public readonly partial struct Currency : IXmlSerializable, IFormattable, IForma
     [Pure]
     object? IFormatProvider.GetFormat(Type? formatType)
         => formatType == typeof(NumberFormatInfo)
-        ? GetNumberFormatInfo(CultureInfo.CurrentCulture)
-        : null;
+            ? GetNumberFormatInfo(CultureInfo.CurrentCulture)
+            : null;
 
     /// <summary>Gets a <see cref="NumberFormatInfo" /> based on the <see cref="IFormatProvider" />.</summary>
     /// <remarks>

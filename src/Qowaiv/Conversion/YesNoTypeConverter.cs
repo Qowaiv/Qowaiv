@@ -29,8 +29,8 @@ public class YesNoTypeConverter : SvoTypeConverter<YesNo>
     [Pure]
     public override object? ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
         => destinationType == typeof(bool) && value is YesNo yesNo
-        ? (bool)yesNo
-        : base.ConvertTo(context, culture, value, destinationType);
+            ? (bool)yesNo
+            : base.ConvertTo(context, culture, value, destinationType);
 
     /// <inheritdoc/>
     [Pure]

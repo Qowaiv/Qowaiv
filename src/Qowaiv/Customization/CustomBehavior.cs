@@ -28,8 +28,8 @@ public abstract class CustomBehavior<TRaw> : TypeConverter, IComparer<TRaw>
     [Pure]
     public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
         => TryTransform(value?.ToString(), culture, out var transformed)
-        ? transformed
-        : throw InvalidFormat(value?.ToString(), culture);
+            ? transformed
+            : throw InvalidFormat(value?.ToString(), culture);
 
     /// <summary>Updates <see cref="SvoType"/>.</summary>
     [FluentSyntax]
@@ -59,8 +59,8 @@ public abstract class CustomBehavior<TRaw> : TypeConverter, IComparer<TRaw>
     [Pure]
     public virtual object? ToJson(TRaw value)
         => ToString(value, null, CultureInfo.InvariantCulture) is { Length: > 0 } json
-        ? json
-        : null;
+            ? json
+            : null;
 
     /// <summary>Serializes the identifier to an XML string.</summary>
     /// <param name="value">
@@ -69,8 +69,8 @@ public abstract class CustomBehavior<TRaw> : TypeConverter, IComparer<TRaw>
     [Pure]
     public virtual string? ToXml(TRaw value)
          => ToString(value, null, CultureInfo.InvariantCulture) is { Length: > 0 } json
-        ? json
-        : null;
+            ? json
+            : null;
 
     /// <summary>Creates a <see cref="FormatException" /> using the <see cref="InvalidFormatMessage(string?, IFormatProvider?)" />.</summary>
     [Pure]

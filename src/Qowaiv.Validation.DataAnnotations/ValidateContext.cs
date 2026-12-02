@@ -71,8 +71,8 @@ internal sealed class ValidateContext(IServiceProvider? serviceProvider, IDictio
     [Impure]
     public ValidationContext Validation(Nested nested)
         => nested.Annotations.NeedsContext
-        ? new(nested.Instance, ServiceProvider, Items)
-        : None ??= new(nested.Instance, ServiceProvider, Items);
+            ? new(nested.Instance, ServiceProvider, Items)
+            : None ??= new(nested.Instance, ServiceProvider, Items);
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private ValidationContext? None;

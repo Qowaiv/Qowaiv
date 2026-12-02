@@ -76,8 +76,8 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
     /// <summary>Gets the top-level of the Internet media type.</summary>
     public string TopLevel
         => m_Value is null
-        ? string.Empty
-        : Pattern.Match(m_Value).Groups[nameof(TopLevel)].Value;
+            ? string.Empty
+            : Pattern.Match(m_Value).Groups[nameof(TopLevel)].Value;
 
     /// <summary>Gets the top-level type of the Internet media type.</summary>
     /// <remarks>
@@ -93,14 +93,14 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
     /// <summary>Gets the subtype of the Internet media type.</summary>
     public string Subtype
         => m_Value is null
-        ? string.Empty
-        : Pattern.Match(m_Value).Groups[nameof(Subtype)].Value;
+            ? string.Empty
+            : Pattern.Match(m_Value).Groups[nameof(Subtype)].Value;
 
     /// <summary>Gets the suffix of the Internet media type.</summary>
     public InternetMediaSuffixType Suffix
         => m_Value is { } && Enum.TryParse(Pattern.Match(m_Value).Groups[nameof(Suffix)].Value, true, out InternetMediaSuffixType type)
-        ? type
-        : InternetMediaSuffixType.None;
+            ? type
+            : InternetMediaSuffixType.None;
 
     /// <summary>Returns true if Internet media type is a registered type, otherwise false.</summary>
     /// <remarks>
@@ -135,8 +135,8 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : m_Value ?? string.Empty;
+            ? formatted
+            : m_Value ?? string.Empty;
 
     /// <summary>Gets an XML string representation of the Internet media type.</summary>
     [Pure]
@@ -187,8 +187,8 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
     [Pure]
     public static InternetMediaType FromFile(FileInfo? file)
         => file is null
-        ? Empty
-        : FromFile(file.Name);
+            ? Empty
+            : FromFile(file.Name);
 
     /// <summary>Gets the Internet media type base on the filename.</summary>
     /// <param name="filename">

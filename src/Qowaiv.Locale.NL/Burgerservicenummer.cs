@@ -131,8 +131,8 @@ public readonly partial struct Burgerservicenummer : IXmlSerializable, IFormatta
     [Pure]
     public static Burgerservicenummer? TryCreate(long value)
         => Elfproef.IsValid(value)
-        ? new(value)
-        : null;
+            ? new(value)
+            : null;
 }
 
 #if NETSTANDARD2_0
@@ -217,6 +217,6 @@ public readonly partial struct Burgerservicenummer : ISpanParsable<Burgerservice
     [Pure]
     public static Burgerservicenummer Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
         => TryParse(s, provider, out var bsn)
-        ? bsn
-        : throw Unparsable.ForValue<Burgerservicenummer>(s.ToString(), QowaivMessages.FormatExceptionBurgerservicenummer);
+            ? bsn
+            : throw Unparsable.ForValue<Burgerservicenummer>(s.ToString(), QowaivMessages.FormatExceptionBurgerservicenummer);
 }

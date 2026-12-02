@@ -34,15 +34,15 @@ internal static partial class Email
 
         public readonly string? Result
             => Success
-            ? Buffer.ToString()
-            : null;
+                ? Buffer.ToString()
+                : null;
 
         [Pure]
         [SuppressMessage("Style", "IDE0071", Justification = "FP: ref structs can not be interpolated directly.")]
         public override readonly string ToString()
           => Success
-          ? $"Input = {Input.ToString()}, Result = {Buffer.ToString()}, Length = {Length}"
-          : $"Input = {Input.ToString()}, Result = {Buffer.ToString()}, Success = false";
+              ? $"Input = {Input.ToString()}, Result = {Buffer.ToString()}, Length = {Length}"
+              : $"Input = {Input.ToString()}, Result = {Buffer.ToString()}, Success = false";
 
         [Pure]
         public readonly Parser Email()
@@ -77,8 +77,8 @@ internal static partial class Email
                 var lt = Input.LastIndexOf('<');
                 return lt != NoMatch
                     && Input.Length - lt > 4
-                    ? new(Input[(lt + 1)..^1], Buffer, Length)
-                    : None();
+                        ? new(Input[(lt + 1)..^1], Buffer, Length)
+                        : None();
             }
             else if (Input[^1] == ')')
             {
@@ -86,8 +86,8 @@ internal static partial class Email
 
                 return op == NoMatch
                     || Input[(op + 1)..^1].Contains(')')
-                    ? None()
-                    : new(Input[..op].TrimEnd(), Buffer, Length);
+                        ? None()
+                        : new(Input[..op].TrimEnd(), Buffer, Length);
             }
             else return this;
         }
@@ -96,14 +96,14 @@ internal static partial class Email
         [Pure]
         private readonly Parser MailTo()
             => Input.StartsWith("MAILTO:", StringComparison.OrdinalIgnoreCase)
-            ? new(Input[7..], Buffer, Length)
-            : this;
+                ? new(Input[7..], Buffer, Length)
+                : this;
 
         [Pure]
         private readonly Parser Local()
             => LocalRegular() is { Success: true } local
-            ? local
-            : LocalQuoted();
+                ? local
+                : LocalQuoted();
 
         [Pure]
         private readonly Parser LocalRegular()
@@ -138,15 +138,15 @@ internal static partial class Email
 
             return len.IsInRange(3, PartLength)
                 && Next(len - 1, len) is { Ch: At } next
-                ? new(Input[(next.Index + 1)..], Buffer, next.Length)
-                : None();
+                    ? new(Input[(next.Index + 1)..], Buffer, next.Length)
+                    : None();
         }
 
         [Pure]
         private readonly Parser Domain()
             => RegularDomain() is { Success: true } domain
-            ? domain
-            : IpDomain();
+                ? domain
+                : IpDomain();
 
         [Pure]
         private readonly Parser RegularDomain()
@@ -181,8 +181,8 @@ internal static partial class Email
             return prev is not Dot and not Dash
                 && part < PartLength
                 && Is.FinalPart(last)
-                ? new(Input, result, len)
-                : None();
+                    ? new(Input, result, len)
+                    : None();
         }
 
         [Pure]
@@ -191,8 +191,8 @@ internal static partial class Email
         [Pure]
         private readonly Parser IpBrackets()
             => !Failure && Input[0] is '[' && Input[^1] is ']'
-            ? new(Input[1..^1], Buffer, Length)
-            : this;
+                ? new(Input[1..^1], Buffer, Length)
+                : this;
 
         [Pure]
         private readonly Parser IpV4V6()

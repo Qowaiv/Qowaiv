@@ -65,8 +65,8 @@ public readonly struct ValidationMessages : IReadOnlyCollection<IValidationMessa
     [Pure]
     public ValidationMessages Append(IEnumerable<IValidationMessage> messages)
         => messages is null
-        ? this
-        : New(messages, [.. this.messages()], Err, Wrn, Inf);
+            ? this
+            : New(messages, [.. this.messages()], Err, Wrn, Inf);
 
     /// <inheritdoc />
     public void CopyTo(Array array, int index)
@@ -78,8 +78,8 @@ public readonly struct ValidationMessages : IReadOnlyCollection<IValidationMessa
     [Pure]
     public IEnumerator<IValidationMessage> GetEnumerator()
         => Messages is null
-        ? Enumerable.Empty<IValidationMessage>().GetEnumerator()
-        : ((IEnumerable<IValidationMessage>)Messages).GetEnumerator();
+            ? Enumerable.Empty<IValidationMessage>().GetEnumerator()
+            : ((IEnumerable<IValidationMessage>)Messages).GetEnumerator();
 
     /// <inheritdoc />
     [Pure]
@@ -125,8 +125,8 @@ public readonly struct ValidationMessages : IReadOnlyCollection<IValidationMessa
     [OverloadResolutionPriority(1)]
     public static ValidationMessages New(IEnumerable<IValidationMessage?> messages)
         => messages is null
-        ? None
-        : New(messages, [], 0, 0, 0);
+            ? None
+            : New(messages, [], 0, 0, 0);
 
     /// <summary>Helper to reduce allocations for addition.</summary>
     [Pure]

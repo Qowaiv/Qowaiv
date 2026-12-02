@@ -160,8 +160,8 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public Fraction Inverse()
         => IsZero
-        ? throw new DivideByZeroException()
-        : New(Sign() * denominator, numerator.Abs());
+            ? throw new DivideByZeroException()
+            : New(Sign() * denominator, numerator.Abs());
 
     /// <summary>Returns a formatted <see cref = "string " /> that represents the fraction.</summary>
     /// <param name = "format">
@@ -261,8 +261,8 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public override int GetHashCode()
         => IsZero
-        ? Hash.Code(0)
-        : Hash.Code(denominator).And(numerator);
+            ? Hash.Code(0)
+            : Hash.Code(denominator).And(numerator);
 
     /// <inheritdoc/>
     [Pure]
@@ -330,15 +330,15 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     [Pure]
     private static Fraction Cast(decimal number)
         => number < MinValue.numerator || number > MaxValue.numerator
-        ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
-        : Create(number, MinimumError);
+            ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
+            : Create(number, MinimumError);
 
     /// <summary>Casts a <see cref="double" /> to a fraction.</summary>
     [Pure]
     private static Fraction Cast(double number)
         => number < MinValue.numerator || number > MaxValue.numerator
-        ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
-        : Create(number.ToDecimal(), MinimumError);
+            ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
+            : Create(number.ToDecimal(), MinimumError);
 
     /// <summary>Casts a <see cref="decimal" /> to a <see cref="Fraction" />.</summary>
     public static explicit operator Fraction(decimal number) => Cast(number);
@@ -414,8 +414,8 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public static Fraction Create(double number)
         => number is < Decimal_MinValue or > Decimal_MaxValue
-        ? throw new ArgumentOutOfRangeException(nameof(number), QowaivMessages.OverflowException_Fraction)
-        : Create(number.ToDecimal(), MinimumError);
+            ? throw new ArgumentOutOfRangeException(nameof(number), QowaivMessages.OverflowException_Fraction)
+            : Create(number.ToDecimal(), MinimumError);
 
     private const double Decimal_MinValue = (double)decimal.MinValue;
     private const double Decimal_MaxValue = (double)decimal.MaxValue;
@@ -431,8 +431,8 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     [Pure]
     private static Fraction New(long n, long d)
         => n == long.MinValue
-        ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
-        : new(new Data(numerator: n, denominator: d));
+            ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
+            : new(new Data(numerator: n, denominator: d));
 
     /// <summary>Reduce the numbers based on the greatest common divisor.</summary>
     private static void Reduce(ref long a, ref long b)

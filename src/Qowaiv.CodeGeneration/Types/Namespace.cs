@@ -14,8 +14,8 @@ public readonly struct Namespace(string name) : IEquatable<Namespace>
     /// <summary>Get the parent namespace of the namespace.</summary>
     public Namespace Parent
         => Name?.LastIndexOf('.') is { } index && index is not -1
-        ? new(Name[..index])
-        : default;
+            ? new(Name[..index])
+            : default;
 
     /// <summary>Returns true if empty.</summary>
     [Pure]

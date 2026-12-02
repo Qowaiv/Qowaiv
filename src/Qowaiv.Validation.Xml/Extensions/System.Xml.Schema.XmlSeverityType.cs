@@ -9,7 +9,7 @@ public static class QowaivSeverityExtensions
         [Pure]
         public ValidationSeverity ValidationSeverity
             => severity is XmlSeverityType.Warning
-            ? ValidationSeverity.Warning
-            : ValidationSeverity.Error;
+                ? ValidationSeverity.Warning
+                : ValidationSeverity.Error;
     }
 }

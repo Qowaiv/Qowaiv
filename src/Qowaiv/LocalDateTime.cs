@@ -494,8 +494,8 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : m_Value.ToString(format, formatProvider);
+            ? formatted
+            : m_Value.ToString(format, formatProvider);
 
     /// <summary>Gets an XML string representation of the local date time.</summary>
     [Pure]

@@ -336,15 +336,15 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     [Pure]
     public static MonthSpan FromYears(int years)
         => TryCreate(years * DateSpan.MonthsPerYear, out var monthSpan)
-        ? monthSpan
-        : throw new ArgumentOutOfRangeException(nameof(years), QowaivMessages.FormatExceptionMonthSpan);
+            ? monthSpan
+            : throw new ArgumentOutOfRangeException(nameof(years), QowaivMessages.FormatExceptionMonthSpan);
 
     /// <summary>Creates a date span from months.</summary>
     [Pure]
     public static MonthSpan FromMonths(int months)
         => TryCreate(months, out var monthSpan)
-        ? monthSpan
-        : throw new ArgumentOutOfRangeException(nameof(months), QowaivMessages.FormatExceptionMonthSpan);
+            ? monthSpan
+            : throw new ArgumentOutOfRangeException(nameof(months), QowaivMessages.FormatExceptionMonthSpan);
 
     /// <summary>Creates a month span by subtracting <paramref name="d2" /> from <paramref name="d1" />.</summary>
     /// <param name="d1">
@@ -402,6 +402,6 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     [Pure]
     private static int Create(int years, int months)
         => TryCreate((years * DateSpan.MonthsPerYear) + months, out var span)
-        ? span.TotalMonths
-        : throw new ArgumentOutOfRangeException(QowaivMessages.FormatExceptionMonthSpan);
+            ? span.TotalMonths
+            : throw new ArgumentOutOfRangeException(QowaivMessages.FormatExceptionMonthSpan);
 }

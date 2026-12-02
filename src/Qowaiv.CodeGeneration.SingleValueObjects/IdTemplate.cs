@@ -38,6 +38,6 @@ public sealed class IdTemplate(IdParameters parameters) : Code
     [Pure]
     private string NamespaceDeclaration()
         => Parameters.Namespace.IsEmpty()
-        ? string.Empty
-        : $"namespace {Parameters.Namespace};";
+            ? string.Empty
+            : $"namespace {Parameters.Namespace};";
 }

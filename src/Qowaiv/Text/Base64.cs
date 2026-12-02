@@ -11,8 +11,8 @@ public static class Base64
     [Pure]
     public static string ToString(byte[]? bytes)
         => bytes == null || bytes.Length == 0
-        ? string.Empty
-        : Convert.ToBase64String(bytes);
+            ? string.Empty
+            : Convert.ToBase64String(bytes);
 
     /// <summary>Tries to get the corresponding bytes of the Base64 string.</summary>
     /// <param name="s">

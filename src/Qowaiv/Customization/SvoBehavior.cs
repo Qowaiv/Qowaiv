@@ -153,8 +153,8 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     [Pure]
     public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
         => TryParse(value?.ToString(), culture, out var parsed)
-        ? parsed
-        : throw InvalidFormat(value?.ToString(), culture);
+            ? parsed
+            : throw InvalidFormat(value?.ToString(), culture);
 
     /// <inheritdoc />
     [Pure]

@@ -170,6 +170,6 @@ public readonly partial struct CasRegistryNumber : IXmlSerializable, IFormattabl
     [Pure]
     public static CasRegistryNumber Create(long val)
         => TryCreate(val, out var result)
-        ? result
-        : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionCasRegistryNumber);
+            ? result
+            : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionCasRegistryNumber);
 }

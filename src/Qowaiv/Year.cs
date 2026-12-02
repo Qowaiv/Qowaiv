@@ -157,8 +157,8 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
     [Pure]
     public static Year Create(int? val)
         => TryCreate(val, out Year result)
-        ? result
-        : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionYear);
+            ? result
+            : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionYear);
 
     /// <summary>Creates a year from a Int32.
     /// A return value indicates whether the conversion succeeded.
@@ -172,8 +172,8 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
     [Pure]
     public static Year TryCreate(int? val)
         => TryCreate(val, out Year result)
-        ? result
-        : default;
+            ? result
+            : default;
 
     /// <summary>Creates a year from a Int32.
     /// A return value indicates whether the creation succeeded.

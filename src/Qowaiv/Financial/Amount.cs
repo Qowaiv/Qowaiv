@@ -141,8 +141,8 @@ public readonly partial struct Amount : IXmlSerializable, IFormattable, IEquatab
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : m_Value.ToString(format, Money.GetNumberFormatInfo(formatProvider));
+            ? formatted
+            : m_Value.ToString(format, Money.GetNumberFormatInfo(formatProvider));
 
     /// <summary>Gets an XML string representation of the amount.</summary>
     [Pure]

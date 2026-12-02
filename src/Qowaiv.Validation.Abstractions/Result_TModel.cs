@@ -55,8 +55,8 @@ public sealed partial class Result<TModel> : Result
 
         TOut Cast()
             => _value is TOut cast
-            ? cast
-            : throw new InvalidCastException($"Unable to cast object of type 'Result<{typeof(TModel)}>' to type 'Result<{typeof(TOut)}>'.");
+                ? cast
+                : throw new InvalidCastException($"Unable to cast object of type 'Result<{typeof(TModel)}>' to type 'Result<{typeof(TOut)}>'.");
     }
 
     /// <summary>Wraps the <see cref="Result{TModel}"/> in an <see cref="Task"/>.</summary>

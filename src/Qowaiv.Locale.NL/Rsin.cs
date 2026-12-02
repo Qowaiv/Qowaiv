@@ -116,8 +116,8 @@ public readonly partial struct Rsin : IXmlSerializable, IFormattable, IEquatable
     [Pure]
     public static Rsin? TryCreate(long value)
         => Elfproef.IsValid(value)
-        ? new(value)
-        : null;
+            ? new(value)
+            : null;
 }
 
 #if NETSTANDARD2_0
@@ -202,6 +202,6 @@ public readonly partial struct Rsin : ISpanParsable<Rsin>, ISpanFormattable
     [Pure]
     public static Rsin Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
         => TryParse(s, provider, out var rsin)
-        ? rsin
-        : throw Unparsable.ForValue<Rsin>(s.ToString(), QowaivMessages.FormatExceptionRsin);
+            ? rsin
+            : throw Unparsable.ForValue<Rsin>(s.ToString(), QowaivMessages.FormatExceptionRsin);
 }

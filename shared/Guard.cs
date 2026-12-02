@@ -85,8 +85,8 @@ internal static partial class Guard
     public static T NotDefault<T>(T parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         where T : struct
         => parameter.Equals(default(T))
-        ? throw new ArgumentException(Messages.ArgumentException_IsDefaultValue, paramName)
-        : parameter;
+            ? throw new ArgumentException(Messages.ArgumentException_IsDefaultValue, paramName)
+            : parameter;
 
     /// <summary>Throws an <see cref="ArgumentOutOfRangeException" /> if the parameter not in not a defined value of the enum, otherwise the parameter is passed.</summary>
     /// <typeparam name="T">The type to guard; must be a structure (enum).</typeparam>
@@ -102,8 +102,8 @@ internal static partial class Guard
     public static T DefinedEnum<T>(T parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         where T : struct
         => Enum.IsDefined(typeof(T), parameter)
-        ? parameter
-        : throw new ArgumentOutOfRangeException(paramName, string.Format(Messages.ArgumentOutOfRangeException_DefinedEnum, parameter, typeof(T)));
+            ? parameter
+            : throw new ArgumentOutOfRangeException(paramName, string.Format(Messages.ArgumentOutOfRangeException_DefinedEnum, parameter, typeof(T)));
 
     /// <summary>
     /// Guards that the parameter is an instance of T, otherwise throws an argument (null) exception.
@@ -119,8 +119,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static T IsInstanceOf<T>([ValidatedNotNull] object? parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => NotNull(parameter, paramName) is T guarded
-        ? guarded
-        : throw new ArgumentException(string.Format(Messages.ArgumentException_NotAnInstanceOf, typeof(T)), paramName);
+            ? guarded
+            : throw new ArgumentException(string.Format(Messages.ArgumentException_NotAnInstanceOf, typeof(T)), paramName);
 
     /// <summary>Guards that the parameter is not null or an empty collection, otherwise throws an argument (null) exception.</summary>
     /// <typeparam name="T">The type to guard; must be an <see cref="ICollection" />.</typeparam>
@@ -133,8 +133,8 @@ internal static partial class Guard
     public static T HasAny<T>([ValidatedNotNull] T? parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         where T : class, ICollection
         => NotNull(parameter, paramName) is var guarded && guarded.Count == 0
-        ? throw new ArgumentException(Messages.ArgumentException_EmptyCollection, paramName)
-        : guarded;
+            ? throw new ArgumentException(Messages.ArgumentException_EmptyCollection, paramName)
+            : guarded;
 
     /// <summary>Guards that the parameter is not null or an empty enumerable, otherwise throws an argument (null) exception.</summary>
     /// <typeparam name="T">The type to guard; must be an <see cref="IEnumerable" />.</typeparam>
@@ -146,8 +146,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IEnumerable<T> HasAny<T>([ValidatedNotNull] IEnumerable<T>? parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => NotNull(parameter, paramName) is var guarded && guarded.Any()
-        ? guarded
-        : throw new ArgumentException(Messages.ArgumentException_EmptyCollection, paramName);
+            ? guarded
+            : throw new ArgumentException(Messages.ArgumentException_EmptyCollection, paramName);
 
     /// <summary>Guards that the parameter is not null or an empty string, otherwise throws an argument (null) exception.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -158,8 +158,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static string NotNullOrEmpty([ValidatedNotNull] string? parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => NotNull(parameter, paramName) is { Length: > 0 } guarded
-        ? guarded
-        : throw new ArgumentException(Messages.ArgumentException_StringEmpty, paramName);
+            ? guarded
+            : throw new ArgumentException(Messages.ArgumentException_StringEmpty, paramName);
 
     /// <summary>Guards that the parameter is not an empty <see cref="Guid" />, otherwise throws an argument exception.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -180,8 +180,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Guid NotEmpty(Guid parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter == Guid.Empty
-        ? throw new ArgumentException(Messages.ArgumentException_GuidEmpty, paramName)
-        : parameter;
+            ? throw new ArgumentException(Messages.ArgumentException_GuidEmpty, paramName)
+            : parameter;
 
     /// <summary>Throws an ArgumentException if the parameter is not positive, otherwise the parameter is passed.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -202,8 +202,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static int Positive(int parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter <= 0
-        ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_NotPositive)
-        : parameter;
+            ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_NotPositive)
+            : parameter;
 
     /// <summary>Throws an ArgumentOutOfRangeException if the parameter is not positive, otherwise the parameter is passed.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -224,8 +224,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static long Positive(long parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter <= 0
-        ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_NotPositive)
-        : parameter;
+            ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_NotPositive)
+            : parameter;
 
     /// <summary>Throws an ArgumentOutOfRangeException if the parameter is not positive, otherwise the parameter is passed.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -246,8 +246,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double Positive(double parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter <= 0
-        ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_NotPositive)
-        : parameter;
+            ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_NotPositive)
+            : parameter;
 
     /// <summary>Throws an ArgumentOutOfRangeException if the parameter is not positive, otherwise the parameter is passed.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -268,8 +268,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static decimal Positive(decimal parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter <= 0
-        ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_NotPositive)
-        : parameter;
+            ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_NotPositive)
+            : parameter;
 
     /// <summary>Throws an ArgumentOutOfRangeException if the parameter is not positive, otherwise the parameter is passed.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -290,8 +290,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static TimeSpan Positive(TimeSpan parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter <= TimeSpan.Zero
-        ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_NotPositive)
-        : parameter;
+            ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_NotPositive)
+            : parameter;
 
     /// <summary>Throws an ArgumentException if the parameter is negative, otherwise the parameter is passed.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -312,8 +312,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static int NotNegative(int parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter < 0
-        ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_Negative)
-        : parameter;
+            ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_Negative)
+            : parameter;
 
     /// <summary>Throws an ArgumentException if the parameter is negative, otherwise the parameter is passed.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -334,8 +334,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static long NotNegative(long parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter < 0
-        ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_Negative)
-        : parameter;
+            ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_Negative)
+            : parameter;
 
     /// <summary>Throws an ArgumentException if the parameter is negative, otherwise the parameter is passed.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -356,8 +356,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double NotNegative(double parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter < 0
-        ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_Negative)
-        : parameter;
+            ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_Negative)
+            : parameter;
 
     /// <summary>Throws an ArgumentException if the parameter is negative, otherwise the parameter is passed.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -378,8 +378,8 @@ internal static partial class Guard
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static decimal NotNegative(decimal parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter < 0
-        ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_Negative)
-        : parameter;
+            ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_Negative)
+            : parameter;
 
     /// <summary>Throws an ArgumentException if the parameter is negative, otherwise the parameter is passed.</summary>
     /// <param name="parameter">The parameter to guard.</param>
@@ -400,8 +400,8 @@ internal static partial class Guard
     [DebuggerStepThrough]
     public static TimeSpan NotNegative(TimeSpan parameter, [CallerArgumentExpression(nameof(parameter))] string? paramName = null)
         => parameter < TimeSpan.Zero
-        ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_Negative)
-        : parameter;
+            ? throw new ArgumentOutOfRangeException(paramName, Messages.ArgumentOutOfRangeException_Negative)
+            : parameter;
 
     /// <summary>Messages class to group the constants.</summary>
     private static class Messages

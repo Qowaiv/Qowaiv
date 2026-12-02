@@ -720,14 +720,14 @@ public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEqu
     [Pure]
     private static string GetWithoutStreamSizeMarker(string? input, string streamSizeMarker)
         => input is { Length: > 0 }
-        ? input[..^streamSizeMarker.Length]
-        : string.Empty;
+            ? input[..^streamSizeMarker.Length]
+            : string.Empty;
 
     [Pure]
     private static long GetMultiplier(string streamSizeMarker)
         => string.IsNullOrEmpty(streamSizeMarker)
-        ? 1
-        : MultiplierLookup[streamSizeMarker.ToUpperInvariant().Trim()];
+            ? 1
+            : MultiplierLookup[streamSizeMarker.ToUpperInvariant().Trim()];
 
     private static readonly Dictionary<string, long> MultiplierLookup = new()
     {

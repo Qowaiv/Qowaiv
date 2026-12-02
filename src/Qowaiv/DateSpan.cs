@@ -216,8 +216,8 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : string.Format(formatProvider, "{0}Y{1:+0;-0;+0}M{2:+0;-0;+0}D", Years, Months, Days);
+            ? formatted
+            : string.Format(formatProvider, "{0}Y{1:+0;-0;+0}M{2:+0;-0;+0}D", Years, Months, Days);
 
     /// <summary>Gets an XML string representation of the date span.</summary>
     [Pure]
@@ -411,8 +411,8 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     [Pure]
     private static ulong Create(int months, int days)
         => IsOutOfRange(months, days, days + (months * DaysPerMonth))
-        ? throw new ArgumentOutOfRangeException(QowaivMessages.ArgumentOutOfRangeException_DateSpan, (Exception?)null)
-        : AsUInt64(months, days);
+            ? throw new ArgumentOutOfRangeException(QowaivMessages.ArgumentOutOfRangeException_DateSpan, (Exception?)null)
+            : AsUInt64(months, days);
 
     /// <summary>Returns true if the combination of months and days can not be processed.</summary>
     [Pure]

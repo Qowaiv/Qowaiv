@@ -1,6 +1,5 @@
 namespace Qowaiv.Validation.DataAnnotations;
 
-/// <summary>Validation attributes on the length of a value.</summary>
 public static partial class Length
 {
     /// <summary>Specifies the allowed range of the length of property, field or parameter.</summary>

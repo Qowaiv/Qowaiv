@@ -1,6 +1,5 @@
 namespace Qowaiv.Validation.DataAnnotations;
 
-/// <summary>Validation attributes on the size of the collection.</summary>
 public static partial class Collection
 {
     /// <summary>Specifies the allowed range of the length of property, field or parameter.</summary>

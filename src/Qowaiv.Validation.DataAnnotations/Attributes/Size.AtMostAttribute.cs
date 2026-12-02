@@ -3,7 +3,6 @@ using System.IO;
 
 namespace Qowaiv.Validation.DataAnnotations;
 
-/// <summary>Validation attributes on the size of a value.</summary>
 public static partial class Size
 {
     /// <summary>Specifies the maximum the length of property, field or parameter.</summary>

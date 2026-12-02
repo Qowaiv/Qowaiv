@@ -2,7 +2,6 @@ using Qowaiv.Validation.DataAnnotations.Reflection;
 
 namespace Qowaiv.Validation.DataAnnotations;
 
-/// <summary>Validation attributes on the length of a value.</summary>
 public static partial class Length
 {
     [Pure]

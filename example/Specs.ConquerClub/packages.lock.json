@@ -219,7 +219,7 @@
         "dependencies": {
           "AwesomeAssertions": "[9.6.0, )",
           "Qowaiv.TestTools": "[11.1.0, )",
-          "TUnit.Core": "[1.90.1, )"
+          "TUnit.Core": "[1.90.2, )"
         }
       },
       "FluentValidation": {
@@ -236,9 +236,9 @@
       },
       "TUnit.Core": {
         "type": "CentralTransitive",
-        "requested": "[1.90.1, )",
-        "resolved": "1.90.1",
-        "contentHash": "5CS76UbtOTfVlEZLSt3u50iGlrZDV+J7be1Z6EC0vj4aAEgKlcJEKjlM24lyBIJhJiCFTEG3CMzWCCvfcZKE+A=="
+        "requested": "[1.90.2, )",
+        "resolved": "1.90.2",
+        "contentHash": "ukqlCFuNd89ybUh4I40kFKlqUKC3794+r0M2V5iDH8Qr7b/rXHrT9rjdwa4cBWof3s4hyfcNHw+2ocTrTEl4jg=="
       }
     }
   }

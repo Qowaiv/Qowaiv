@@ -374,6 +374,7 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
   .rows tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line2); }
   .rows td { display: block; width: auto !important; padding: 2px 0; border: 0; text-align: left !important; white-space: normal !important; }
   .rows td.num { display: inline-block; padding-right: 14px; }
+  .rows td.num:empty { display: none; }
   .rows td.version:not(:empty)::before { content: "v"; }
   .rows td.downloads:not(:empty)::after { content: " downloads"; }
 }

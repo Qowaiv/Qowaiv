@@ -34,8 +34,8 @@ tree:
         url: /README/
       - title: Building your own SVO
         url: /CustomSingleValueObject/
-      - title: Strongly-typed IDs
-        url: https://github.com/Qowaiv/Qowaiv/blob/main/src/Qowaiv.CodeGeneration.SingleValueObjects/README.md
+      - title: Strongly typed IDs
+        url: /StronglyTypedId/
 
   - title: Single Value Objects
     group: svo

@@ -465,6 +465,36 @@ public class Can_be_added_to
         var date = 30.January(1999).At(13, 42).AsUtc();
         date.Add(DateSpan.FromMonths(1)).Should().Be(28.February(1999).At(13, 42).AsUtc());
     }
+
+    [Test]
+    public void Date_times_by_addition()
+    {
+        var added = Svo.DateTime + Svo.DateSpan;
+        added.Should().Be(new DateTime(2027, 09, 06, 06, 15, 00, DateTimeKind.Local));
+    }
+
+    [Test]
+    public void Date_times_by_subtraction()
+    {
+        var subtracted = Svo.DateTime - Svo.DateSpan;
+        subtracted.Should().Be(new DateTime(2007, 03, 16, 06, 15, 00, DateTimeKind.Local));
+    }
+
+#if NET10_0_OR_GREATER
+    [Test]
+    public void Date_onlys_by_addition()
+    {
+        var added = Svo.DateOnly + Svo.DateSpan;
+        added.Should().Be(new DateOnly(2027, 09, 06));
+    }
+
+    [Test]
+    public void Date_onlys_by_subtraction()
+    {
+        var subtracted = Svo.DateOnly - Svo.DateSpan;
+        subtracted.Should().Be(new DateOnly(2007, 03, 16));
+    }
+#endif
 }
 
 public class Can_create

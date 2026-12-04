@@ -27,7 +27,7 @@ var (numerator, denominator) = fluent; // deconstructs.
 ``` C#
 var add      = 4.DividedBy(3) + 7.DividedBy(4); // 3 1/12
 var subtract = 4.DividedBy(3) - 2.DividedBy(3); // 2/3
-var multiply = 3.DividedBy(5) * 2.DividedBy(3); // 6/15
+var multiply = 3.DividedBy(5) * 2.DividedBy(3); // 2/5
 var divide   = 3.DividedBy(5) / 2.DividedBy(3); // 9/10
 ```
 
@@ -35,7 +35,7 @@ var divide   = 3.DividedBy(5) / 2.DividedBy(3); // 9/10
 There are multiple types of formatting supported. Without
 a fraction bar, the fraction is formatted as a decimal.
 ``` C#
-var dec = 17.DividedBy(5).ToString("0.##"); // 3,40
+var dec = 17.DividedBy(5).ToString("0.##"); // 3.4
 ```
 
 If the whole part should be formatted as such, by adding the preferred formatting
@@ -57,13 +57,13 @@ short slash    | &0337; | 0337
 long slash     | &0338; | 0338
 
 ``` C#
-var customBar = 3.DividedBy(4).ToString("0/÷0"); // 3÷4
+var customBar = 3.DividedBy(4).ToString("0÷0"); // 3÷4
 ```
 
 Unicode supports super- and subscript, and so does `Fraction`:
 ```C#
-var super = -17.DividedBy(5).ToString("[0]super/sub"); // -3²⁄₅
-var super = 5.DividedBy(3).ToString("super/sub"); // ⁵⁄₃
+var super = (-17).DividedBy(5).ToString("[0]super⁄sub"); // -3²⁄₅
+var super = 5.DividedBy(3).ToString("super⁄sub"); // ⁵⁄₃
 ```
 
 The default format (so if you do not specify anything) is:

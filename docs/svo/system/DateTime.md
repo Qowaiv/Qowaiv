@@ -7,6 +7,6 @@ is provided:
 var more = new DateTime(2017, 06, 11) + 3.Months();
 var less = new DateTime(2017, 06, 11) - 3.Months();
 
-var more = new DateTime(2017, 06, 11) + DateSpan.FromDays(3);
-var less = new DateTime(2017, 06, 11) - DateSpan.FromDays(3);
+var later = new DateTime(2017, 06, 11) + DateSpan.FromDays(3);
+var earlier = new DateTime(2017, 06, 11) - DateSpan.FromDays(3);
 ```

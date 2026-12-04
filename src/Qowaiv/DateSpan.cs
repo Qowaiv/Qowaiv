@@ -247,6 +247,20 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     /// <summary>Subtracts two date spans.</summary>
     public static DateSpan operator -(DateSpan l, DateSpan r) => l.Subtract(r);
 
+    /// <summary>Adds a date span to the date time.</summary>
+    public static DateTime operator +(DateTime dt, DateSpan span) => dt.Add(span);
+
+    /// <summary>Subtracts a date span from the date time.</summary>
+    public static DateTime operator -(DateTime dt, DateSpan span) => dt.Add(-span);
+
+#if NET10_0_OR_GREATER
+    /// <summary>Adds a date span to the date only.</summary>
+    public static DateOnly operator +(DateOnly dt, DateSpan span) => dt.Add(span);
+
+    /// <summary>Subtracts a date span from the date only.</summary>
+    public static DateOnly operator -(DateOnly dt, DateSpan span) => dt.Add(-span);
+#endif
+
     /// <summary>Creates a date span from days only.</summary>
     [Pure]
     public static DateSpan FromDays(int days) => new(0, 0, days);

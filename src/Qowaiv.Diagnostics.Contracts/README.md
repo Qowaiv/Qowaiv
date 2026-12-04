@@ -31,7 +31,7 @@ The generated code requires C# 9.0 or higher to compile.
 ## Impure attribute
 Unlike the `[Pure]` attribute, the `[Impure]` attribute indicates that a
 method has side effects. This attribute can help when working with the static code 
-analyzer rule: [QW0003](https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0003.md).
+analyzer rule: [QW0003](https://qowaiv.org/rules/QW0003).
 
 ### Collection mutation attribute
 An attribute that inherits from `[Impure]` to indicate that the collection
@@ -60,7 +60,7 @@ can help:
 ## Inheritable attribute
 The `[Inheritable]` attribute indicates that a class is designed to be
 inheritable although no virtual or protected members have been defined.
-This attribute can help when working with the static code analyzer rule: [QW0006](https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0006.md).
+This attribute can help when working with the static code analyzer rule: [QW0006](https://qowaiv.org/rules/QW0006).
 
 ### Will be sealed attribute
 An attribute that inherits from `[Inheritable]` that indicates that the
@@ -70,5 +70,5 @@ obsolete code.
 ## Mutable attribute
 Indicates that a class, record, interface or struct is mutable by design.
 This attribute can help when working with static code analyzer rules:
-[QW0011](https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0011.md)
-and [QW0012](https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0012.md).
+[QW0011](https://qowaiv.org/rules/QW0011)
+and [QW0012](https://qowaiv.org/rules/QW0012).

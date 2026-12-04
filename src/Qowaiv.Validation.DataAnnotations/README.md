@@ -156,10 +156,10 @@ on all items of a collection. This is useful in multiple cases:
 ``` C#
 public class Model
 {
-    [Items<Mandatory>] // ensures none of the items is null or empty
+    [Items<MandatoryAttribute>] // ensures none of the items is null or empty
     public string[] Names { get; init; } = [];
 
-    [Items<Allowed<int>(42, 2017)] // ensures that all items have either the value 42 or 2017.
+    [Items<AllowedAttribute<int>>(42, 2017)] // ensures that all items have either the value 42 or 2017.
     public int[] Numbers { get; init; } = [];
 }
 ```
@@ -382,6 +382,6 @@ public class Model
 ```
 
 ### Validates attribute
-The `[Validates]` attribute is designed to help the [QW0102](https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0102.md)
+The `[Validates]` attribute is designed to help the [QW0102](https://qowaiv.org/rules/QW0102)
 to report on misusage of the attribute. By decorating a `[Validation]` attribute
 the analyzer knows on which member types the attribute can be set.

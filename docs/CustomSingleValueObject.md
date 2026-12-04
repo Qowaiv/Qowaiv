@@ -1,32 +1,20 @@
 # Custom Single Value Object
 Creating SVOs for the scope of (just) a project, might feel like a burden that
-is not worth the effort. Although Qowaiv has a [code generator](https://github.com/Qowaiv/qowaiv-codegenerator),
-it still results in quite some lines of code (easily 400), that need
-maintenance, and unit test coverage.
-
-Another way to deal with this, is by providing a generic SVO where the actual
-behavior is injectable. Qowaiv has two flavors: `Id<TIdBehavior>` and
-`Svo<TSvoBehavior>`. In this document we focus on the latter. 
+is not worth the effort. To reduce the burden, the
+[Qowaiv.CodeGeneration.SingleValueObjects](https://www.nuget.org/packages/Qowaiv.CodeGeneration.SingleValueObjects/)
+package generates the code: decorate a `partial struct` with `[Svo<TBehavior>]`,
+where the behavior defines the rules of the SVO.
 
 ``` C#
-public sealed class ForMyCustomSvo : SvoBehavior { /* .. */ }
+[Svo<ForMySvo>]
+public readonly partial struct MySvo { }
 
-public class MyModel
-{
-    public Svo<ForMyCustomSvo> MyProperty { get; init; }
-}
+public sealed class ForMySvo : SvoBehavior { /* .. */ }
 ```
 
-With (global) `using` statements, this can be improved a lot:
-
-``` C#
-global using MyCustomSvo = Qowaiv.Svo<ForMyCustomSvo>;
-
-public class MyModel
-{
-    public MyCustomSvo MyProperty { get; init; }
-}
-```
+For identifiers, the package has `[Id<TBehavior, TValue>]`, with behaviors for
+`Guid`, `Uuid`, `int`, `long`, and `string` based identifiers; see the
+[package's README](https://github.com/Qowaiv/Qowaiv/blob/main/src/Qowaiv.CodeGeneration.SingleValueObjects/README.md).
 
 Just having this definition might prevent some primitive obsession, but
 by implementing some custom behavior, we can achieve some nice results.
@@ -113,8 +101,5 @@ public sealed class ForMySvo : SvoBehavior
 }
 ```
 
-## Limitations
-It should be pointed out that this approach has its limitations. Defining extra
-properties on a `Svo<TSvoBehavior>` is not possible, neither are casts,
-operation overloads or factory methods. Extra methods are, but only as extension
-methods.
+## Members of your own
+The generated struct is `partial`, so members of your own can be added to it.

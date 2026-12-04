@@ -7,6 +7,6 @@ recommend [`Qowaiv.Date`](../Date.md). Interaction with Qowaiv SVO's is provided
 var more = new DateOnly(2017, 06, 11) + 3.Months();
 var less = new DateOnly(2017, 06, 11) - 3.Months();
 
-var more = new DateOnly(2017, 06, 11) + DateSpan.FromDays(3);
-var less = new DateOnly(2017, 06, 11) - DateSpan.FromDays(3);
+var later = new DateOnly(2017, 06, 11) + DateSpan.FromDays(3);
+var earlier = new DateOnly(2017, 06, 11) - DateSpan.FromDays(3);
 ```

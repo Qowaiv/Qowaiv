@@ -40,7 +40,7 @@ Country names are localized via `src/Qowaiv/Globalization/CountryLabels*.resx`. 
 - Default (neutral) resources are American English. Add a British English (`en-GB`) resource only when the spelling or convention differs (e.g. `-ise` vs `-ize`, `colour`, `centre`), and only for the differing keys. Skip country and currency labels.
 
 ## Testing
-- NUnit with AwesomeAssertions (FluentAssertions fork). Put tests in `specs/Qowaiv.Specs`, mirroring the type under test; use helpers from `Qowaiv.TestTools`.
+- TUnit with AwesomeAssertions (FluentAssertions fork). Put tests in the matching `src/Specs*` project (`src/Specs` for `Qowaiv` itself), mirroring the type under test; use helpers from `Qowaiv.TestTools`.
 - Public API is validated (ApiCompat strict, baseline in `Qowaiv.csproj`). Avoid breaking changes, including parameter renames.
 
 ## Temporary files

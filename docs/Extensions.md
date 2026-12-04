@@ -67,7 +67,7 @@ date.IsIn(2025.CE());       // requires `using Qowaiv.Humanizer;`
 A `System.DateTimeOffset` can be converted to a `Qowaiv.LocalDateTime`:
 
 ```csharp
-var date = new DateTimeOffset(2017, 06, 11);
+var date = new DateTimeOffset(2017, 06, 11, 14, 30, 00, TimeSpan.FromHours(2));
 var local = date.ToLocal();
 ```
 

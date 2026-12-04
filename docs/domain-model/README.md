@@ -73,6 +73,9 @@ public sealed class FinancialEntry : Aggregate<FinancialEntry, Guid>
     // See the implementation of this class below.
     public FinancialEntry(Guid id) : base(id, new FinancialEntryValidator()) { }
 
+    // Aggregate<TAggregate, TId> requires a parameterless constructor.
+    public FinancialEntry() : this(Guid.NewGuid()) { }
+
     public IReadOnlyCollection<EntryLine> Lines => entries;
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]

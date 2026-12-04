@@ -60,7 +60,7 @@ Both collections of `Result` and collections of `Task<Result>` can be combined:
 Result[] f = [..];
 Result[] s = [..];
 
-Result combined = Results.Combine([f, s]);
+Result combined = Results.Combine([.. f, .. s]);
 ```
 
 And async:
@@ -69,5 +69,5 @@ And async:
 Task<Result>[] f = [..];
 Task<Result>[] s = [..];
 
-Result combined = await Results.Combine([f, s]);
+Result combined = await Results.Combine([.. f, .. s]);
 ```

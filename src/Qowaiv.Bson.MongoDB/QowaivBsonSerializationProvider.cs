@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using MongoDB.Bson.Serialization.Attributes;
 using System.Reflection;
 
 namespace Qowaiv.Bson.MongoDB;
@@ -29,6 +30,12 @@ public sealed class QowaivBsonSerializationProvider : IBsonSerializationProvider
     [Pure]
     private IBsonSerializer? CreateSerializer(Type type)
     {
+        if (type.IsDefined(typeof(BsonSerializerAttribute), inherit: false))
+        {
+            Serializers[type] = null;
+            return null;
+        }
+
         var converterType = typeof(QowaivBsonSerializer<>).MakeGenericType(type);
         var serializer = (IBsonSerializer)Activator.CreateInstance(converterType)!;
         serializer = IsSupported(serializer) ? serializer : null;

@@ -32,5 +32,11 @@ public abstract class JsonCanConvertTestBase
     [Test]
     public void CanConvert_SvoWithFromJsonClass_True() => CanConvert(typeof(SvoWithFromJsonClass)).Should().BeTrue();
 
+    [Test]
+    public void CanConvert_SvoWithCustomConverter_False() => CanConvert(typeof(SvoWithCustomConverter)).Should().BeFalse();
+
+    [Test]
+    public void CanConvert_NullableSvoWithCustomConverter_False() => CanConvert(typeof(SvoWithCustomConverter?)).Should().BeFalse();
+
     protected abstract bool CanConvert(Type? type);
 }

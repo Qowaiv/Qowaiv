@@ -4,6 +4,8 @@ document-oriented database program. Classified as a NoSQL database program,
 MongoDB uses BSON documents with a schema. The .NET library provides a
 mechanism to convert objects from and to BSON.
 
+Types decorated with `[BsonSerializer]` are skipped; their own serializer is used.
+
 ## Installation
 ``` bash
 dotnet add package Qowaiv.Bson.MongoDB

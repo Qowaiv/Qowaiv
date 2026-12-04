@@ -17,6 +17,12 @@ public sealed class QowaivJsonConverter : JsonConverterFactory
     {
         if (!converters.TryGetValue(typeToConvert, out var converter))
         {
+            if (typeToConvert.NotNullable.IsDefined(typeof(JsonConverterAttribute), inherit: false))
+            {
+                converters[typeToConvert] = null;
+                return null;
+            }
+
             var converterType = typeof(ConventionBasedSerializer<>).MakeGenericType(typeToConvert);
             converter = (JsonConverter)Activator.CreateInstance(converterType)!;
 

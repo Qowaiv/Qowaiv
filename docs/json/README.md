@@ -33,7 +33,6 @@ framework specific converters can be built:
    If not, the `string` factory method is used.
 3. If a non-`void` method `ToJson()` is provided, this one is used for
    serialization, otherwise `svo.ToString()`.
-
 ``` C#
 public struct/class/record SVO
 {

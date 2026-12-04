@@ -5,6 +5,8 @@ If you are stuck to an older TFM, you have to register JSON converters
 yourself. By registering `QowaivJsonConverter` you register a convention-based
 serializer that handles all SVOs following that convention.
 
+Types decorated with `[JsonConverter]` are skipped; their own converter is used.
+
 ## Installation
 ``` bash
 dotnet add package Qowaiv.Text.Json.Serialization

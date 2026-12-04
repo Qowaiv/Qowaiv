@@ -14,7 +14,9 @@ public sealed record Finding(Diagnostic Diagnostic, string? Hint);
 /// * an error counts if it involves a Qowaiv type or member, and no type the
 ///   example made up;
 /// * syntax errors, and errors on a bare name (a name not preceded by <c>X.</c>),
-///   do not count: that name is most likely one the example made up.
+///   do not count: that name is most likely one the example made up;
+/// * a call with only a comment between its parentheses, as in
+///   <c>Scan(/* assembly to scan */)</c>, leaves its arguments to the reader.
 /// </remarks>
 public static class CodeExampleChecker
 {
@@ -86,6 +88,7 @@ public static class CodeExampleChecker
         }
 
         if (Ignored.Contains(diagnostic.Id)) return null;
+        if (Overloads.Contains(diagnostic.Id) && LeavesArgumentsToReader(node)) return null;
 
         // CS1929 is reported on x in x.Name(): the best extension method needs another receiver.
         var subject = diagnostic.Id == "CS1929" && node.Parent is MemberAccessExpressionSyntax access ? access : Subject(node);
@@ -99,6 +102,21 @@ public static class CodeExampleChecker
             _ => ExtensionForAnotherType(diagnostic, subject, model),
         };
     }
+
+    /// <summary>A call with no arguments, but a comment between its parentheses: <c>Scan(/* assembly to scan */)</c>.</summary>
+    private static bool LeavesArgumentsToReader(SyntaxNode node)
+        => node.AncestorsAndSelf().Select(ArgumentList).FirstOrDefault(list => list is { }) is { Arguments.Count: 0 } arguments
+        && arguments.OpenParenToken.TrailingTrivia.Concat(arguments.CloseParenToken.LeadingTrivia).Any(IsComment);
+
+    private static ArgumentListSyntax? ArgumentList(SyntaxNode node) => node switch
+    {
+        InvocationExpressionSyntax invocation => invocation.ArgumentList,
+        BaseObjectCreationExpressionSyntax creation => creation.ArgumentList,
+        _ => null,
+    };
+
+    private static bool IsComment(SyntaxTrivia trivia)
+        => trivia.IsKind(SyntaxKind.MultiLineCommentTrivia) || trivia.IsKind(SyntaxKind.SingleLineCommentTrivia);
 
     /// <summary>"14".Percent(), while Qowaiv defines Percent() for decimal and int.</summary>
     private static Finding? ExtensionForAnotherType(Diagnostic diagnostic, SyntaxNode subject, SemanticModel model)

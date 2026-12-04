@@ -40,7 +40,7 @@ public class Reports
 
     [Test]
     public void operators_that_do_not_exist()
-        => CodeExampleChecker.Check("var later = new DateTime(2017, 06, 11) + DateSpan.FromDays(3);")
+        => CodeExampleChecker.Check("var sum = new Date(2017, 06, 11) + new Date(2017, 06, 12);")
         .Should().ContainSingle().Which.Diagnostic.Id.Should().Be("CS0019");
 
     [Test]
@@ -69,6 +69,11 @@ public class Reports
             }
             """)
         .Should().ContainSingle().Which.Diagnostic.Id.Should().Be("CS7036");
+
+    [Test]
+    public void missing_arguments()
+        => CodeExampleChecker.Check("var p = Percentage.Parse();")
+        .Should().ContainSingle().Which.Diagnostic.Id.Should().Be("CS1501");
 }
 
 public class Ignores
@@ -80,6 +85,11 @@ public class Ignores
             IValidator<MyModel> validator = Validator.Empty<MyModel>();
             var details = GetModel().Act(m => FetchDetails(m));
             """)
+        .Should().BeEmpty();
+
+    [Test]
+    public void arguments_left_to_the_reader()
+        => CodeExampleChecker.Check("var p = Percentage.Parse(/* text */);")
         .Should().BeEmpty();
 
     [Test]

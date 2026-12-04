@@ -35,7 +35,10 @@ compiler error fails the test:
   example made up: a member that does not exist, arguments that do not fit, an
   operator or conversion that is not defined, a constraint that is not met;
 * syntax errors, and errors on a bare name (a name not preceded by `X.`), are
-  ignored: that name is most likely one the example made up.
+  ignored: that name is most likely one the example made up;
+* a call with only a comment between its parentheses, like
+  `Scan(/* assembly to scan */)`, leaves its arguments to the reader: missing
+  arguments are ignored there.
 
 A renamed or removed Qowaiv type that an example refers to by its bare name is
 therefore not found. In general, an API is made obsolete before it is removed,

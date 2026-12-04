@@ -33,12 +33,6 @@ framework specific converters can be built:
    If not, the `string` factory method is used.
 3. If a non-`void` method `ToJson()` is provided, this one is used for
    serialization, otherwise `svo.ToString()`.
-
-Types that are decorated with a framework specific converter attribute
-(`[JsonConverter]` for System.Text.Json and Newtonsoft.Json, `[BsonSerializer]`
-for MongoDB.Bson) are not handled by the convention-based converters: the
-decorated converter is used instead.
-
 ``` C#
 public struct/class/record SVO
 {

@@ -45,6 +45,14 @@ public class Gets_null
         => provider.GetSerializer(typeof(SvoWithJsonConverter)).Should().NotBeNull();
 
     [Test]
+    public void SVO_decorated_with_BsonSerializer()
+        => provider.GetSerializer(typeof(SvoWithBsonSerializer)).Should().BeNull();
+
+    [Test]
+    public void nullable_SVO_decorated_with_BsonSerializer()
+        => provider.GetSerializer(typeof(SvoWithBsonSerializer?)).Should().BeNull();
+
+    [Test]
     public void DTO()
         => provider.GetSerializer(typeof(DtoClass)).Should().BeNull();
 }

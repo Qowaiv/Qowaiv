@@ -15,3 +15,6 @@ To globally register the converter:
 ``` C#
 BsonSerializer.RegisterSerializationProvider(new QowaivBsonSerializationProvider());
 ```
+
+Types decorated with `[BsonSerializer]` are skipped by the provider, so their
+own serializer is used instead of the convention-based one.

@@ -96,7 +96,8 @@ body {
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-code, kbd, pre { font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace; }
+/* No ligatures: Cascadia Code would draw => as an arrow and >= as a single sign, which misleads in code */
+code, kbd, pre { font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace; font-variant-ligatures: none; }
 :not(pre) > code { background: var(--soft); border: 1px solid var(--line2); border-radius: 4px; padding: 0 4px; font-size: .88em; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
@@ -163,7 +164,11 @@ img { max-width: 100%; }
 .search-results mark { background: var(--mark); color: inherit; border-radius: 2px; }
 .search-results .r-none { padding: 10px; color: var(--muted); font-size: 14px; }
 
-@media (max-width: 1100px) {
+/* Narrower: GitHub and NuGet go first (they're in the footer too), then the later section links */
+@media (max-width: 1150px) {
+  .top-links { display: none; }
+}
+@media (max-width: 960px) {
   .top-nav a:nth-child(n+3):not(.current) { display: none; }
   .search { width: 220px; }
 }

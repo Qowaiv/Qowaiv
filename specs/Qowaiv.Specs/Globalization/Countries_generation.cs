@@ -30,7 +30,7 @@ public class Generates
     {
         var unknowns = XResourceCollection.Load(new("../../../../../src/Qowaiv"), "UnknownLabels");
 
-        using var reader = new FileInfo("../../../../../docs/reference/Countries.md").OpenText();
+        using var reader = new FileInfo("../../../../../docs/svo/Countries.md").OpenText();
 
         var entries = CountryEntry.Read(reader).ToArray();
 
@@ -90,7 +90,7 @@ public class Generates
     [Test]
     public void Data()
     {
-        using var reader = new FileInfo("../../../../../docs/reference/Countries.md").OpenText();
+        using var reader = new FileInfo("../../../../../docs/svo/Countries.md").OpenText();
 
         var entries = CountryEntry.Read(reader).ToArray();
 
@@ -130,7 +130,7 @@ public class Generates
     [Test]
     public void Consts()
     {
-        using var reader = new FileInfo("../../../../../docs/reference/Countries.md").OpenText();
+        using var reader = new FileInfo("../../../../../docs/svo/Countries.md").OpenText();
 
         var entries = CountryEntry.Read(reader).ToArray();
 

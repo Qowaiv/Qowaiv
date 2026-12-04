@@ -141,10 +141,6 @@ criteria, Qowaiv can offer some extensions to improve usage.
 * [System.Net.Http.HttpMethod](svo/system/HttpMethod.md)
 * [System.Random](svo/system/Random.md)
 
-## Reference
-* [Countries](reference/Countries.md)
-* [IBAN formats](reference/IBAN.md)
-
 ## Qowaiv helpers
 * [DecimalMath](DecimalMath.md)
 

@@ -220,6 +220,48 @@ internal static class Model
 
             IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
         }
+
+        public struct Inner
+        {
+            [Allowed<int>("42")]
+            public int Value { get; init; }
+        }
+
+        public sealed class NullableInner
+        {
+            public Inner? Inner { get; init; }
+        }
+
+        public sealed class NullableInners
+        {
+            public Inner?[] Items { get; init; } = [];
+        }
+
+        public struct ValidatableInner : IValidatableObject
+        {
+            public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+            {
+                yield return ValidationMessage.Error("Inner is invalid.");
+            }
+        }
+
+        public sealed class NullableValidatableInner
+        {
+            public ValidatableInner? Inner { get; init; }
+        }
+
+        public struct Engine
+        {
+            public Car? Car { get; init; }
+
+            [Allowed<int>("42")]
+            public int Power { get; init; }
+        }
+
+        public sealed class Car
+        {
+            public Engine? Engine { get; init; }
+        }
     }
 
     public static class Without

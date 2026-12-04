@@ -42,12 +42,13 @@ internal static class AnnotationCheck
     /// <remarks>
     /// Whether the items of a sealed enumerable type have to be validated is
     /// decided by the <see cref="AnnotationStore"/>, as it deals with cycles.
+    /// Nullable value types do not get here, as the store resolves them as
+    /// their underlying type.
     /// </remarks>
     [Pure]
     public static AnnotationChecks New(Type type) => type switch
     {
         { IsSealed: false } => AnnotationChecks.NotSealed,
-        _ when Nullable.GetUnderlyingType(type) is { } underlying => New(underlying),
         { ImplementsIValidatableObject: true } => AnnotationChecks.Validatable,
         _ => AnnotationChecks.None,
     };

@@ -135,6 +135,14 @@ public class Supports
         .Should().BeValid();
 
     [Test]
+    [Culture("en-US")]
+    public void models_with_nullable_immutable_arrays_with_a_value()
+        => new WithNullableImmutableItems { Items = ImmutableArray.Create(new Item(null)) }
+        .ValidateWith(new AnnotatedModelValidator<WithNullableImmutableItems>())
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The Value field is required.", "Items[0].Value"));
+
+    [Test]
     [Arguments(ValidationSeverity.Info)]
     [Arguments(ValidationSeverity.Warning)]
     [Arguments(ValidationSeverity.Error)]

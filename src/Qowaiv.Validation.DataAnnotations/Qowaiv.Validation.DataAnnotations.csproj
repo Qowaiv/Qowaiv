@@ -35,6 +35,7 @@ v11.*
 - Sealed enumerable types that (indirectly) enumerate themselves do not crash. (BUG)
 - The required modifier applies to all non-nullable reference types, and no longer to nullable value types. (BUG)
 - Not initialized ImmutableArray<T> and ArraySegment<T> members are reported instead of crashing the validation. (BUG)
+- Nullable value types are validated as their underlying value: no ".Value" in message paths, and IValidatableObject is validated once. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

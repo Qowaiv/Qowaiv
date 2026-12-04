@@ -32,14 +32,21 @@ internal sealed class AnnotationStore
     {
         var t when LackAnnotations(t) => null,
         var t when Annotations.TryGetValue(t, out var annotations) => annotations,
+        var t when Nullable.GetUnderlyingType(t) is { } underlying => Get(underlying),
         _ => Get(type, []),
     };
 
+    /// <summary>Gets the annotations for the type, annotating it if not stored yet.</summary>
+    /// <remarks>
+    /// The annotations of a nullable value type are those of its underlying type,
+    /// as a boxed nullable value type is its underlying value.
+    /// </remarks>
     [Pure]
     public TypeAnnotations? Get(Type type, HashSet<Type> visited) => type switch
     {
         var t when LackAnnotations(t) => null,
         var t when Annotations.TryGetValue(t, out var annotations) => annotations,
+        var t when Nullable.GetUnderlyingType(t) is { } underlying => Get(underlying, visited),
         var t when t.GetArrayElementType() is { } element
             => Get(element, visited) is { } ? Collection(IsNotCircular(element, visited)) : null,
         var t when visited.Add(t) => Annotate(t, visited),
@@ -162,11 +169,12 @@ internal sealed class AnnotationStore
     /// might store a type meanwhile.
     /// </remarks>
     [Pure]
-    private static bool IsInProgress(Type type, HashSet<Type> visited)
-        => type.GetArrayElementType() is { } element
-            ? IsInProgress(element, visited)
-            : !LackAnnotations(type)
-                && visited.Contains(type);
+    private static bool IsInProgress(Type type, HashSet<Type> visited) => type switch
+    {
+        _ when type.GetArrayElementType() is { } element => IsInProgress(element, visited),
+        _ when Nullable.GetUnderlyingType(type) is { } underlying => IsInProgress(underlying, visited),
+        _ => !LackAnnotations(type) && visited.Contains(type),
+    };
 
     [Pure]
     private static bool IsFixedType(Type type)
@@ -201,14 +209,9 @@ internal sealed class AnnotationStore
     /// <summary>Gets a value indicating whether the items of the type can not contain a circular structure.</summary>
     [Pure]
     private bool ItemsAreNotCircular(Type type, HashSet<Type> visited)
-    {
-        // The annotations of a nullable value type are applied to its (boxed) underlying value.
-        var enumerable = Nullable.GetUnderlyingType(type) ?? type;
-
-        return !typeof(IEnumerable).IsAssignableFrom(enumerable)
-            || (enumerable.GetEnumerableTypes() is { Length: > 0 } items
-            && Array.TrueForAll(items, item => IsNotCircular(item, visited)));
-    }
+        => !typeof(IEnumerable).IsAssignableFrom(type)
+        || (type.GetEnumerableTypes() is { Length: > 0 } items
+        && Array.TrueForAll(items, item => IsNotCircular(item, visited)));
 
     [Pure]
     private static TypeAnnotations Collection(bool notCircular)

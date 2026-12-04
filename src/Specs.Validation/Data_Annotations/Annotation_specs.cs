@@ -139,6 +139,50 @@ public class Validates_sealed_collections
     }
 }
 
+public class Validates_nullable_structs
+{
+    [Test]
+    public void with_the_path_of_the_member()
+        => new Model.With.NullableInner { Inner = new() { Value = 17 } }
+        .ValidateAnnotations()
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The value of the Value field is not allowed.", "Inner.Value"));
+
+    [Test]
+    public void that_are_validatable_once()
+        => new Model.With.NullableValidatableInner { Inner = new() }
+        .ValidateAnnotations()
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("Inner is invalid.", "Inner"));
+
+    [Test]
+    public void without_value_as_valid()
+        => new Model.With.NullableInner()
+        .ValidateAnnotations()
+        .Should().BeValid()
+        .WithoutMessages();
+
+    [Test]
+    public void as_items_of_a_collection()
+        => new Model.With.NullableInners { Items = [new() { Value = 17 }, null] }
+        .ValidateAnnotations()
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The value of the Value field is not allowed.", "Items[0].Value"));
+
+    [Test]
+    public void that_refer_back_to_their_owner()
+    {
+        // Validating the struct first, makes it being annotated before (higher up the call stack) its owner.
+        AnnotatedModelValidator.Validate(new Model.With.Engine { Power = 42 })
+            .Should().BeValid();
+
+        new Model.With.Car { Engine = new Model.With.Engine { Power = 17 } }
+            .ValidateAnnotations()
+            .Should().BeInvalid()
+            .WithMessage(ValidationMessage.Error("The value of the Power field is not allowed.", "Engine.Power"));
+    }
+}
+
 public class Ingores
 {
     [Test]

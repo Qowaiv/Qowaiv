@@ -4,9 +4,8 @@ internal static class Validate
 {
     public static void Model(Nested nested, ValidateContext ctx)
     {
-        // instance has not been validated yet.
-        // Skip ctx.Done.Add if not circular
-        if (!ctx.Done.Add(nested.Instance)) return;
+        // instance has not been validated yet (models that can not be circular are not tracked).
+        if (ctx.Done?.Add(nested.Instance) is false) return;
 
         (var instance, var annotations, var path) = nested;
 

@@ -12,6 +12,12 @@
   </ItemGroup>
 
   <PropertyGroup>
+    <ToBeReleased>
+      <![CDATA[
+v6.*
+- Exclude types that are decorated with [JsonConverter].
+      ]]>
+    </ToBeReleased>
     <PackageReleaseNotes>
       <![CDATA[
 v11.0.0

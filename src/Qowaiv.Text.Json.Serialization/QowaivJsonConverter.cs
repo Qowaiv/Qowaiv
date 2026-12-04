@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Reflection;
 
 namespace Qowaiv.Text.Json.Serialization;
 
@@ -17,6 +18,12 @@ public sealed class QowaivJsonConverter : JsonConverterFactory
     {
         if (!converters.TryGetValue(typeToConvert, out var converter))
         {
+            if (typeToConvert.GetCustomAttributes<JsonConstructorAttribute>().Any())
+            {
+                converters[typeToConvert] = null;
+                return null;
+            }
+
             var converterType = typeof(ConventionBasedSerializer<>).MakeGenericType(typeToConvert);
             converter = (JsonConverter)Activator.CreateInstance(converterType)!;
 

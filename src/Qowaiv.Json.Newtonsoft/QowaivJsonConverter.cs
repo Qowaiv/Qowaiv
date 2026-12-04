@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Reflection;
 
 namespace Qowaiv.Json.Newtonsoft;
 
@@ -53,6 +54,12 @@ public class QowaivJsonConverter : JsonConverter
 
         if (!converters.TryGetValue(type, out var converter))
         {
+            if (type.GetCustomAttributes<JsonConstructorAttribute>().Any())
+            {
+                converters[type] = null;
+                return null;
+            }
+
             var converterType = typeof(ConventionBasedSerializer<>).MakeGenericType(type);
             converter = (JsonConverter)Activator.CreateInstance(converterType)!;
 

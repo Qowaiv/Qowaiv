@@ -81,9 +81,9 @@ messages.Infos;     // only the info messages
 ```
 
 ## Messages that are exceptions
-The `Qowaiv.Validation.Messages` package provides `IValidationMessage`
-implementations that are also exceptions. See the
-[Messages README](https://github.com/Qowaiv/Qowaiv/blob/main/src/Qowaiv.Validation.Messages/README.md) for details.
+The [Qowaiv.Validation.Messages](https://www.nuget.org/packages/Qowaiv.Validation.Messages/)
+package provides `IValidationMessage` implementations that are also exceptions.
+All of them are errors, with an [HTTP status](#http-status).
 
 | Message              | Derives from                      | HTTP status                |
 |----------------------|-----------------------------------|----------------------------|
@@ -92,6 +92,28 @@ implementations that are also exceptions. See the
 | `ConcurrencyIssue`   | `InvalidOperationException`       | 409 (`Conflict`)           |
 | `EntityNotFound`     | `InvalidOperationException`       | 404 (`NotFound`)           |
 | `ServiceUnavailable` | `Exception`                       | 503 (`ServiceUnavailable`) |
+
+`AccessDenied` and `PaymentRequired` are created with `new`; the others have
+factory methods. The comments show the messages in English:
+
+``` C#
+var mismatch = ConcurrencyIssue.VersionMismatch(expectedVersion: 42, actualVersion: 43);
+// Expected version 42, but got version 43.
+
+var collision = ConcurrencyIssue.MidAirCollision();
+// A mid-air collision was detected.
+
+var notFound = EntityNotFound.ForId(Uuid.Parse("Zj5sozHNSIapCiGm7YqJbQ"));
+// Entity with ID Zj5sozHNSIapCiGm7YqJbQ could not be found.
+
+var noCustomer = EntityNotFound.For<Customer>(id: 42);
+// Entity Customer with ID 42 could not be found.
+
+var unavailable = ServiceUnavailable.WithName("Some service");
+// The service 'Some service' is unavailable.
+```
+
+Each message type also has constructors that take a message of your own.
 
 ## HTTP status
 A validation message that can be bound to an [HTTP status](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)

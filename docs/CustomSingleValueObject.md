@@ -13,8 +13,8 @@ public sealed class ForMySvo : SvoBehavior { /* .. */ }
 ```
 
 For identifiers, the package has `[Id<TBehavior, TValue>]`, with behaviors for
-`Guid`, `Uuid`, `int`, `long`, and `string` based identifiers; see the
-[package's README](https://github.com/Qowaiv/Qowaiv/blob/main/src/Qowaiv.CodeGeneration.SingleValueObjects/README.md).
+`Guid`, `Uuid`, `int`, `long`, and `string` based identifiers; see
+[Strongly typed IDs](StronglyTypedId.md).
 
 Just having this definition might prevent some primitive obsession, but
 by implementing some custom behavior, we can achieve some nice results.

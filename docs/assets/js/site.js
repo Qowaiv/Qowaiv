@@ -7,6 +7,7 @@
 
   var root = document.documentElement;
   var body = document.body;
+  var scriptUrl = document.currentScript ? document.currentScript.src : '';
 
   function $(selector, scope) { return (scope || document).querySelector(selector); }
   function $$(selector, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(selector)); }
@@ -203,6 +204,16 @@
     });
     block.appendChild(button);
   });
+
+  /* ---------- C# highlighting: VS Code's grammar and colours ---------- */
+  // Rouge's colours show first (site.css gives its classes VS Code's colours). shiki-csharp.js, 68 KB
+  // gzipped, then re-colours the C# blocks with VS Code's own grammar. It sits next to this file, and
+  // takes this file's ?v= so a new build isn't served from the cache.
+  if (scriptUrl && $('div.language-csharp, code.language-csharp')) {
+    var shiki = document.createElement('script');
+    shiki.src = scriptUrl.replace(/site\.js(?=\?|$)/, 'shiki-csharp.js');
+    document.head.appendChild(shiki);
+  }
 
   /* ---------- tables ---------- */
   $$('.markdown table').forEach(function (table, index) {

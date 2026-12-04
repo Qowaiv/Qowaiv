@@ -20,14 +20,17 @@
   --tint-line: rgba(77, 178, 245, .38);
   --shadow: rgba(0, 0, 0, .55);
   --mark: rgba(255, 213, 79, .25);
-  /* code (Rouge token classes) */
-  --c-keyword: #ff7b72;
-  --c-type: #ffa657;
-  --c-string: #a5d6ff;
-  --c-comment: #8b949e;
-  --c-function: #d2a8ff;
-  --c-number: #79c0ff;
-  --c-attribute: #7ee787;
+  /* code: VS Code's Dark+. Shiki colours C# with the theme itself; these are for Rouge's classes,
+     which show until Shiki has loaded and in the few blocks that aren't C# */
+  --code-bg: #1e1e1e;
+  --code-ink: #d4d4d4;
+  --c-keyword: #569cd6;
+  --c-type: #4ec9b0;
+  --c-string: #ce9178;
+  --c-comment: #6a9955;
+  --c-function: #dcdcaa;
+  --c-number: #b5cea8;
+  --c-name: #9cdcfe;
   color-scheme: dark;
 }
 
@@ -46,13 +49,15 @@
   --tint-line: #b6d9f5;
   --shadow: rgba(0, 0, 0, .18);
   --mark: rgba(255, 213, 79, .55);
-  --c-keyword: #cf222e;
-  --c-type: #953800;
-  --c-string: #0a3069;
-  --c-comment: #6e7781;
-  --c-function: #8250df;
-  --c-number: #0550ae;
-  --c-attribute: #116329;
+  --code-bg: #ffffff;
+  --code-ink: #000000;
+  --c-keyword: #0000ff;
+  --c-type: #267f99;
+  --c-string: #a31515;
+  --c-comment: #008000;
+  --c-function: #795e26;
+  --c-number: #098658;
+  --c-name: #001080;
   color-scheme: light;
 }
 
@@ -71,13 +76,15 @@
     --tint-line: #b6d9f5;
     --shadow: rgba(0, 0, 0, .18);
     --mark: rgba(255, 213, 79, .55);
-    --c-keyword: #cf222e;
-    --c-type: #953800;
-    --c-string: #0a3069;
-    --c-comment: #6e7781;
-    --c-function: #8250df;
-    --c-number: #0550ae;
-    --c-attribute: #116329;
+    --code-bg: #ffffff;
+    --code-ink: #000000;
+    --c-keyword: #0000ff;
+    --c-type: #267f99;
+    --c-string: #a31515;
+    --c-comment: #008000;
+    --c-function: #795e26;
+    --c-number: #098658;
+    --c-name: #001080;
     color-scheme: light;
   }
 }
@@ -189,7 +196,7 @@ img { max-width: 100%; }
 .foot-text { flex: 1; min-width: 220px; }
 
 /* ---------- code ---------- */
-.highlight, pre { background: var(--soft); border-radius: 8px; }
+.highlight, pre { background: var(--code-bg); color: var(--code-ink); border-radius: 8px; }
 div.highlighter-rouge, figure.highlight, .markdown > pre { position: relative; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 8px; }
 figure.highlight { margin: 0; }
 div.highlight { margin: 0; }
@@ -204,16 +211,17 @@ pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdown > pre:hover .copy-btn, .copy-btn:focus-visible { opacity: 1; }
 @media (hover: none) { .copy-btn { opacity: 1; } }
 
-.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kc, .highlight .kv { color: var(--c-keyword); }
-.highlight .kt, .highlight .nc, .highlight .nn, .highlight .ne, .highlight .nt { color: var(--c-type); }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kc, .highlight .kv, .highlight .kt, .highlight .cp { color: var(--c-keyword); }
+.highlight .nc, .highlight .nn, .highlight .ne, .highlight .nt, .highlight .nb, .highlight .bp { color: var(--c-type); }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .ss, .highlight .dl { color: var(--c-string); }
-.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cd { color: var(--c-comment); font-style: italic; }
-.highlight .cp { color: var(--c-keyword); }
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cd { color: var(--c-comment); }
 .highlight .nf, .highlight .fm { color: var(--c-function); }
 .highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il { color: var(--c-number); }
-.highlight .na, .highlight .nd { color: var(--c-attribute); }
-.highlight .nb, .highlight .bp { color: var(--c-type); }
+.highlight .n, .highlight .na, .highlight .nd, .highlight .nv { color: var(--c-name); }
 .highlight .err { color: inherit; background: none; }
+/* shiki-csharp.js puts both themes' colours on every C# token, so a theme switch needs no repaint */
+.highlight span[style] { color: var(--shiki-dark); }
+:root[data-theme="light"] .highlight span[style] { color: var(--shiki-light); }
 
 /* ---------- docs layout ---------- */
 .docs { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: calc(100vh - 60px); }

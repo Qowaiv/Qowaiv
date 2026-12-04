@@ -17,6 +17,7 @@ import re
 import sys
 from urllib.parse import urlparse
 
+INDEX = "index.html"
 
 def nav_urls(path):
     """The url of every entry in the navigation file (header and tree), without fragments."""
@@ -67,8 +68,8 @@ def built_pages(site):
             if rel.startswith("assets/"):
                 continue
             url = "/" + rel
-            if url.endswith("/index.html"):
-                url = url[: -len("index.html")]
+            if url.endswith("/" + INDEX):
+                url = url[: -len(INDEX)]
             pages[url] = full
     return pages
 
@@ -80,8 +81,8 @@ def exists(site, url):
         return True
     target = os.path.join(site, url.lstrip("/"))
     if url.endswith("/"):
-        return os.path.isfile(os.path.join(target, "index.html"))
-    return os.path.isfile(target) or os.path.isfile(target + ".html") or os.path.isfile(os.path.join(target, "index.html"))
+        return os.path.isfile(os.path.join(target, INDEX))
+    return os.path.isfile(target) or os.path.isfile(target + ".html") or os.path.isfile(os.path.join(target, INDEX))
 
 
 def markdown_links(site, pages, host):
@@ -116,19 +117,8 @@ def where(sources):
     return ", ".join(sorted(sources)[:4]) + (" ..." if len(sources) > 4 else "")
 
 
-def main():
-    if len(sys.argv) != 3:
-        print(__doc__)
-        return 2
-    site, docs = sys.argv[1], sys.argv[2]
-    nav = os.path.join(docs, "_data", "navigation.yml")
-    pages = built_pages(site)
-    tree = set(nav_urls(nav))
-    skip = {"/", "/404.html"} | set(top_level_list(nav, "unlisted"))
-
-    missing_from_nav = sorted(u for u in pages if u not in tree and u not in skip)
-    dead_nav = sorted(u for u in tree if not exists(site, u))
-
+def scan_pages(site, pages):
+    """The dead internal links (with the pages that have them) and the titles with Markdown."""
     dead_links = {}
     bad_titles = []
     for url, path in pages.items():
@@ -141,11 +131,33 @@ def main():
         # Backticks or brackets: a heading's Markdown that ended up in the title. (&lt;T&gt; is fine.)
         if m and re.search(r"[`\[\]]", m.group(1)):
             bad_titles.append(f"{url}: {m.group(1).strip()}")
+    return dead_links, bad_titles
 
-    dead_md = {}
-    for url, sources in markdown_links(site, pages, site_host(os.path.join(docs, "_config.yml"))).items():
-        if "(not built)" in sources or not os.path.isfile(os.path.join(site, urlparse(url).path.lstrip("/"))):
-            dead_md[url] = sources
+
+def dead_markdown(site, pages, docs):
+    """The links to a page's Markdown that point to no file, with where they are."""
+    links = markdown_links(site, pages, site_host(os.path.join(docs, "_config.yml")))
+    return {
+        url: sources
+        for url, sources in links.items()
+        if "(not built)" in sources or not os.path.isfile(os.path.join(site, urlparse(url).path.lstrip("/")))
+    }
+
+
+def main():
+    if len(sys.argv) != 3:
+        print(__doc__)
+        return 2
+    site, docs = sys.argv[1], sys.argv[2]
+    nav = os.path.join(docs, "_data", "navigation.yml")
+    pages = built_pages(site)
+    tree = set(nav_urls(nav))
+    skip = {"/", "/404.html"} | set(top_level_list(nav, "unlisted"))
+
+    missing_from_nav = sorted(u for u in pages if u not in tree and u not in skip)
+    dead_nav = sorted(u for u in tree if not exists(site, u))
+    dead_links, bad_titles = scan_pages(site, pages)
+    dead_md = dead_markdown(site, pages, docs)
 
     print(f"{len(pages)} pages built, {len(tree)} navigation entries")
     report("Built but not in the navigation", missing_from_nav)

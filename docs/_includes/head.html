@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% seo %}
+{% seo title=false %}
 <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
 {%- assign extension = page.path | split: '.' | last %}
 {%- if extension == 'md' %}{% include llms-source.html page=page %}
@@ -15,7 +15,7 @@
     if (theme !== 'light' && theme !== 'dark') {
       theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     }
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.dataset.theme = theme;
   })();
 </script>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">

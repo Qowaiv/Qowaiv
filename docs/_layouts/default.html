@@ -35,6 +35,7 @@
 <html lang="en">
 <head>
   {% include head.html %}
+  <title>{% include page-title.html %}</title>
 </head>
 <body class="docs-page{% if h2_count >= 2 and wide == false %} has-toc{% endif %}{% if wide %} wide{% endif %}">
   {% include header.html group=nav_group.group menu=true %}

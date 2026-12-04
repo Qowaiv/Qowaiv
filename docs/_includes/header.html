@@ -25,10 +25,10 @@
   <div class="search" role="search">
     <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
     <input id="search-input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"
-           aria-label="Search the docs" aria-controls="search-results" aria-expanded="false"
+           role="combobox" aria-label="Search the docs" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false"
            data-index="{{ '/search.json' | relative_url }}">
     <kbd class="search-key">Ctrl K</kbd>
-    <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
   </div>
   <div class="top-links">
     <a href="https://github.com/Qowaiv/Qowaiv">GitHub</a>

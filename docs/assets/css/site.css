@@ -226,7 +226,6 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
 /* ---------- docs layout ---------- */
 .docs { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: calc(100vh - 60px); }
 .has-toc .docs { grid-template-columns: 270px minmax(0, 1fr) 230px; }
-.toc { display: none; }
 .has-toc .toc { display: block; }
 
 .sidebar {
@@ -268,7 +267,7 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
 .pager small { display: block; color: var(--muted); font-size: 12.5px; }
 .pager .next { grid-column: 2; text-align: right; }
 
-.toc { padding: 30px 18px; font-size: 13.5px; }
+.toc { display: none; padding: 30px 18px; font-size: 13.5px; }
 .toc-inner { position: sticky; top: 90px; }
 .toc-title { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
 .toc-list { list-style: none; margin: 0; padding: 0; }

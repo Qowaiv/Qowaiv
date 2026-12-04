@@ -5,6 +5,7 @@ baseurl: ""
 permalink: pretty
 
 # The site's own layout (_layouts, _includes, assets) instead of a theme. jekyll-seo-tag writes the
-# <title>, description and canonical link ({% seo %} in _includes/head.html); GitHub Pages allows it.
+# description and canonical link ({% seo %} in _includes/head.html); GitHub Pages allows it. The
+# layouts write the <title> themselves, in the same form (_includes/page-title.html).
 plugins:
   - jekyll-seo-tag

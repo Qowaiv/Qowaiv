@@ -27,8 +27,8 @@
 
   $$('.theme-btn').forEach(function (button) {
     button.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
+      var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
       try { localStorage.setItem('qowaiv-theme', next); } catch (e) { }
     });
   });
@@ -39,7 +39,7 @@
     var follow = function () {
       var choice = storedTheme();
       if (choice !== 'light' && choice !== 'dark') {
-        root.setAttribute('data-theme', light.matches ? 'light' : 'dark');
+        root.dataset.theme = light.matches ? 'light' : 'dark';
       }
     };
     if (light.addEventListener) { light.addEventListener('change', follow); } else if (light.addListener) { light.addListener(follow); }
@@ -208,10 +208,11 @@
   /* ---------- C# highlighting: VS Code's grammar and colours ---------- */
   // Rouge's colours show first (site.css gives its classes VS Code's colours). shiki-csharp.js, 68 KB
   // gzipped, then re-colours the C# blocks with VS Code's own grammar. It sits next to this file, and
-  // takes this file's ?v= so a new build isn't served from the cache. Its source is in
-  // tools/site-highlighting.
+  // takes this file's ?v= so a new build isn't served from the cache. It is an ES module; its source
+  // is in tools/site-highlighting.
   if (scriptUrl && $('div.language-csharp, code.language-csharp')) {
     var shiki = document.createElement('script');
+    shiki.type = 'module';
     shiki.src = scriptUrl.replace(/site\.js(?=\?|$)/, 'shiki-csharp.js');
     document.head.appendChild(shiki);
   }
@@ -277,7 +278,7 @@
         result.data.forEach(function (p) { byId[p.id.toLowerCase()] = p; });
         var compact = window.Intl ? new Intl.NumberFormat('en', { notation: 'compact' }) : null;
         packageRows.forEach(function (tr) {
-          var p = byId[tr.getAttribute('data-package').toLowerCase()];
+          var p = byId[tr.dataset.package.toLowerCase()];
           if (!p) { return; }
           $('.version', tr).textContent = p.version;
           var downloads = $('.downloads', tr);
@@ -300,7 +301,7 @@
   function loadIndex() {
     if (index) { return Promise.resolve(index); }
     if (!loading) {
-      loading = fetch(searchInput.getAttribute('data-index'))
+      loading = fetch(searchInput.dataset.index)
         .then(function (response) { return response.json(); })
         .then(function (data) {
           index = data.map(function (entry) {

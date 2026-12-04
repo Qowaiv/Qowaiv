@@ -9,7 +9,7 @@ This allows you to change serialization behavior, for example by editing
 want to serialize empty SVOs (such as `EmailAddress.Empty`). To get this
 (non-default) behavior you have to provide `JsonSerializerOptions` when serializing:
 
-``` C#
+```csharp
 var options = new JsonSerializerOptions()
 {
     TypeInfoResolver = new DefaultJsonTypeInfoResolver()
@@ -33,7 +33,7 @@ framework specific converters can be built:
    If not, the `string` factory method is used.
 3. If a non-`void` method `ToJson()` is provided, this one is used for
    serialization, otherwise `svo.ToString()`.
-``` C#
+```csharp
 public struct/class/record SVO
 {
     // Required.

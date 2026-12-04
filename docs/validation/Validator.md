@@ -4,7 +4,7 @@ The `Qowaiv.Validation.Abstractions.IValidator<TModel>` interface decouples
 model validation from the validation framework of choice. It validates a model
 and communicates the outcome as a [`Result<TModel>`](Result.md):
 
-``` C#
+```csharp
 public interface IValidator<TModel>
 {
     Result<TModel> Validate(TModel model);
@@ -28,7 +28,7 @@ aggregate stays valid.
 As the interface is deliberately small, wrapping a validator of another
 library, or writing rules in plain C#, is straightforward:
 
-``` C#
+```csharp
 public sealed class AdultValidator : IValidator<Customer>
 {
     public Result<Customer> Validate(Customer model)
@@ -48,7 +48,7 @@ Multiple validators can be combined into a composite. All validators run, and
 their messages are merged. The result is only valid when none of the
 validators reports an error:
 
-``` C#
+```csharp
 IValidator<Customer> validator = Validator.Composite(
     new CustomerValidator(),
     new CustomerAddressValidator());
@@ -63,7 +63,7 @@ also accepts any enumerable of validators.
 
 A validator without rules that accepts every model:
 
-``` C#
+```csharp
 IValidator<Customer> validator = Validator.Empty<Customer>();
 
 Result<Customer> result = validator.Validate(customer); // always valid
@@ -74,6 +74,6 @@ Result<Customer> result = validator.Validate(customer); // always valid
 To validate a model with a validator of choice, and assert the outcome of
 that, see [`Qowaiv.Validation.TestTools`](TestTools.md):
 
-``` C#
+```csharp
 model.ValidateWith(new CustomerValidator()).Should().BeValid();
 ```

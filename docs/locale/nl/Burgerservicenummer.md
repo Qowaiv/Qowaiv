@@ -4,7 +4,7 @@ the unique personal number the Dutch government assigns to citizens and
 residents. It is equal to the former sofinummer, but has a broader legal basis.
 
 ## usage
-``` C#
+```csharp
 var bsn = Burgerservicenummer.Parse("123456782");
 var created = Burgerservicenummer.Create(1234_56_782L);
 var fromLong = 1234_56_782L.BSN(); // humanizer extension

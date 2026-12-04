@@ -13,7 +13,7 @@ The `.Must()` extension creates a `Must<TSubject>` guard builder on any
 
 Guard that a condition is true or false:
 
-``` C#
+```csharp
 Result<Game> result = game.Must().Be(
     game.Phase == GamePhase.Started,
     "Game must be started");
@@ -30,7 +30,7 @@ result with the specified error message.
 
 Guard that a related entity exists by ID. Useful in command handlers:
 
-``` C#
+```csharp
 Result<PlaceOrder> result = command.Must().Exist(
     command.CustomerId,
     (cmd, id) => customerRepository.Find(id));
@@ -41,7 +41,7 @@ with an `EntityNotFound` message.
 
 You can also provide a custom error message:
 
-``` C#
+```csharp
 Result<PlaceOrder> result = command.Must().Exist(
     command.CustomerId,
     (cmd, id) => customerRepository.Find(id),
@@ -53,7 +53,7 @@ Result<PlaceOrder> result = command.Must().Exist(
 Extend `Must<TSubject>` with custom extension methods for domain-specific
 guarding:
 
-``` C#
+```csharp
 public static class MustOrderExtensions
 {
     public static Result<Order> MustBePlaced(this Order order)

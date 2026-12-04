@@ -13,7 +13,7 @@ dotnet add package Qowaiv.Json.Newtonsoft
 
 ## Register the converter
 To globally register the converter:
-``` C#
+```csharp
 QowaivJsonConverter.Register();
 ```
 
@@ -23,7 +23,7 @@ Or, if you work with .NET core Web API:
 dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson
 ```
 
-``` C#
+```csharp
 using Qowaiv.Json.Newtonsoft;
 
 public class Startup

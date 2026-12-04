@@ -7,7 +7,7 @@ The `ModelValidator<TModel>` is a base class that bridges a FluentValidation
 `AbstractValidator<TModel>` to the `Qowaiv.Validation.Abstractions.IValidator<TModel>`
 interface. Extend it to create validators that return `Result<TModel>`:
 
-``` C#
+```csharp
 public class CustomerValidator : ModelValidator<Customer>
 {
     public CustomerValidator()
@@ -30,7 +30,7 @@ There is a set of general-purpose validators to validate properties of a model.
 The `RequiredValidation` validates that a required property has a set value. If
 specified, an unknown value is considered set; by default it is not.
 
-``` C#
+```csharp
 public class CustomValidator : AbstractValidator<Model>
 {
     public CustomValidator()
@@ -45,7 +45,7 @@ public class CustomValidator : AbstractValidator<Model>
 The `UnknownValidation` validates that a value does not equal the Unknown
 value (if one exists). Accessible via the fluent syntax.
 
-``` C#
+```csharp
 public class CustomValidator : AbstractValidator<Model>
 {
     public CustomValidator()
@@ -60,7 +60,7 @@ public class CustomValidator : AbstractValidator<Model>
 The `NumberValidation` validates that numbers are greater/smaller than, or equal
 to zero.
 
-``` C#
+```csharp
 public class CustomValidator : AbstractValidator<Model>
 {
     public CustomValidator()
@@ -78,7 +78,7 @@ Using the phrasing `'{PropertyName}' should be after {Value}` instead of
 `'{PropertyName}' should be greater than {Value}` makes sense for a wide range
 of property types, including date (time) related values.
 
-``` C#
+```csharp
 public class CustomValidator : AbstractValidator<Model>
 {
     public CustomValidator()
@@ -98,7 +98,7 @@ It supports `Date`, `DateTime`, `Date?`, and `DateTime?`, and the provision
 of custom date (time) provider. By default, `Clock.UtcNow()` and `Clock.Today()`
 are used.
 
-``` C#
+```csharp
 public class CustomValidator : AbstractValidator<Model>
 {
     public CustomValidator()
@@ -115,7 +115,7 @@ public class CustomValidator : AbstractValidator<Model>
 The `PostalCodeValidation` validates that a `PostalCode` value is valid for
 a specific `Country`, both static and via another property.
 
-``` C#
+```csharp
 public class CustomValidator : AbstractValidator<Model>
 {
     public CustomValidator()
@@ -128,7 +128,7 @@ public class CustomValidator : AbstractValidator<Model>
 ### Finite floating points
 The `FloatingPointValidation` validates that numbers are finite.
 
-``` C#
+```csharp
 public class CustomValidator : AbstractValidator<Model>
 {
     public CustomValidator()
@@ -141,7 +141,7 @@ public class CustomValidator : AbstractValidator<Model>
 The `EmailAddressValidation` validates that an `EmailAddress`
 does not have an IP-based domain.
 
-``` C#
+```csharp
 public class CustomValidator : AbstractValidator<Model>
 {
     public CustomValidator()

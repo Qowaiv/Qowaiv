@@ -7,7 +7,7 @@ and that `NaN` and `Infinity` are not supported.
 
 ## Creation
 Fractions can be created in multiple ways:
-``` C#
+```csharp
 Fraction fluent = 4.DividedBy(13); // Preferred way
 
 Fraction ctor = new(4, 13);
@@ -24,7 +24,7 @@ var (numerator, denominator) = fluent; // deconstructs.
 ```
 
 ## Operations
-``` C#
+```csharp
 var add      = 4.DividedBy(3) + 7.DividedBy(4); // 3 1/12
 var subtract = 4.DividedBy(3) - 2.DividedBy(3); // 2/3
 var multiply = 3.DividedBy(5) * 2.DividedBy(3); // 2/5
@@ -34,13 +34,13 @@ var divide   = 3.DividedBy(5) / 2.DividedBy(3); // 9/10
 ## Formatting
 There are multiple types of formatting supported. Without
 a fraction bar, the fraction is formatted as a decimal.
-``` C#
+```csharp
 var dec = 17.DividedBy(5).ToString("0.##"); // 3.4
 ```
 
 If the whole part should be formatted as such, by adding the preferred formatting
 between brackets.
-``` C#
+```csharp
 var withWhole = 17.DividedBy(5).ToString("[0]0/0"); // 3 2/5
 ``` 
 
@@ -56,17 +56,17 @@ division slash |   ∕    | 2215
 short slash    | &0337; | 0337
 long slash     | &0338; | 0338
 
-``` C#
+```csharp
 var customBar = 3.DividedBy(4).ToString("0÷0"); // 3÷4
 ```
 
 Unicode supports super- and subscript, and so does `Fraction`:
-```C#
+```csharp
 var super = (-17).DividedBy(5).ToString("[0]super⁄sub"); // -3²⁄₅
 var super = 5.DividedBy(3).ToString("super⁄sub"); // ⁵⁄₃
 ```
 
 The default format (so if you do not specify anything) is:
-```C#
+```csharp
 var basic = 3.DividedBy(4).ToString("0/0"); // 3/4
 ```

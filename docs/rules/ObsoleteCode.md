@@ -4,7 +4,7 @@ The compiler will report [CS0612](https://learn.microsoft.com/en-us/dotnet/cshar
 and [CS0619](https://learn.microsoft.com/en-us/dotnet/csharp/misc/cs0619)]
 for calls to code that is marked as being obsolete:
 
-``` C#
+```csharp
 [Obsolete]                                   // CS0612
 [Obsolete("Use newMethod instead.", false)]  // CS0618
 [Obsolete("Use newMethod instead.", true)]   // CS0619

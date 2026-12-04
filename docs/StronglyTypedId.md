@@ -7,7 +7,7 @@ Decorate a `readonly partial struct` with `[Id<TBehavior, TValue>]`, where
 `TValue` is the type of the underlying value, and `TBehavior` the behavior that
 handles it:
 
-``` C#
+```csharp
 [Id<GuidBehavior, Guid>]
 public readonly partial struct CustomerId { }
 
@@ -30,7 +30,7 @@ The package has a behavior for each type of underlying value it supports:
 parses both the GUID notation and the shorter `Uuid` notation.
 
 ## What an ID offers
-``` C#
+```csharp
 var id = CustomerId.Parse("8a1a8c42-d2ff-e254-e26e-b6abcbf19420");
 var guid = (Guid)id;                 // the underlying value
 var same = CustomerId.Create(guid);  // equal to id
@@ -52,7 +52,7 @@ Every generated ID has:
 In JSON, an ID is written as a string, also when its underlying value is a
 number. Reading takes a string or a number:
 
-``` C#
+```csharp
 var order = new Order(OrderId.Create(17), CustomerId.Parse("8a1a8c42-d2ff-e254-e26e-b6abcbf19420"));
 var json = JsonSerializer.Serialize(order);
 // {"Id":"17","Customer":"8a1a8c42-d2ff-e254-e26e-b6abcbf19420"}
@@ -64,7 +64,7 @@ public sealed record Order(OrderId Id, CustomerId Customer);
 To change how an ID behaves, inherit from one of the behaviors, and override
 what should be different. A nested behavior stays private to the ID:
 
-``` C#
+```csharp
 [Id<Behavior, string>]
 public readonly partial struct ProjectId
 {

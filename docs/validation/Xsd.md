@@ -8,7 +8,7 @@ of models via `SchemaValidator<TModel>`.
 
 Validate an XML document against one or more XSD schemas:
 
-``` C#
+```csharp
 var document = XDocument.Parse("<some xml />");
 Result<XDocument> result = document.Validate(schema);
 ```
@@ -16,7 +16,7 @@ Result<XDocument> result = document.Validate(schema);
 The schema can be a `System.IO.Stream`, `System.Xml.Schema.XmlSchema`, or
 `System.Xml.Schema.XmlSchemaSet`.
 
-``` C#
+```csharp
 // From a stream (e.g. embedded resource)
 Result<XDocument> result = document.Validate(schemaStream);
 
@@ -32,7 +32,7 @@ Result<XDocument> result = document.Validate(schemaSet);
 A validator that round-trips a model through XML serialization and validates
 against XSD schemas. The model type must be XML-serializable.
 
-``` C#
+```csharp
 var validator = new SchemaValidator<MyModel>(schemaStream);
 
 // Validate an existing model (serializes to XML, validates, returns result)
@@ -47,7 +47,7 @@ Result<MyModel> result = validator.Deserialize(xmlString);
 
 ### Schema source overloads
 
-``` C#
+```csharp
 // From a stream
 var validator = new SchemaValidator<TModel>(schemaStream);
 
@@ -62,7 +62,7 @@ var validator = new SchemaValidator<TModel>(schemaSet);
 
 Use the fluent `Append` method to build a schema set:
 
-``` C#
+```csharp
 var schemas = new XmlSchemaSet()
     .Append(schema1)
     .Append(schema2);

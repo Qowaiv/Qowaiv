@@ -7,7 +7,7 @@ data. The generation of the following SVOs is supported:
 `NextSequence()` turns any random selector into an unbounded, lazily evaluated
 sequence:
 
-``` C#
+```csharp
 // Calls Next() an infinite number of times.
 foreach (var value in rnd.NextSequence(r => r.Next()))
 {
@@ -21,13 +21,13 @@ repeat.
 ## [Fraction](../Fraction.md)
 `NextFraction()` returns a random fraction.
 
-``` C#
+```csharp
 var fraction = rnd.NextFraction();
 var fraction = rnd.NextFraction(minValue: 1.DividedBy(3), maxValue: 2.DividedBy(3), maxDenominator: 256);
 ```
 
 ## [International Bank Account Number](../InternationalBankAccountNumber.md)
-``` C#
+```csharp
 // Generates an IBAN for a random supported country.
 var iban = rnd.NextInternationalBankAccountNumber();
 
@@ -36,12 +36,12 @@ var iban = rnd.NextInternationalBankAccountNumber(Country.NL);
 ```
 
 ## [Burgerservicenummer](../../locale/nl/Burgerservicenummer.md)
-``` C#
+```csharp
 var bsn = rnd.NextBurgerservicenummer();
 ```
 
 ## [RSIN](../../locale/nl/RSIN.md)
-``` C#
+```csharp
 var rsin = rnd.NextRsin();
 ```
 

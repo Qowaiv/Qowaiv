@@ -8,14 +8,14 @@ hash different primitives differently, asserting on there `int` value might
 ## Usage
 Using the helper looks like this:
 
-``` C#
+```csharp
 [Test]
 public void hash_code_is_value_based() => HashCodes
     .For(Country.All).Should().BeConsistent();
 ```
 
 or
-``` C#
+```csharp
 [Test]
 public void hash_code_is_value_based() => HashCodes
     .For(12.0m.Percent(), 1.3m.Percent(), 0.Percent()).Should().BeConsistent();

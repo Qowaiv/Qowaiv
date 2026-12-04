@@ -6,7 +6,7 @@ The `[Required]` attribute does not work for value types. The `[Mandatory]`
 attribute does. The default value of the `struct` is not valid. It also is not
 valid for the Unknown value, unless that is explicitly allowed.
 
-``` C#
+```csharp
 public class Model
 {
     [Mandatory(AllowUnknownValue = true)]
@@ -21,7 +21,7 @@ public class Model
 The `[Required]` attribute does not work (well) for collections. The `[Any]`
 attribute does. It is only valid if the collection contains at least one item.
 
-``` C#
+```csharp
 public class Model
 {
     [Any()]
@@ -33,7 +33,7 @@ public class Model
 The `[Allowed<TValue>]` attribute allows defining a subset of allowed values. It
 supports type converters to get the allowed values based on a primitive value.
 
-``` C#
+```csharp
 public class Model
 {
     [Allowed<Country>("DE", "FR", "GB")]
@@ -45,7 +45,7 @@ public class Model
 The `[Forbidden<TValue>]` attribute allows defining a subset of forbidden values. It
 supports type converters to get the forbidden values based on a primitive value.
 
-``` C#
+```csharp
 public class Model
 {
     [Forbidden<Country>("US", "IR")]
@@ -57,7 +57,7 @@ public class Model
 The `[DefinedOnly<TEnum>]` attribute limits the allowed values of an enum to
 the ones that are defined.
 
-``` C#
+```csharp
 public enum Status { Active = 1, Inactive = 2 }
 
 public class Model
@@ -73,7 +73,7 @@ valid, but values with bits that are not defined are not. That can be
 restricted by setting `OnlyAllowDefinedFlagsCombinations` to `true`, in which
 case only values that are explicitly defined are valid.
 
-``` C#
+```csharp
 [Flags]
 public enum Permissions
 {
@@ -106,7 +106,7 @@ If generic attributes are not supported ([pre-.NET 7.0/C#11](https://learn.micro
 the non-generic `[DefinedEnumValuesOnly]` attribute can be used. It behaves the
 same, also supporting `OnlyAllowDefinedFlagsCombinations`.
 
-``` C#
+```csharp
 public class Model
 {
     [DefinedEnumValuesOnly(OnlyAllowDefinedFlagsCombinations = true)]
@@ -124,7 +124,7 @@ using [`Qowaiv.Clock`](https://github.com/Qowaiv/Qowaiv/blob/main/docs/Clock.md)
 `Clock.UtcNow()` for `DateTime`, `Clock.Now()` for `DateTimeOffset`, and
 `Clock.Today()` for `Date`, `DateOnly`, and `Year`.
 
-``` C#
+```csharp
 public class Model
 {
     [InFuture]
@@ -139,7 +139,7 @@ using [`Qowaiv.Clock`](https://github.com/Qowaiv/Qowaiv/blob/main/docs/Clock.md)
 `Clock.UtcNow()` for `DateTime`, `Clock.Now()` for `DateTimeOffset`, and
 `Clock.Today()` for `Date`, `DateOnly`, and `Year`.
 
-``` C#
+```csharp
 public class Model
 {
     [InPast]
@@ -151,7 +151,7 @@ public class Model
 The `[InRange<TValue>]` attribute limits the allowed values to the specified range.
 This attribute is similar to Microsoft's [`Range`](https://learn.microsoft.com/dotnet/api/system.componentmodel.dataannotations.rangeattribute).
 
-``` C#
+```csharp
 public class Model
 {
     [InRange<int>(1, 10)]
@@ -163,7 +163,7 @@ public class Model
 The `[Items<TValidator>]` attribute defines a validation attribute to apply
 on all items of a collection. This is useful in multiple cases:
 
-``` C#
+```csharp
 public class Model
 {
     [Items<MandatoryAttribute>] // ensures none of the items is null or empty
@@ -181,7 +181,7 @@ those values are set to the `TValidator` allowing full control of the error mess
 The `[IsFinite]` attribute validates that the floating point value of the field
 represents a finite number (i.e. not NaN or infinity).
 
-``` C#
+```csharp
 public class Model
 {
     [IsFinite]
@@ -193,7 +193,7 @@ public class Model
 The `[SkipValidation]` attribute allows skipping the validation of a property
 or type.
 
-``` C#
+```csharp
 [SkipValidation]
 public class Model
 {
@@ -210,7 +210,7 @@ commonly does not fit decimal based multiples such as `0.1`, or `0.001`.
 Note that the specified factor in the attribute is a `double` but rounded to
 overcome those floating point issues.
 
-``` C#
+```csharp
 public class Model
 {
     [MultipleOf(0.001)]
@@ -222,7 +222,7 @@ public class Model
 The `[Negative]` attribute validates that the numeric value of a field is negative
 (less than zero).
 
-``` C#
+```csharp
 public class Model
 {
     [Negative]
@@ -237,7 +237,7 @@ public class Model
 The `[NotNegative]` attribute validates that the numeric value of a field is not negative
 (greater than or equal to zero).
 
-``` C#
+```csharp
 public class Model
 {
     [NotNegative]
@@ -252,7 +252,7 @@ public class Model
 The `[NotPositive]` attribute validates that the numeric value of a field is not positive
 (less than or equal to zero).
 
-``` C#
+```csharp
 public class Model
 {
     [NotPositive]
@@ -267,7 +267,7 @@ public class Model
 The `[Positive]` attribute validates that the numeric value of a field is positive
 (greater than zero).
 
-``` C#
+```csharp
 public class Model
 {
     [Positive]
@@ -285,7 +285,7 @@ using [`Qowaiv.Clock`](https://github.com/Qowaiv/Qowaiv/blob/main/docs/Clock.md)
 `Clock.UtcNow()` for `DateTime`, `Clock.Now()` for `DateTimeOffset`, and
 `Clock.Today()` for `Date`, `DateOnly`, and `Year`.
 
-``` C#
+```csharp
 public class Model
 {
     [NotInFuture]
@@ -300,7 +300,7 @@ using [`Qowaiv.Clock`](https://github.com/Qowaiv/Qowaiv/blob/main/docs/Clock.md)
 `Clock.UtcNow()` for `DateTime`, `Clock.Now()` for `DateTimeOffset`, and
 `Clock.Today()` for `Date`, `DateOnly`, and `Year`.
 
-``` C#
+```csharp
 public class Model
 {
     [NotInPast]
@@ -311,7 +311,7 @@ public class Model
 ## Not unknown
 The `[NotUnknown]` attribute indicates that the field does not allow the unknown value.
 
-``` C#
+```csharp
 public class Model
 {
     [NotUnknown]
@@ -322,7 +322,7 @@ public class Model
 ## Optional
 The `[Optional]` attribute indicates explicitly that a field is optional.
 
-``` C#
+```csharp
 public class Model
 {
     [Optional]
@@ -334,7 +334,7 @@ public class Model
 The `[Unique<TValue>]` attribute validates that all items of the collection are
 distinct. If needed, a custom `IEqualityComparer<TValue>` can be defined.
 
-``` C#
+```csharp
 public class Model
 {
     [Unique<int>(typeof(CustomEqualityComparer))]
@@ -346,7 +346,7 @@ public class Model
 The `[Collection.AtLeast]`, `[Collection.AtMost]`, and `[Collection.InRange]`
 attributes validate the number of items in a collection.
 
-``` C#
+```csharp
 public class Model
 {
     [Collection.AtLeast(1)]
@@ -364,7 +364,7 @@ public class Model
 The `[Length.AtLeast]`, `[Length.AtMost]`, and `[Length.InRange]` attributes
 validate the length of strings or arrays.
 
-``` C#
+```csharp
 public class Model
 {
     [Length.AtLeast(1)]
@@ -383,7 +383,7 @@ The `[Size.AtLeast]`, `[Size.AtMost]`, and `[Size.InRange]` attributes
 validate the size of streams and binary data collections. They support
 `Stream`, `ICollection<byte>`, `IReadOnlyCollection<byte>`, and `BinaryData`.
 
-``` C#
+```csharp
 public class Model
 {
     [Size.AtMost(1024 * 1024)] // max 1 MB
@@ -403,7 +403,7 @@ the attribute is decorated with `[Conditional("CONTRACTS_FULL")]`, so unless
 `CONTRACTS_FULL` is set during the build, it is not emitted and only acts as
 a contract annotation.
 
-``` C#
+```csharp
 [Validates(typeof(string))]
 public sealed class ContainsTextAttribute(string text) : ValidationAttribute 
 {
@@ -411,7 +411,7 @@ public sealed class ContainsTextAttribute(string text) : ValidationAttribute
 }
 ```
 
-``` C#
+```csharp
 [Validates(GenericArgument = true)]
 public sealed class DefinedOnlyAttribute<TEnum> : ValidationAttribute where TEnum : struct, Enum
 {

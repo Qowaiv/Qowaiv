@@ -4,7 +4,7 @@ When running test with [`TUnit`](https://tunit.dev), test arguments provided wit
 registering some custom converters, provided by `Qowaiv.TestTools` this omissions
 can be resolved:
 
-``` C#
+```csharp
 internal static class ConventionBasedConverters
 {
     [System.Runtime.CompilerServices.ModuleInitializer]

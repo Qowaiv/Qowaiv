@@ -7,7 +7,7 @@ Represents a (single) email address. Supports:
 The case is kept as it was parsed, and comparing is case-sensitive:
 `Info@Qowaiv.org` does not equal `info@qowaiv.org`.
 
-``` C#
+```csharp
 var email = EmailAddress.Parse("Test Account <mailto:TEST@qowaiv.org>");
 var quoted = EmailAddress.Parse("\"Joe Smith\" email@qowaiv.org");
 var sld = EmailAddress.Parse("admin@localhost");

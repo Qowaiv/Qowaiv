@@ -66,7 +66,7 @@ the behavior can be changed.
 
 ## Example 1
 A (simplified) real life example of a financial entry, using `Aggregate<TAggregate, TId>`:
-``` C#
+```csharp
 public sealed class FinancialEntry : Aggregate<FinancialEntry, Guid>
 {
     // Note that FinancialEntryValidator is passed in for validation purposes.
@@ -111,7 +111,7 @@ public sealed class FinancialEntry : Aggregate<FinancialEntry, Guid>
 
 And the implementation of the validator for `FinancialEntry` might look like this:
 
-``` C#
+```csharp
 public class FinancialEntryValidator : ModelValidator<FinancialEntry>
 {
     public FinancialEntryValidator()
@@ -160,7 +160,7 @@ When applying changes to an aggregate, you might want to apply a different type
 and number of events, based on the current state of the aggregate. This use-case
 is supported in the following way:
 
-``` C#
+```csharp
 public Result<Game> Attack(Country attacker, Country defender, AttackResult result)
 => Apply(Events
     .If(result.IsSuccess)
@@ -185,7 +185,7 @@ public Result<Game> Attack(Country attacker, Country defender, AttackResult resu
 
 Alternatively:
 
-``` C#
+```csharp
 public Result<Game> Attack(Country attacker, Country defender, AttackResult result)
 {
     var events = Events;
@@ -225,7 +225,7 @@ public Result<Game> Attack(Country attacker, Country defender, AttackResult resu
 The `EventBuffer<TId>`, as used by `Aggregate<TAggregate, TId>`, is an
 immutable collection with the following API:
 
-``` C#
+```csharp
 // Creation
 var id = NewId();
 var buffer = EventBuffer.Empty(id, version: 5); // version optional.
@@ -247,7 +247,7 @@ package has assertions on the event buffer of an aggregate. Together with the
 result assertions of [Qowaiv.Validation.TestTools](../validation/TestTools.md),
 a test of the `FinancialEntry` of Example 1 can look like this:
 
-``` C#
+```csharp
 using AwesomeAssertions;
 using Qowaiv.Validation.TestTools;
 
@@ -308,7 +308,7 @@ provided but not available - ignored.
 A typical implementation, using Microsoft's `System.IServiceProvider`,
 looks like this:
 
-``` C#
+```csharp
 class CommandProcessor : CommandProcessor<Task<Result>>
 {
     CommandProcessor(IServiceProvider provider) => Provider = provider;

@@ -23,7 +23,7 @@ internal enum AnnotationChecks
     /// <summary>Type is sealed concreated class or struct.</summary>
     FixedType /*...*/ = 0b0100000,
 
-    /// <summary>Tye type could contain a circular structure.</summary>
+    /// <summary>Type (or the value of a member) can not contain a circular structure.</summary>
     NotCircular /*.*/ = 0b1000000,
 
     /// <summary>When a type is not sealed, it can result in anything.</summary>
@@ -38,11 +38,11 @@ internal static class AnnotationCheck
     [Pure]
     public static AnnotationChecks New(Type type) => type switch
     {
-        _ when !type.IsSealed => AnnotationChecks.NotSealed,
-        _ when type.IsArray => New(type.GetElementType()!).And(AnnotationChecks.Enumerable),
+        { IsSealed: false } => AnnotationChecks.NotSealed,
+        { IsArray: true } => New(type.GetElementType()!).And(AnnotationChecks.Enumerable),
         _ when Nullable.GetUnderlyingType(type) is { } underlying => New(underlying),
         _ when type.GetEnumerableType() is { } enumerable => New(enumerable).And(AnnotationChecks.Enumerable),
-        _ when type.ImplementsIValidatableObject() => AnnotationChecks.Validatable,
+        { ImplementsIValidatableObject: true } => AnnotationChecks.Validatable,
         _ => AnnotationChecks.None,
     };
 

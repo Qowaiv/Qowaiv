@@ -208,7 +208,8 @@
   /* ---------- C# highlighting: VS Code's grammar and colours ---------- */
   // Rouge's colours show first (site.css gives its classes VS Code's colours). shiki-csharp.js, 68 KB
   // gzipped, then re-colours the C# blocks with VS Code's own grammar. It sits next to this file, and
-  // takes this file's ?v= so a new build isn't served from the cache.
+  // takes this file's ?v= so a new build isn't served from the cache. Its source is in
+  // tools/site-highlighting.
   if (scriptUrl && $('div.language-csharp, code.language-csharp')) {
     var shiki = document.createElement('script');
     shiki.src = scriptUrl.replace(/site\.js(?=\?|$)/, 'shiki-csharp.js');

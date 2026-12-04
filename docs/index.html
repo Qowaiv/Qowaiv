@@ -1,12 +1,12 @@
 ---
 layout: home
 title: Qowaiv
-description: Single Value Objects for .NET, such as IBANs, email addresses, money and postal codes.
+description: Single Value Objects for .NET, such as percentages, IBANs, email addresses, money and postal codes.
 ---
 <section class="hero">
   <div class="hero-text">
     <h1>Domain-driven design, <em>bottom up</em></h1>
-    <p class="lead">Qowaiv is a library of Single Value Objects for .NET, such as IBANs, email addresses, money and postal codes.</p>
+    <p class="lead">Qowaiv is a library of Single Value Objects for .NET, such as percentages, IBANs, email addresses, money and postal codes.</p>
     <div class="buttons">
       <a class="button primary" href="{{ '/README/' | relative_url }}">Get started</a>
       <a class="button" href="{{ '/svo/' | relative_url }}">Browse value objects</a>
@@ -16,15 +16,19 @@ description: Single Value Objects for .NET, such as IBANs, email addresses, mone
   <div class="hero-code">
 
 {% highlight csharp %}
-var iban = InternationalBankAccountNumber.Parse("nl20ingb0001234567");
+var vat = 21.Percent();
+var price = 100.0;
+price += vat;                 // 121
 
-iban.Country;          // Country.NL
-iban.ToString("F");    // NL20 INGB 0001 2345 67
-iban.ToString("O");    // NL20XXXXXXXXXXX567
+Percentage.Parse("31.4‰");    // 3.14%
+25.Percent().Complement();    // 75%
+
+var iban = InternationalBankAccountNumber.Parse("nl20ingb0001234567");
+iban.Country;                 // Country.NL
+iban.ToString("F");           // NL20 INGB 0001 2345 67
 
 var email = EmailAddress.Parse("Info@Qowaiv.org");
-
-email.ToString();      // info@qowaiv.org
+email.ToString();             // info@qowaiv.org
 {% endhighlight %}
 
   </div>

@@ -42,3 +42,6 @@ To communicate which (dependent) service was unavailable:
 ``` csharp
 var message = ServiceUnavailable.WithName("Some service");
 ```
+
+## Further reading
+More info can be found at https://qowaiv.org/validation/ValidationMessage/#messages-that-are-exceptions.

@@ -117,11 +117,10 @@ public class FinancialEntryValidator : ModelValidator<FinancialEntry>
     public FinancialEntryValidator()
     {
         RuleFor(entry => entry.Lines).NotEmpty().Custom(BeBalanced);
-        RuleFor(entry => entry.Report).NotEmpty();
         RuleForEach(entry => entry.Lines).SetValidator(new EntryLineValidator());
     }
 
-    private void BeBalanced(IReadOnlyCollection<EntryLine> lines, CustomContext context)
+    private void BeBalanced(IReadOnlyCollection<EntryLine> lines, ValidationContext<FinancialEntry> context)
     {
         if (lines.Select(line => line.Amount.Currency).Distinct().Count() > 1)
         {
@@ -241,6 +240,51 @@ var export = buffer.SelectUncommitted((id, version, e) => Export(id, version, e)
 // After successful export
 var updated = buffer.MarkAllAsCommitted();
 ```
+
+## Testing aggregates
+The [Qowaiv.DomainModel.TestTools](https://www.nuget.org/packages/Qowaiv.DomainModel.TestTools/)
+package has assertions on the event buffer of an aggregate. Together with the
+result assertions of [Qowaiv.Validation.TestTools](../validation/TestTools.md),
+a test of the `FinancialEntry` of Example 1 can look like this:
+
+``` C#
+using AwesomeAssertions;
+using Qowaiv.Validation.TestTools;
+
+public class Financial_entry_specs
+{
+    [Test]
+    public void Adds_an_event_per_line()
+    {
+        var debit = new FinancialEntryLine { GlAccount = "1300", Amount = 100 + Currency.EUR };
+        var credit = new FinancialEntryLine { GlAccount = "8000", Amount = -100 + Currency.EUR };
+
+        var result = new FinancialEntry().AddLines(debit, credit);
+
+        result.Should().BeValid()
+            .And.Value.Buffer.Should().HaveUncommittedEvents(
+                new EntryLineAdded { GlAccount = "1300", Amount = 100 + Currency.EUR },
+                new EntryLineAdded { GlAccount = "8000", Amount = -100 + Currency.EUR });
+    }
+}
+```
+
+`HaveUncommittedEvents()` compares the uncommitted events in order: first by
+type, then by the values of their public properties. `HaveCount()` checks the
+number of events in the buffer.
+
+When the events differ, the assertion throws. Its message lists the events by
+their position in the buffer, with the properties that differ:
+
+```
+[0] EntryLineAdded
+[1] Expected: { GlAccount: 8100 }
+    Actual:   { GlAccount: 8000 }
+```
+
+`Should()` on an event buffer is defined in both the `AwesomeAssertions` and the
+`Qowaiv.DomainModel.TestTools` namespace. Import one of them: with both, the
+call is ambiguous.
 
 ## Command Processor
 An approach often used when applying event sourcing is the [command pattern](https://en.wikipedia.org/wiki/Command_pattern);

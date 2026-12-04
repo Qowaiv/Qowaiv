@@ -26,6 +26,11 @@ wide:
   - /svo/Countries/
   - /svo/InternationalBankAccountNumber/
 
+# Pages that are mostly a large reference table: llms-full.txt gives their first paragraph and a link
+# to their Markdown, not the whole table (Countries alone is half of all the docs' text).
+llms_link_only:
+  - /svo/Countries/
+
 tree:
   - title: Basics
     group: start

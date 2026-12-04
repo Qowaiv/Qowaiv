@@ -32,21 +32,7 @@ search_text: "Every Single Value Object in Qowaiv, by subject: general, financia
   <li><a href="{{ item.url }}" class="external">{{ item.title }}</a></li>
     {% else %}
       {% assign target = site.pages | where: 'url', item.url | first %}
-      {% if target %}
-        {% assign paragraphs = target.content | markdownify | split: '<p>' %}
-        {% if paragraphs.size > 1 %}{% assign desc = paragraphs[1] | split: '</p>' | first | strip_html | normalize_whitespace | truncate: 170 %}{% endif %}
-        {% comment %} "Represents an email address. Supports:" introduces a list this page doesn't show {% endcomment %}
-        {% assign last_char = desc | slice: -1 %}
-        {% if last_char == ':' %}
-          {% assign sentences = desc | split: '. ' %}
-          {% if sentences.size > 1 %}
-            {% assign desc = sentences | pop | join: '. ' | append: '.' %}
-          {% else %}
-            {% assign keep = desc.size | minus: 1 %}
-            {% assign desc = desc | slice: 0, keep | append: '.' %}
-          {% endif %}
-        {% endif %}
-      {% endif %}
+      {% if target %}{% capture desc %}{% include page-description.html page=target %}{% endcapture %}{% endif %}
   <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% if desc != '' %}<span>{{ desc }}</span>{% endif %}</li>
     {% endif %}
   {% endfor %}

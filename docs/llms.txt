@@ -1,0 +1,33 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- comment -%}
+  The llmstxt.org index for agents that write code with Qowaiv: the intro (_includes/llms-intro.md),
+  then every page of _data/navigation.yml, one heading per group, each page with the URL of its
+  Markdown and its first paragraph. A new page only needs its entry in the navigation.
+  llms-full.txt has all pages in full.
+{%- endcomment -%}
+{%- capture newline %}
+{% endcapture -%}
+{% include llms-intro.md %}
+The complete documentation in one file: {{ '/llms-full.txt' | absolute_url }}
+{% for group in site.data.navigation.tree -%}
+  {{ newline }}## {{ group.title }}{{ newline }}
+  {%- assign gap = true -%}
+  {%- for item in group.pages -%}
+    {%- if item.section -%}
+      {{ newline }}### {{ item.section }}{{ newline }}
+      {%- assign gap = true -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign target = site.pages | where: 'url', item.url | first -%}
+    {%- unless target.path contains '.md' -%}{%- continue -%}{%- endunless -%}
+    {%- capture desc %}{% include page-description.html page=target %}{% endcapture -%}
+    {%- assign desc = desc | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' -%}
+    {%- include llms-source.html page=target -%}
+    {%- if gap -%}{{ newline }}{%- assign gap = false -%}{%- endif -%}
+    - [{{ item.title }}]({{ source }}){% if desc != '' %}: {{ desc }}{% endif %}{{ newline }}
+  {%- endfor -%}
+{%- endfor -%}

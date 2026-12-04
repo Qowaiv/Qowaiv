@@ -29,6 +29,9 @@
 {% assign h2_count = content | split: '<h2' | size | minus: 1 %}
 {% assign wide = false %}
 {% if site.data.navigation.wide contains page.url %}{% assign wide = true %}{% endif %}
+{% assign markdown_url = nil %}
+{% assign extension = page.path | split: '.' | last %}
+{% if extension == 'md' %}{% include llms-source.html page=page %}{% assign markdown_url = source %}{% endif %}
 <html lang="en">
 <head>
   {% include head.html %}
@@ -56,6 +59,9 @@
       {% endif %}
       <div class="edit-line">
         <a href="https://github.com/Qowaiv/Qowaiv/edit/main/docs/{{ page.path }}">Edit this page on GitHub</a>
+        {%- if markdown_url %}
+        <a href="{{ markdown_url }}">View as Markdown</a>
+        {%- endif %}
       </div>
     </main>
 
@@ -65,6 +71,9 @@
         <ul class="toc-list"></ul>
         <div class="toc-tools">
           <a href="https://github.com/Qowaiv/Qowaiv/edit/main/docs/{{ page.path }}">Edit this page</a>
+          {%- if markdown_url %}
+          <a href="{{ markdown_url }}">View as Markdown</a>
+          {%- endif %}
           <a href="https://github.com/Qowaiv/Qowaiv/issues/new">Report an issue</a>
         </div>
       </div>

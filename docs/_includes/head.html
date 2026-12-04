@@ -2,6 +2,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
 <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
+{%- assign extension = page.path | split: '.' | last %}
+{%- if extension == 'md' %}{% include llms-source.html page=page %}
+<link rel="alternate" type="text/markdown" href="{{ source }}">
+{%- endif %}
 <script>
   // Before the first paint, so the page never flashes in the wrong theme: the visitor's own choice
   // if they made one (the sun/moon button), else their system's setting, dark if it doesn't say.

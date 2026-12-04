@@ -5,7 +5,7 @@ namespace Financial.IBAN_generation;
 
 internal class Markdown_file
 {
-    private static readonly FileInfo Location = new("../../../../../IBAN.md");
+    private static readonly FileInfo Location = new("../../../../../docs/reference/IBAN.md");
 
     [Test]
     public void Exists() => Location.Exists.Should().BeTrue();

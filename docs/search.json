@@ -20,7 +20,7 @@ sitemap: false
         {%- endfor -%}
       {%- endfor -%}
       {%- unless first -%},{%- endunless -%}{%- assign first = false %}
-  {"title":{{ p.title | strip_html | jsonify }},"nav":{{ nav_title | jsonify }},"group":{{ nav_group | default: '' | jsonify }},"url":{{ p.url | relative_url | jsonify }},"text":{{ p.content | markdownify | strip_html | normalize_whitespace | truncate: 1500 | jsonify }}}
+  {"title":{{ p.title | strip_html | jsonify }},"nav":{{ nav_title | jsonify }},"group":{{ nav_group | default: '' | jsonify }},"url":{{ p.url | relative_url | jsonify }},"text":{{ p.content | markdownify | strip_html | normalize_whitespace | truncate: 4000 | jsonify }}}
     {%- endif -%}
   {%- endunless -%}
 {%- endfor %}

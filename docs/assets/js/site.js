@@ -277,15 +277,17 @@
     return loading;
   }
 
+  // A page with only some of the words still shows (the index holds only the start of each page's
+  // text). A word in the title counts three times a word in the text, so "percentage format" puts
+  // the Percentage page above pages that merely mention both words.
   function score(entry, terms, phrase) {
     var total = 0;
     for (var i = 0; i < terms.length; i++) {
       var t = terms[i];
-      var inTitle = entry.titleLower.indexOf(t) >= 0 || entry.navLower.indexOf(t) >= 0;
-      var inText = entry.textLower.indexOf(t) >= 0;
-      if (!inTitle && !inText) { return 0; }
-      total += inTitle ? 10 : 1;
+      if (entry.titleLower.indexOf(t) >= 0 || entry.navLower.indexOf(t) >= 0) { total += 30; }
+      else if (entry.textLower.indexOf(t) >= 0) { total += 10; }
     }
+    if (!total) { return 0; }
     if (entry.navLower === phrase || entry.titleLower === phrase) { total += 50; }
     else if (entry.navLower.indexOf(phrase) === 0 || entry.titleLower.indexOf(phrase) === 0) { total += 20; }
     return total;

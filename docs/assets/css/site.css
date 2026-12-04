@@ -331,7 +331,7 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
 .install .prompt { color: var(--muted); }
 .section { max-width: 1200px; margin: 0 auto; padding: 36px 48px; }
 .section + .section { border-top: 1px solid var(--line2); }
-.section h2 { margin: 0 0 6px; font-size: 26px; }
+.section h2 { margin: 0 0 6px; font-size: 26px; line-height: 1.25; }
 .section .sub { margin: 0 0 22px; color: var(--muted); }
 .points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .points h3 { margin: 0 0 4px; font-size: 16px; }

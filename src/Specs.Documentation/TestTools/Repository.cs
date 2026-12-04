@@ -3,6 +3,9 @@ namespace Specs.TestTools;
 /// <summary>The Markdown files of the repository that are checked.</summary>
 public static class Repository
 {
+    /// <summary>The folders with projects whose READMEs are checked.</summary>
+    private static readonly string[] ProjectFolders = ["analyzers", "example", "src", "tools"];
+
     /// <summary>The root of the repository: the folder with qowaiv.slnx.</summary>
     public static DirectoryInfo Root { get; } = FindRoot();
 
@@ -13,7 +16,7 @@ public static class Repository
         [
             new(Path.Combine(Root.FullName, "README.md")),
             .. Root.EnumerateDirectories("docs").SelectMany(d => d.EnumerateFiles("*.md", SearchOption.AllDirectories)),
-            .. new[] { "analyzers", "example", "src", "tools" }
+            .. ProjectFolders
                 .SelectMany(Root.EnumerateDirectories)
                 .SelectMany(d => d.EnumerateFiles("README.md", SearchOption.AllDirectories)),
         ];

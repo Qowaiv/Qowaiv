@@ -316,7 +316,7 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
   .pager .next { grid-column: 1; }
 }
 
-/* value objects overview (svo/index.html) */
+/* Single Value Objects overview (svo/index.html) */
 .markdown .type-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--line2); }
 .markdown .type-list li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 18px; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line2); }
 .type-list a { font-weight: 600; }

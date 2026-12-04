@@ -1,5 +1,5 @@
 # The site's navigation: the header links, the tree on the left, breadcrumbs, previous/next links,
-# the value objects overview (svo/index.html) and the titles in the search index.
+# the Single Value Objects overview (svo/index.html) and the titles in the search index.
 #
 # Every page under docs/ belongs in the tree once. A new page goes where it fits: a `title` and the
 # page's `url` (its path without .md, with a trailing slash; a README is its folder's url). A
@@ -10,7 +10,7 @@ header:
   - title: Docs
     url: /README/
     group: start
-  - title: Value objects
+  - title: Single Value Objects
     url: /svo/
     group: svo
   - title: Validation
@@ -37,7 +37,7 @@ tree:
       - title: Strongly-typed IDs
         url: https://github.com/Qowaiv/Qowaiv/blob/main/src/Qowaiv.CodeGeneration.SingleValueObjects/README.md
 
-  - title: Value objects
+  - title: Single Value Objects
     group: svo
     pages:
       - title: Overview

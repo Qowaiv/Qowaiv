@@ -24,10 +24,10 @@ Percentage.Parse("31.4‰");    // 3.14%
 25.Percent().Complement();    // 75%
 
 var iban = InternationalBankAccountNumber.Parse("nl20ingb0001234567");
-iban.Country;                 // Country.NL
+var country = iban.Country;   // Country.NL
 iban.ToString("F");           // NL20 INGB 0001 2345 67
 
-var email = EmailAddress.Parse("Info@Qowaiv.org");
+var email = EmailAddress.Parse("Qowaiv <info@qowaiv.org>");
 email.ToString();             // info@qowaiv.org
 {% endhighlight %}
 

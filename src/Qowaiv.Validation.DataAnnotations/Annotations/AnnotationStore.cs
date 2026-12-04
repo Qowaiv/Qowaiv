@@ -41,7 +41,7 @@ internal sealed class AnnotationStore
         var t when LackAnnotations(t) => null,
         var t when Annotations.TryGetValue(t, out var annotations) => annotations,
         var t when t.GetArrayElementType() is { } element
-            => Get(element, visited) is { } ? TypeAnnotations.SealedCollection : null,
+            => Get(element, visited) is { } ? Collection(IsNotCircular(element, visited)) : null,
         var t when visited.Add(t) => Annotate(t, visited),
         _ => null,
     };
@@ -49,8 +49,19 @@ internal sealed class AnnotationStore
     [Pure]
     private TypeAnnotations? Annotate(Type type, HashSet<Type> visited)
     {
-        if (type.GetCustomAttribute<SkipValidationAttribute>() is { }) return null;
+        var annotations = type.GetCustomAttribute<SkipValidationAttribute>() is null
+            ? Resolve(type, visited)
+            : null;
 
+        // Once stored, the type is no longer in progress.
+        Annotations[type] = annotations;
+        visited.Remove(type);
+        return annotations;
+    }
+
+    [Pure]
+    private TypeAnnotations? Resolve(Type type, HashSet<Type> visited)
+    {
         MemberAnnotations[] members =
         [
             .. type
@@ -70,15 +81,15 @@ internal sealed class AnnotationStore
             checks |= AnnotationChecks.Enumerable;
         }
 
-        var annotations = (members.Length, checks) switch
+        var notCircular = members.All(m => m.NotCircular)
+            && (!checks.HasFlag(AnnotationChecks.Enumerable) || ItemsAreNotCircular(type, visited));
+
+        return (members.Length, checks) switch
         {
             (0, AnnotationChecks.None) => null,
-            (0, AnnotationChecks.Enumerable) => TypeAnnotations.SealedCollection,
-            _ => new TypeAnnotations(checks, members),
+            (0, AnnotationChecks.Enumerable) => Collection(notCircular),
+            _ => new TypeAnnotations(notCircular ? checks | AnnotationChecks.NotCircular : checks, members),
         };
-
-        Annotations[type] = annotations;
-        return annotations;
     }
 
     [Pure]
@@ -125,28 +136,69 @@ internal sealed class AnnotationStore
 
         AnnotationChecks Extend(AnnotationChecks checks)
         {
+            // Whether the member value can be circular is decided by the
+            // member type, not (just) by the annotations of that type.
+            checks &= ~AnnotationChecks.NotCircular;
+
             if (info.IsSafe)
                 checks |= AnnotationChecks.IsSafe;
             if (IsFixedType(info.MemberType))
                 checks |= AnnotationChecks.FixedType;
+            if (IsNotCircular(info.MemberType, visited))
+                checks |= AnnotationChecks.NotCircular;
             return checks;
         }
     }
 
     /// <summary>Gets a value indicating whether the type is currently being annotated
-    /// higher up the call stack (a cyclic reference), and thus not cached (yet).</summary>
+    /// higher up the call stack (a cyclic reference), and thus not stored (yet).</summary>
+    /// <remarks>
+    /// The visited types are the ones being annotated, as they are removed once
+    /// stored. Checking the store instead is not reliable, as other threads
+    /// might store a type meanwhile.
+    /// </remarks>
     [Pure]
-    private bool IsInProgress(Type type, HashSet<Type> visited)
+    private static bool IsInProgress(Type type, HashSet<Type> visited)
         => type.GetArrayElementType() is { } element
             ? IsInProgress(element, visited)
             : !LackAnnotations(type)
-                && !Annotations.ContainsKey(type)
                 && visited.Contains(type);
 
     [Pure]
     private static bool IsFixedType(Type type)
         => !type.IsGenericParameter
         && (type.IsNonNullableValueType() || (!type.IsArray && type.IsSealed));
+
+    /// <summary>Gets a value indicating whether a value of the (declared) type can not contain a circular structure.</summary>
+    /// <remarks>
+    /// A value of a type that is not sealed can be of any derived type, so it
+    /// could always contain a circular structure.
+    /// </remarks>
+    [Pure]
+    private bool IsNotCircular(Type type, HashSet<Type> visited) => type switch
+    {
+        _ when type.GetArrayElementType() is { } element => IsNotCircular(element, visited),
+        _ when LackAnnotations(type) => true,
+        _ when !IsFixedType(type) => false,
+        _ when Get(type, visited) is { } annotations => annotations.NotCircular,
+        _ => !IsInProgress(type, visited),
+    };
+
+    /// <summary>Gets a value indicating whether the items of the type can not contain a circular structure.</summary>
+    [Pure]
+    private bool ItemsAreNotCircular(Type type, HashSet<Type> visited)
+    {
+        // The annotations of a nullable value type are applied to its (boxed) underlying value.
+        var enumerable = Nullable.GetUnderlyingType(type) ?? type;
+
+        return !typeof(IEnumerable).IsAssignableFrom(enumerable)
+            || (enumerable.GetEnumerableTypes() is { Length: > 0 } items
+            && Array.TrueForAll(items, item => IsNotCircular(item, visited)));
+    }
+
+    [Pure]
+    private static TypeAnnotations Collection(bool notCircular)
+        => notCircular ? TypeAnnotations.NotCircularCollection : TypeAnnotations.SealedCollection;
 
     [Pure]
     private static bool LackAnnotations(Type type)

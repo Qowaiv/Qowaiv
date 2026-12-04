@@ -17,10 +17,18 @@ internal static class TypeExtensions
         [Pure]
         public Type? GetEnumerableType() => type
             .GetInterfaces()
-            .FirstOrDefault(iface =>
-                iface.IsGenericType &&
-                iface.GetGenericTypeDefinition() == typeof(IEnumerable<>))?
+            .FirstOrDefault(IsGenericEnumerable)?
             .GetGenericArguments()[0];
+
+        /// <summary>Gets the item types of all implemented <see cref="IEnumerable{T}"/> interfaces.</summary>
+        [Pure]
+        public Type[] GetEnumerableTypes() =>
+        [
+            .. type
+            .GetInterfaces()
+            .Where(IsGenericEnumerable)
+            .Select(iface => iface.GetGenericArguments()[0]),
+        ];
 
         /// <summary>Gets the element type of an array, an <see cref="ArraySegment{T}"/> or an <c>ImmutableArray&lt;T&gt;</c>.</summary>
         /// <remarks>
@@ -40,7 +48,7 @@ internal static class TypeExtensions
 
         /// <summary>True if the type implements <see cref="IValidatableObject"/>.</summary>
         [Pure]
-        public bool ImplementsIValidatableObject() => typeof(IValidatableObject).IsAssignableFrom(type);
+        public bool ImplementsIValidatableObject => typeof(IValidatableObject).IsAssignableFrom(type);
 
         /// <summary>Returns true for all value types except <see cref="Nullable{T}" />.</summary>
         [Pure]
@@ -53,4 +61,9 @@ internal static class TypeExtensions
         public IEnumerable<ValidationAttribute> ValidationAttributes()
             => type.GetCustomAttributes<ValidationAttribute>(inherit: true);
     }
+
+    [Pure]
+    private static bool IsGenericEnumerable(Type iface)
+        => iface.IsGenericType
+        && iface.GetGenericTypeDefinition() == typeof(IEnumerable<>);
 }

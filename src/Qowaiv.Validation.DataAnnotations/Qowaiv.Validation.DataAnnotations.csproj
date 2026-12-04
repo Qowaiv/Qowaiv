@@ -30,7 +30,7 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
--
+- AnnotatedModelValidator does not track validated instances of models that can not contain a circular structure (speed improvement).
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

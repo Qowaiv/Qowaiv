@@ -9,6 +9,9 @@ internal sealed class TypeAnnotations(AnnotationChecks checks, MemberAnnotations
     /// </remarks>
     public static readonly TypeAnnotations SealedCollection = new(AnnotationChecks.Enumerable, []);
 
+    /// <summary>A <see cref="SealedCollection"/> of which the items can not contain a circular structure.</summary>
+    public static readonly TypeAnnotations NotCircularCollection = new(AnnotationChecks.Enumerable | AnnotationChecks.NotCircular, []);
+
     public readonly MemberAnnotations[] Members = members;
 
     /// <summary>

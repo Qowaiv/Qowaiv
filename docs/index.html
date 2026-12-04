@@ -37,7 +37,7 @@ email.ToString();             // info@qowaiv.org
 <section class="section">
   <h2>What every value object supports</h2>
   <div class="points">
-    <div><div class="point-icon" aria-hidden="true">&#10003;</div><h3>Parse and validate</h3><p><code>Parse</code>, <code>TryParse</code> and <code>IsValid</code>.</p></div>
+    <div><div class="point-icon" aria-hidden="true">&#10003;</div><h3>Valid by definition</h3><p><code>Parse</code> and <code>TryParse</code> reject invalid input.</p></div>
     <div><div class="point-icon" aria-hidden="true">Aa</div><h3>Format</h3><p>Custom format strings, <code>ICustomFormatter</code> support and labels in 14 languages.</p></div>
     <div><div class="point-icon" aria-hidden="true">{ }</div><h3>Serialize</h3><p>System.Text.Json, Newtonsoft, XML, MongoDB BSON and SQL parameters.</p></div>
     <div><div class="point-icon" aria-hidden="true">&empty;</div><h3>Never null</h3><p>Every type is a <code>struct</code> with a meaningful default, such as <code>Empty</code> or <code>Zero</code>.</p></div>
@@ -52,7 +52,9 @@ email.ToString();             // info@qowaiv.org
       <tr><td>Qowaiv</td><td>The value objects: dates, finance, email, postal codes, IDs and more.</td><td class="go"><a href="{{ '/svo/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv">NuGet</a></td></tr>
       <tr><td>Qowaiv.Validation.*</td><td><code>Result&lt;T&gt;</code> and <code>IValidator&lt;T&gt;</code>, with DataAnnotations, FluentValidation, guarding and XSD.</td><td class="go"><a href="{{ '/validation/Result/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Validation.Abstractions">NuGet</a></td></tr>
       <tr><td>Qowaiv.DomainModel</td><td>Building blocks for a domain-driven, event-sourced application.</td><td class="go"><a href="{{ '/domain-model/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.DomainModel">NuGet</a></td></tr>
-      <tr><td>Serialization</td><td>Converters for <a href="https://www.nuget.org/packages/Qowaiv.Json.Newtonsoft">Newtonsoft</a>, <a href="https://www.nuget.org/packages/Qowaiv.Bson.MongoDB">MongoDB BSON</a>, and <a href="https://www.nuget.org/packages/Qowaiv.Text.Json.Serialization">System.Text.Json</a> on frameworks before .NET 10.</td><td class="go"><a href="{{ '/json/' | relative_url }}">Docs</a></td></tr>
+      <tr><td>Qowaiv.Text.Json.Serialization</td><td>System.Text.Json converters, for frameworks before .NET 10.</td><td class="go"><a href="{{ '/json/Qowaiv.Text.Json.Serialization/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Text.Json.Serialization">NuGet</a></td></tr>
+      <tr><td>Qowaiv.Json.Newtonsoft</td><td>Newtonsoft.Json converter.</td><td class="go"><a href="{{ '/json/Qowaiv.Json.Newtonsoft/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Json.Newtonsoft">NuGet</a></td></tr>
+      <tr><td>Qowaiv.Bson.MongoDB</td><td>MongoDB BSON serializer.</td><td class="go"><a href="{{ '/json/Qowaiv.Bson.MongoDB/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Bson.MongoDB">NuGet</a></td></tr>
       <tr><td>Qowaiv.Data.SqlClient</td><td>Value objects as SQL parameters.</td><td class="go"><a href="{{ '/sql-client/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Data.SqlClient">NuGet</a></td></tr>
       <tr><td>Qowaiv.TestTools</td><td>Helpers for testing value objects and models.</td><td class="go"><a href="{{ '/test-tools/HashCodes/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.TestTools">NuGet</a></td></tr>
       <tr><td>Qowaiv.Analyzers.CSharp</td><td>Roslyn analyzers and code fixes.</td><td class="go"><a href="{{ '/rules/' | relative_url }}">Rules</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Analyzers.CSharp">NuGet</a></td></tr>

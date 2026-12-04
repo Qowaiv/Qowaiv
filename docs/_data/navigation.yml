@@ -233,8 +233,6 @@ tree:
         url: /rules/
       - title: "QW0001: Testable time provider"
         url: /rules/QW0001/
-      - title: "QW0002: Parsing string literals"
-        url: /rules/QW0002/
       - title: "QW0003: Decorate pure functions"
         url: /rules/QW0003/
       - title: "QW0004: Trojan Horse characters"

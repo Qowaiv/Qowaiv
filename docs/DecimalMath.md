@@ -26,6 +26,6 @@ By specifying the `DecimalRounding` 13 ways are supported.
 
 ``` c#
 var toOdd = 23.0455m.Round(3, DecimalRounding.ToOdd); // 23.045m
-var towardsZero = 23.5m.Round(DecimalRounding.TowardsZero); // 23m
-var randomTie = 23.5m.Round(DecimalRounding.RandomTieBreaking); // 50% 23, 50% 24
+var towardsZero = 23.5m.Round(0, DecimalRounding.TowardsZero); // 23m
+var randomTie = 23.5m.Round(0, DecimalRounding.RandomTieBreaking); // 50% 23, 50% 24
 ```

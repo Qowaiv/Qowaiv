@@ -25,4 +25,4 @@ purpose of data changes. When implementing an aggregate there are several steps
 that have to be taken.
 
 ## Further reading
-More info can be found at https://github.com/Qowaiv/qowaiv-domainmodel.
+More info can be found at https://qowaiv.org/domain-model/.

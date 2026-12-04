@@ -37,17 +37,17 @@ Result<MyModel> result = validator.Validate(model); // always valid
 A validation result containing messages. Created only via factory methods.
 
 ``` C#
-Result<DataType> ok = Result.OK;
+Result ok = Result.OK;
 Result<DataType> withValue = Result.For(value);
 Result<DataType> withErrors = Result.For(value, ValidationMessage.Error("Bad"));
 Result<DataType> nullResult = Result.Null<DataType>();
 Result<DataType> withMessages = Result.WithMessages<DataType>(ValidationMessage.Warn("Check"));
-AsyncResult<DataType> asyncValue = Result.Async(value);
+Task<Result<DataType>> asyncValue = Result.Async(value);
 ```
 
-The `Async<T>()` factory creates an [`AsyncResult<T>`](#asyncresulttmodel).
-An existing `Result<TModel>` can be turned into an `AsyncResult<TModel>` with
-`Async()` (the older `AsTask()` is obsolete).
+The `Async<T>()` factory creates a `Task<Result<T>>` (see
+[Asynchronous results](#asynchronous-results)). An existing `Result<TModel>`
+can be wrapped in one with `Async()` (the older `AsTask()` is obsolete).
 
 ### Properties
 
@@ -104,19 +104,19 @@ Result<DataType> result = GetModel()
 
 ### ActAsync
 
-Async versions for all `Act` overloads. They return an `AsyncResult<TModel>`,
+Async versions for all `Act` overloads. They return a `Task<Result<TModel>>`,
 which can be awaited to obtain the resulting `Result<TModel>`:
 
 ``` C#
-AsyncResult<DataType> async = Result.For(model)
+Task<Result<DataType>> promise = Result.For(model)
     .ActAsync(m => FetchDetailsAsync(m))
     .ActAsync(m => SaveAsync(m));
 
-Result<DataType> result = await async;
+Result<DataType> result = await promise;
 ```
 
-The invoked actions may return `Result<TOut>`, `AsyncResult<TOut>`, or
-`AsyncResult` (see [`AsyncResult<TModel>`](#asyncresulttmodel)).
+The invoked actions may return `Result<TOut>`, `Task<Result<TOut>>`, `Result`,
+or `Task<Result>` (see [Asynchronous results](#asynchronous-results)).
 
 ### Act with a transform
 
@@ -139,11 +139,16 @@ Result<DataType> result = GetModel()
     | ValidateAge;
 ```
 
-It also supports a pure `TModel`-to-`TModel` transform on both `Result<TModel>`
-and `AsyncResult<TModel>`:
+It also supports a pure `TModel`-to-`TModel` transform:
 
 ``` C#
 Result<DataType> result = GetModel() | Normalize;
+```
+
+An asynchronous step makes the outcome a `Task<Result<TModel>>`:
+
+``` C#
+Task<Result<DataType>> promise = GetModel() | SaveAsync;
 ```
 
 ### Act with context update
@@ -160,30 +165,25 @@ Result<Context> ctx = NewContext()
     .Act(c => Service.GetValue(), (c, value) => c.Update(value));
 ```
 
-## AsyncResult&lt;TModel&gt;
+## Asynchronous results
 
-`AsyncResult<TModel>` represents an operation that produces a `Result<TModel>`
-at some time in the future. It is a lightweight readonly struct that wraps a
-`Task<Result<TModel>>`, is awaitable, and exposes the same composition
-(`ActAsync` and `|`) as `Result<TModel>`.
+An asynchronous result is a `Task<Result<TModel>>`.
 
 ### Creating
 
-An `AsyncResult<TModel>` is created from a `Result<TModel>` via `Async()`, via
-the `Result.Async<T>()` factory, or implicitly from a `Task<Result<TModel>>`:
+A `Task<Result<TModel>>` is created from a `Result<TModel>` via `Async()`, via
+the `Result.Async<T>()` factory, or with `Task.FromResult`:
 
 ``` C#
-AsyncResult<MyModel> fromResult = Result.For(model).Async();
-AsyncResult<MyModel> fromFactory = Result.Async(model);
-AsyncResult<MyModel> fromFactoryWithMessages = Result.Async(model, ValidationMessage.Warn("Check"));
-AsyncResult<MyModel> fromTask = Task.FromResult(Result.For(model));
+Task<Result<MyModel>> fromResult = Result.For(model).Async();
+Task<Result<MyModel>> fromFactory = Result.Async(model);
+Task<Result<MyModel>> fromFactoryWithMessages = Result.Async(model, ValidationMessage.Warn("Check"));
+Task<Result<MyModel>> fromTask = Task.FromResult(Result.For(model));
 ```
 
 ### Awaiting
 
-Because `AsyncResult<TModel>` is awaitable, awaiting it yields the underlying
-`Result<TModel>`. It also mirrors the underlying task via `IsCompleted` and
-`IsCanceled`:
+Awaiting it yields the `Result<TModel>`:
 
 ``` C#
 Result<MyModel> result = await Result.Async(model);
@@ -191,8 +191,8 @@ Result<MyModel> result = await Result.Async(model);
 
 ### Composition
 
-`ActAsync` runs the next step only while the result is valid and merges the
-messages, exactly like `Act` on `Result<TModel>`:
+`ActAsync` on a `Task<Result<TModel>>` runs the next step only while the result
+is valid and merges the messages, exactly like `Act` on `Result<TModel>`:
 
 ``` C#
 Result<DataType> result = await Result.Async(model)
@@ -200,13 +200,8 @@ Result<DataType> result = await Result.Async(model)
     .ActAsync(m => SaveAsync(m));
 ```
 
-The `|` operator works on `AsyncResult<TModel>` as well:
-
-``` C#
-Result<DataType> result = await (Result.Async(model)
-    | ValidateName
-    | SaveAsync);
-```
+The `|` operator is defined on `Result<TModel>` only. Use `ActAsync` to continue
+on a `Task<Result<TModel>>`.
 
 ## IValidationMessage
 

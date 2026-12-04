@@ -9,7 +9,7 @@ achieved when modeling a property as `bool` instead of a `YesNo`.
 var yn = YesNo.Parse("ja", new CultureInfo("nl-NL"));
 var answer = YesNo.Yes;
 
-if (!answer.Known)
+if (answer.IsUnknown())
 {
    // Do logic.
 }

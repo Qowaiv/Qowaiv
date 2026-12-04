@@ -32,7 +32,7 @@ public readonly partial struct ProjectId
     private sealed class Behavior : StringIdBehavior
     {
         public override string NextId()
-            => $"{Clock.Today().Year}-{Uuid.NextUid()[..8]}";
+            => $"{Clock.Today().Year}-{Uuid.NewUuid().ToString()[..8]}";
     }
 }
 ```
@@ -44,7 +44,7 @@ generator:
 
 ``` C#
 [Svo<CustomBehavior>]
-public partial readonly struct CustomSvo
+public readonly partial struct CustomSvo
 {
     private sealed class CustomBehavior : SvoBehavior { /* .. */ }
 }

@@ -24,7 +24,7 @@ and
 ``` C#
 Result.For(17).Should().BeValid()
     .WithMessages(/* ... */)
-    .Value.Should().Be(17);
+    .And.Value.Should().Be(17);
 ```
 
 Obviously, you can also check for invalidity:

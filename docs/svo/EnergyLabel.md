@@ -6,5 +6,5 @@ efficient, G the least efficient.
 ``` C#
 var a_plusplus = EnergyLabel.A(2);
 var b = EnergyLabel.B;
-var parsed = EnergyLabel.Parse("A++")
+var parsed = EnergyLabel.Parse("A++");
 ```

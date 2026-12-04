@@ -8,23 +8,23 @@ These assertions could look like this:
 ``` C#
 Result.For(17).Should().BeValid()
     .WithoutMessages()
-    .Value.Should().Be(17); 
+    .And.Value.Should().Be(17);
 ```
-Where the chain after `.Value` exposes the value.
+Where the chain after `.And.Value` exposes the value.
 
 Other options for `.BeValid()` are:
 
 ``` C#
 Result.For(17).Should().BeValid()
     .WithMessage(ValidationMessage.Warn("Are you sure?"))
-    .Value.Should().Be(17);
+    .And.Value.Should().Be(17);
 ```
 and
 
 ``` C#
 Result.For(17).Should().BeValid()
     .WithMessages(/* ... */)
-    .Value.Should().Be(17);
+    .And.Value.Should().Be(17);
 ```
 
 Obviously, you can also check for invalidity:

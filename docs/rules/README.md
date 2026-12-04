@@ -1,5 +1,6 @@
 # Rules
 * [**QW0001** - Use a testable Time Provider](QW0001.md)
+* [**QW0002** - Parsing string literals should not fail](QW0002.md)
 * [**QW0003** - Decorate pure functions](QW0003.md)
 * [**QW0004** - Characters with Trojan Horse potential are not allowed](QW0004.md)
 * [**QW0005** - Seal concrete classes unless designed for inheritance](QW0005.md)

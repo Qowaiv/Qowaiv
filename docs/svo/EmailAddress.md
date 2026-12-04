@@ -15,7 +15,7 @@ var ip_based = EmailAddress.Parse("test@[172.16.254.1]");
 
 email.ToString(); // test@qowaiv.org
 quoted.ToString(); // email@qowaiv.org
-sld.HasSingleDomainLabel; // true
+sld.HasSingleLabelDomain; // true
 ip_based.IsIPBased; // true
 ip_based.WithDisplayName("Jimi Hendrix"); // Jimi Hendrix <test@[172.16.254.1]>
 ```

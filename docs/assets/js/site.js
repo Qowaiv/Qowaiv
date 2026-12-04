@@ -241,9 +241,14 @@
     tools.appendChild(count);
     wrap.parentNode.insertBefore(tools, wrap);
 
-    var texts = rows.map(function (tr) { return tr.textContent.toLowerCase(); });
+    // Lower case, without accents: "curacao" finds Curaçao, "cote" Côte d'Ivoire.
+    var fold = function (text) {
+      text = text.toLowerCase();
+      return text.normalize ? text.normalize('NFD').replace(/[̀-ͯ]/g, '') : text;
+    };
+    var texts = rows.map(function (tr) { return fold(tr.textContent); });
     input.addEventListener('input', function () {
-      var terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var terms = fold(input.value).split(/\s+/).filter(Boolean);
       var shown = 0;
       rows.forEach(function (tr, i) {
         var match = terms.every(function (t) { return texts[i].indexOf(t) >= 0; });

@@ -161,6 +161,65 @@ internal static class Model
                 }
             }
         }
+
+        public sealed class WithLines
+        {
+            public Lines? Lines { get; init; }
+        }
+
+        public sealed class Lines(params string[] lines) : IEnumerable<string>, IValidatableObject
+        {
+            public IEnumerator<string> GetEnumerator() => ((IEnumerable<string>)lines).GetEnumerator();
+
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+            public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+            {
+                if (lines.Length == 0) yield return ValidationMessage.Error("At least one line is required.");
+            }
+        }
+
+        public sealed class Tree : IEnumerable<Tree>
+        {
+            private readonly List<Tree> Children = [];
+
+            [Allowed<int>("42")]
+            public int Value { get; init; }
+
+            public void Add(Tree child) => Children.Add(child);
+
+            public IEnumerator<Tree> GetEnumerator() => Children.GetEnumerator();
+
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        }
+
+        public sealed class Group : IEnumerable<GroupMember>
+        {
+            private readonly List<GroupMember> Members = [];
+
+            [Allowed<int>("42")]
+            public int Value { get; init; }
+
+            public void Add(GroupMember member) => Members.Add(member);
+
+            public IEnumerator<GroupMember> GetEnumerator() => Members.GetEnumerator();
+
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        }
+
+        public sealed class GroupMember : IEnumerable<Group>
+        {
+            private readonly List<Group> Groups = [];
+
+            [Allowed<int>("42")]
+            public int Value { get; init; }
+
+            public void Add(Group group) => Groups.Add(group);
+
+            public IEnumerator<Group> GetEnumerator() => Groups.GetEnumerator();
+
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        }
     }
 
     public static class Without

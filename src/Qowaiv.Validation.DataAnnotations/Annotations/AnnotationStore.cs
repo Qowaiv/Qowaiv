@@ -74,9 +74,11 @@ internal sealed class AnnotationStore
         var checks = AnnotationCheck.New(type) | (members is { Length: 0 } ? default : AnnotationChecks.Members);
 
         // for sealed types we have to check if the enumerable types are annotatable.
+        // As for members, a cyclic reference has no annotations (yet), but its
+        // annotations are resolved via the store at runtime.
         if (!checks.HasFlag(AnnotationChecks.Enumerable)
             && type.GetEnumerableType() is { } enumType
-            && Get(enumType, visited) is { })
+            && (Get(enumType, visited) is { } || IsInProgress(enumType, visited)))
         {
             checks |= AnnotationChecks.Enumerable;
         }

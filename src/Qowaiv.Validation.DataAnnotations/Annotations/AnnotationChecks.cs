@@ -35,23 +35,17 @@ internal enum AnnotationChecks
 
 internal static class AnnotationCheck
 {
+    /// <summary>Gets the checks to apply on the type, based on the type itself.</summary>
+    /// <remarks>
+    /// Whether the items of a sealed enumerable type have to be validated is
+    /// decided by the <see cref="AnnotationStore"/>, as it deals with cycles.
+    /// </remarks>
     [Pure]
     public static AnnotationChecks New(Type type) => type switch
     {
         { IsSealed: false } => AnnotationChecks.NotSealed,
-        { IsArray: true } => New(type.GetElementType()!).And(AnnotationChecks.Enumerable),
         _ when Nullable.GetUnderlyingType(type) is { } underlying => New(underlying),
-        _ when type.GetEnumerableType() is { } enumerable => New(enumerable).And(AnnotationChecks.Enumerable),
         { ImplementsIValidatableObject: true } => AnnotationChecks.Validatable,
         _ => AnnotationChecks.None,
     };
-
-    extension(AnnotationChecks checks)
-    {
-        [Pure]
-        private AnnotationChecks And(AnnotationChecks and)
-            => checks is AnnotationChecks.None
-                ? checks
-                : checks | and;
-    }
 }

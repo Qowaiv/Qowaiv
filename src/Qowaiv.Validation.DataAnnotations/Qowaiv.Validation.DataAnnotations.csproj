@@ -31,6 +31,8 @@
       <![CDATA[
 v11.*
 - AnnotatedModelValidator does not track validated instances of models that can not contain a circular structure (speed improvement).
+- Sealed enumerable types that implement IValidatableObject are validated. (BUG)
+- Sealed enumerable types that (indirectly) enumerate themselves do not crash. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

@@ -105,6 +105,40 @@ public class Validates_recursive_models
         .WithMessage(ValidationMessage.Error("The value of the Value field is not allowed.", "Cycle.Inner.Value"));
 }
 
+public class Validates_sealed_collections
+{
+    [Test]
+    public void that_implement_IValidatableObject()
+        => new Model.With.WithLines { Lines = new() }
+        .ValidateAnnotations()
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("At least one line is required.", "Lines"));
+
+    [Test]
+    public void that_enumerate_themselves()
+    {
+        var tree = new Model.With.Tree { Value = 42 };
+        tree.Add(new Model.With.Tree { Value = 17 });
+
+        tree.ValidateAnnotations()
+            .Should().BeInvalid()
+            .WithMessage(ValidationMessage.Error("The value of the Value field is not allowed.", "[0].Value"));
+    }
+
+    [Test]
+    public void that_enumerate_each_other()
+    {
+        var group = new Model.With.Group { Value = 42 };
+        var member = new Model.With.GroupMember { Value = 17 };
+        group.Add(member);
+        member.Add(group);
+
+        group.ValidateAnnotations()
+            .Should().BeInvalid()
+            .WithMessage(ValidationMessage.Error("The value of the Value field is not allowed.", "[0].Value"));
+    }
+}
+
 public class Ingores
 {
     [Test]

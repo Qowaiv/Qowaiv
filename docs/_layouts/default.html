@@ -29,7 +29,7 @@
 {% endfor %}
 {% assign h2_count = content | split: '<h2' | size | minus: 1 %}
 {% assign wide = false %}
-{% if page.url contains '/reference/' %}{% assign wide = true %}{% endif %}
+{% if site.data.navigation.wide contains page.url %}{% assign wide = true %}{% endif %}
 <html lang="en">
 <head>
   {% include head.html %}

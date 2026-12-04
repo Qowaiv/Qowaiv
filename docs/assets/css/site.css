@@ -251,6 +251,8 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
 
 .content { min-width: 0; max-width: 900px; padding: 26px 48px 60px; }
 .wide .content { max-width: none; }
+/* on a wide page only the tables use the extra width; text keeps a readable line length */
+.wide .markdown > :not(.table-wrap):not(.table-tools) { max-width: 804px; }
 .crumbs { margin-bottom: 10px; color: var(--muted); font-size: 13.5px; }
 .crumbs a { color: var(--muted); }
 .edit-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 26px; color: var(--muted); font-size: 13.5px; }

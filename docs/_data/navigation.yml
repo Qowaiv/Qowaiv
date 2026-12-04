@@ -19,9 +19,12 @@ header:
   - title: Analyzer rules
     url: /rules/
     group: rules
-  - title: Reference
-    url: /reference/IBAN/
-    group: reference
+
+# Pages with a wide table: the table gets the full width (the text keeps its line length), and
+# there is no "On this page".
+wide:
+  - /svo/Countries/
+  - /svo/InternationalBankAccountNumber/
 
 tree:
   - title: Getting started
@@ -86,6 +89,8 @@ tree:
       - section: Globalization
       - title: Country
         url: /svo/Country/
+      - title: Countries
+        url: /svo/Countries/
       - title: CultureInfoScope
         url: /svo/CultureInfoScope/
       - section: Identifiers
@@ -304,11 +309,3 @@ tree:
       - section: Compiler
       - title: "CS0618 & CS0619: Obsolete"
         url: /rules/ObsoleteCode/
-
-  - title: Reference
-    group: reference
-    pages:
-      - title: IBAN formats
-        url: /reference/IBAN/
-      - title: Countries
-        url: /reference/Countries/

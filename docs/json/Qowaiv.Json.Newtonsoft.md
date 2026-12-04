@@ -4,6 +4,8 @@ de facto default, until .NET Core 3.0. Qowaiv does not have _out-of-the-box_
 support for Newtonsoft, but with the `Qowaiv.Json.Newtonsoft` package, seamless
 integration can be added.
 
+Types decorated with `[JsonConverter]` are skipped; their own converter is used.
+
 ## Installation
 ``` bash
 dotnet add package Qowaiv.Json.Newtonsoft

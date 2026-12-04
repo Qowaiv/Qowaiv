@@ -360,6 +360,9 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
 .rows td.go { width: 1%; font-size: 14px; text-align: right; white-space: nowrap; }
 .rows .num { width: 1%; padding-right: 24px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rows td.num { color: var(--muted); font-size: 14px; }
+/* a heading row per group of rows (the packages on the home page) */
+.rows tr.group th { padding: 30px 12px 8px 0; color: var(--ink); font-size: 16px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.rows tbody:first-of-type tr.group th { padding-top: 16px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips a { padding: 1px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--ink); font-size: 14px; }
 .chips a:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
@@ -385,4 +388,7 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
   .rows td.num:empty { display: none; }
   .rows td.version:not(:empty)::before { content: "v"; }
   .rows td.downloads:not(:empty)::after { content: " downloads"; }
+  .rows tr.group { padding: 0; border: 0; }
+  .rows tr.group th { display: block; padding: 24px 0 6px; }
+  .rows tbody:first-of-type tr.group th { padding-top: 4px; }
 }

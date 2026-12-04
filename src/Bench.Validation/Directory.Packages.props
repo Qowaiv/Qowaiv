@@ -1,0 +1,15 @@
+<Project>
+
+  <!--
+    BenchmarkDotNet requires newer Roslyn packages than the central version
+    (5.0.0) pins. With transitive pinning that is reported as a downgrade (NU1109),
+    both for this project and for the project BenchmarkDotNet generates in .bdn/,
+    which inherits this file. The central versions themselves are not changed.
+  -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Packages.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+</Project>

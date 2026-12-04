@@ -26,7 +26,8 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
-- ?
+- Added + and - operators for DateTime and DateOnly with DateSpan.
+- Added ++ and -- operators to WeekDate.
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

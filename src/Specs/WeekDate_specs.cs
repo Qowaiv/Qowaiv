@@ -532,6 +532,25 @@ public class Casts
 }
 #endif
 
+public class Can_be_adjusted_with
+{
+    [Test]
+    public void increment()
+    {
+        var date = Svo.WeekDate;
+        date++;
+        date.Should().Be(new WeekDate(2017, 24, 1));
+    }
+
+    [Test]
+    public void decrement()
+    {
+        var date = Svo.WeekDate;
+        date--;
+        date.Should().Be(new WeekDate(2017, 23, 6));
+    }
+}
+
 public class Can_be_deconstructed
 {
     [Test]

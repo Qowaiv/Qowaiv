@@ -3,7 +3,6 @@ Contains [Roslyn](https://docs.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/) (s
 
 ## Rules
 * [**QW0001** - Use a testable Time Provider](https://qowaiv.org/rules/QW0001)
-* [**QW0002** - Parsing string literals should not fail](https://qowaiv.org/rules/QW0002)
 * [**QW0003** - Decorate pure functions](https://qowaiv.org/rules/QW0003)
 * [**QW0004** - Characters with Trojan Horse potential are not allowed](https://qowaiv.org/rules/QW0004)
 * [**QW0005** - Seal concrete classes unless designed for inheritance](https://qowaiv.org/rules/QW0005)

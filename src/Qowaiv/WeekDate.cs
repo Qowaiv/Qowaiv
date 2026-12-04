@@ -36,6 +36,7 @@ namespace Qowaiv;
 #endif
 public readonly partial struct WeekDate : IXmlSerializable, IFormattable, IEquatable<WeekDate>, IComparable, IComparable<WeekDate>
 #if NET10_0_OR_GREATER
+    , IIncrementOperators<WeekDate>, IDecrementOperators<WeekDate>
     , IMinMaxValue<WeekDate>
 #endif
 {
@@ -214,6 +215,12 @@ public readonly partial struct WeekDate : IXmlSerializable, IFormattable, IEquat
 
     /// <summary>Casts a local date time to a week date.</summary>
     public static explicit operator WeekDate(LocalDateTime val) => Create(val.Date);
+
+    /// <summary>Adds one day to the week date.</summary>
+    public static WeekDate operator ++(WeekDate value) => Create(value.m_Value.Increment());
+
+    /// <summary>Subtracts one day from the week date.</summary>
+    public static WeekDate operator --(WeekDate value) => Create(value.m_Value.Decrement());
 
     /// <summary>Converts the string to a week date.
     /// A return value indicates whether the conversion succeeded.

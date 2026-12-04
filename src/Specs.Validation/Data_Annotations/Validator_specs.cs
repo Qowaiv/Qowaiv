@@ -123,6 +123,18 @@ public class Supports
     }
 
     [Test]
+    public void models_with_initialized_empty_immutable_arrays()
+        => new WithImmutableItems { Items = [] }
+        .ValidateWith(new AnnotatedModelValidator<WithImmutableItems>())
+        .Should().BeValid();
+
+    [Test]
+    public void models_with_nullable_immutable_arrays_without_value()
+        => new WithNullableImmutableItems()
+        .ValidateWith(new AnnotatedModelValidator<WithNullableImmutableItems>())
+        .Should().BeValid();
+
+    [Test]
     [Arguments(ValidationSeverity.Info)]
     [Arguments(ValidationSeverity.Warning)]
     [Arguments(ValidationSeverity.Error)]
@@ -192,3 +204,81 @@ public class Supports
         }
     }
 }
+
+/// <remarks>
+/// The default values of <see cref="ImmutableArray{T}"/> and <see cref="ArraySegment{T}"/>
+/// are not initialized: they can not be enumerated (they throw), and so not be validated.
+/// </remarks>
+public class Reports_not_initialized
+{
+    [Test]
+    [Culture("en-US")]
+    public void immutable_arrays_of_annotated_items()
+        => new WithImmutableItems()
+        .ValidateWith(new AnnotatedModelValidator<WithImmutableItems>())
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The Items field has not been initialized.", "Items"));
+
+    [Test]
+    [Culture("en-US")]
+    public void array_segments_of_annotated_items()
+        => new WithArraySegmentItems()
+        .ValidateWith(new AnnotatedModelValidator<WithArraySegmentItems>())
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The Items field has not been initialized.", "Items"));
+
+    [Test]
+    [Culture("en-US")]
+    public void immutable_arrays_decorated_with_validation_attributes()
+        => new WithDecoratedImmutableArray()
+        .ValidateWith(new AnnotatedModelValidator<WithDecoratedImmutableArray>())
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The Items field has not been initialized.", "Items"));
+
+    [Test]
+    [Culture("en-US")]
+    public void nullable_immutable_arrays_with_a_not_initialized_value()
+        => new WithNullableImmutableItems { Items = default(ImmutableArray<Item>) }
+        .ValidateWith(new AnnotatedModelValidator<WithNullableImmutableItems>())
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The Items field has not been initialized.", "Items"));
+
+    [Test]
+    [Arguments("en-US", "The Items field has not been initialized.")]
+    [Arguments("en-GB", "The Items field has not been initialised.")]
+    [Arguments("nl-NL", "Het veld Items is niet geïnitialiseerd.")]
+    public void culture_dependent(CultureInfo culture, string message)
+    {
+        using var _ = culture.Scoped();
+        new WithImmutableItems()
+            .ValidateWith(new AnnotatedModelValidator<WithImmutableItems>())
+            .Should().BeInvalid()
+            .WithMessage(ValidationMessage.Error(message, "Items"));
+    }
+}
+
+file sealed class WithImmutableItems
+{
+    public ImmutableArray<Item> Items { get; init; }
+}
+
+file sealed class WithNullableImmutableItems
+{
+#pragma warning disable QW0008 // Define the property as not-nullable as its type has a defined empty state.
+    // This is part of the test.
+    public ImmutableArray<Item>? Items { get; init; }
+#pragma warning restore QW0008 // Define the property as not-nullable as its type has a defined empty state.
+}
+
+file sealed class WithArraySegmentItems
+{
+    public ArraySegment<Item> Items { get; init; }
+}
+
+file sealed class WithDecoratedImmutableArray
+{
+    [Any]
+    public ImmutableArray<string> Items { get; init; }
+}
+
+file sealed record Item([property: Mandatory] int? Value);

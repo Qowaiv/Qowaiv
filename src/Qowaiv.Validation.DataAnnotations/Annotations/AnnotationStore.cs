@@ -148,6 +148,8 @@ internal sealed class AnnotationStore
                 checks |= AnnotationChecks.FixedType;
             if (IsNotCircular(info.MemberType, visited))
                 checks |= AnnotationChecks.NotCircular;
+            if (RequiresInitialization(info.MemberType))
+                checks |= AnnotationChecks.Initialized;
             return checks;
         }
     }
@@ -170,6 +172,16 @@ internal sealed class AnnotationStore
     private static bool IsFixedType(Type type)
         => !type.IsGenericParameter
         && (type.IsNonNullableValueType() || (!type.IsArray && type.IsSealed));
+
+    /// <summary>Gets a value indicating whether the default value of the (struct) type is not initialized.</summary>
+    /// <remarks>
+    /// That is the case for <see cref="ArraySegment{T}"/> and <c>ImmutableArray&lt;T&gt;</c>
+    /// (nullable or not): enumerating their default value throws.
+    /// </remarks>
+    [Pure]
+    private static bool RequiresInitialization(Type type)
+        => (Nullable.GetUnderlyingType(type) ?? type) is { IsValueType: true } valueType
+        && valueType.GetArrayElementType() is { };
 
     /// <summary>Gets a value indicating whether a value of the (declared) type can not contain a circular structure.</summary>
     /// <remarks>

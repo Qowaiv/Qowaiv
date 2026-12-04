@@ -57,6 +57,9 @@
   <data name="NotInFuture">
     <value>De waarde van veld {0} mag niet in de toekomst liggen.</value>
   </data>
+  <data name="NotInitialized">
+    <value>Het veld {0} is niet geïnitialiseerd.</value>
+  </data>
   <data name="NotInPast">
     <value>De waarde van veld {0} mag niet in het verleden liggen.</value>
   </data>

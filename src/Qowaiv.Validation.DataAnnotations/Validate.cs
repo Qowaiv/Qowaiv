@@ -99,6 +99,14 @@ internal static class Validate
         context.MemberName = member.Name;
         context.DisplayName = member.Display?.GetName() ?? member.Name;
 
+        // The default of ImmutableArray<T> and ArraySegment<T> can not be enumerated, so not be validated.
+        if (member.CheckInitialized && value is { } && value.Equals(SvoValues.Default(value.GetType())))
+        {
+            var message = string.Format(CultureInfo.CurrentCulture, QowaivValidationMessages.NotInitialized, context.DisplayName);
+            ctx.AddMessage(ValidationMessage.Error(message, member.Name), nested.Path);
+            return;
+        }
+
 #pragma warning disable S3267 // Do not use LINQ: it allocates on this hot path.
         // Stop on first required failure and do not validate further.
         foreach (var attr in member.Attributes)

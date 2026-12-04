@@ -34,6 +34,7 @@ v11.*
 - Sealed enumerable types that implement IValidatableObject are validated. (BUG)
 - Sealed enumerable types that (indirectly) enumerate themselves do not crash. (BUG)
 - The required modifier applies to all non-nullable reference types, and no longer to nullable value types. (BUG)
+- Not initialized ImmutableArray<T> and ArraySegment<T> members are reported instead of crashing the validation. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

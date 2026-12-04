@@ -11,7 +11,7 @@ header:
     url: /README/
     group: start
   - title: Value objects
-    url: /#value-objects
+    url: /svo/
     group: svo
   - title: Validation
     url: /validation/Result/
@@ -37,6 +37,8 @@ tree:
   - title: Value objects
     group: svo
     pages:
+      - title: Overview
+        url: /svo/
       - section: General
       - title: Date
         url: /svo/Date/

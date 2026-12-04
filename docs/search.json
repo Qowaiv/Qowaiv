@@ -13,14 +13,16 @@ sitemap: false
 {%- for p in site.pages -%}
   {%- unless p.url contains '/assets/' or p.url == '/search.json' or p.url == '/404.html' or p.url == '/' -%}
     {%- if p.title -%}
-      {%- assign nav_title = nil -%}
+      {%- assign nav_title = nil -%}{%- assign nav_group = nil -%}
       {%- for group in site.data.navigation.tree -%}
         {%- for item in group.pages -%}
           {%- if item.url == p.url -%}{%- assign nav_title = item.title -%}{%- assign nav_group = group.title -%}{%- endif -%}
         {%- endfor -%}
       {%- endfor -%}
       {%- unless first -%},{%- endunless -%}{%- assign first = false %}
-  {"title":{{ p.title | strip_html | jsonify }},"nav":{{ nav_title | jsonify }},"group":{{ nav_group | default: '' | jsonify }},"url":{{ p.url | relative_url | jsonify }},"text":{{ p.content | markdownify | strip_html | normalize_whitespace | truncate: 4000 | jsonify }}}
+      {%- comment -%} A page built by Liquid (svo/index.html) sets search_text: its source isn't text to search. {%- endcomment -%}
+      {%- if p.search_text -%}{%- assign text = p.search_text -%}{%- else -%}{%- assign text = p.content | markdownify | strip_html | normalize_whitespace | truncate: 4000 -%}{%- endif %}
+  {"title":{{ p.title | strip_html | jsonify }},"nav":{{ nav_title | jsonify }},"group":{{ nav_group | default: '' | jsonify }},"url":{{ p.url | relative_url | jsonify }},"text":{{ text | jsonify }}}
     {%- endif -%}
   {%- endunless -%}
 {%- endfor %}

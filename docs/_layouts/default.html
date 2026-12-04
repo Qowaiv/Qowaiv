@@ -37,26 +37,7 @@
 <body class="docs-page{% if h2_count >= 2 and wide == false %} has-toc{% endif %}{% if wide %} wide{% endif %}">
   {% include header.html group=nav_group.group menu=true %}
   <div class="docs">
-    <div class="scrim" hidden></div>
-    <nav class="sidebar" id="sidebar" aria-label="Documentation">
-      <input class="nav-filter" type="search" placeholder="Filter navigation" aria-label="Filter navigation">
-      {% for group in site.data.navigation.tree %}
-      <details{% if group.title == nav_group.title %} open{% endif %}>
-        <summary>{{ group.title }}</summary>
-        <ul>
-          {% for item in group.pages %}
-            {% if item.section %}
-          <li class="nav-section">{{ item.section }}</li>
-            {% elsif item.url contains '://' %}
-          <li><a href="{{ item.url }}" class="external">{{ item.title }}</a></li>
-            {% else %}
-          <li><a href="{{ item.url | relative_url }}"{% if item.url == page.url %} class="current" aria-current="page"{% endif %}>{{ item.title }}</a></li>
-            {% endif %}
-          {% endfor %}
-        </ul>
-      </details>
-      {% endfor %}
-    </nav>
+    {% include sidebar.html %}
 
     <main class="content" id="main">
       <div class="crumbs">

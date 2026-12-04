@@ -1,14 +1,21 @@
 <!DOCTYPE html>
-{% comment %}The landing page (index.html): the header and footer, no navigation tree.{% endcomment %}
+{% comment %}
+  The landing page (index.html): the header, the navigation tree on the left like every other page
+  (all groups closed), and the page at full width, without breadcrumbs or "On this page".
+{% endcomment %}
+{% assign nav_group = nil %}
 <html lang="en">
 <head>
   {% include head.html %}
 </head>
 <body class="home-page">
-  {% include header.html %}
-  <main id="main">
-    {{ content }}
-  </main>
+  {% include header.html menu=true %}
+  <div class="docs">
+    {% include sidebar.html %}
+    <main class="content" id="main">
+      {{ content }}
+    </main>
+  </div>
   {% include footer.html %}
 </body>
 </html>

@@ -1,0 +1,54 @@
+---
+layout: default
+title: Value objects
+permalink: /svo/
+search_text: "Every value object in Qowaiv, by subject: general, financial, globalization, identifiers, security, mathematics, statistics, sustainability, web, extensions on .NET types, and the Dutch types of Qowaiv.Locale.NL."
+---
+{% comment %}
+  The overview of all value objects: the svo groups of _data/navigation.yml, one heading per section,
+  each type with the first paragraph of its own page. A new type only needs its entry in the
+  navigation to show up here.
+{% endcomment %}
+<h1>Value objects</h1>
+{% for group in site.data.navigation.tree %}
+  {% if group.group != 'svo' %}{% continue %}{% endif %}
+  {% assign list_open = false %}
+  {% for item in group.pages %}
+    {% if item.section %}
+      {% if list_open %}</ul>{% endif %}
+<h2 id="{{ item.section | slugify }}">{{ item.section }}</h2>
+<ul class="type-list">
+      {% assign list_open = true %}
+      {% continue %}
+    {% endif %}
+    {% if item.url == page.url %}{% continue %}{% endif %}
+    {% unless list_open %}
+<h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+<ul class="type-list">
+      {% assign list_open = true %}
+    {% endunless %}
+    {% assign desc = '' %}
+    {% if item.url contains '://' %}
+  <li><a href="{{ item.url }}" class="external">{{ item.title }}</a></li>
+    {% else %}
+      {% assign target = site.pages | where: 'url', item.url | first %}
+      {% if target %}
+        {% assign paragraphs = target.content | markdownify | split: '<p>' %}
+        {% if paragraphs.size > 1 %}{% assign desc = paragraphs[1] | split: '</p>' | first | strip_html | normalize_whitespace | truncate: 170 %}{% endif %}
+        {% comment %} "Represents an email address. Supports:" introduces a list this page doesn't show {% endcomment %}
+        {% assign last_char = desc | slice: -1 %}
+        {% if last_char == ':' %}
+          {% assign sentences = desc | split: '. ' %}
+          {% if sentences.size > 1 %}
+            {% assign desc = sentences | pop | join: '. ' | append: '.' %}
+          {% else %}
+            {% assign keep = desc.size | minus: 1 %}
+            {% assign desc = desc | slice: 0, keep | append: '.' %}
+          {% endif %}
+        {% endif %}
+      {% endif %}
+  <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% if desc != '' %}<span>{{ desc }}</span>{% endif %}</li>
+    {% endif %}
+  {% endfor %}
+  {% if list_open %}</ul>{% endif %}
+{% endfor %}

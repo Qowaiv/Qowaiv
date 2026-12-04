@@ -268,7 +268,7 @@ tree:
       - title: "QW0019: XML to LINQ over DOM"
         url: /rules/QW0019/
       - title: "QW0020: System.Text.Json"
-        url: /rules/QW0020.html
+        url: /rules/QW0020/
       - title: "QW0021: Leading zeros in dates"
         url: /rules/QW0021/
       - title: "QW0022: Compliant GUID literals"

@@ -188,20 +188,20 @@ public readonly partial struct Month :
     public static explicit operator Month(int val) => Cast.Primitive<int, Month>(TryCreate, val);
 
     /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
-    public static bool operator <(Month l, Month r) => AreKnwown(l, r) && l.CompareTo(r) < 0;
+    public static bool operator <(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) < 0;
 
     /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
-    public static bool operator >(Month l, Month r) => AreKnwown(l, r) && l.CompareTo(r) > 0;
+    public static bool operator >(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) > 0;
 
     /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
-    public static bool operator <=(Month l, Month r) => AreKnwown(l, r) && l.CompareTo(r) <= 0;
+    public static bool operator <=(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) <= 0;
 
     /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
-    public static bool operator >=(Month l, Month r) => AreKnwown(l, r) && l.CompareTo(r) >= 0;
+    public static bool operator >=(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) >= 0;
 
     [Pure]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static bool AreKnwown(Month l, Month r) => l.IsKnown && r.IsKnown;
+    private static bool AreKnown(Month l, Month r) => l.IsKnown && r.IsKnown;
 
     /// <summary>Converts the string to a month.
     /// A return value indicates whether the conversion succeeded.

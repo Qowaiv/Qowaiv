@@ -3,25 +3,50 @@ How to add Qowaiv to a project, and use its Single Value Objects in place of
 primitives.
 
 ## Install
+Qowaiv is a family of packages. The Single Value Objects are in the core
+package, `Qowaiv`, which targets .NET 10, .NET 11 and .NET Standard 2.0:
+
 ``` bash
 dotnet add package Qowaiv
 ```
 
-The package targets .NET 10, .NET 11 and .NET Standard 2.0.
+Add the others as you need them:
+* More Single Value Objects: `Qowaiv.Locale.NL`, for Dutch types.
+* Serialization and SQL: `Qowaiv.Text.Json.Serialization`,
+  `Qowaiv.Json.Newtonsoft`, `Qowaiv.Bson.MongoDB` and `Qowaiv.Data.SqlClient`.
+* Validation: `Qowaiv.Validation.Abstractions`, `.DataAnnotations`, `.Fluent`,
+  `.Guarding`, `.Messages` and `.Xml`.
+* Domain model: `Qowaiv.DomainModel`.
+* Test tools: `Qowaiv.TestTools`, `Qowaiv.Validation.TestTools` and
+  `Qowaiv.DomainModel.TestTools`.
+* Analyzers and code generation: `Qowaiv.Analyzers.CSharp`,
+  `Qowaiv.CodeGeneration.SingleValueObjects` and `Qowaiv.Diagnostics.Contracts`.
+
+The [package table](index.html#packages) links to each package's page.
 
 ## Use them in your model
-A Single Value Object takes the place of a `string`, `decimal` or `int`. Its
-type says what the value is, and it only holds valid values:
+A Single Value Object encapsulates a primitive (such as a `string`, `decimal`
+or `int`). By doing so, it helps us tell the story of our code.
+
+> Encapsulation helps us reason about our code. In well-encapsulated code, there
+> are fewer paths to follow as you try to understand it. It isn't an end in
+> itself; it is a tool for understanding.
+>
+> — Michael C. Feathers
+
+For example, a customer:
 
 ```csharp
 using Qowaiv;
 using Qowaiv.Globalization;
 
-public sealed record Customer(
-    EmailAddress Email,
-    PostalCode PostalCode,
-    Country Country,
-    Percentage Discount);
+public sealed record Customer
+{
+    public required EmailAddress Email { get; init; }
+    public required PostalCode PostalCode { get; init; }
+    public required Country Country { get; init; }
+    public Percentage Discount { get; init; }
+}
 ```
 
 ## Create values
@@ -57,9 +82,10 @@ var country = Country.NL;
 ```
 
 ## Empty and unknown
-Every Single Value Object is a `struct`, so it is never `null`. Its default is
-a meaningful value, such as `EmailAddress.Empty` or `Percentage.Zero`. Types
-such as `EmailAddress` also have an unknown value, parsed from `?`:
+Every Single Value Object is a `struct`, so it is never `null`. As we cannot
+prevent `default` initialization, a Single Value Object must have a meaningful
+default, such as `EmailAddress.Empty` or `Percentage.Zero`. Types such as
+`EmailAddress` also have an unknown value, parsed from `?`:
 
 ```csharp
 var none = default(EmailAddress);      // EmailAddress.Empty
@@ -82,6 +108,8 @@ var lower = vat < 25.Percent();  // true
 ```
 
 ## Format
+Single Value Objects implement
+[`IFormattable`](https://learn.microsoft.com/dotnet/api/system.iformattable), so
 `ToString()` takes a format and a culture. Labels, such as the names of
 countries, come in 14 languages:
 
@@ -100,11 +128,13 @@ On .NET 10 and later, System.Text.Json reads and writes Single Value Objects
 without any setup:
 
 ```csharp
-var customer = new Customer(
-    EmailAddress.Parse("info@qowaiv.org"),
-    PostalCode.Parse("2624 DP"),
-    Country.NL,
-    12.5m.Percent());
+var customer = new Customer
+{
+    Email = EmailAddress.Parse("info@qowaiv.org"),
+    PostalCode = PostalCode.Parse("2624 DP"),
+    Country = Country.NL,
+    Discount = 12.5m.Percent(),
+};
 
 var json = JsonSerializer.Serialize(customer);
 // {"Email":"info@qowaiv.org","PostalCode":"2624DP","Country":"NL","Discount":"12.5%"}

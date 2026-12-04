@@ -17,6 +17,7 @@
   <Project Path=".net.csproj" />
   <Project Path="specs/Qowaiv.Specs/Qowaiv.Specs.csproj" />
   <Project Path="specs/WikiScraper/WikiScraper.csproj" />
+  <Project Path="src/Bench.Validation/Bench.Validation.csproj" />
   <Project Path="src/Qowaiv.Bson.MongoDB/Qowaiv.Bson.MongoDB.csproj" />
   <Project Path="src/Qowaiv.Data.SqlClient/Qowaiv.Data.SqlClient.csproj" />
   <Project Path="src/Qowaiv.DomainModel.TestTools/Qowaiv.DomainModel.TestTools.csproj" />

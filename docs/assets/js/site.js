@@ -243,6 +243,34 @@
     });
   });
 
+  /* ---------- package versions and downloads (home page), from NuGet ---------- */
+  // Read live, so a release needs no change to the docs. NuGet's search service allows calls from any
+  // site; one query returns every Qowaiv package. If it fails, the cells stay empty.
+  var packageRows = $$('tr[data-package]');
+  if (packageRows.length && window.fetch) {
+    fetch('https://api.nuget.org/v3/index.json')
+      .then(function (response) { return response.json(); })
+      .then(function (index) {
+        var service = index.resources.filter(function (r) { return /^SearchQueryService/.test(r['@type']); })[0];
+        return fetch(service['@id'] + '?q=owner:Qowaiv&take=100&semVerLevel=2.0.0');
+      })
+      .then(function (response) { return response.json(); })
+      .then(function (result) {
+        var byId = {};
+        result.data.forEach(function (p) { byId[p.id.toLowerCase()] = p; });
+        var compact = window.Intl ? new Intl.NumberFormat('en', { notation: 'compact' }) : null;
+        packageRows.forEach(function (tr) {
+          var p = byId[tr.getAttribute('data-package').toLowerCase()];
+          if (!p) { return; }
+          $('.version', tr).textContent = p.version;
+          var downloads = $('.downloads', tr);
+          downloads.textContent = compact ? compact.format(p.totalDownloads) : String(p.totalDownloads);
+          downloads.title = p.totalDownloads.toLocaleString('en') + ' downloads';
+        });
+      })
+      .catch(function () { });
+  }
+
   /* ---------- search ---------- */
   var searchBox = $('.search');
   var searchInput = $('#search-input');

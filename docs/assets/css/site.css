@@ -350,6 +350,8 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
 .rows td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line2); vertical-align: top; }
 .rows td:first-child { width: 1%; padding-right: 28px; font-weight: 600; white-space: nowrap; }
 .rows td.go { width: 1%; font-size: 14px; text-align: right; white-space: nowrap; }
+.rows .num { width: 1%; padding-right: 24px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rows td.num { color: var(--muted); font-size: 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips a { padding: 1px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--ink); font-size: 14px; }
 .chips a:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
@@ -371,4 +373,7 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
   .rows thead { display: none; }
   .rows tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line2); }
   .rows td { display: block; width: auto !important; padding: 2px 0; border: 0; text-align: left !important; white-space: normal !important; }
+  .rows td.num { display: inline-block; padding-right: 14px; }
+  .rows td.version:not(:empty)::before { content: "v"; }
+  .rows td.downloads:not(:empty)::after { content: " downloads"; }
 }

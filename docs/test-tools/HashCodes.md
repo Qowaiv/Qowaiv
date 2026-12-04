@@ -1,5 +1,5 @@
 # Hash Code assertions
-`HashCodes` is a helper to test that [`GetHashCode()`](https://learn.microsoft.com/en-us/dotnet/api/system.object.gethashcode)
+`HashCodes` is a helper to test that [`GetHashCode()`](https://learn.microsoft.com/dotnet/api/system.object.gethashcode)
 is implemented correctly: the same value should always produce the same hash
 code. As hash codes might be different per app domain and different TFMs might
 hash different primitives differently, asserting on there `int` value might

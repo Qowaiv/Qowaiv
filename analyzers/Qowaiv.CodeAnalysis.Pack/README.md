@@ -1,5 +1,5 @@
 # Qowaiv (static code) analyzers
-Contains [Roslyn](https://docs.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/) (static code) [diagnostic analyzers](https://docs.microsoft.com/en-us/dotnet/api/microsoft.codeanalysis.diagnostics.diagnosticanalyzer).
+Contains [Roslyn](https://learn.microsoft.com/dotnet/csharp/roslyn-sdk/) (static code) [diagnostic analyzers](https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.diagnostics.diagnosticanalyzer).
 
 ## Rules
 * [**QW0001** - Use a testable Time Provider](https://qowaiv.org/rules/QW0001)

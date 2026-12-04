@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 {% comment %}
-  Every documentation page: the header, the navigation tree on the left, the page with its
-  breadcrumbs and previous/next links, and "On this page" on the right. Pages without front matter
-  get this layout from jekyll-default-layout. The navigation is _data/navigation.yml.
+  Every documentation page. Markdown pages without front matter get this layout from
+  jekyll-default-layout.
 {% endcomment %}
 {% assign nav_found = false %}
 {% assign nav_prev = nil %}
@@ -57,7 +56,6 @@
       {% endif %}
       <div class="edit-line">
         <a href="https://github.com/Qowaiv/Qowaiv/edit/main/docs/{{ page.path }}">Edit this page on GitHub</a>
-        <span>docs/{{ page.path }}</span>
       </div>
     </main>
 

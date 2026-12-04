@@ -1,12 +1,6 @@
 /*
- * qowaiv.org: the small amount of behaviour the pages need. No libraries.
- *
- * - the light/dark button (the starting theme is set in _includes/head.html, before the first paint)
- * - the navigation drawer on small screens, and the filter above the navigation tree
- * - "On this page", built from the page's headings, with the current heading marked while scrolling
- * - a copy button on every code block
- * - tables scroll on their own; long ones (15+ rows) get a filter box
- * - the search box: loads /search.json on first use; Ctrl+K or / to jump to it
+ * qowaiv.org's scripts, without libraries. The starting theme is set in _includes/head.html, before
+ * the first paint.
  */
 (function () {
   'use strict';
@@ -225,7 +219,7 @@
     tools.className = 'table-tools';
     var input = document.createElement('input');
     input.type = 'search';
-    input.placeholder = 'Filter these ' + rows.length + ' rows';
+    input.placeholder = 'Filter rows';
     input.setAttribute('aria-label', 'Filter the table');
     input.id = 'table-filter-' + index;
     var count = document.createElement('span');
@@ -278,8 +272,7 @@
   }
 
   // A page with only some of the words still shows (the index holds only the start of each page's
-  // text). A word in the title counts three times a word in the text, so "percentage format" puts
-  // the Percentage page above pages that merely mention both words.
+  // text). A word in the title counts three times a word in the text.
   function score(entry, terms, phrase) {
     var total = 0;
     for (var i = 0; i < terms.length; i++) {

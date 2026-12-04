@@ -1,5 +1,5 @@
-# The site's navigation, read by _layouts/default.html: the header links, the tree on the left,
-# the breadcrumbs and the previous/next links at the bottom of a page.
+# The site's navigation: the header links, the tree on the left, breadcrumbs, previous/next links,
+# the value objects overview (svo/index.html) and the titles in the search index.
 #
 # Every page under docs/ belongs in the tree once. A new page goes where it fits: a `title` and the
 # page's `url` (its path without .md, with a trailing slash; a README is its folder's url). A

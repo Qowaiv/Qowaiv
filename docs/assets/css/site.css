@@ -1,6 +1,4 @@
 /*
- * qowaiv.org: one stylesheet for the whole site.
- *
  * Themes: dark is the default. data-theme="light" on <html> (set in _includes/head.html from the
  * visitor's choice or their system's setting) switches to light. Without JavaScript the system's
  * setting decides through the media query below.
@@ -318,7 +316,7 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
   .pager .next { grid-column: 1; }
 }
 
-/* value objects overview (svo/index.html): one row per type, the first line of its page next to it */
+/* value objects overview (svo/index.html) */
 .markdown .type-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--line2); }
 .markdown .type-list li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 18px; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line2); }
 .type-list a { font-weight: 600; }
@@ -326,7 +324,6 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
 @media (max-width: 800px) { .markdown .type-list li { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- home ---------- */
-/* The home page sits next to the navigation tree, in .content at full width; its blocks line up on the left */
 .home-page .content { max-width: none; padding: 0; }
 .hero { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 48px; align-items: center; max-width: 1240px; padding: 52px 48px 40px; }
 .hero h1 { margin: 0 0 14px; font-size: 44px; line-height: 1.1; letter-spacing: -.5px; }

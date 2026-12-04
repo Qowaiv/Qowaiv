@@ -437,6 +437,6 @@ public static partial class Rule
                 defaultSeverity: severity,
                 isEnabledByDefault: isEnabled,
                 description: description,
-                helpLinkUri: $"https://qowaiv.org/rules/QW{id:0000}.md"),
+                helpLinkUri: $"https://qowaiv.org/rules/QW{id:0000}"),
         };
 }

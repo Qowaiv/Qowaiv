@@ -13,11 +13,11 @@ The `.Must()` extension creates a `Must<TSubject>` guard builder on any object.
 Guard that a condition is true or false:
 
 ``` C#
-Result<Game> result = game.Must().Be(
+Result<Game> started = game.Must().Be(
     game.Phase == GamePhase.Started,
     "Game must be started");
 
-Result<Game> result = game.Must().NotBe(
+Result<Game> notFinished = game.Must().NotBe(
     game.Phase == GamePhase.Finished,
     "Game must not be finished");
 ```

@@ -3,7 +3,7 @@ The common `Qowaiv.Validation.Abstractions.IValidationMessage` interface for
 validation messages, with `Severity`, `PropertyName`, and `Message`
 properties. Implementations are available in each package.
 
-``` C#
+```csharp
 public interface IValidationMessage
 {
     ValidationSeverity Severity { get; }
@@ -20,7 +20,7 @@ It maps to:
 ## Severity
 The `ValidationSeverity` of a message is one of:
 
-``` C#
+```csharp
 public enum ValidationSeverity
 {
     None = -1,
@@ -50,7 +50,7 @@ not have to deal with them separately.
 `ValidationMessage` is a concrete, sealed implementation of `IValidationMessage`
 that is created via factory methods:
 
-``` C#
+```csharp
 IValidationMessage error = ValidationMessage.Error("Name is required", "Name");
 IValidationMessage warn = ValidationMessage.Warn("Deprecated field");
 IValidationMessage info = ValidationMessage.Info("Auto-corrected");
@@ -61,7 +61,7 @@ The `PropertyName` is optional. To create a message for a severity that is only
 known at runtime, use `ValidationMessage.For()`. Severities that are not `None`,
 `Info`, or `Warning` result in an error message:
 
-``` C#
+```csharp
 IValidationMessage message = ValidationMessage.For(severity, "Something is off", "Name");
 ```
 
@@ -71,7 +71,7 @@ validation message collection. It is grouped per severity: messages are ordered
 from the most (Error) to the least (Info) severe, and `null` messages and
 messages with severity `None` are ignored.
 
-``` C#
+```csharp
 ValidationMessages messages = [ValidationMessage.Info("Auto-corrected"), ValidationMessage.Error("Bad")];
 
 messages.HasErrors; // true
@@ -96,7 +96,7 @@ All of them are errors, with an [HTTP status](#http-status).
 `AccessDenied` and `PaymentRequired` are created with `new`; the others have
 factory methods. The comments show the messages in English:
 
-``` C#
+```csharp
 var mismatch = ConcurrencyIssue.VersionMismatch(expectedVersion: 42, actualVersion: 43);
 // Expected version 42, but got version 43.
 
@@ -121,7 +121,7 @@ implements `IHttpStatusMessage`, an `IValidationMessage` that also has a
 `System.Net.HttpStatusCode`. This is a separate interface because most messages
 (DataAnnotations, FluentValidation, XML) have no HTTP meaning.
 
-``` C#
+```csharp
 public interface IHttpStatusMessage : IValidationMessage
 {
     HttpStatusCode StatusCode { get; }
@@ -131,7 +131,7 @@ public interface IHttpStatusMessage : IValidationMessage
 This allows a web layer to determine the status without knowing the concrete
 message type:
 
-``` C#
+```csharp
 if (message is IHttpStatusMessage { StatusCode: var status })
 {
     return status;

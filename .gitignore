@@ -163,6 +163,9 @@ artifacts
 
 # TypeScript (only needed for debugging)
 *.js.map
+
+# npm (tools/site-highlighting)
+node_modules/
 launchSettings.json
 *.opencover.xml
 coverage.*.info

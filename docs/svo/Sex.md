@@ -1,7 +1,7 @@
 # Sex
 Represents a sex based on an ISO 5218 code.
 
-``` C#
+```csharp
 var sex = Sex.Female;
 var parsed = Sex.Parse("Male");
 

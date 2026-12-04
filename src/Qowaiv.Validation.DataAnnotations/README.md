@@ -24,7 +24,7 @@ var error = ValidationMessage.Error(message, args);
 ```
 
 ## Required modifier
-The [`required`](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/required) modifier is available since C# 11.
+The [`required`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/required) modifier is available since C# 11.
 When a model has a property with a `required` modifier, it is considered being
 decorated with a `[Required]` attribute via the `required` modifier when the
 property:

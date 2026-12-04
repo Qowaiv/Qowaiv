@@ -9,7 +9,7 @@ impression on how a (not trivial) event sourced DDD solution could look like.
 ## Always valid
 The validness of the game (state) is guarded by a validator that is injected
 via the constructor:
-``` C#
+```csharp
  public Game(GameId id) : base(id, new GameValidator()) { }
 ```
 
@@ -17,7 +17,7 @@ The [GameValidator](https://github.com/Qowaiv/Qowaiv/blob/main/example/ConquerCl
 [Qowaiv.Validation.Fluent](../validation/Fluent.md), an
 extension on [FluentValidation](https://fluentvalidation.net).
 
-``` C#
+```csharp
 internal class GameValidator : ModelValidator<Game>
 {
     public GameValidator()
@@ -41,7 +41,7 @@ Some conditions should be checked before changing the state. There are two major
 reasons for that (instead of defining the constraints in a validator):
 1. the constraint cannot be checked afterwards.
 2. preventing code from crashing before the state is rejected.
-```C#
+```csharp
 Result<Game> Deploy(CountryId country, Army army) =>
     Must.BeInPhase(GamePhase.Deploy)
     | (g => g.Must.BeActivePlayer(army.Owner))
@@ -62,7 +62,7 @@ thing to conditionally apply (different) events based on the current state.
 In the code below, a successful attack is represented by a `Conquered` event,
 and an unsuccessful one (the country was not conquered) by an `Attacked` event.
 
-``` C#
+```csharp
 Result<Game> Attack(
     CountryId attacker,
     CountryId defender,
@@ -75,7 +75,7 @@ Result<Game> Attack(
 
 With this distinction, both `When` replay methods are simple:
 
-``` C#
+```csharp
 void When(Attacked @event)
 {
     From = Countries.ById(@event.Attacker);

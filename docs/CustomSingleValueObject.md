@@ -5,7 +5,7 @@ is not worth the effort. To reduce the burden, the
 package generates the code: decorate a `partial struct` with `[Svo<TBehavior>]`,
 where the behavior defines the rules of the SVO.
 
-``` C#
+```csharp
 [Svo<ForMySvo>]
 public readonly partial struct MySvo { }
 
@@ -27,7 +27,7 @@ Ensuring the validity of an SVO is key. The following mechanisms are provided:
 By simply setting the `MinLength` and/or the `MaxLength` strings exceeding
 these constraints are rejected:
 
-``` C#
+```csharp
 public sealed class ForMySvo : SvoBehavior
 {
     public override int MinLength => 3;
@@ -40,7 +40,7 @@ If defined, the `Regex` pattern can act as a second line of defense. As in the
 following example, where we ensure that all characters that make up the SVO are
 alphanumeric:
 
-``` C#
+```csharp
 public sealed class ForMySvo : SvoBehavior
 {
     public override Regex Pattern => new("^([A-Z][0-9])+$");
@@ -51,7 +51,7 @@ public sealed class ForMySvo : SvoBehavior
 For more complex scenarios, the first options provided might not be sufficient.
 Therefore, it is also possible to override `IsValid()`:
 
-``` C#
+```csharp
 public sealed class ForMySvo : SvoBehavior
 {
     public override bool IsValid(string str, IFormatProvider? formatProvider, out string validated)
@@ -74,7 +74,7 @@ public sealed class ForMySvo : SvoBehavior
 Before the input string is validated, the `NormalizeInput()` method is called.
 By default the input is trimmed, but if preferred, extra measures can be taken:
 
-```  C#
+```csharp
 public sealed class ForMySvo : SvoBehavior
 {
     public override string NormalizeInput(string str, IFormatProvider formatProvider) 
@@ -88,7 +88,7 @@ By default the formatting is simple: `string.Empty` for the empty state, `"?"`
 for the unknown state, and the internally stored string for the rest. The empty
 state behavior is not overridable, the other two are:
 
-```  C#
+```csharp
 public sealed class ForMySvo : SvoBehavior
 {
     public override string FormatUnknown(string? format, IFormatProvider? formatProvider) 

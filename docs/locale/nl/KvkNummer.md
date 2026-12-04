@@ -9,7 +9,7 @@ Formatting with `F` groups the digits as `dddd dddd`, separated by a non-breakin
 space.
 
 ## usage
-``` C#
+```csharp
 var kvk = KvkNummer.Parse("87640540");
 var created = KvkNummer.Create(8764_0540);
 var fromInt = 8764_0540.KvK(); // humanizer extension

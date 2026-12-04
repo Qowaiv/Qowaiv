@@ -1,0 +1,37 @@
+name: Docs
+# Builds qowaiv.org from docs/ the way Qowaiv/qowaiv.github.io publishes it (the same
+# jekyll-build-pages version), and checks the build against docs/_data/navigation.yml:
+# every page in the navigation, no dead internal links, no dead links to a page's Markdown.
+on:
+  pull_request:
+    branches:
+      - main
+      - 'release/**'
+    paths:
+      - 'docs/**'
+      - '.github/scripts/check-site.py'
+      - '.github/workflows/docs.yaml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  site:
+    name: Build and check the site
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the site
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./docs
+          destination: ./_site
+
+      - name: Check the site
+        run: python3 -I .github/scripts/check-site.py _site docs

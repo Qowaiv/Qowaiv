@@ -3,7 +3,7 @@ Using [`Result<T>`](Result.md) allows applying _[Monadic](https://en.wikipedia.o
 Composition/Railway Oriented Programming_.  A chain of actions is executed while
 the result is valid, and messages accumulate:
 
-``` C#
+```csharp
 Result<DataType> result = GetModel()
     .Act(m => ValidateName(m))
     .Act(m => ValidateAge(m));
@@ -14,7 +14,7 @@ Result<DataType> result = GetModel()
 Async versions for all `Act` overloads. They return a `Task<Result<TModel>>`,
 which can be awaited to obtain the resulting `Result<TModel>`:
 
-``` C#
+```csharp
 Task<Result<DataType>> promise = Result.For(model)
     .ActAsync(m => FetchDetailsAsync(m))
     .ActAsync(m => SaveAsync(m));
@@ -26,7 +26,7 @@ An action can also return a plain value, transforming the model (or a related
 value) without producing messages. A `null` transform result makes the result
 throw a `NoValue` exception:
 
-``` C#
+```csharp
 Result<Name> name = GetPerson()
     .Act(p => p.Name);         // TOut is Name
 ```
@@ -35,7 +35,7 @@ Result<Name> name = GetPerson()
 
 The `|` operator provides an alternative syntax for `Act`:
 
-``` C#
+```csharp
 Result<DataType> result = GetModel()
     | ValidateName
     | ValidateAge;
@@ -51,7 +51,7 @@ The limitation is that `TIn` and `TOut` must be the same type.
 
 For mutable or immutable shared context patterns:
 
-``` C#
+```csharp
 // Mutable update
 Result<Context> ctx = NewContext()
     .Act(c => Service.GetValue(), (c, value) => c.Value = value);

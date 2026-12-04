@@ -59,7 +59,7 @@ they are considered part of system, rather then a specific domain.
 
 ## Building your own
 If you need a Single Value Object that is not provided by Qowaiv you can build
-your own. How to do that can be read [here](https://github.com/Qowaiv/Qowaiv/blob/main/README.Custom.SVO.md).
+your own. How to do that can be read [here](CustomSingleValueObject.md).
 
 ## Qowaiv types
 * [Date](svo/Date.md)

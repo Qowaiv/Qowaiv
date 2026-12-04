@@ -27,11 +27,13 @@ wide:
   - /svo/InternationalBankAccountNumber/
 
 tree:
-  - title: Getting started
+  - title: Basics
     group: start
     pages:
       - title: Introduction
         url: /README/
+      - title: Getting started
+        url: /GettingStarted/
       - title: Building your own SVO
         url: /CustomSingleValueObject/
       - title: Strongly typed IDs

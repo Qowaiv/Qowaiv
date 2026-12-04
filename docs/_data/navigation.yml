@@ -31,6 +31,12 @@ wide:
 llms_link_only:
   - /svo/Countries/
 
+# Pages that are built, but on purpose not in the tree. The site check
+# (.github/scripts/check-site.py) reports every other page that is missing from it.
+# QW0002 has a page, but no analyzer reports it.
+unlisted:
+  - /rules/QW0002/
+
 tree:
   - title: Basics
     group: start

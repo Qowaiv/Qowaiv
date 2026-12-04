@@ -10,7 +10,7 @@ internal static class ConventionBasedConverters
     [System.Runtime.CompilerServices.ModuleInitializer]
     public static void Register()
     {
-        foreach (var (source, target) in TUnitTypeConversions.Scan(/* assembly to scan */))
+        foreach (var (source, target) in TUnitTypeConversions.Scan(typeof(ConventionBasedConverters).Assembly))
             AotConverterRegistry.Register(new Converter(new(source, target)));
     }
 

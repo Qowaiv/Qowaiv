@@ -375,12 +375,8 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
   .hero .lead { max-width: 680px; }
 }
 @media (max-width: 1250px) { .points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 800px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 18px 24px; }
-  .hero h1 { font-size: 32px; }
-  .hero .lead { font-size: 17px; }
-  .section { padding: 26px 18px; }
-  .points { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+/* Below 1150px the tree leaves too little room for the package table's five columns: one block per row */
+@media (max-width: 1150px) {
   .rows thead { display: none; }
   .rows tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line2); }
   .rows td { display: block; width: auto !important; padding: 2px 0; border: 0; text-align: left !important; white-space: normal !important; }
@@ -391,4 +387,11 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
   .rows tr.group { padding: 0; border: 0; }
   .rows tr.group th { display: block; padding: 24px 0 6px; }
   .rows tbody:first-of-type tr.group th { padding-top: 4px; }
+}
+@media (max-width: 800px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 18px 24px; }
+  .hero h1 { font-size: 32px; }
+  .hero .lead { font-size: 17px; }
+  .section { padding: 26px 18px; }
+  .points { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }

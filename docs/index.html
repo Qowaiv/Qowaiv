@@ -1,0 +1,92 @@
+---
+layout: home
+title: Qowaiv
+description: Single Value Objects for .NET. IBANs, email addresses, money, postal codes and dozens more, as small immutable structs.
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1>Domain-driven design, <em>bottom up</em></h1>
+    <p class="lead">Qowaiv is a library of Single Value Objects for .NET. IBANs, email addresses, money, postal codes and dozens more, as small immutable structs, so your model stops passing strings and decimals around.</p>
+    <div class="buttons">
+      <a class="button primary" href="{{ '/README/' | relative_url }}">Get started</a>
+      <a class="button" href="#value-objects">Browse value objects</a>
+    </div>
+    <div class="install"><span class="prompt" aria-hidden="true">&gt;</span><code>dotnet add package Qowaiv</code></div>
+  </div>
+  <div class="hero-code">
+
+{% highlight csharp %}
+var iban = InternationalBankAccountNumber.Parse("nl20ingb0001234567");
+
+iban.Country;          // Country.NL
+iban.ToString("F");    // NL20 INGB 0001 2345 67
+iban.ToString("O");    // NL20XXXXXXXXXXX567
+
+var email = EmailAddress.Parse("Info@Qowaiv.org");
+
+email.ToString();      // info@qowaiv.org
+{% endhighlight %}
+
+  </div>
+</section>
+
+<section class="section">
+  <h2>What every value object gives you</h2>
+  <p class="sub">The same behaviour on every type, so learning one teaches you all of them.</p>
+  <div class="points">
+    <div><div class="point-icon" aria-hidden="true">&#10003;</div><h3>Parse and validate</h3><p><code>Parse</code>, <code>TryParse</code> and <code>IsValid</code>. Invalid input never gets into your model.</p></div>
+    <div><div class="point-icon" aria-hidden="true">Aa</div><h3>Format</h3><p>Custom format strings, <code>ICustomFormatter</code> support and labels in 14 languages.</p></div>
+    <div><div class="point-icon" aria-hidden="true">{ }</div><h3>Serialize</h3><p>System.Text.Json, Newtonsoft, XML, MongoDB BSON and SQL parameters.</p></div>
+    <div><div class="point-icon" aria-hidden="true">&empty;</div><h3>Never null</h3><p>Every type is a <code>struct</code> with a meaningful default, such as <code>Empty</code> or <code>Zero</code>.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 id="packages">Packages</h2>
+  <p class="sub">Start with <code>Qowaiv</code>; add the others when you need them.</p>
+  <table class="rows">
+    <thead><tr><th>Package</th><th>What it is for</th><th><span class="sr-only">Links</span></th></tr></thead>
+    <tbody>
+      <tr><td>Qowaiv</td><td>The value objects themselves: dates, finance, email, postal codes, IDs and more.</td><td class="go"><a href="{{ '/README/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv">NuGet</a></td></tr>
+      <tr><td>Qowaiv.Validation.*</td><td><code>Result&lt;T&gt;</code> and <code>IValidator&lt;T&gt;</code>, with DataAnnotations, FluentValidation, guarding and XSD.</td><td class="go"><a href="{{ '/validation/Result/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Validation.Abstractions">NuGet</a></td></tr>
+      <tr><td>Qowaiv.DomainModel</td><td>Building blocks for a domain-driven, event-sourced application.</td><td class="go"><a href="{{ '/domain-model/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.DomainModel">NuGet</a></td></tr>
+      <tr><td>Serialization</td><td>Converters for <a href="https://www.nuget.org/packages/Qowaiv.Json.Newtonsoft">Newtonsoft</a>, <a href="https://www.nuget.org/packages/Qowaiv.Bson.MongoDB">MongoDB BSON</a>, and <a href="https://www.nuget.org/packages/Qowaiv.Text.Json.Serialization">System.Text.Json</a> on frameworks before .NET 10.</td><td class="go"><a href="{{ '/json/' | relative_url }}">Docs</a></td></tr>
+      <tr><td>Qowaiv.Data.SqlClient</td><td>Value objects as SQL parameters.</td><td class="go"><a href="{{ '/sql-client/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Data.SqlClient">NuGet</a></td></tr>
+      <tr><td>Qowaiv.TestTools</td><td>Helpers for testing your own value objects and models.</td><td class="go"><a href="{{ '/test-tools/HashCodes/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.TestTools">NuGet</a></td></tr>
+      <tr><td>Qowaiv.Analyzers.CSharp</td><td>Roslyn analyzers for value objects, identifiers, time and more.</td><td class="go"><a href="{{ '/rules/' | relative_url }}">Rules</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Analyzers.CSharp">NuGet</a></td></tr>
+      <tr><td>Qowaiv.Locale.NL</td><td>Dutch value objects: BSN, KvK number, BAG ID, RSIN and more.</td><td class="go"><a href="{{ '/locale/nl/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Locale.NL">NuGet</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2 id="value-objects">Value objects</h2>
+  <p class="sub">Every type has its own page.</p>
+  <table class="rows">
+    <tbody>
+      {% comment %}
+        One row per section of the value-object groups in _data/navigation.yml; a group without
+        sections (Locale NL) is one row under its own title.
+      {% endcomment %}
+      {% for group in site.data.navigation.tree %}
+        {% if group.group != 'svo' %}{% continue %}{% endif %}
+        {% assign row_open = false %}
+        {% for item in group.pages %}
+          {% if item.section %}
+            {% if row_open %}</div></td></tr>{% endif %}
+      <tr><td>{{ item.section }}</td><td><div class="chips">
+            {% assign row_open = true %}
+          {% else %}
+            {% unless row_open %}
+      <tr><td>{{ group.title }}</td><td><div class="chips">
+              {% assign row_open = true %}
+            {% endunless %}
+            {% if item.title == 'Overview' %}{% continue %}{% endif %}
+        <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          {% endif %}
+        {% endfor %}
+        {% if row_open %}</div></td></tr>{% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+</section>

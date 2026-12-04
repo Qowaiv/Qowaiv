@@ -1,0 +1,44 @@
+{% comment %}
+  The top bar. include.group is the navigation group of the current page (from
+  _data/navigation.yml), to mark its header link; include.menu shows the button that opens the
+  navigation tree on small screens.
+{% endcomment %}
+<a class="skip" href="#main">Skip to content</a>
+{% if site.preview %}
+<div class="preview-bar">Preview of <code>{{ site.preview.branch }}</code> at <code>{{ site.preview.commit }}</code>. This is not qowaiv.org.</div>
+{% endif %}
+<header class="top">
+  {% if include.menu %}
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  {% endif %}
+  <a class="logo" href="{{ '/' | relative_url }}" aria-label="Qowaiv home">
+    <img class="logo-dark" src="{{ '/assets/images/logo-dark.png' | relative_url }}" alt="domain / qowaiv" width="62" height="35">
+    <img class="logo-light" src="{{ '/assets/images/logo-light.png' | relative_url }}" alt="domain / qowaiv" width="62" height="35">
+  </a>
+  <nav class="top-nav" aria-label="Sections">
+    {% for link in site.data.navigation.header %}
+    <a href="{{ link.url | relative_url }}"{% if link.group == include.group %} class="current" aria-current="true"{% endif %}>{{ link.title }}</a>
+    {% endfor %}
+  </nav>
+  <div class="search" role="search">
+    <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+    <input id="search-input" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"
+           aria-label="Search the docs" aria-controls="search-results" aria-expanded="false"
+           data-index="{{ '/search.json' | relative_url }}">
+    <kbd class="search-key">Ctrl K</kbd>
+    <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+  </div>
+  <div class="top-links">
+    <a href="https://github.com/Qowaiv/Qowaiv">GitHub</a>
+    <a href="https://www.nuget.org/packages?q=Qowaiv">NuGet</a>
+  </div>
+  <button class="icon-btn search-btn" type="button" aria-label="Search">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+  </button>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark">
+    <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</header>

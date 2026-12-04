@@ -1,0 +1,18 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
+<script>
+  // Before the first paint, so the page never flashes in the wrong theme: the visitor's own choice
+  // if they made one (the sun/moon button), else their system's setting, dark if it doesn't say.
+  (function () {
+    var theme;
+    try { theme = localStorage.getItem('qowaiv-theme'); } catch (e) { }
+    if (theme !== 'light' && theme !== 'dark') {
+      theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

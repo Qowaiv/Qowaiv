@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- comment -%}
+  The index the header's search box loads (assets/js/site.js) on first use: every page's title, url
+  and the start of its text. The navigation title is added where the page has one, since it's often
+  the shorter name people search for (IBAN, UUID).
+{%- endcomment -%}
+[
+{%- assign first = true -%}
+{%- for p in site.pages -%}
+  {%- unless p.url contains '/assets/' or p.url == '/search.json' or p.url == '/404.html' or p.url == '/' -%}
+    {%- if p.title -%}
+      {%- assign nav_title = nil -%}
+      {%- for group in site.data.navigation.tree -%}
+        {%- for item in group.pages -%}
+          {%- if item.url == p.url -%}{%- assign nav_title = item.title -%}{%- assign nav_group = group.title -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {%- unless first -%},{%- endunless -%}{%- assign first = false %}
+  {"title":{{ p.title | strip_html | jsonify }},"nav":{{ nav_title | jsonify }},"group":{{ nav_group | default: '' | jsonify }},"url":{{ p.url | relative_url | jsonify }},"text":{{ p.content | markdownify | strip_html | normalize_whitespace | truncate: 1500 | jsonify }}}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor %}
+]

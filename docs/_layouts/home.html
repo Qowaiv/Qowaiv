@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+{% comment %}The landing page (index.html): the header and footer, no navigation tree.{% endcomment %}
+<html lang="en">
+<head>
+  {% include head.html %}
+</head>
+<body class="home-page">
+  {% include header.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

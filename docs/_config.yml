@@ -1,6 +1,10 @@
-theme: jekyll-theme-primer
 title: Qowaiv
 description: Documentation for the Qowaiv (Single) Value Object library
 url: https://qowaiv.org
 baseurl: ""
 permalink: pretty
+
+# The site's own layout (_layouts, _includes, assets) instead of a theme. jekyll-seo-tag writes the
+# <title>, description and canonical link ({% seo %} in _includes/head.html); GitHub Pages allows it.
+plugins:
+  - jekyll-seo-tag

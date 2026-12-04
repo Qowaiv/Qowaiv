@@ -14,6 +14,7 @@ are displayed as `[?]`. This is strictly not BBAN, but helps when generating
 validator code.
 
 ## IBAN specifications
+
 | Country                   | Chars | BBAN*           | Check | IBAN Fields                               | Off. | Example                                   |
 |:--------------------------|:-----:|:----------------|:-----:|:------------------------------------------|:----:|:------------------------------------------|
 | Andorra                   |    24 | 8n,12c          |       | ADkk bbbb ssss cccc cccc cccc             | yes  | AD12 0001 2030 2003 5910 0100             |

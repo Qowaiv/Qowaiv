@@ -22,8 +22,10 @@ internal sealed class ValidateContext(IServiceProvider? serviceProvider, IDictio
     private readonly IDictionary<object, object?> Items = items ?? new Dictionary<object, object?>(capacity: 0);
 
     /// <summary>Adds a set of messages.</summary>
-    public void AddMessages(IEnumerable<ValidationResult> messages, MemberPath path)
+    public void AddMessages(IEnumerable<ValidationResult>? messages, MemberPath path)
     {
+        if (messages is null) return;
+
         foreach (var message in messages)
         {
             AddMessage(message, path);

@@ -60,6 +60,9 @@
   <data name="NotInFuture">
     <value>フィールド {0} の値は将来の日時であってはいけません。</value>
   </data>
+  <data name="NotInitialized">
+    <value>フィールド {0} は初期化されていません。</value>
+  </data>
   <data name="NotInPast">
     <value>フィールド {0} の値は過去の日時であってはいけません。</value>
   </data>

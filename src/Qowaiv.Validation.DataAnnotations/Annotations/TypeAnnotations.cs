@@ -38,5 +38,17 @@ internal sealed class TypeAnnotations(AnnotationChecks checks, MemberAnnotations
     internal static TypeAnnotations? Get(Type type)
         => Store.Get(Guard.NotNull(type));
 
+    /// <summary>Gets the <see cref="TypeAnnotations"/> that apply to all items of the enumerable <see cref="Type"/>.</summary>
+    /// <param name="type">
+    /// The enumerable type to get the annotations of its items from.
+    /// </param>
+    /// <returns>
+    /// The annotations of the items, or null if the items lack annotations,
+    /// or have to be resolved per item.
+    /// </returns>
+    [Pure]
+    internal static TypeAnnotations? GetItems(Type type)
+        => Store.GetItems(Guard.NotNull(type));
+
     private static readonly AnnotationStore Store = new();
 }

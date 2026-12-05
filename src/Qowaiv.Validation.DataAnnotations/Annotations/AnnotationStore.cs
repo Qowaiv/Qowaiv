@@ -231,7 +231,22 @@ internal sealed class AnnotationStore
     [Pure]
     private static bool Include(Member member)
         => member.CanRead
-        && member.IsNotIndexed;
+        && member.IsNotIndexed
+        && !IsDeclaredByDotNet(member);
+
+    /// <summary>Gets a value indicating whether the member is declared by a .NET type (in the System namespace, or one of its sub namespaces).</summary>
+    /// <remarks>
+    /// Those are not validated: they lack annotations, and some of them, like
+    /// <see cref="Type"/> and <see cref="System.IO.DirectoryInfo"/>, can be
+    /// walked (nearly) endlessly. As the items of .NET collections are validated,
+    /// the key-value pairs (the items of dictionaries) are an exception.
+    /// </remarks>
+    [Pure]
+    private static bool IsDeclaredByDotNet(Member member)
+        => member.DeclaringType is { Namespace: { } ns } type
+        && (ns is "System" || ns.StartsWith("System.", StringComparison.Ordinal))
+        && type != typeof(DictionaryEntry)
+        && !(type.IsGenericType && type.GetGenericTypeDefinition() == typeof(KeyValuePair<,>));
 
     [Pure]
     private static KeyValuePair<Type, TypeAnnotations?> None<T>() => new(typeof(T), null);

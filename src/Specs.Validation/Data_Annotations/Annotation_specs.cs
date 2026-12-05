@@ -183,6 +183,56 @@ public class Validates_nullable_structs
     }
 }
 
+/// <remarks>
+/// .NET types lack annotations, and some of them can be walked (nearly) endlessly.
+/// </remarks>
+public class Does_not_validate_members_of_dotnet_types
+{
+    [Test]
+    public void like_DirectoryInfo()
+        => new Model.With.DotNetMembers { Directory = new System.IO.DirectoryInfo(".") }
+        .ValidateAnnotations()
+        .Should().BeValid()
+        .WithoutMessages();
+
+    [Test]
+    public void like_Type()
+        => new Model.With.DotNetMembers { Type = typeof(string) }
+        .ValidateAnnotations()
+        .Should().BeValid()
+        .WithoutMessages();
+
+    [Test]
+    public void inherited_by_models()
+    {
+        // Once thrown, the inherited TargetSite refers to the reflection model.
+        Model.With.InvalidModelException exception;
+        try { throw new Model.With.InvalidModelException(); }
+        catch (Model.With.InvalidModelException thrown) { exception = thrown; }
+
+        exception.ValidateAnnotations()
+            .Should().BeInvalid()
+            .WithMessage(ValidationMessage.Error("The Code field is required.", "Code"));
+    }
+}
+
+public class Validates_items_of_dotnet
+{
+    [Test]
+    public void lists()
+        => new Model.With.NumberedList { Items = [new() { Number = 42 }, new() { Number = 17 }] }
+        .ValidateAnnotations()
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The value of the Number field is not allowed.", "Items[1].Number"));
+
+    [Test]
+    public void dictionaries()
+        => new Model.With.NumberedDictionary { Items = { ["answer"] = new() { Number = 17 } } }
+        .ValidateAnnotations()
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The value of the Number field is not allowed.", "Items[0].Value.Number"));
+}
+
 public class Ingores
 {
     [Test]

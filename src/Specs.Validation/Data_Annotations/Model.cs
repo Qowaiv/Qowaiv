@@ -51,7 +51,12 @@ internal static class Model
         public sealed class InaccessibleProperty
         {
             [Allowed<int>("42")]
-            public int ThrowsOnGet => throw new NotImplementedException(ToString());
+            public int ThrowsOnGet => throw new NotSupportedException(ToString());
+        }
+
+        public sealed class InaccessibleArray
+        {
+            public string[] ThrowsOnGet => throw new NotSupportedException(ToString());
         }
 
         public sealed class IndexedProperty
@@ -261,6 +266,35 @@ internal static class Model
         public sealed class Car
         {
             public Engine? Engine { get; init; }
+        }
+
+        public sealed class DotNetMembers
+        {
+            public DirectoryInfo? Directory { get; init; }
+
+            public Type? Type { get; init; }
+        }
+
+        public sealed class InvalidModelException() : Exception("The model is invalid.")
+        {
+            [Mandatory]
+            public string? Code { get; init; }
+        }
+
+        public sealed class Numbered
+        {
+            [Allowed<int>("42")]
+            public int Number { get; init; }
+        }
+
+        public sealed class NumberedList
+        {
+            public List<Numbered> Items { get; init; } = [];
+        }
+
+        public sealed class NumberedDictionary
+        {
+            public Dictionary<string, Numbered> Items { get; init; } = [];
         }
     }
 

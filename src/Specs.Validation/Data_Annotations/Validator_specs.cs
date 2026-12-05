@@ -101,8 +101,8 @@ public class Supports
     [Test]
     public void models_with_not_annotated_arrays_that_would_throw()
     {
-        var model = new Uri("relative/", UriKind.Relative);
-        model.ValidateWith(new AnnotatedModelValidator<Uri>())
+        var model = new Model.With.InaccessibleArray();
+        model.ValidateWith(new AnnotatedModelValidator<Model.With.InaccessibleArray>())
             .Should().BeValid();
     }
 

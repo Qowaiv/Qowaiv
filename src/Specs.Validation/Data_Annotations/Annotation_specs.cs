@@ -34,6 +34,13 @@ public class Does_not_crash_on
      => new AnnotatedModelValidator<Model.With.Enumerables>()
         .Validate(new())
         .Should().BeValid();
+
+    [Test]
+    public void IValidatableObject_returning_null()
+        => new Model.With.NullValidatable()
+        .ValidateAnnotations()
+        .Should().BeValid()
+        .WithoutMessages();
 }
 
 public class Resolves_property

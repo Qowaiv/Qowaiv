@@ -192,6 +192,11 @@ internal static class Model
             }
         }
 
+        public sealed class NullValidatable : IValidatableObject
+        {
+            public IEnumerable<ValidationResult> Validate(ValidationContext validationContext) => null!;
+        }
+
         public sealed class Tree : IEnumerable<Tree>
         {
             private readonly List<Tree> Children = [];

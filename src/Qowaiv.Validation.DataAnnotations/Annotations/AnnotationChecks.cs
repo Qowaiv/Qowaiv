@@ -30,7 +30,7 @@ internal enum AnnotationChecks
     Initialized /*.*/ = 0b10000000,
 
     /// <summary>When a type is not sealed, it can result in anything.</summary>
-    NotSealed = Inheritance | Members | Enumerable | Validatable,
+    NotSealed = Inheritance | Members | Enumerable,
 
     /// <summary>Recursion should be applied if any of the flags is checked.</summary>
     Recursive = Members | Enumerable | Validatable,
@@ -48,6 +48,7 @@ internal static class AnnotationCheck
     [Pure]
     public static AnnotationChecks New(Type type) => type switch
     {
+        { IsSealed: false, ImplementsIValidatableObject: true } => AnnotationChecks.NotSealed | AnnotationChecks.Validatable,
         { IsSealed: false } => AnnotationChecks.NotSealed,
         { ImplementsIValidatableObject: true } => AnnotationChecks.Validatable,
         _ => AnnotationChecks.None,

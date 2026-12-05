@@ -39,6 +39,7 @@ v11.*
 - Members declared by .NET types (the System namespace) are never validated. (speed improvement)
 - Annotations of array (like) types are stored, saving an allocation per validated array. (speed improvement)
 - Annotations of the items of collections are resolved once per collection type, saving allocations per validated collection. (speed improvement)
+- Instances of not sealed types only get a validation context of their own if they implement IValidatableObject, or have attributes that require it. (speed improvement)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

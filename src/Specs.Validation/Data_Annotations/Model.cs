@@ -305,6 +305,19 @@ internal static class Model
             public List<Inheritable> Items { get; init; } = [];
         }
 
+        public sealed class Registration
+        {
+            public Account? Account { get; init; }
+        }
+
+        public class Account
+        {
+            public string? Email { get; init; }
+
+            [Compare(nameof(Email))]
+            public string? Confirmation { get; init; }
+        }
+
         public sealed class NumberedDictionary
         {
             public Dictionary<string, Numbered> Items { get; init; } = [];
@@ -341,6 +354,14 @@ internal static class Model
     }
 
     public class Inheritable { }
+
+    public class ValidatableInherited : Inheritable, IValidatableObject
+    {
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            yield return ValidationMessage.Error("Derived is invalid.");
+        }
+    }
 
     public class Inherited : Inheritable
     {

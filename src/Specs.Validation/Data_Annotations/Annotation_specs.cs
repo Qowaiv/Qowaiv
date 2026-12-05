@@ -61,6 +61,20 @@ public class Resolves
         .ValidateAnnotations()
         .Should().BeInvalid()
         .WithMessage(ValidationMessage.Error("The value of the Value field is not allowed.", "Member.Value"));
+
+    [Test]
+    public void inherritable_member_that_is_validatable()
+        => new Model.With.InheritableMember { Member = new Model.ValidatableInherited() }
+        .ValidateAnnotations()
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("Derived is invalid.", "Member"));
+
+    [Test]
+    public void validation_context_for_attributes_of_not_sealed_members()
+        => new Model.With.Registration { Account = new() { Email = "info@qowaiv.org", Confirmation = "info@qowaiv.com" } }
+        .ValidateAnnotations()
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("'Confirmation' and 'Email' do not match.", "Account.Confirmation"));
 }
 
 public class Validates_recursive_models

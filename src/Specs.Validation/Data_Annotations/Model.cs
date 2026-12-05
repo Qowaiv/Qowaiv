@@ -300,6 +300,11 @@ internal static class Model
             public List<Numbered> Items { get; init; } = [];
         }
 
+        public sealed class InheritableList
+        {
+            public List<Inheritable> Items { get; init; } = [];
+        }
+
         public sealed class NumberedDictionary
         {
             public Dictionary<string, Numbered> Items { get; init; } = [];

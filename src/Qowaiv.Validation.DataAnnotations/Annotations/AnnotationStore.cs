@@ -8,6 +8,7 @@ internal sealed class AnnotationStore
 {
     private static readonly AttributeSorter Sorter = new();
     private readonly ConcurrentDictionary<Type, TypeAnnotations?> Annotations;
+    private readonly ConcurrentDictionary<Type, TypeAnnotations?> Items = [];
 
     /// <summary>Initializes a new instance of the <see cref="AnnotationStore"/> class.</summary>
     public AnnotationStore() => Annotations = new ConcurrentDictionary<Type, TypeAnnotations?>(
@@ -35,6 +36,27 @@ internal sealed class AnnotationStore
         var t when Nullable.GetUnderlyingType(t) is { } underlying => Get(underlying),
         _ => Get(type, []),
     };
+
+    /// <summary>Gets the annotations that apply to all items of the enumerable type.</summary>
+    /// <remarks>
+    /// That is only the case for a sealed item type. Otherwise (or without
+    /// annotations), null is returned, and the items are resolved per item.
+    /// The outcome is stored, as resolving the item type allocates.
+    /// </remarks>
+    [Pure]
+    public TypeAnnotations? GetItems(Type enumerable)
+    {
+        if (!Items.TryGetValue(enumerable, out var items))
+        {
+            items = enumerable.GetEnumerableType() is { } item
+                && Get(item) is { CheckInheritance: false } annotations
+                    ? annotations
+                    : null;
+
+            Items[enumerable] = items;
+        }
+        return items;
+    }
 
     /// <summary>Gets the annotations for the type, annotating it if not stored yet.</summary>
     /// <remarks>

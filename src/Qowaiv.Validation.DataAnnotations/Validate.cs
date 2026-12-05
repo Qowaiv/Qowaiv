@@ -34,12 +34,8 @@ internal static class Validate
     /// <summary>Validates the items of the enumerable.</summary>
     private static void Enumerable(IEnumerable enumerable, MemberPath path, ValidateContext ctx)
     {
-        var enumTyped = enumerable.GetType().GetEnumerableType() is { } enumerated
-            ? TypeAnnotations.Get(enumerated)
-            : null;
-
-        // We have to reset it if the type is not sealed.
-        if (enumTyped?.CheckInheritance is true) enumTyped = null;
+        // Known upfront if they apply to all items, otherwise resolved per item.
+        var enumTyped = TypeAnnotations.GetItems(enumerable.GetType());
 
         var index = -1;
 

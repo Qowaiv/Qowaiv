@@ -233,6 +233,13 @@ public class Validates_items_of_dotnet
         .WithMessage(ValidationMessage.Error("The value of the Number field is not allowed.", "Items[1].Number"));
 
     [Test]
+    public void lists_of_not_sealed_items()
+        => new Model.With.InheritableList { Items = [new Model.Inheritable(), new Model.Inherited { Value = 17 }] }
+        .ValidateAnnotations()
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The value of the Value field is not allowed.", "Items[1].Value"));
+
+    [Test]
     public void dictionaries()
         => new Model.With.NumberedDictionary { Items = { ["answer"] = new() { Number = 17 } } }
         .ValidateAnnotations()

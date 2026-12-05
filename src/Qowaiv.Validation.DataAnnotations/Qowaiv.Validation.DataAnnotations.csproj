@@ -30,17 +30,17 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
-- AnnotatedModelValidator does not track validated instances of models that can not contain a circular structure. (speed improvement)
-- Sealed enumerable types that implement IValidatableObject are validated. (BUG)
-- Sealed enumerable types that (indirectly) enumerate themselves do not crash. (BUG)
+- Nullable value types are validated as their underlying value (drop ".Value" from path).
+- Skip tracking for non-circular models. (speed improvement)
+- Skip .NET core types. (speed improvement)
+- Store annotations of array (like) types. (speed improvement)
+- Store annotations of the items of collections. (speed improvement)
+- Only valdation context for non sealed types when implementing IValidatableObject. (speed improvement)
+- Sealed enumerable types implementing IValidatableObject are validated. (BUG)
+- Sealed enumerable types (indirectly) enumerating themselves do not crash. (BUG)
 - The required modifier applies to all non-nullable reference types, and no longer to nullable value types. (BUG)
 - Not initialized ImmutableArray<T> and ArraySegment<T> members are reported instead of crashing the validation. (BUG)
-- Nullable value types are validated as their underlying value: no ".Value" in message paths, and IValidatableObject is validated once. (BUG)
 - An IValidatableObject.Validate() that returns null results in no messages, instead of crashing. (BUG)
-- Members declared by .NET types (the System namespace) are never validated. (speed improvement)
-- Annotations of array (like) types are stored, saving an allocation per validated array. (speed improvement)
-- Annotations of the items of collections are resolved once per collection type, saving allocations per validated collection. (speed improvement)
-- Instances of not sealed types only get a validation context of their own if they implement IValidatableObject, or have attributes that require it. (speed improvement)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

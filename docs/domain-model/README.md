@@ -238,7 +238,7 @@ var updated = buffer.Add(events); // accepts arrays, enumerables or a single eve
 var export = buffer.SelectUncommitted((id, version, e) => Export(id, version, e));
 
 // After successful export
-var updated = buffer.MarkAllAsCommitted();
+var committed = buffer.MarkAllAsCommitted();
 ```
 
 ## Testing aggregates

@@ -41,8 +41,8 @@ Result<DataType> result = GetModel()
     | ValidateAge;
 
 // where
-Result<DataType> ValidateName(DataType data) => ...
-Result<DataType> ValidateAge(DataType data) => ...
+Result<DataType> ValidateName(DataType data) { /* ... */ }
+Result<DataType> ValidateAge(DataType data) { /* ... */ }
 ```
 
 The limitation is that `TIn` and `TOut` must be the same type.
@@ -53,10 +53,10 @@ For mutable or immutable shared context patterns:
 
 ``` C#
 // Mutable update
-Result<Context> ctx = NewContext()
+Result<Context> mutable = NewContext()
     .Act(c => Service.GetValue(), (c, value) => c.Value = value);
 
 // Immutable update
-Result<Context> ctx = NewContext()
+Result<Context> immutable = NewContext()
     .Act(c => Service.GetValue(), (c, value) => c.Update(value));
 ```

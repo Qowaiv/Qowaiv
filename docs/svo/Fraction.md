@@ -13,13 +13,13 @@ Fraction fluent = 4.DividedBy(13); // Preferred way
 Fraction ctor = new(4, 13);
 
 Fraction parsed = Fraction.Parse("4/13");
-Fraction parsed = Fraction.Parse("4½"); // single fraction character
-Fraction parsed = Fraction.Parse("4²³⁄₄₇"); // Unicode super- and subscript
+Fraction single = Fraction.Parse("4½"); // single fraction character
+Fraction unicode = Fraction.Parse("4²³⁄₄₇"); // Unicode super- and subscript
 
 Fraction fromFloating = Fraction.Create(0.3456786754m);
 
-Fraction cast = (Fraction)34;
-Fraction cast = (Fraction)0.3333;
+Fraction castInt = (Fraction)34;
+Fraction castDouble = (Fraction)0.3333;
 var (numerator, denominator) = fluent; // deconstructs.
 ```
 
@@ -62,8 +62,8 @@ var customBar = 3.DividedBy(4).ToString("0÷0"); // 3÷4
 
 Unicode supports super- and subscript, and so does `Fraction`:
 ```C#
-var super = (-17).DividedBy(5).ToString("[0]super⁄sub"); // -3²⁄₅
-var super = 5.DividedBy(3).ToString("super⁄sub"); // ⁵⁄₃
+var mixed = (-17).DividedBy(5).ToString("[0]super⁄sub"); // -3²⁄₅
+var improper = 5.DividedBy(3).ToString("super⁄sub"); // ⁵⁄₃
 ```
 
 The default format (so if you do not specify anything) is:

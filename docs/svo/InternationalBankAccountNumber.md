@@ -12,7 +12,7 @@ iban.ToString("O"); // NL20XXXXXXXXXXX567 (obfuscated).
 ```
 
 ## Supported countries
-An overview of all IBAN's supported. IBAN's for countries not included are
+An overview of all IBANs supported. IBANs for countries not included are
 considered valid if their length is between 12 and 36, and if they satisfy
 [ISO 7064 MOD-97-10](https://en.wikipedia.org/wiki/ISO/IEC_7064).
 

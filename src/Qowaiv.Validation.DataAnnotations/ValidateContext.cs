@@ -3,13 +3,17 @@ using Qowaiv.Validation.Abstractions;
 namespace Qowaiv.Validation.DataAnnotations;
 
 /// <summary>Represents a context to validate models.</summary>
-internal sealed class ValidateContext(IServiceProvider? serviceProvider, IDictionary<object, object?>? items)
+internal sealed class ValidateContext(IServiceProvider? serviceProvider, IDictionary<object, object?>? items, bool notCircular)
 {
     /// <summary>The collected messages.</summary>
     public readonly List<IValidationMessage> Messages = [];
 
     /// <summary>Keeps track of objects that already have been validated.</summary>
-    public readonly HashSet<object> Done = [with(ReferenceComparer.Instance)];
+    /// <remarks>
+    /// Null if the model can not contain a circular structure, as there is no
+    /// need to keep track then.
+    /// </remarks>
+    public readonly HashSet<object>? Done = notCircular ? null : [with(ReferenceComparer.Instance)];
 
     /// <summary>The service provider for the <see cref="ValidationContext"/>.</summary>
     private readonly IServiceProvider? ServiceProvider = serviceProvider;
@@ -18,8 +22,10 @@ internal sealed class ValidateContext(IServiceProvider? serviceProvider, IDictio
     private readonly IDictionary<object, object?> Items = items ?? new Dictionary<object, object?>(capacity: 0);
 
     /// <summary>Adds a set of messages.</summary>
-    public void AddMessages(IEnumerable<ValidationResult> messages, MemberPath path)
+    public void AddMessages(IEnumerable<ValidationResult>? messages, MemberPath path)
     {
+        if (messages is null) return;
+
         foreach (var message in messages)
         {
             AddMessage(message, path);

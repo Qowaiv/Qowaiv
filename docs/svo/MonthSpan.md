@@ -3,9 +3,9 @@ Is a subset of the date span, so without the days precision.
 
 ```csharp
 // Creation
-var ctor = new MonthSpan(years: 5, months: 6); // 69 months.
-var months = MonthSpan.FromMonths(13);
-var years = MonthSpan.FromYears(3); // 36 months.
+var ctor = new MonthSpan(years: 5, months: 6); // 66 months.
+var fromMonths = MonthSpan.FromMonths(13);
+var fromYears = MonthSpan.FromYears(3); // 36 months.
 var (years, months) = ctor; // deconstructs.
 var humanizer = 5.Years() + 6.Months();
 

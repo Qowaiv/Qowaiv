@@ -80,10 +80,10 @@ result.ThrowIfInvalid(); // throws InvalidModel if invalid
 
 ``` C#
 // Implicit: valid values auto-wrap into Result<T>
-Result<MyModel> implicit = validModel;
+Result<MyModel> wrapped = validModel;
 
 // Explicit: extracts the value, throws if invalid
-MyModel explicit = (MyModel)result;
+MyModel unwrapped = (MyModel)result;
 
 // Cast: changes the wrapped type (must be a subclass)
 Result<DerivedModel> casted = result.Cast<DerivedModel>();
@@ -157,11 +157,11 @@ For mutable or immutable shared context patterns:
 
 ``` C#
 // Mutable update
-Result<Context> ctx = NewContext()
+Result<Context> mutable = NewContext()
     .Act(c => Service.GetValue(), (c, value) => c.Value = value);
 
 // Immutable update
-Result<Context> ctx = NewContext()
+Result<Context> immutable = NewContext()
     .Act(c => Service.GetValue(), (c, value) => c.Update(value));
 ```
 

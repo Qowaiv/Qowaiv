@@ -44,7 +44,7 @@ public static class AnnotatedModelValidator
         if (TypeAnnotations.Get(model.GetType()) is not { } annotations) return Result.For(model);
 
         var nested = new Nested(model, annotations, MemberPath.Root);
-        var ctx = new ValidateContext(serviceProvider, items);
+        var ctx = new ValidateContext(serviceProvider, items, annotations.NotCircular);
 
         DataAnnotations.Validate.Model(nested, ctx);
 

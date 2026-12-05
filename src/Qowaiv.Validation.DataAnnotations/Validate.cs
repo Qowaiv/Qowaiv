@@ -4,8 +4,8 @@ internal static class Validate
 {
     public static void Model(Nested nested, ValidateContext ctx)
     {
-        // instance has not been validated yet.
-        if (!ctx.Done.Add(nested.Instance)) return;
+        // instance has not been validated yet (models that can not be circular are not tracked).
+        if (ctx.Done?.Add(nested.Instance) is false) return;
 
         (var instance, var annotations, var path) = nested;
 
@@ -34,12 +34,8 @@ internal static class Validate
     /// <summary>Validates the items of the enumerable.</summary>
     private static void Enumerable(IEnumerable enumerable, MemberPath path, ValidateContext ctx)
     {
-        var enumTyped = enumerable.GetType().GetEnumerableType() is { } enumerated
-            ? TypeAnnotations.Get(enumerated)
-            : null;
-
-        // We have to reset it if the type is not sealed.
-        if (enumTyped?.CheckInheritance is true) enumTyped = null;
+        // Known upfront if they apply to all items, otherwise resolved per item.
+        var enumTyped = TypeAnnotations.GetItems(enumerable.GetType());
 
         var index = -1;
 
@@ -98,6 +94,14 @@ internal static class Validate
 
         context.MemberName = member.Name;
         context.DisplayName = member.Display?.GetName() ?? member.Name;
+
+        // The default of ImmutableArray<T> and ArraySegment<T> can not be enumerated, so not be validated.
+        if (member.CheckInitialized && value is { } && value.Equals(SvoValues.Default(value.GetType())))
+        {
+            var message = string.Format(CultureInfo.CurrentCulture, QowaivValidationMessages.NotInitialized, context.DisplayName);
+            ctx.AddMessage(ValidationMessage.Error(message, member.Name), nested.Path);
+            return;
+        }
 
 #pragma warning disable S3267 // Do not use LINQ: it allocates on this hot path.
         // Stop on first required failure and do not validate further.

@@ -30,7 +30,17 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
--
+- Nullable value types are validated as their underlying value (drop ".Value" from path).
+- Skip tracking for non-circular models. (speed improvement)
+- Skip .NET core types. (speed improvement)
+- Store annotations of array (like) types. (speed improvement)
+- Store annotations of the items of collections. (speed improvement)
+- Only valdation context for non sealed types when implementing IValidatableObject. (speed improvement)
+- Sealed enumerable types implementing IValidatableObject are validated. (BUG)
+- Sealed enumerable types (indirectly) enumerating themselves do not crash. (BUG)
+- The required modifier applies to all non-nullable reference types, and no longer to nullable value types. (BUG)
+- Not initialized ImmutableArray<T> and ArraySegment<T> members are reported instead of crashing the validation. (BUG)
+- An IValidatableObject.Validate() that returns null results in no messages, instead of crashing. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

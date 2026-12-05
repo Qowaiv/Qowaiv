@@ -1,6 +1,7 @@
 .bdn/
 .nuget/
 .temp/
+BenchmarkDotNet.Artifacts/
 packages/
 
 #################

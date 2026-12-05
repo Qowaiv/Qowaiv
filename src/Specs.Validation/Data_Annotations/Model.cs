@@ -51,7 +51,20 @@ internal static class Model
         public sealed class InaccessibleProperty
         {
             [Allowed<int>("42")]
-            public int ThrowsOnGet => throw new NotImplementedException(ToString());
+            public int ThrowsOnGet => throw new NotSupportedException(ToString());
+        }
+
+        public sealed class InaccessibleArray
+        {
+            public string[] ThrowsOnGet => throw new NotSupportedException(ToString());
+        }
+
+        public sealed class Folder
+        {
+            [Allowed<int>("42")]
+            public int Value { get; init; }
+
+            public Folder[] SubFolders { get; init; } = [];
         }
 
         public sealed class IndexedProperty
@@ -161,6 +174,161 @@ internal static class Model
                 }
             }
         }
+
+        public sealed class WithLines
+        {
+            public Lines? Lines { get; init; }
+        }
+
+        public sealed class Lines(params string[] lines) : IEnumerable<string>, IValidatableObject
+        {
+            public IEnumerator<string> GetEnumerator() => ((IEnumerable<string>)lines).GetEnumerator();
+
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+            public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+            {
+                if (lines.Length == 0) yield return ValidationMessage.Error("At least one line is required.");
+            }
+        }
+
+        public sealed class NullValidatable : IValidatableObject
+        {
+            public IEnumerable<ValidationResult> Validate(ValidationContext validationContext) => null!;
+        }
+
+        public sealed class Tree : IEnumerable<Tree>
+        {
+            private readonly List<Tree> Children = [];
+
+            [Allowed<int>("42")]
+            public int Value { get; init; }
+
+            public void Add(Tree child) => Children.Add(child);
+
+            public IEnumerator<Tree> GetEnumerator() => Children.GetEnumerator();
+
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        }
+
+        public sealed class Group : IEnumerable<GroupMember>
+        {
+            private readonly List<GroupMember> Members = [];
+
+            [Allowed<int>("42")]
+            public int Value { get; init; }
+
+            public void Add(GroupMember member) => Members.Add(member);
+
+            public IEnumerator<GroupMember> GetEnumerator() => Members.GetEnumerator();
+
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        }
+
+        public sealed class GroupMember : IEnumerable<Group>
+        {
+            private readonly List<Group> Groups = [];
+
+            [Allowed<int>("42")]
+            public int Value { get; init; }
+
+            public void Add(Group group) => Groups.Add(group);
+
+            public IEnumerator<Group> GetEnumerator() => Groups.GetEnumerator();
+
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        }
+
+        public struct Inner
+        {
+            [Allowed<int>("42")]
+            public int Value { get; init; }
+        }
+
+        public sealed class NullableInner
+        {
+            public Inner? Inner { get; init; }
+        }
+
+        public sealed class NullableInners
+        {
+            public Inner?[] Items { get; init; } = [];
+        }
+
+        public struct ValidatableInner : IValidatableObject
+        {
+            public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+            {
+                yield return ValidationMessage.Error("Inner is invalid.");
+            }
+        }
+
+        public sealed class NullableValidatableInner
+        {
+            public ValidatableInner? Inner { get; init; }
+        }
+
+        public struct Engine
+        {
+            public Car? Car { get; init; }
+
+            [Allowed<int>("42")]
+            public int Power { get; init; }
+        }
+
+        public sealed class Car
+        {
+            public Engine? Engine { get; init; }
+        }
+
+        public sealed class DotNetMembers
+        {
+            public DirectoryInfo? Directory { get; init; }
+
+            public FileInfo? File { get; init; }
+
+            public Type? Type { get; init; }
+        }
+
+        public sealed class InvalidModelException() : Exception("The model is invalid.")
+        {
+            [Mandatory]
+            public string? Code { get; init; }
+        }
+
+        public sealed class Numbered
+        {
+            [Allowed<int>("42")]
+            public int Number { get; init; }
+        }
+
+        public sealed class NumberedList
+        {
+            public List<Numbered> Items { get; init; } = [];
+        }
+
+        public sealed class InheritableList
+        {
+            public List<Inheritable> Items { get; init; } = [];
+        }
+
+        public sealed class Registration
+        {
+            public Account? Account { get; init; }
+        }
+
+        public class Account
+        {
+            public string? Email { get; init; }
+
+            [Compare(nameof(Email))]
+            public string? Confirmation { get; init; }
+        }
+
+        public sealed class NumberedDictionary
+        {
+            public Dictionary<string, Numbered> Items { get; init; } = [];
+        }
     }
 
     public static class Without
@@ -193,6 +361,14 @@ internal static class Model
     }
 
     public class Inheritable { }
+
+    public class ValidatableInherited : Inheritable, IValidatableObject
+    {
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            yield return ValidationMessage.Error("Derived is invalid.");
+        }
+    }
 
     public class Inherited : Inheritable
     {

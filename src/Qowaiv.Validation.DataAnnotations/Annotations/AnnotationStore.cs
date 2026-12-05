@@ -8,6 +8,7 @@ internal sealed class AnnotationStore
 {
     private static readonly AttributeSorter Sorter = new();
     private readonly ConcurrentDictionary<Type, TypeAnnotations?> Annotations;
+    private readonly ConcurrentDictionary<Type, TypeAnnotations?> Items = [];
 
     /// <summary>Initializes a new instance of the <see cref="AnnotationStore"/> class.</summary>
     public AnnotationStore() => Annotations = new ConcurrentDictionary<Type, TypeAnnotations?>(
@@ -32,25 +33,78 @@ internal sealed class AnnotationStore
     {
         var t when LackAnnotations(t) => null,
         var t when Annotations.TryGetValue(t, out var annotations) => annotations,
+        var t when Nullable.GetUnderlyingType(t) is { } underlying => Get(underlying),
         _ => Get(type, []),
     };
 
+    /// <summary>Gets the annotations that apply to all items of the enumerable type.</summary>
+    /// <remarks>
+    /// That is only the case for a sealed item type. Otherwise (or without
+    /// annotations), null is returned, and the items are resolved per item.
+    /// The outcome is stored, as resolving the item type allocates.
+    /// </remarks>
+    [Pure]
+    public TypeAnnotations? GetItems(Type enumerable)
+    {
+        if (!Items.TryGetValue(enumerable, out var items))
+        {
+            items = enumerable.GetEnumerableType() is { } item
+                && Get(item) is { CheckInheritance: false } annotations
+                    ? annotations
+                    : null;
+
+            Items[enumerable] = items;
+        }
+        return items;
+    }
+
+    /// <summary>Gets the annotations for the type, annotating it if not stored yet.</summary>
+    /// <remarks>
+    /// The annotations of a nullable value type are those of its underlying type,
+    /// as a boxed nullable value type is its underlying value.
+    /// </remarks>
     [Pure]
     public TypeAnnotations? Get(Type type, HashSet<Type> visited) => type switch
     {
         var t when LackAnnotations(t) => null,
         var t when Annotations.TryGetValue(t, out var annotations) => annotations,
-        var t when t.GetArrayElementType() is { } element
-            => Get(element, visited) is { } ? TypeAnnotations.SealedCollection : null,
+        var t when Nullable.GetUnderlyingType(t) is { } underlying => Get(underlying, visited),
+        var t when t.GetArrayElementType() is { } element => AnnotateCollection(t, element, visited),
         var t when visited.Add(t) => Annotate(t, visited),
         _ => null,
     };
 
+    /// <summary>Annotates an array (like) type, based on the annotations of its elements.</summary>
+    [Pure]
+    private TypeAnnotations? AnnotateCollection(Type type, Type element, HashSet<Type> visited)
+    {
+        var annotations = Get(element, visited) is { }
+            ? Collection(IsNotCircular(element, visited))
+            : null;
+
+        if (!IsInProgress(element, visited))
+        {
+            Annotations[type] = annotations;
+        }
+        return annotations;
+    }
+
     [Pure]
     private TypeAnnotations? Annotate(Type type, HashSet<Type> visited)
     {
-        if (type.GetCustomAttribute<SkipValidationAttribute>() is { }) return null;
+        var annotations = type.GetCustomAttribute<SkipValidationAttribute>() is null
+            ? Resolve(type, visited)
+            : null;
 
+        // Once stored, the type is no longer in progress.
+        Annotations[type] = annotations;
+        visited.Remove(type);
+        return annotations;
+    }
+
+    [Pure]
+    private TypeAnnotations? Resolve(Type type, HashSet<Type> visited)
+    {
         MemberAnnotations[] members =
         [
             .. type
@@ -63,22 +117,24 @@ internal sealed class AnnotationStore
         var checks = AnnotationCheck.New(type) | (members is { Length: 0 } ? default : AnnotationChecks.Members);
 
         // for sealed types we have to check if the enumerable types are annotatable.
+        // As for members, a cyclic reference has no annotations (yet), but its
+        // annotations are resolved via the store at runtime.
         if (!checks.HasFlag(AnnotationChecks.Enumerable)
             && type.GetEnumerableType() is { } enumType
-            && Get(enumType, visited) is { })
+            && (Get(enumType, visited) is { } || IsInProgress(enumType, visited)))
         {
             checks |= AnnotationChecks.Enumerable;
         }
 
-        var annotations = (members.Length, checks) switch
+        var notCircular = members.All(m => m.NotCircular)
+            && (!checks.HasFlag(AnnotationChecks.Enumerable) || ItemsAreNotCircular(type, visited));
+
+        return (members.Length, checks) switch
         {
             (0, AnnotationChecks.None) => null,
-            (0, AnnotationChecks.Enumerable) => TypeAnnotations.SealedCollection,
-            _ => new TypeAnnotations(checks, members),
+            (0, AnnotationChecks.Enumerable) => Collection(notCircular),
+            _ => new TypeAnnotations(notCircular ? checks | AnnotationChecks.NotCircular : checks, members),
         };
-
-        Annotations[type] = annotations;
-        return annotations;
     }
 
     [Pure]
@@ -125,28 +181,77 @@ internal sealed class AnnotationStore
 
         AnnotationChecks Extend(AnnotationChecks checks)
         {
+            // Whether the member value can be circular is decided by the
+            // member type, not (just) by the annotations of that type.
+            checks &= ~AnnotationChecks.NotCircular;
+
             if (info.IsSafe)
                 checks |= AnnotationChecks.IsSafe;
             if (IsFixedType(info.MemberType))
                 checks |= AnnotationChecks.FixedType;
+            if (IsNotCircular(info.MemberType, visited))
+                checks |= AnnotationChecks.NotCircular;
+            if (RequiresInitialization(info.MemberType))
+                checks |= AnnotationChecks.Initialized;
             return checks;
         }
     }
 
     /// <summary>Gets a value indicating whether the type is currently being annotated
-    /// higher up the call stack (a cyclic reference), and thus not cached (yet).</summary>
+    /// higher up the call stack (a cyclic reference), and thus not stored (yet).</summary>
+    /// <remarks>
+    /// The visited types are the ones being annotated, as they are removed once
+    /// stored. Checking the store instead is not reliable, as other threads
+    /// might store a type meanwhile.
+    /// </remarks>
     [Pure]
-    private bool IsInProgress(Type type, HashSet<Type> visited)
-        => type.GetArrayElementType() is { } element
-            ? IsInProgress(element, visited)
-            : !LackAnnotations(type)
-                && !Annotations.ContainsKey(type)
-                && visited.Contains(type);
+    private static bool IsInProgress(Type type, HashSet<Type> visited) => type switch
+    {
+        _ when type.GetArrayElementType() is { } element => IsInProgress(element, visited),
+        _ when Nullable.GetUnderlyingType(type) is { } underlying => IsInProgress(underlying, visited),
+        _ => !LackAnnotations(type) && visited.Contains(type),
+    };
 
     [Pure]
     private static bool IsFixedType(Type type)
         => !type.IsGenericParameter
         && (type.IsNonNullableValueType() || (!type.IsArray && type.IsSealed));
+
+    /// <summary>Gets a value indicating whether the default value of the (struct) type is not initialized.</summary>
+    /// <remarks>
+    /// That is the case for <see cref="ArraySegment{T}"/> and <c>ImmutableArray&lt;T&gt;</c>
+    /// (nullable or not): enumerating their default value throws.
+    /// </remarks>
+    [Pure]
+    private static bool RequiresInitialization(Type type)
+        => (Nullable.GetUnderlyingType(type) ?? type) is { IsValueType: true } valueType
+        && valueType.GetArrayElementType() is { };
+
+    /// <summary>Gets a value indicating whether a value of the (declared) type can not contain a circular structure.</summary>
+    /// <remarks>
+    /// A value of a type that is not sealed can be of any derived type, so it
+    /// could always contain a circular structure.
+    /// </remarks>
+    [Pure]
+    private bool IsNotCircular(Type type, HashSet<Type> visited) => type switch
+    {
+        _ when type.GetArrayElementType() is { } element => IsNotCircular(element, visited),
+        _ when LackAnnotations(type) => true,
+        _ when !IsFixedType(type) => false,
+        _ when Get(type, visited) is { } annotations => annotations.NotCircular,
+        _ => !IsInProgress(type, visited),
+    };
+
+    /// <summary>Gets a value indicating whether the items of the type can not contain a circular structure.</summary>
+    [Pure]
+    private bool ItemsAreNotCircular(Type type, HashSet<Type> visited)
+        => !typeof(IEnumerable).IsAssignableFrom(type)
+        || (type.GetEnumerableTypes() is { Length: > 0 } items
+        && Array.TrueForAll(items, item => IsNotCircular(item, visited)));
+
+    [Pure]
+    private static TypeAnnotations Collection(bool notCircular)
+        => notCircular ? TypeAnnotations.NotCircularCollection : TypeAnnotations.SealedCollection;
 
     [Pure]
     private static bool LackAnnotations(Type type)
@@ -162,7 +267,22 @@ internal sealed class AnnotationStore
     [Pure]
     private static bool Include(Member member)
         => member.CanRead
-        && member.IsNotIndexed;
+        && member.IsNotIndexed
+        && !IsDeclaredByDotNet(member);
+
+    /// <summary>Gets a value indicating whether the member is declared by a .NET type (in the System namespace, or one of its sub namespaces).</summary>
+    /// <remarks>
+    /// Those are not validated: they lack annotations, and some of them, like
+    /// <see cref="Type"/> and <see cref="System.IO.DirectoryInfo"/>, can be
+    /// walked (nearly) endlessly. As the items of .NET collections are validated,
+    /// the key-value pairs (the items of dictionaries) are an exception.
+    /// </remarks>
+    [Pure]
+    private static bool IsDeclaredByDotNet(Member member)
+        => member.DeclaringType is { Namespace: { } ns } type
+        && (ns is "System" || ns.StartsWith("System.", StringComparison.Ordinal))
+        && type != typeof(DictionaryEntry)
+        && !(type.IsGenericType && type.GetGenericTypeDefinition() == typeof(KeyValuePair<,>));
 
     [Pure]
     private static KeyValuePair<Type, TypeAnnotations?> None<T>() => new(typeof(T), null);

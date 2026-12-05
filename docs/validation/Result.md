@@ -44,10 +44,10 @@ result.ThrowIfInvalid(); // throws InvalidModel if invalid
 
 ```csharp
 // Implicit: valid values auto-wrap into Result<T>
-Result<MyModel> implicit = validModel;
+Result<MyModel> wrapped = validModel;
 
 // Explicit: extracts the value, throws if invalid
-MyModel explicit = (MyModel)result;
+MyModel unwrapped = (MyModel)result;
 
 // Cast: changes the wrapped type (the value must be convertible to TOut)
 Result<DerivedModel> casted = result.Cast<DerivedModel>();
@@ -57,8 +57,8 @@ Result<DerivedModel> casted = result.Cast<DerivedModel>();
 Both collections of `Result` and collections of `Task<Result>` can be combined:
 
 ```csharp
-Result[] f = [..];
-Result[] s = [..];
+Result[] f = [/* ... */];
+Result[] s = [/* ... */];
 
 Result combined = Results.Combine([.. f, .. s]);
 ```
@@ -66,8 +66,8 @@ Result combined = Results.Combine([.. f, .. s]);
 And async:
 
 ```csharp
-Task<Result>[] f = [..];
-Task<Result>[] s = [..];
+Task<Result>[] f = [/* ... */];
+Task<Result>[] s = [/* ... */];
 
 Result combined = await Results.Combine([.. f, .. s]);
 ```

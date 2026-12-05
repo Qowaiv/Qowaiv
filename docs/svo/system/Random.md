@@ -23,7 +23,7 @@ repeat.
 
 ```csharp
 var fraction = rnd.NextFraction();
-var fraction = rnd.NextFraction(minValue: 1.DividedBy(3), maxValue: 2.DividedBy(3), maxDenominator: 256);
+var bounded = rnd.NextFraction(minValue: 1.DividedBy(3), maxValue: 2.DividedBy(3), maxDenominator: 256);
 ```
 
 ## [International Bank Account Number](../InternationalBankAccountNumber.md)
@@ -32,7 +32,7 @@ var fraction = rnd.NextFraction(minValue: 1.DividedBy(3), maxValue: 2.DividedBy(
 var iban = rnd.NextInternationalBankAccountNumber();
 
 // Generates an IBAN for the given country.
-var iban = rnd.NextInternationalBankAccountNumber(Country.NL);
+var dutchIban = rnd.NextInternationalBankAccountNumber(Country.NL);
 ```
 
 ## [Burgerservicenummer](../../locale/nl/Burgerservicenummer.md)

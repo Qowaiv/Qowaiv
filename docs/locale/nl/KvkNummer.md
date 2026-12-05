@@ -1,4 +1,4 @@
-# Kvk-nummer
+# KvK-nummer
 Represents a Dutch [KvK-nummer](https://nl.wikipedia.org/wiki/Kamer_van_Koophandel),
 the number issued by the Kamer van Koophandel (Chamber of Commerce) to identify a
 registered company or organisation. It has no checksum: validity is limited to

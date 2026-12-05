@@ -60,6 +60,9 @@
   <data name="NotInFuture">
     <value>字段 {0} 的值不应该在未来。</value>
   </data>
+  <data name="NotInitialized">
+    <value>字段 {0} 尚未初始化。</value>
+  </data>
   <data name="NotInPast">
     <value>字段 {0} 的值不应该在过去。</value>
   </data>

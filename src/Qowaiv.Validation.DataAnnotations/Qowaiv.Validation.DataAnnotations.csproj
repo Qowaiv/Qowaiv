@@ -37,6 +37,7 @@ v11.*
 - Not initialized ImmutableArray<T> and ArraySegment<T> members are reported instead of crashing the validation. (BUG)
 - Nullable value types are validated as their underlying value: no ".Value" in message paths, and IValidatableObject is validated once. (BUG)
 - Members declared by .NET types (the System namespace) are never validated. (speed improvement)
+- Annotations of array (like) types are stored, saving an allocation per validated array. (speed improvement)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

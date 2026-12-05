@@ -47,11 +47,25 @@ internal sealed class AnnotationStore
         var t when LackAnnotations(t) => null,
         var t when Annotations.TryGetValue(t, out var annotations) => annotations,
         var t when Nullable.GetUnderlyingType(t) is { } underlying => Get(underlying, visited),
-        var t when t.GetArrayElementType() is { } element
-            => Get(element, visited) is { } ? Collection(IsNotCircular(element, visited)) : null,
+        var t when t.GetArrayElementType() is { } element => AnnotateCollection(t, element, visited),
         var t when visited.Add(t) => Annotate(t, visited),
         _ => null,
     };
+
+    /// <summary>Annotates an array (like) type, based on the annotations of its elements.</summary>
+    [Pure]
+    private TypeAnnotations? AnnotateCollection(Type type, Type element, HashSet<Type> visited)
+    {
+        var annotations = Get(element, visited) is { }
+            ? Collection(IsNotCircular(element, visited))
+            : null;
+
+        if (!IsInProgress(element, visited))
+        {
+            Annotations[type] = annotations;
+        }
+        return annotations;
+    }
 
     [Pure]
     private TypeAnnotations? Annotate(Type type, HashSet<Type> visited)

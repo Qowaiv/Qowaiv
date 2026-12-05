@@ -80,6 +80,13 @@ public class Validates_recursive_models
         .WithMessage(ValidationMessage.Error("The value of the Value field is not allowed.", "Next.Next.Value"));
 
     [Test]
+    public void self_referencing_array_member()
+        => new Model.With.Folder { Value = 42, SubFolders = [new() { Value = 17 }] }
+        .ValidateAnnotations()
+        .Should().BeInvalid()
+        .WithMessage(ValidationMessage.Error("The value of the Value field is not allowed.", "SubFolders[0].Value"));
+
+    [Test]
     public void terminates_on_instance_cycles()
     {
         var model = new Model.With.SelfReference { Value = 17 };

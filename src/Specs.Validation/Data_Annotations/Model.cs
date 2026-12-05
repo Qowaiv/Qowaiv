@@ -59,6 +59,14 @@ internal static class Model
             public string[] ThrowsOnGet => throw new NotSupportedException(ToString());
         }
 
+        public sealed class Folder
+        {
+            [Allowed<int>("42")]
+            public int Value { get; init; }
+
+            public Folder[] SubFolders { get; init; } = [];
+        }
+
         public sealed class IndexedProperty
         {
             [Required]

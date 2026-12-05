@@ -8,5 +8,5 @@ This package contains the following Single Value Objects:
 - BAG-identificatienummer (BagId)
 - Burgerservicenummer (BSN)
 - Kadastrale gemeente
-- Kvk-nummer
+- KvK-nummer
 - RSIN

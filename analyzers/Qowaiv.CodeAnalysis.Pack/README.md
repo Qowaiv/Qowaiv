@@ -42,7 +42,7 @@ Contains [Roslyn](https://docs.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/) (s
 * [**QW0104** - Use validates attribute on validation attributes only](https://qowaiv.org/rules/QW0104)
 
 ## Code fixes
-* Use Qowaiv.Clock ([QW0001](https://qowaiv.org/rules/QW0001), [S6354](https://rules.sonarsource.com/csharp/RSPEC-6354))
+* Use Qowaiv.Clock ([QW0001](https://qowaiv.org/rules/QW0001), Sonar's S6354)
 * Seal class ([QW0005](https://qowaiv.org/rules/QW0005))
 * Change property type to not-nullable ([QW0008](https://qowaiv.org/rules/QW0008), [QW0009](https://qowaiv.org/rules/QW0009))
 * Change type System.DateOnly ([QW0010](https://qowaiv.org/rules/QW0010))

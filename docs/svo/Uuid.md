@@ -17,11 +17,11 @@ The UUID Comparer can sort both UUIDs and GUIDs. Furthermore, it supports both
 .NET's default way of sorting as well as the sorting of SQL Server or MongoDB.
 
 ``` C#
-var uuids = new List<Uuid>();
-uuids.Sort(UuidComparer.SqlServer);
+var forSqlServer = new List<Uuid>();
+forSqlServer.Sort(UuidComparer.SqlServer);
 
-var uuids = new List<Uuid>();
-uuids.Sort(UuidComparer.MongoDb);
+var forMongoDb = new List<Uuid>();
+forMongoDb.Sort(UuidComparer.MongoDb);
 
 var guids = new List<Guid>();
 guids.Sort(UuidComparer.Default);

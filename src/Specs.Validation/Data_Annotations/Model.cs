@@ -285,6 +285,8 @@ internal static class Model
         {
             public DirectoryInfo? Directory { get; init; }
 
+            public FileInfo? File { get; init; }
+
             public Type? Type { get; init; }
         }
 

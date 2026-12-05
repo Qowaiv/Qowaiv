@@ -224,6 +224,13 @@ public class Does_not_validate_members_of_dotnet_types
         .WithoutMessages();
 
     [Test]
+    public void like_FileInfo()
+        => new Model.With.DotNetMembers { File = new System.IO.FileInfo("qowaiv.slnx") }
+        .ValidateAnnotations()
+        .Should().BeValid()
+        .WithoutMessages();
+
+    [Test]
     public void like_Type()
         => new Model.With.DotNetMembers { Type = typeof(string) }
         .ValidateAnnotations()

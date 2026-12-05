@@ -36,6 +36,7 @@
   <Project Path="src/Qowaiv/Qowaiv.csproj" />
   <Project Path="src/Specs.Data.SqlClient/Specs.Data.SqlClient.csproj" />
   <Project Path="src/Specs.Diagnostics.Contracts/Specs.Diagnostics.Contracts.csproj" />
+  <Project Path="src/Specs.Documentation/Specs.Documentation.csproj" />
   <Project Path="src/Specs.DomainModel/Specs.DomainModel.csproj" />
   <Project Path="src/Specs.Generated/Specs.Generated.csproj" />
   <Project Path="src/Specs.Locale/Specs.Locale.csproj" />

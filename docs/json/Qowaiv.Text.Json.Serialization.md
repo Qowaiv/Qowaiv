@@ -13,7 +13,7 @@ dotnet add package Qowaiv.Text.Json.Serialization
 ```
 
 ## Register the converter
-``` C#
+```csharp
 var options = new JsonSerializerOptions()
 {
     Converters = { new QowaivJsonConverter() },
@@ -22,7 +22,7 @@ var options = new JsonSerializerOptions()
 
 Or, if you work with .NET core Web API:
 
-``` C#
+```csharp
 using Qowaiv.Text.Json.Serialization;
 
 public class Startup

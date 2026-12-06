@@ -1,7 +1,7 @@
 # Year-month
 Represent a date with year and month precision.
 
-``` C#
+```csharp
 var date = new YearMonth(2017, 06);
 var (year, month) = date; // deconstructs.
 

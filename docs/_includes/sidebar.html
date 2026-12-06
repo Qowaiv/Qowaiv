@@ -1,0 +1,24 @@
+{% comment %}
+  The navigation tree (a drawer on phones). The layout sets nav_group, the group to open; it is nil
+  on the home page.
+{% endcomment %}
+<div class="scrim" hidden></div>
+<nav class="sidebar" id="sidebar" aria-label="Documentation">
+  <input class="nav-filter" type="search" placeholder="Filter navigation" aria-label="Filter navigation">
+  {% for group in site.data.navigation.tree %}
+  <details{% if nav_group and group.title == nav_group.title %} open{% endif %}>
+    <summary>{{ group.title }}</summary>
+    <ul>
+      {% for item in group.pages %}
+        {% if item.section %}
+      <li class="nav-section">{{ item.section }}</li>
+        {% elsif item.url contains '://' %}
+      <li><a href="{{ item.url }}" class="external">{{ item.title }}</a></li>
+        {% else %}
+      <li><a href="{{ item.url | relative_url }}"{% if item.url == page.url %} class="current" aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </details>
+  {% endfor %}
+</nav>

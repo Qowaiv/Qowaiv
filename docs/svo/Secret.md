@@ -9,7 +9,7 @@ converter to convert from string. Serializing to JSON, or converting it
 to another type are not supported, and `ToString()` returns `*****`. The
 only way to access its value is by calling the `Value()` method.
 
-``` C#
+```csharp
 var secret = Secret.Parse("Ken sent me!");
 var encrypted = secret.ComputeHash(sha512);
 ```

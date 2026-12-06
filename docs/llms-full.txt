@@ -1,0 +1,39 @@
+---
+layout: null
+permalink: /llms-full.txt
+sitemap: false
+---
+{%- comment -%}
+  Every page's Markdown in one file, in the order of _data/navigation.yml, each after the URL of its
+  own Markdown. include_relative, not page.content: in Jekyll 3, content is Markdown or HTML
+  depending on the order pages are rendered in. Pages in llms_link_only (navigation.yml) are mostly
+  a large reference table: only their first paragraph and a link.
+{%- endcomment -%}
+{% include llms-intro.md %}
+{%- for group in site.data.navigation.tree -%}
+{%- for item in group.pages -%}
+  {%- if item.section -%}{%- continue -%}{%- endif -%}
+  {%- assign target = site.pages | where: 'url', item.url | first -%}
+  {%- unless target.path contains '.md' -%}{%- continue -%}{%- endunless -%}
+  {%- include llms-source.html page=target -%}
+  {%- if site.data.navigation.llms_link_only contains item.url -%}
+    {%- capture desc %}{% include page-description.html page=target %}{% endcapture -%}
+    {%- assign desc = desc | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' -%}
+    {%- capture markdown %}# {{ item.title }}
+
+{{ desc }}
+
+The full table: {{ source }}{% endcapture -%}
+  {%- else -%}
+    {%- capture markdown %}{% include_relative {{ target.path }} %}{% endcapture -%}
+    {%- assign start = markdown | slice: 0, 3 -%}
+    {%- comment -%} README.md's empty front matter {%- endcomment -%}
+    {%- if start == '---' -%}{%- assign markdown = markdown | remove_first: '---' | remove_first: '---' -%}{%- endif -%}
+  {%- endif %}
+
+---
+Source: {{ source }}
+
+{{ markdown | strip }}
+{% endfor -%}
+{%- endfor -%}

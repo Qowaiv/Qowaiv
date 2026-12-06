@@ -1,7 +1,7 @@
 # International Bank Account Number (IBAN)
 Represents an IBAN as specified in ISO 13616.
 
-``` C#
+```csharp
 var iban = InternationalBankAccountNumber.Parse("nl20ingb0001234567");
 
 iban.Country; // Country.NL

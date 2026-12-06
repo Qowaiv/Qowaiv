@@ -2,7 +2,7 @@
 A CultureInfoScope is a class that allows specifying the current (UI) culture for the
 duration/lifetime of the specified scope.
 
-``` C#
+```csharp
 using(new CultureInfoScope("es-ES"))
 {
     Console.WriteLine(234.12.ToString()); // 234,12

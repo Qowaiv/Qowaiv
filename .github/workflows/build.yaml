@@ -68,6 +68,9 @@ jobs:
         if: env.SONAR_TOKEN != ''
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Needed to get PR information, if any
+        # Coverage: the site's own tooling (.github/scripts, tools/site-highlighting) has no tests.
+        # S6819 in header.html: the search box follows the WAI-ARIA combobox pattern, and a
+        # <datalist> (what S6819 asks for) can't hold links with a description.
         run: |
           ./.sonar/scanner/dotnet-sonarscanner begin \
           /k:"Qowaiv_Qowaiv" \
@@ -75,7 +78,11 @@ jobs:
           /d:sonar.token="$SONAR_TOKEN" \
           /d:sonar.host.url="https://sonarcloud.io" \
           /d:sonar.cs.cobertura.reportsPaths="TestResults/merged/*.cobertura.xml" \
-          /d:sonar.cs.vstest.reportsPaths="TestResults/*.trx"
+          /d:sonar.cs.vstest.reportsPaths="TestResults/*.trx" \
+          /d:sonar.coverage.exclusions=".github/scripts/**,tools/site-highlighting/**" \
+          /d:sonar.issue.ignore.multicriteria="e1" \
+          /d:sonar.issue.ignore.multicriteria.e1.ruleKey="Web:S6819" \
+          /d:sonar.issue.ignore.multicriteria.e1.resourceKey="docs/_includes/header.html"
 
       - name: Build
         run: dotnet build qowaiv.slnx --configuration Release

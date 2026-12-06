@@ -9,7 +9,7 @@ is a good defense against hash flooding.
 
 `Hash.Code()` also supports a fluent syntax, to get hash codes for complex
 objects:
-``` C#
+```csharp
 public int GetHashCode() => Hash
     .Code(Prop)
     .And(Other)

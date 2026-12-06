@@ -14,6 +14,6 @@ dotnet add package Qowaiv.Bson.MongoDB
 ## Register the converter
 To globally register the converter:
 
-``` C#
+```csharp
 BsonSerializer.RegisterSerializationProvider(new QowaivBsonSerializationProvider());
 ```

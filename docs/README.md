@@ -1,3 +1,5 @@
+---
+---
 # Qowaiv
 
 ## Domain-driven design bottom up
@@ -150,7 +152,7 @@ criteria, Qowaiv can offer some extensions to improve usage.
 ### XML
 .NET supports XML Serialization out-of-the-box. All SVOs implement `IXmlSerialization`
 with the same approach:
-``` C#
+```csharp
 XmlSchema IXmlSerializable.GetSchema() => null;
 
 void IXmlSerializable.ReadXml(XmlReader reader)
@@ -177,7 +179,7 @@ and are not implemented on all.
 
 Therefore
 
-``` CSharp
+```csharp
 #pragma warning disable S1210
 // "Equals" and the comparison operators should be overridden when implementing "IComparable"
 // See README.md => Sortable

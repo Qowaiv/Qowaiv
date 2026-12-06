@@ -1,7 +1,7 @@
 # Month span
 Is a subset of the date span, so without the days precision.
 
-``` C#
+```csharp
 // Creation
 var ctor = new MonthSpan(years: 5, months: 6); // 66 months.
 var fromMonths = MonthSpan.FromMonths(13);

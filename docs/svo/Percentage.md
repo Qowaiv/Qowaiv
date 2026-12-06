@@ -3,7 +3,7 @@ Represents a percentage. It supports parsing from per mile and per ten thousand
 too. The basic thought is that `Percentage.Parse("14%")` represents the same value
 as `0.14m`.
 
-``` C#
+```csharp
 // Creation
 var parsed = Percentage.Parse("3.14");        // Parse: 3.14%;
 var withSign = Percentage.Parse("3.14%");     // Parse: 3.14%;

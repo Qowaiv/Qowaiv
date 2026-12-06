@@ -1,0 +1,322 @@
+# The site's navigation: the header links, the tree on the left, breadcrumbs, previous/next links,
+# the Single Value Objects overview (svo/index.html) and the titles in the search index.
+#
+# Every page under docs/ belongs in the tree once. A new page goes where it fits: a `title` and the
+# page's `url` (its path without .md, with a trailing slash; a README is its folder's url). A
+# `section` entry only puts a small heading in the list. An item whose url starts with https:// is a
+# link off the site; previous/next skip those.
+
+header:
+  - title: Docs
+    url: /README/
+    group: start
+  - title: Single Value Objects
+    url: /svo/
+    group: svo
+  - title: Validation
+    url: /validation/Result/
+    group: validation
+  - title: Analyzer rules
+    url: /rules/
+    group: rules
+
+# Pages with a wide table: the table gets the full width (the text keeps its line length), and
+# there is no "On this page".
+wide:
+  - /svo/Countries/
+  - /svo/InternationalBankAccountNumber/
+
+# Pages that are mostly a large reference table: llms-full.txt gives their first paragraph and a link
+# to their Markdown, not the whole table (Countries alone is half of all the docs' text).
+llms_link_only:
+  - /svo/Countries/
+
+# Pages that are built, but on purpose not in the tree. The site check
+# (.github/scripts/check-site.py) reports every other page that is missing from it.
+# QW0002 has a page, but no analyzer reports it.
+unlisted:
+  - /rules/QW0002/
+
+tree:
+  - title: Basics
+    group: start
+    pages:
+      - title: Introduction
+        url: /README/
+      - title: Getting started
+        url: /GettingStarted/
+      - title: Building your own SVO
+        url: /CustomSingleValueObject/
+      - title: Strongly typed IDs
+        url: /StronglyTypedId/
+
+  - title: Single Value Objects
+    group: svo
+    pages:
+      - title: Overview
+        url: /svo/
+      - section: General
+      - title: Date
+        url: /svo/Date/
+      - title: Date span
+        url: /svo/DateSpan/
+      - title: Email address
+        url: /svo/EmailAddress/
+      - title: House number
+        url: /svo/HouseNumber/
+      - title: Local date time
+        url: /svo/LocalDateTime/
+      - title: Month
+        url: /svo/Month/
+      - title: Month span
+        url: /svo/MonthSpan/
+      - title: Percentage
+        url: /svo/Percentage/
+      - title: Postal code
+        url: /svo/PostalCode/
+      - title: Sex
+        url: /svo/Sex/
+      - title: Stream size
+        url: /svo/StreamSize/
+      - title: Week date
+        url: /svo/WeekDate/
+      - title: Year
+        url: /svo/Year/
+      - title: Year-month
+        url: /svo/YearMonth/
+      - title: Year span
+        url: /svo/YearSpan/
+      - title: Yes-no
+        url: /svo/YesNo/
+      - section: Financial
+      - title: Amount
+        url: /svo/Amount/
+      - title: Business Identifier Code
+        url: /svo/BusinessIdentifierCode/
+      - title: Currency
+        url: /svo/Currency/
+      - title: IBAN
+        url: /svo/InternationalBankAccountNumber/
+      - title: Money
+        url: /svo/Money/
+      - section: Globalization
+      - title: Country
+        url: /svo/Country/
+      - title: Countries
+        url: /svo/Countries/
+      - title: CultureInfoScope
+        url: /svo/CultureInfoScope/
+      - section: Identifiers
+      - title: UUID
+        url: /svo/Uuid/
+      - section: Security
+      - title: Secret
+        url: /svo/Secret/
+      - title: Cryptographic seed
+        url: /svo/CryptographicSeed/
+      - section: Other
+      - title: CAS Registry Number
+        url: /svo/CasRegistryNumber/
+      - title: Elo
+        url: /svo/Elo/
+      - title: Energy label
+        url: /svo/EnergyLabel/
+      - title: Fraction
+        url: /svo/Fraction/
+      - title: Internet media type
+        url: /svo/InternetMediaType/
+      - title: Wildcard pattern
+        url: /svo/WildcardPattern/
+      - section: .NET built-in types
+      - title: CultureInfo
+        url: /svo/system/CultureInfo/
+      - title: DateOnly
+        url: /svo/system/DateOnly/
+      - title: DateTime
+        url: /svo/system/DateTime/
+      - title: HttpMethod
+        url: /svo/system/HttpMethod/
+      - title: Random
+        url: /svo/system/Random/
+
+  - title: Locale NL
+    group: svo
+    pages:
+      - title: Overview
+        url: /locale/nl/
+      - title: AOW-leeftijd
+        url: /locale/nl/AowLeeftijd/
+      - title: BAG-identificatienummer
+        url: /locale/nl/BagId/
+      - title: Burgerservicenummer
+        url: /locale/nl/Burgerservicenummer/
+      - title: Kadastrale gemeente
+        url: /locale/nl/KadastraleGemeente/
+      - title: KvK-nummer
+        url: /locale/nl/KvkNummer/
+      - title: RSIN
+        url: /locale/nl/RSIN/
+
+  - title: Validation
+    group: validation
+    pages:
+      - title: Result
+        url: /validation/Result/
+      - title: Result.Act
+        url: /validation/Result.Act/
+      - title: Validation message
+        url: /validation/ValidationMessage/
+      - title: IValidator
+        url: /validation/Validator/
+      - title: Invalid model
+        url: /validation/InvalidModel/
+      - section: Validators
+      - title: Data annotations
+        url: /validation/data-annotation/
+      - title: Validation attributes
+        url: /validation/data-annotation/Attributes/
+      - title: FluentValidation
+        url: /validation/Fluent/
+      - title: Guarding
+        url: /validation/Guarding/
+      - title: XML and XSD
+        url: /validation/Xsd/
+      - section: Testing
+      - title: Test tools
+        url: /validation/TestTools/
+
+  - title: Domain model
+    group: start
+    pages:
+      - title: Overview
+        url: /domain-model/
+      - title: "Example: Conquer Club"
+        url: /domain-model/ConquerClub/
+
+  - title: Serialization
+    group: start
+    pages:
+      - title: JSON
+        url: /json/
+      - title: System.Text.Json
+        url: /json/Qowaiv.Text.Json.Serialization/
+      - title: Newtonsoft
+        url: /json/Qowaiv.Json.Newtonsoft/
+      - title: MongoDB BSON
+        url: /json/Qowaiv.Bson.MongoDB/
+
+  - title: SQL client
+    group: start
+    pages:
+      - title: Overview
+        url: /sql-client/
+      - title: SVO parameter
+        url: /sql-client/SvoParameter/
+      - title: Timestamp
+        url: /sql-client/Timestamp/
+
+  - title: Test tools
+    group: start
+    pages:
+      - title: Hash codes
+        url: /test-tools/HashCodes/
+      - title: TUnit conversions
+        url: /test-tools/TUnit/
+
+  - title: Helpers
+    group: start
+    pages:
+      - title: Clock
+        url: /Clock/
+      - title: Contracts
+        url: /Contracts/
+      - title: DecimalMath
+        url: /DecimalMath/
+      - title: Extensions
+        url: /Extensions/
+      - title: Hashing
+        url: /Hashing/
+      - title: OpenAPI
+        url: /OpenApi/
+
+  - title: Analyzer rules
+    group: rules
+    pages:
+      - title: Overview
+        url: /rules/
+      - title: "QW0001: Testable time provider"
+        url: /rules/QW0001/
+      - title: "QW0003: Decorate pure functions"
+        url: /rules/QW0003/
+      - title: "QW0004: Trojan Horse characters"
+        url: /rules/QW0004/
+      - title: "QW0005: Seal concrete classes"
+        url: /rules/QW0005/
+      - title: "QW0006: Inheritable decoration"
+        url: /rules/QW0006/
+      - title: "QW0007: File-scoped namespaces"
+        url: /rules/QW0007/
+      - title: "QW0008: Not-nullable empty types"
+        url: /rules/QW0008/
+      - title: "QW0009: Not-nullable enums"
+        url: /rules/QW0009/
+      - title: "QW0010: DateOnly over Date"
+        url: /rules/QW0010/
+      - title: "QW0011: Immutable properties"
+        url: /rules/QW0011/
+      - title: "QW0012: Immutable property types"
+        url: /rules/QW0012/
+      - title: "QW0013: Qowaiv decimal rounding"
+        url: /rules/QW0013/
+      - title: "QW0014: Separate global usings"
+        url: /rules/QW0014/
+      - title: "QW0015: Global usings in one file"
+        url: /rules/QW0015/
+      - title: "QW0016: Regular over positional"
+        url: /rules/QW0016/
+      - title: "QW0017: Arithmetic on non-nullables"
+        url: /rules/QW0017/
+      - title: "QW0018: Qowaiv.Clock.TimeProvider"
+        url: /rules/QW0018/
+      - title: "QW0019: XML to LINQ over DOM"
+        url: /rules/QW0019/
+      - title: "QW0020: System.Text.Json"
+        url: /rules/QW0020/
+      - title: "QW0021: Leading zeros in dates"
+        url: /rules/QW0021/
+      - title: "QW0022: Compliant GUID literals"
+        url: /rules/QW0022/
+      - title: "QW0023: Provide GUID values"
+        url: /rules/QW0023/
+      - title: "QW0024: Create GUIDs with Parse"
+        url: /rules/QW0024/
+      - title: "QW0025: Compliant UUID literals"
+        url: /rules/QW0025/
+      - title: "QW0026: Provide UUID values"
+        url: /rules/QW0026/
+      - title: "QW0027: Create UUIDs with Parse"
+        url: /rules/QW0027/
+      - title: "QW0028: Typed IDs over GUIDs"
+        url: /rules/QW0028/
+      - title: "QW0029: Typed IDs over primitives"
+        url: /rules/QW0029/
+      - title: "QW0030: SVOs over data annotations"
+        url: /rules/QW0030/
+      - title: "QW0031: Format amount literals"
+        url: /rules/QW0031/
+      - title: "QW0032: Round converted doubles"
+        url: /rules/QW0032/
+      - section: Validation attributes
+      - title: "QW0100: One Required attribute"
+        url: /rules/QW0100/
+      - title: "QW0101: Required on value types"
+        url: /rules/QW0101/
+      - title: "QW0102: Compliant attributes"
+        url: /rules/QW0102/
+      - title: "QW0103: Decorate attributes"
+        url: /rules/QW0103/
+      - title: "QW0104: Validates attribute"
+        url: /rules/QW0104/
+      - section: Compiler
+      - title: "CS0618 & CS0619: Obsolete"
+        url: /rules/ObsoleteCode/

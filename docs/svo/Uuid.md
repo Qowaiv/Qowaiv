@@ -3,7 +3,7 @@ The UUID (Universally unique identifier), also known as GUID (Globally unique id
 extension of System.Guid. It is by default represented by a 22-character string, 
 instead of a 32-character string.
 
-``` C#
+```csharp
 var rnd = Uuid.NewUuid();
 UuidVersion version = rnd.Version; // UuidVersion.Random = 4
 
@@ -16,7 +16,7 @@ var sha1 = Uuid.GenerateWithSHA1(bytes); // 39h-Y1rR51ym_t78x9h0bA, UUID Version
 The UUID Comparer can sort both UUIDs and GUIDs. Furthermore, it supports both
 .NET's default way of sorting as well as the sorting of SQL Server or MongoDB.
 
-``` C#
+```csharp
 var forSqlServer = new List<Uuid>();
 forSqlServer.Sort(UuidComparer.SqlServer);
 
@@ -38,7 +38,7 @@ fully rely on the sequential UUID generation by your database of choice, you
 should consider that, but in most cases you want to generate the ID upfront.
 In that case, `Uuid.NewSequential()` comes in handy:
 
-``` C#
+```csharp
 var uuid = Uuid.NewSequential(UuidComparer.SqlServer);
 ```
 

@@ -39,7 +39,7 @@
 * [**QW0104** - Use validates attribute on validation attributes only](QW0104.md)
 
 ## Code fixes
- Use Qowaiv.Clock ([QW0001](QW0001.md), [S6354](https://www.sonarsource.com))
+* Use Qowaiv.Clock ([QW0001](QW0001.md), [S6354](https://www.sonarsource.com))
 * Seal class ([QW0005](QW0005.md))
 * Change property type to not-nullable ([QW0008](QW0008.md), [QW0009](QW0009.md))
 * Change type System.DateOnly ([QW0010](QW0010.md))

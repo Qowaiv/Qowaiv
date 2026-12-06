@@ -1,0 +1,14 @@
+{
+  "name": "qowaiv-site-highlighting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds docs/assets/js/shiki-csharp.js, the C# highlighting of qowaiv.org.",
+  "license": "MIT",
+  "scripts": {
+    "bundle": "esbuild site-shiki.mjs --bundle --minify --format=esm --target=es2022 --legal-comments=none --banner:js=\"/* Shiki 3.23.0 (MIT, github.com/shikijs/shiki): C# grammar from dotnet/csharp-tmLanguage (MIT), Dark+ and Light+ from VS Code (MIT). Built by esbuild from site-shiki.mjs; loaded by site.js, as a module, on pages with C#. */\" --outfile=../../docs/assets/js/shiki-csharp.js"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "shiki": "^3.23.0"
+  }
+}

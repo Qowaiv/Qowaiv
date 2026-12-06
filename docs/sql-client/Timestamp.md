@@ -5,7 +5,7 @@ data type (`timestamp` is its synonym): an 8-byte number, unique within a databa
 that SQL Server sets on every insert and update of a row. It is typically used to
 detect that a row has changed since it was read.
 
-``` csharp
+```csharp
 using Qowaiv.Sql;
 
 var version = Timestamp.Parse("0x00000000499602D2");
@@ -18,7 +18,7 @@ version == Timestamp.Parse("1234567890"); // true
 `Parse` and `TryParse` accept `0x` followed by a hexadecimal number, or a decimal
 number.
 
-``` csharp
+```csharp
 Timestamp.Parse("0x75bcd15");          // 0x00000000075BCD15
 Timestamp.Parse("123456789");          // 0x00000000075BCD15
 Timestamp.TryParse("not a timestamp"); // null
@@ -29,14 +29,14 @@ Timestamp.Parse("not a timestamp");    // throws a FormatException
 Without a format, a timestamp is written as `0x` and 16 hexadecimal digits. A
 format is applied to the number:
 
-``` csharp
+```csharp
 var version = Timestamp.Parse("0x00000000499602D2");
 version.ToString();                                       // "0x00000000499602D2"
 version.ToString("#,##0", CultureInfo.InvariantCulture); // "1,234,567,890"
 ```
 
 ## Conversions
-``` csharp
+```csharp
 Timestamp version = 1234567890UL;       // implicit, from ulong
 var fromLong = (Timestamp)1234567890L;
 var asLong = (long)version;
@@ -55,7 +55,7 @@ SQL Server returns a `rowversion` as 8 bytes. Pass a timestamp back as its bytes
 too: `SvoParameter.CreateForSql` would pass it as a `ulong`, which `SqlParameter`
 rejects ("The parameter data type of UInt64 is invalid").
 
-``` csharp
+```csharp
 var version = (Timestamp)reader.GetFieldValue<byte[]>("RowVersion");
 
 command.CommandText = "UPDATE Customer SET Name = @Name WHERE Id = @Id AND RowVersion = @RowVersion";

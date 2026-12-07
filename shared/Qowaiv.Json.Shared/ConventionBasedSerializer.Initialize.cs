@@ -58,7 +58,7 @@ internal sealed partial class ConventionBasedSerializer<TSvo>
         => method.ReturnType == SvoType
         && method.Name == nameof(FromJson)
         && method.GetParameters() is [var param]
-        && IsSuportedNodeType(param.ParameterType);
+        && IsSupportedNodeType(param.ParameterType);
 
     [Pure]
     private static bool IsToJson(MethodInfo method)
@@ -104,10 +104,13 @@ internal sealed partial class ConventionBasedSerializer<TSvo>
     }
 
     [Pure]
-    private static bool IsSuportedNodeType(Type type)
-        => type == typeof(string)
-        || type == typeof(double)
-        || type == typeof(decimal)
-        || type == typeof(long)
-        || type == typeof(bool);
+    private static bool IsSupportedNodeType(Type type) => Type.GetTypeCode(type) switch
+    {
+        TypeCode.String or
+        TypeCode.Double or
+        TypeCode.Decimal or
+        TypeCode.Boolean => true,
+        TypeCode.Int64 => !type.IsEnum, // Int64 based enums should not be allowed
+        _ => false,
+    };
 }

@@ -24,6 +24,7 @@ header:
 # there is no "On this page".
 wide:
   - /svo/Countries/
+  - /svo/Currency/
   - /svo/InternationalBankAccountNumber/
 
 # Pages that are mostly a large reference table: llms-full.txt gives their first paragraph and a link

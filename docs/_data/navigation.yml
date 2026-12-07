@@ -317,6 +317,8 @@ tree:
         url: /rules/QW0103/
       - title: "QW0104: Validates attribute"
         url: /rules/QW0104/
-      - section: Compiler
-      - title: "CS0618 & CS0619: Obsolete"
+      # A code fix for compiler warnings, not a rule of Qowaiv's: the menu shows `codes` after the title
+      - section: Code fixes
+      - title: Obsolete code
+        codes: CS0618 CS0619
         url: /rules/ObsoleteCode/

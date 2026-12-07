@@ -305,7 +305,33 @@ div.highlighter-rouge:hover .copy-btn, figure.highlight:hover .copy-btn, .markdo
 .markdown th { position: sticky; top: 0; z-index: 1; padding: 8px 12px; background: var(--soft); text-align: left; font-size: 13px; white-space: nowrap; border-bottom: 1px solid var(--line); }
 .markdown td { padding: 7px 12px; border-top: 1px solid var(--line2); vertical-align: top; }
 .markdown tbody tr:hover td { background: var(--hover); }
+/* site.js: a column of short single words (codes, numbers, dates) stays on one line and only as
+   wide as it needs, so the spare width goes to the columns with longer text */
+.markdown td.nowrap { width: 1%; white-space: nowrap; }
+/* site.js, tables of 15 rows or more: headings that sort, a filter row under them, "Clear filters" */
+.markdown th .sort { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.markdown th .sort::after { content: "\2195"; color: var(--muted); font-size: 12px; opacity: .6; }
+.markdown th[aria-sort="ascending"] .sort::after { content: "\2191"; color: var(--link); opacity: 1; }
+.markdown th[aria-sort="descending"] .sort::after { content: "\2193"; color: var(--link); opacity: 1; }
+.markdown th .sort:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 2px; }
+.markdown tr.col-filters th { padding: 5px 6px; }
+.col-filters input, .col-filters select { width: 100%; min-width: 64px; height: 28px; padding: 0 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 5px; font: inherit; font-size: 13px; font-weight: 400; }
+.table-tools .clear { padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-size: 13.5px; cursor: pointer; }
+/* site.js, tables with data-flags: the flags come from Twemoji, as a font with only the flags
+   (assets/fonts/TwemojiCountryFlags.LICENSE.txt), because Windows has no flags of its own. The
+   unicode-range holds only flag characters: a browser fetches the font only for a page with flags. */
+@font-face {
+  font-family: "Twemoji Country Flags";
+  src: url("../fonts/TwemojiCountryFlags.woff2") format("woff2");
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+  font-display: swap;
+}
+.markdown th.flag, .markdown td.flag { width: 1%; padding-right: 0; }
+.markdown td.flag { font-family: "Twemoji Country Flags", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 17px; line-height: 1.2; }
+.table-note { margin: -12px 0 20px; color: var(--muted); font-size: 12.5px; }
 .wide .markdown table { font-size: 13.5px; white-space: nowrap; }
+/* A table on a wide page whose longer text may still wrap (kramdown: {: .wrap-text} under it) */
+.wide .markdown table.wrap-text { white-space: normal; }
 .table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 10px; }
 .table-tools input { width: 300px; max-width: 100%; height: 36px; padding: 0 12px; background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 14.5px; }
 .table-tools .count { color: var(--muted); font-size: 13.5px; }

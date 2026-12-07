@@ -221,16 +221,81 @@
   }
 
   /* ---------- tables ---------- */
-  $$('.markdown table').forEach(function (table, index) {
-    var wrap = document.createElement('div');
-    wrap.className = 'table-wrap';
-    table.parentNode.insertBefore(wrap, table);
-    wrap.appendChild(table);
+  // Every table gets a wrapper, so a wide one scrolls on its own. A table with data-flags (a kramdown
+  // attribute line under it, such as {: data-flags="ISO2"}) gets a column of flags, from the first
+  // two letters of the column it names; data-flags-unless names a column that, when filled in, means
+  // no flag (a country that no longer exists). A table of 15 rows or more also gets "Filter rows", a
+  // filter per column and headings that sort.
 
-    var rows = $$('tbody tr', table);
-    if (rows.length < 15) { return; }
-    wrap.classList.add('tall');
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function cellTexts(tr) { return Array.prototype.map.call(tr.cells, function (cell) { return cell.textContent.trim(); }); }
+  // Lower case, without accents: "curacao" finds Curaçao, "cote" Côte d'Ivoire.
+  function fold(text) {
+    text = text.toLowerCase();
+    return text.normalize ? text.normalize('NFD').replace(/[̀-ͯ]/g, '') : text;
+  }
+  function isEmpty(text) { return text === '' || text === '-'; }
+  // Numbers as numbers; other text with its digits as numbers ("QW9" before "QW10")
+  var collator = window.Intl ? new Intl.Collator('en', { numeric: true, sensitivity: 'base' }) : null;
+  function compare(a, b) {
+    var x = Number(a);
+    var y = Number(b);
+    if (!isNaN(x) && !isNaN(y)) { return x - y; }
+    if (collator) { return collator.compare(a, b); }
+    if (a === b) { return 0; }
+    return a < b ? -1 : 1;
+  }
+  // "NL" (or "NL20 INGB ...") as a flag: two regional indicator symbols. They show in the Twemoji
+  // Country Flags font (site.css), as Windows has no flags of its own.
+  function flag(code) {
+    code = code.slice(0, 2).toUpperCase();
+    if (!/^[A-Z]{2}$/.test(code) || !String.fromCodePoint) { return ''; }
+    return String.fromCodePoint(0x1F1E6 + code.charCodeAt(0) - 65, 0x1F1E6 + code.charCodeAt(1) - 65);
+  }
 
+  function addFlags(table, head, rows, wrap) {
+    var names = cellTexts(head);
+    var from = names.indexOf(table.getAttribute('data-flags'));
+    if (from < 0) { return; }
+    var unless = names.indexOf(table.getAttribute('data-flags-unless'));
+    var th = document.createElement('th');
+    th.className = 'flag';
+    th.innerHTML = '<span class="sr-only">Flag</span>';
+    head.insertBefore(th, head.firstChild);
+    rows.forEach(function (tr) {
+      var td = document.createElement('td');
+      td.className = 'flag';
+      var gone = unless >= 0 && !isEmpty(tr.cells[unless].textContent.trim());
+      // aria-hidden: a screen reader would read "flag: Netherlands" next to the name
+      if (!gone) { td.innerHTML = '<span aria-hidden="true">' + flag(tr.cells[from].textContent.trim()) + '</span>'; }
+      tr.insertBefore(td, tr.firstChild);
+    });
+    // The flags' license (CC BY 4.0) asks for credit, and for saying they were changed (a subset)
+    var note = document.createElement('p');
+    note.className = 'table-note';
+    note.innerHTML = 'Flags: <a href="https://twitter.github.io/twemoji/">Twemoji</a>, ' +
+      '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, in a font with only the flags.';
+    wrap.parentNode.insertBefore(note, wrap.nextSibling);
+  }
+
+  // A column of short single words (codes, numbers, dates) stays on one line
+  function keepShortColumnsTogether(head, rows) {
+    each(head.cells, function (th, c) {
+      var short = rows.length > 0 && rows.every(function (tr) {
+        var text = tr.cells[c] ? tr.cells[c].textContent.trim() : '';
+        return text.length <= 12 && !/\s/.test(text);
+      });
+      if (short) { rows.forEach(function (tr) { tr.cells[c].classList.add('nowrap'); }); }
+    });
+  }
+
+  function addTools(table, head, rows, wrap, index) {
+    var data = rows.map(function (tr, i) {
+      var values = cellTexts(tr);
+      return { tr: tr, index: i, values: values, folded: values.map(fold), all: fold(tr.textContent) };
+    });
+
+    // "Filter rows", the count and "Clear filters"
     var tools = document.createElement('div');
     tools.className = 'table-tools';
     var input = document.createElement('input');
@@ -242,26 +307,130 @@
     count.className = 'count';
     count.setAttribute('aria-live', 'polite');
     count.textContent = rows.length + ' rows';
+    var clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'clear';
+    clear.textContent = 'Clear filters';
+    clear.hidden = true;
     tools.appendChild(input);
     tools.appendChild(count);
+    tools.appendChild(clear);
     wrap.parentNode.insertBefore(tools, wrap);
 
-    // Lower case, without accents: "curacao" finds Curaçao, "cote" Côte d'Ivoire.
-    var fold = function (text) {
-      text = text.toLowerCase();
-      return text.normalize ? text.normalize('NFD').replace(/[̀-ͯ]/g, '') : text;
-    };
-    var texts = rows.map(function (tr) { return fold(tr.textContent); });
-    input.addEventListener('input', function () {
+    // A filter per column, in a row under the headings: a list for 8 values or fewer, else a text box
+    var filters = [];
+    var filterRow = document.createElement('tr');
+    filterRow.className = 'col-filters';
+    each(head.cells, function (th, c) {
+      var cell = document.createElement('th');
+      filterRow.appendChild(cell);
+      if (th.classList.contains('flag')) { return; }
+      var choices = [];
+      data.forEach(function (d) {
+        var value = isEmpty(d.values[c]) ? '' : d.values[c];
+        if (choices.indexOf(value) < 0) { choices.push(value); }
+      });
+      var control;
+      if (choices.length <= 8) {
+        choices.sort(function (a, b) { return (a === '') - (b === '') || compare(a, b); });
+        control = document.createElement('select');
+        control.add(new Option('All', ''));
+        choices.forEach(function (value, i) { control.add(new Option(value === '' ? '(empty)' : value, String(i))); });
+      } else {
+        control = document.createElement('input');
+        control.type = 'search';
+        control.placeholder = 'Filter';
+        choices = null;
+      }
+      control.setAttribute('aria-label', 'Filter ' + th.textContent.trim());
+      control.addEventListener(choices ? 'change' : 'input', apply);
+      cell.appendChild(control);
+      filters.push({ col: c, control: control, choices: choices });
+    });
+    table.tHead.appendChild(filterRow);
+
+    function apply() {
       var terms = fold(input.value).split(/\s+/).filter(Boolean);
+      var active = filters.map(function (f) {
+        if (f.choices) { return f.control.value === '' ? null : { col: f.col, exact: f.choices[Number(f.control.value)] }; }
+        var text = fold(f.control.value.trim());
+        return text ? { col: f.col, text: text } : null;
+      }).filter(Boolean);
       var shown = 0;
-      rows.forEach(function (tr, i) {
-        var match = terms.every(function (t) { return texts[i].indexOf(t) >= 0; });
-        tr.hidden = !match;
+      data.forEach(function (d) {
+        var match = terms.every(function (t) { return d.all.indexOf(t) >= 0; }) &&
+          active.every(function (f) {
+            if (f.text) { return d.folded[f.col].indexOf(f.text) >= 0; }
+            return f.exact === '' ? isEmpty(d.values[f.col]) : d.values[f.col] === f.exact;
+          });
+        d.tr.hidden = !match;
         if (match) { shown++; }
       });
-      count.textContent = terms.length ? shown + ' of ' + rows.length + ' rows' : rows.length + ' rows';
+      var filtering = terms.length > 0 || active.length > 0;
+      count.textContent = filtering ? shown + ' of ' + data.length + ' rows' : data.length + ' rows';
+      clear.hidden = !filtering;
+    }
+    input.addEventListener('input', apply);
+    clear.addEventListener('click', function () {
+      input.value = '';
+      filters.forEach(function (f) { f.control.value = ''; });
+      apply();
+      input.focus();
     });
+
+    // Headings that sort: up, down, back to the page's order. Empty cells always go last.
+    var tbody = table.tBodies[0];
+    var sorted = { col: -1, dir: 0 };
+    var nextDirection = { '1': -1, '-1': 0, '0': 1 };
+    each(head.cells, function (th, c) {
+      if (th.classList.contains('flag')) { return; }
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'sort';
+      while (th.firstChild) { button.appendChild(th.firstChild); }
+      th.appendChild(button);
+      button.addEventListener('click', function () {
+        var dir = sorted.col === c ? nextDirection[sorted.dir] : 1;
+        sorted = { col: c, dir: dir };
+        each(head.cells, function (other) { other.removeAttribute('aria-sort'); });
+        if (dir) { th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending'); }
+        var order = data.slice();
+        if (dir) {
+          order.sort(function (a, b) {
+            var x = a.values[c];
+            var y = b.values[c];
+            if (isEmpty(x) || isEmpty(y)) { return (isEmpty(x) - isEmpty(y)) || a.index - b.index; }
+            return compare(x, y) * dir || a.index - b.index;
+          });
+        }
+        order.forEach(function (d) { tbody.appendChild(d.tr); });
+      });
+    });
+
+    // The filter row sticks under the headings
+    function stick() {
+      var height = head.getBoundingClientRect().height;
+      each(filterRow.cells, function (cell) { cell.style.top = height + 'px'; });
+    }
+    stick();
+    window.addEventListener('resize', stick);
+    if (document.fonts) { document.fonts.ready.then(stick); }
+  }
+
+  $$('.markdown table').forEach(function (table, index) {
+    var wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+
+    var head = table.tHead && table.tHead.rows[0];
+    if (!head) { return; }
+    var rows = $$('tbody tr', table);
+    addFlags(table, head, rows, wrap);
+    keepShortColumnsTogether(head, rows);
+    if (rows.length < 15) { return; }
+    wrap.classList.add('tall');
+    addTools(table, head, rows, wrap, index);
   });
 
   /* ---------- package versions and downloads (home page), from NuGet ---------- */

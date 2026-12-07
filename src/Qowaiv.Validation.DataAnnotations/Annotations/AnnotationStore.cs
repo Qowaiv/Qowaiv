@@ -78,15 +78,34 @@ internal sealed class AnnotationStore
     [Pure]
     private TypeAnnotations? AnnotateCollection(Type type, Type element, HashSet<Type> visited)
     {
-        var annotations = Get(element, visited) is { }
-            ? Collection(IsNotCircular(element, visited))
-            : null;
+        var annotations = CollectionAnnotations(element, visited);
 
         if (!IsInProgress(element, visited))
         {
             Annotations[type] = annotations;
         }
         return annotations;
+    }
+
+    [Pure]
+    private TypeAnnotations? CollectionAnnotations(Type element, HashSet<Type> visited)
+        => Get(element, visited) is { }
+            ? Collection(IsNotCircular(element, visited))
+            : null;
+
+    [Pure]
+    private (TypeAnnotations? Annotations, Type NotCircularType, bool IsArrayLike) ResolveTypeAnnotations(Member info, bool validatesAsArray, HashSet<Type> visited)
+    {
+        if (validatesAsArray && info.MemberType != typeof(string))
+        {
+            var element = info.MemberType.GetArrayElementType() ?? info.MemberType.GetEnumerableType();
+            if (element is { })
+            {
+                return (CollectionAnnotations(element, visited), element, true);
+            }
+        }
+
+        return (Get(info.MemberType, visited), info.MemberType, false);
     }
 
     [Pure]
@@ -143,6 +162,7 @@ internal sealed class AnnotationStore
         List<ValidationAttribute> attributes = [];
         DisplayAttribute? display = null;
         var required = false;
+        var validatesAsArray = false;
         var skipRequired = info.MemberType.IsNonNullableValueType();
 
         foreach (var attr in info.GetCustomAttributes())
@@ -151,6 +171,7 @@ internal sealed class AnnotationStore
             {
                 case SkipValidationAttribute: return null;
                 case OptionalAttribute: required = true; break;
+                case ValidatesAsArrayAttribute: validatesAsArray = true; break;
                 case RequiredAttribute req:
                     // The default [Required] will always return true for value types so can be skipped.
                     if (!skipRequired || req.GetType() != typeof(RequiredAttribute))
@@ -169,17 +190,17 @@ internal sealed class AnnotationStore
         }
         attributes.Sort(Sorter);
 
-        var typeAnnotations = Get(info.MemberType, visited);
+        var (typeAnnotations, notCircularType, isArrayLike) = ResolveTypeAnnotations(info, validatesAsArray, visited);
         var checks = typeAnnotations?.Checks ?? default;
 
         // A cyclic reference (the member type is being annotated higher up the call stack)
         // has no annotations (yet), but the member should not be dropped: at runtime the
         // annotations are resolved via the store, so its nested members are validated.
-        return checks != AnnotationChecks.None || attributes is { Count: > 0 } || IsInProgress(info.MemberType, visited)
-            ? new(Extend(checks), typeAnnotations, info.Name, display, attributes.ToArray(), info.Get)
+        return checks != AnnotationChecks.None || attributes is { Count: > 0 } || IsInProgress(notCircularType, visited)
+            ? new(Extend(checks, notCircularType, isArrayLike), typeAnnotations, info.Name, display, attributes.ToArray(), info.Get)
             : null;
 
-        AnnotationChecks Extend(AnnotationChecks checks)
+        AnnotationChecks Extend(AnnotationChecks checks, Type type, bool asArray)
         {
             // Whether the member value can be circular is decided by the
             // member type, not (just) by the annotations of that type.
@@ -187,9 +208,9 @@ internal sealed class AnnotationStore
 
             if (info.IsSafe)
                 checks |= AnnotationChecks.IsSafe;
-            if (IsFixedType(info.MemberType))
+            if (asArray || IsFixedType(type))
                 checks |= AnnotationChecks.FixedType;
-            if (IsNotCircular(info.MemberType, visited))
+            if (IsNotCircular(type, visited))
                 checks |= AnnotationChecks.NotCircular;
             if (RequiresInitialization(info.MemberType))
                 checks |= AnnotationChecks.Initialized;

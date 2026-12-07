@@ -15,10 +15,9 @@ internal static class TypeExtensions
         ];
 
         [Pure]
-        public Type? GetEnumerableType() => type
-            .GetInterfaces()
-            .FirstOrDefault(IsGenericEnumerable)?
-            .GetGenericArguments()[0];
+        public Type? GetEnumerableType() => IsGenericEnumerable(type)
+            ? type.GetGenericArguments()[0]
+            : type.GetInterfaces().FirstOrDefault(IsGenericEnumerable)?.GetGenericArguments()[0];
 
         /// <summary>Gets the item types of all implemented <see cref="IEnumerable{T}"/> interfaces.</summary>
         [Pure]

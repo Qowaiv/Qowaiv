@@ -147,10 +147,10 @@
         "type": "Project",
         "dependencies": {
           "MathNet.Numerics": "[5.0.0, )",
-          "Qowaiv": "[11.2.0, )",
-          "Qowaiv.DomainModel": "[11.2.0, )",
-          "Qowaiv.Validation.Fluent": "[5.2.0, )",
-          "Qowaiv.Validation.Messages": "[11.2.0, )"
+          "Qowaiv": "[11.1.0, )",
+          "Qowaiv.DomainModel": "[11.1.0, )",
+          "Qowaiv.Validation.Fluent": "[5.1.0, )",
+          "Qowaiv.Validation.Messages": "[11.1.0, )"
         }
       },
       "qowaiv": {
@@ -159,20 +159,20 @@
       "qowaiv.domainmodel": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
-          "Qowaiv.Validation.Guarding": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.1.0, )",
+          "Qowaiv.Validation.Guarding": "[11.1.0, )"
         }
       },
       "qowaiv.domainmodel.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.DomainModel": "[11.2.0, )"
+          "Qowaiv.DomainModel": "[11.1.0, )"
         }
       },
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.2.0, )"
+          "Qowaiv": "[11.1.0, )"
         }
       },
       "qowaiv.validation.abstractions": {
@@ -181,44 +181,44 @@
       "qowaiv.validation.dataannotations": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.2.0, )",
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv": "[11.1.0, )",
+          "Qowaiv.Validation.Abstractions": "[11.1.0, )"
         }
       },
       "qowaiv.validation.fluent": {
         "type": "Project",
         "dependencies": {
           "FluentValidation": "[12.2.0, )",
-          "Qowaiv": "[11.2.0, )",
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv": "[11.1.0, )",
+          "Qowaiv.Validation.Abstractions": "[11.1.0, )"
         }
       },
       "qowaiv.validation.guarding": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
-          "Qowaiv.Validation.Messages": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.1.0, )",
+          "Qowaiv.Validation.Messages": "[11.1.0, )"
         }
       },
       "qowaiv.validation.messages": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.1.0, )"
         }
       },
       "qowaiv.validation.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
-          "Qowaiv.Validation.DataAnnotations": "[11.2.0, )",
-          "Qowaiv.Validation.Fluent": "[5.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.1.0, )",
+          "Qowaiv.Validation.DataAnnotations": "[11.1.0, )",
+          "Qowaiv.Validation.Fluent": "[5.1.0, )"
         }
       },
       "specs.shared": {
         "type": "Project",
         "dependencies": {
           "AwesomeAssertions": "[9.6.0, )",
-          "Qowaiv.TestTools": "[11.2.0, )",
+          "Qowaiv.TestTools": "[11.1.0, )",
           "TUnit.Core": "[1.90.2, )"
         }
       },

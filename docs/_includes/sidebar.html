@@ -15,7 +15,21 @@
         {% elsif item.url contains '://' %}
       <li><a href="{{ item.url }}" class="external">{{ item.title }}</a></li>
         {% else %}
+          {% comment %}
+            An analyzer rule ("QW0017: Arithmetic on non-nullables") takes one line: the code in the
+            code font, then the name, cut off with an ellipsis if it doesn't fit. The title attribute
+            has all of it.
+          {% endcomment %}
+          {% assign rule_code = item.title | split: ': ' | first %}
+          {% assign rule_prefix = rule_code | slice: 0, 2 %}
+          {% if item.codes %}
+            {% comment %}A code fix (Obsolete code): its compiler warnings after the name{% endcomment %}
+      <li><a href="{{ item.url | relative_url }}"{% if item.url == page.url %} class="current" aria-current="page"{% endif %}>{{ item.title }} <span class="code">{{ item.codes }}</span></a></li>
+          {% elsif rule_prefix == 'QW' and rule_code.size == 6 %}
+      <li><a href="{{ item.url | relative_url }}" class="rule{% if item.url == page.url %} current{% endif %}" title="{{ item.title | escape }}"{% if item.url == page.url %} aria-current="page"{% endif %}><span class="code">{{ rule_code }}</span> {{ item.title | remove_first: rule_code | remove_first: ': ' }}</a></li>
+          {% else %}
       <li><a href="{{ item.url | relative_url }}"{% if item.url == page.url %} class="current" aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {% endif %}
         {% endif %}
       {% endfor %}
     </ul>

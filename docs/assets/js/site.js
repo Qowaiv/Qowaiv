@@ -102,7 +102,10 @@
         var count = 0;
         items.forEach(function (li) {
           if (li.classList.contains('nav-section')) { li.hidden = true; return; }
-          var match = groupMatches || li.textContent.toLowerCase().indexOf(query) >= 0;
+          // A rule's link shows "QW0017 Arithmetic…"; its title has the whole "QW0017: Arithmetic on non-nullables"
+          var link = li.querySelector('a');
+          var text = li.textContent + (link && link.title ? ' ' + link.title : '');
+          var match = groupMatches || text.toLowerCase().indexOf(query) >= 0;
           li.hidden = !match;
           if (match) { count++; }
         });

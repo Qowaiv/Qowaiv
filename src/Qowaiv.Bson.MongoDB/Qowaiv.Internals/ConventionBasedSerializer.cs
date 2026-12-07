@@ -26,7 +26,7 @@ internal partial class ConventionBasedSerializer<TSvo> : SerializerBase<TSvo>
                 var d = reader.ReadDouble();
                 if (fromJsonDecimal is { })
                 {
-                    var dec = decimal.Round((decimal)d, 15);
+                    var dec = decimal.Round((decimal)d, 15 - (int)Math.Log10(d));
                     return fromJsonDecimal(dec);
                 }
                 else

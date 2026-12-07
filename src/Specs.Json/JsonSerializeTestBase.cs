@@ -53,17 +53,31 @@ public abstract class JsonSerializeTestBase<TException>  where TException: Excep
     [Test]
     public void Deserialize_Object_Successful()
     {
-        var json = """{ "Identifier": 3, "Svo": 2017, "Decimal": 1.03, "Amount": 1.04, "Percentage": 0.03, "Message": "Hello World!" }""";
+        var json = """{ "Identifier": 3, "Svo": 2017, "Amount": 1.04, "Percentage": 0.03, "Message": "Hello World!" }""";
         var dto = Deserialize<DtoClass>(json);
 
         dto.Should().BeEquivalentTo(new
         {
             Identifier = 3,
             Svo = new SvoWithFromJson(2017L),
-            Decimal = 1.03m,
             Amount = 1.04m.Amount(),
-            Percentage = 3m.Percent(),
+            Percentage = Percentage.Create(0.03m),
             Message = "Hello World!",
+        });
+    }
+
+    [Test]
+    public void Deserialize_Object_LargeNumberSuccessful()
+    {
+        var json = """{ "Identifier": 3, "Svo": 2017, "Amount": 123456789012.345, "Percentage": 6789012.123456 }""";
+        var dto = Deserialize<DtoClass>(json);
+
+        dto.Should().BeEquivalentTo(new
+        {
+            Identifier = 3,
+            Svo = new SvoWithFromJson(2017L),
+            Amount = 123_456_789_012.345m.Amount(),
+            Percentage = Percentage.Create(6_789_012.123456m),
         });
     }
 

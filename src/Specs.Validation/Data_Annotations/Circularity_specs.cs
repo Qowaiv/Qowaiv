@@ -84,7 +84,9 @@ public class Validates_each_instance_once_for_models
 
         new AnnotatedModelValidator<Shipment>().Validate(shipment)
             .Should().BeInvalid()
-            .WithMessage(ValidationMessage.Error("The Street field is required.", "From.Street"));
+            .WithMessages(
+                ValidationMessage.Error("The Street field is required.", "From.Street"),
+                ValidationMessage.Error("The Street field is required.", "To.Street"));
     }
 
     [Test]
@@ -94,7 +96,9 @@ public class Validates_each_instance_once_for_models
 
         new Delivery { From = address, To = address }.ValidateAnnotations()
             .Should().BeInvalid()
-            .WithMessage(ValidationMessage.Error("The Street field is required.", "From.Street"));
+            .WithMessages(
+                ValidationMessage.Error("The Street field is required.", "From.Street"),
+                ValidationMessage.Error("The Street field is required.", "To.Street"));
     }
 
     [Test]

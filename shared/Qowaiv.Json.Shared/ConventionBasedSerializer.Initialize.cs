@@ -21,6 +21,10 @@ internal sealed partial class ConventionBasedSerializer<TSvo>
             {
                 fromJsonString = CompileDeserialize<string?>(factory);
             }
+            else if (parameterType == typeof(decimal))
+            {
+                fromJsonDecimal = CompileDeserialize<decimal>(factory);
+            }
             else if (parameterType == typeof(double))
             {
                 fromJsonDouble = CompileDeserialize<double>(factory);
@@ -103,6 +107,7 @@ internal sealed partial class ConventionBasedSerializer<TSvo>
     private static bool IsSuportedNodeType(Type type)
         => type == typeof(string)
         || type == typeof(double)
+        || type == typeof(decimal)
         || type == typeof(long)
         || type == typeof(bool);
 }

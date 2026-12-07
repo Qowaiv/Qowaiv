@@ -48,6 +48,16 @@ internal partial class ConventionBasedSerializer<TSvo>
     /// The actual instance of <typeparamref name="TSvo"/>.
     /// </returns>
     [Pure]
+    public TSvo FromJson(decimal json) => fromJsonDecimal(json);
+
+    /// <summary>Deserializes the JSON number.</summary>
+    /// <param name="json">
+    /// The JSON number to deserialize.
+    /// </param>
+    /// <returns>
+    /// The actual instance of <typeparamref name="TSvo"/>.
+    /// </returns>
+    [Pure]
     public TSvo FromJson(long json) => fromJsonLong(json);
 
     /// <summary>Deserializes the JSON boolean.</summary>
@@ -64,6 +74,8 @@ internal partial class ConventionBasedSerializer<TSvo>
     private Func<string?, TSvo> fromJsonString;
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private Func<double, TSvo> fromJsonDouble;
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    private Func<decimal, TSvo> fromJsonDecimal;
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private Func<long, TSvo> fromJsonLong;
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]

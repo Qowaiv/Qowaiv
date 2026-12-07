@@ -35,15 +35,11 @@ amount.ToString("N", new CultureInfo("ja-JP")); // 1,235
 With a [currency](Currency.md) as format provider, `C` gives the currency's symbol.
 
 ## Rounding
-`Round` rounds a value halfway to the nearest even number (banker's rounding), unless a
-`DecimalRounding` says otherwise. `RoundToMultiple` rounds to a multiple, such as 0.05 for cash.
+`Round` and `RoundToMultiple` use the rounding of [DecimalMath](../DecimalMath.md): banker's rounding,
+unless a `DecimalRounding` says otherwise.
 
 ```csharp
-2.5m.Amount().Round();                                     // 2
-3.5m.Amount().Round();                                     // 4
-2.5m.Amount().Round(0, DecimalRounding.AwayFromZero);      // 3
-12.43m.Amount().RoundToMultiple(0.05m);                    // 12.45
-12.41m.Amount().RoundToMultiple(0.05m, DecimalRounding.Ceiling); // 12.45
+12.43m.Amount().RoundToMultiple(0.05m); // 12.45
 ```
 
 ## Calculating

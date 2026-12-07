@@ -1,4 +1,5 @@
 using AwesomeAssertions.Extensions;
+using Qowaiv.Humanizer;
 using Qowaiv.Json.UnitTests.Models;
 
 namespace Qowaiv.Json.UnitTests;
@@ -52,13 +53,16 @@ public abstract class JsonSerializeTestBase<TException>  where TException: Excep
     [Test]
     public void Deserialize_Object_Successful()
     {
-        var json = @"{ ""Identifier"": 3, ""Svo"": 2017, ""Message"": ""Hello World!"" }";
+        var json = """{ "Identifier": 3, "Svo": 2017, "Decimal": 1.03, "Amount": 1.04, "Percentage": 0.03, "Message": "Hello World!" }""";
         var dto = Deserialize<DtoClass>(json);
 
         dto.Should().BeEquivalentTo(new
         {
             Identifier = 3,
             Svo = new SvoWithFromJson(2017L),
+            Decimal = 1.03m,
+            Amount = 1.04m.Amount(),
+            Percentage = 3m.Percent(),
             Message = "Hello World!",
         });
     }
@@ -66,7 +70,7 @@ public abstract class JsonSerializeTestBase<TException>  where TException: Excep
     [Test]
     public void Deserialize_DtoWithNullSvo_Successful()
     {
-        var json = @"{ ""Identifier"": 3, ""Svo"": null, ""Message"": ""Hello World!"" }";
+        var json = """{ "Identifier": 3, "Svo": null, "Message": "Hello World!" }""";
         var dto = Deserialize<DtoClass>(json);
 
         dto.Should().BeEquivalentTo(new

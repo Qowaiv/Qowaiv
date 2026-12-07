@@ -141,5 +141,6 @@ validator code.
 | Senegal                   |    28 | 2a,22n          |       | SNkk aann nnnn nnnn nnnn nnnn nnnn        | no   | SN05 TI80 0835 4151 5881 3959 8706        |
 | Chad                      |    27 | 23n             |       | TDkk nnnn nnnn nnnn nnnn nnnn nnn         | no   | TD89 6000 2000 0102 7109 1600 153         |
 | Togo                      |    28 | 2a,22n          |       | TGkk aann nnnn nnnn nnnn nnnn nnnn        | no   | TG53 TG00 9060 4310 3465 0040 0070        |
+{: data-flags="Example"}
 
 Source: [Wikipedia](https://en.wikipedia.org/wiki/International_Bank_Account_Number)

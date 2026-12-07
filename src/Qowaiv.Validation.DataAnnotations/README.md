@@ -167,6 +167,25 @@ public class Model
 By defining either `ErrorMessage` or both `ErrorMessageResourceName` and `ErrorMessageResourceType`,
 those values are set to the `TValidator` allowing full control of the error message generation.
 
+### Validates as array
+The `[ValidatesAsArray]` attribute treats a collection member as a sealed,
+array-like collection of its element type. This is useful when a member is
+declared as an interface or non-sealed collection type such as
+`IEnumerable<T>`, `IList<T>`, or `ICollection<T>`.
+
+When the element type cannot contain a circular structure, this avoids
+circular-dependency tracking for that member. The collection items are still
+validated. If the element type can be circular, circular tracking is still
+applied for those items.
+
+``` C#
+public class Model
+{
+    [ValidatesAsArray]
+    public IList<Child> Children { get; init; } = [];
+}
+```
+
 ### Is finite
 The `[IsFinite]` attribute validates that the floating point value of the field
 represents a finite (i.e. not NaN, or infinity).

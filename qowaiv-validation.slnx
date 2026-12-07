@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/analyzers/">
+    <Project Path="analyzers/Qowaiv.CodeAnalysis.CSharp/Qowaiv.CodeAnalysis.CSharp.csproj" />
+  </Folder>
+  <Folder Name="/generators/">
+    <Project Path="src/Qowaiv.Diagnostics.Contracts/Qowaiv.Diagnostics.Contracts.csproj" />
+  </Folder>
   <Project Path=".net.csproj" />
   <Project Path="src/Bench.Validation/Bench.Validation.csproj" />
   <Project Path="src/Qowaiv.TestTools/Qowaiv.TestTools.csproj" />

@@ -51,7 +51,8 @@ Currency.USD.StartDate;                            // 0001-01-01
 ```
 
 Most currencies have no start date in Qowaiv's data. Their `StartDate` is `Date.MinValue`
-(0001-01-01), so they exist on every date up to their end date.
+(0001-01-01), so they exist on every date up to their end date. All currencies and their dates are
+listed in [Currency](Currency.md#all-currencies).
 
 ## The currency of a country
 For each country, Qowaiv has a list of the currencies it used, each with the date it started using

@@ -23,7 +23,16 @@ internal partial class ConventionBasedSerializer<TSvo> : SerializerBase<TSvo>
                 return FromJson(reader.ReadString());
 
             case BsonType.Double:
-                return FromJson(reader.ReadDouble());
+                var d = reader.ReadDouble();
+                if (fromJsonDecimal is { })
+                {
+                    var dec = decimal.Round((decimal)d, 15);
+                    return fromJsonDecimal(dec);
+                }
+                else
+                {
+                    return FromJson(d);
+                }
 
             case BsonType.Boolean:
                 return FromJson(reader.ReadBoolean());

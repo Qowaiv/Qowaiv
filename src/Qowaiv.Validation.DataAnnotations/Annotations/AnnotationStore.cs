@@ -294,8 +294,19 @@ internal sealed class AnnotationStore
     /// <summary>Gets a value indicating whether the member should be excluded from validation.</summary>
     [Pure]
     private static bool Exclude(Member member)
-        => member.MemberType is { Namespace: "Qowaiv.DomainModel", Name: "EventBuffer`1" }
-        || DeclaredByDotNet(member);
+        => DeclaredByDotNet(member)
+        || IsEnumeratorCurrent(member);
+
+    /// <summary>Exclude <see cref="IEnumerator.Current" />.</summary>
+    /// <remarks>
+    /// It can be pratical for collections/enumerables to also implement
+    /// <see cref="IEnumerator"/>. When doing so, Validating <see cref="IEnumerator.Current" />
+    /// should still be skipped.
+    /// </remarks>
+    [Pure]
+    private static bool IsEnumeratorCurrent(Member member)
+        => member is { Name: "Current", DeclaringType: { } type }
+        && typeof(IEnumerator).IsAssignableFrom(type);
 
     /// <summary>Gets a value indicating whether the member is declared by a .NET type (in the System namespace, or one of its sub namespaces).</summary>
     [Pure]

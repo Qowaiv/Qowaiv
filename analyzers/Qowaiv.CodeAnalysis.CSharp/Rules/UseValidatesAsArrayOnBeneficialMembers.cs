@@ -18,7 +18,7 @@ public sealed class UseValidatesAsArrayOnBeneficialMembers()
     {
         if (context.Node.MemberDeclaration(context.SemanticModel) is { } member
             && member.Attributes.FirstOrDefault(ValidatesAsArray) is { } attr
-            && !IsBenefitial(member.Symbol))
+            && !IsBeneficial(member.Symbol))
         {
             context.ReportDiagnostic(Diagnostic, attr);
         }

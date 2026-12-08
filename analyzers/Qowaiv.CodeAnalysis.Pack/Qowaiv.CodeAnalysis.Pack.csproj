@@ -46,6 +46,7 @@
       <![CDATA[
 v2.*
 - QW0021: Crash on constructors with params arguments. (BUG)
+- GetFixAllProvider() disabled for "Seal Class" and "Apply [Obsolete] suggestion" as they might break the code.
       ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

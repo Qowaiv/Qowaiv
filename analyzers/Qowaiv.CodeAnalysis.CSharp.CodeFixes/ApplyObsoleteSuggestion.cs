@@ -24,6 +24,9 @@ public sealed class ApplyObsoleteSuggestion() : CodeFix(Rule.CS0618, Rule.CS0619
             ? match.Groups[nameof(Suggestion)].Value
             : null;
 
+    /// <summary>This suggestion might help, but is not guaranteed correct.</summary>
+    public override FixAllProvider? GetFixAllProvider() => null;
+
     private static readonly Regex Pattern = new(
         @"Use (?<Suggestion>.+) instead",
         RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture | RegexOptions.Compiled,

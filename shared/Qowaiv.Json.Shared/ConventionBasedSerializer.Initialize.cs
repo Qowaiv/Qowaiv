@@ -16,26 +16,23 @@ internal sealed partial class ConventionBasedSerializer<TSvo>
         foreach (var factory in factories)
         {
             var parameterType = factory.GetParameters()[0].ParameterType;
-
-            if (parameterType == typeof(string))
+            switch (Type.GetTypeCode(parameterType))
             {
-                fromJsonString = CompileDeserialize<string?>(factory);
-            }
-            else if (parameterType == typeof(decimal))
-            {
-                fromJsonDecimal = CompileDeserialize<decimal>(factory);
-            }
-            else if (parameterType == typeof(double))
-            {
-                fromJsonDouble = CompileDeserialize<double>(factory);
-            }
-            else if (parameterType == typeof(long))
-            {
-                fromJsonLong = CompileDeserialize<long>(factory);
-            }
-            else if (parameterType == typeof(bool))
-            {
-                fromJsonBool = CompileDeserialize<bool>(factory);
+                case TypeCode.String:
+                    fromJsonString = CompileDeserialize<string?>(factory);
+                    break;
+                case TypeCode.Decimal:
+                    fromJsonDecimal = CompileDeserialize<decimal>(factory);
+                    break;
+                case TypeCode.Double:
+                    fromJsonDouble = CompileDeserialize<double>(factory);
+                    break;
+                case TypeCode.Int64:
+                    fromJsonLong = CompileDeserialize<long>(factory);
+                    break;
+                case TypeCode.Boolean:
+                    fromJsonBool = CompileDeserialize<bool>(factory);
+                    break;
             }
         }
 

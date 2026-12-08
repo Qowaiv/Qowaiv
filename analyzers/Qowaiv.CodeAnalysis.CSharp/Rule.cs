@@ -412,6 +412,18 @@ public static partial class Rule
         tags: [DataAnnotations, Validation, "ValidationAttribute"],
         analyzeTestCode: false);
 
+    public static DescriptorContainer UseValidatesAsArrayOnBeneficialMembers => New(
+        id: 0105,
+        title: "Use [ValidatesAsArray] on beneficial members only",
+        message: "Remove [ValidatesAsArray], it has no effect on this member",
+        description:
+            "The [ValidatesAsArray] attribute is only useful for collection " +
+            "members that are not sealed arrays, structs, or sealed classes, " +
+            "because only then it can avoid circular-dependency tracking.",
+        category: Category.Design,
+        tags: [DataAnnotations, Validation],
+        analyzeTestCode: true);
+
 #pragma warning disable S107 // Methods should not have too many parameters
     // it calls a ctor with even more arguments.
     private static DescriptorContainer New(

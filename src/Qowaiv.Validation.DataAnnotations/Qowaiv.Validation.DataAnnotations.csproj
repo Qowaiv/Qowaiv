@@ -42,6 +42,7 @@ v11.*
 - The required modifier applies to all non-nullable reference types, and no longer to nullable value types. (BUG)
 - Not initialized ImmutableArray<T> and ArraySegment<T> members are reported instead of crashing the validation. (BUG)
 - An IValidatableObject.Validate() that returns null results in no messages, instead of crashing. (BUG)
+- Excude Qowaiv.DomainModel.EventBuffer<T> from type validation. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

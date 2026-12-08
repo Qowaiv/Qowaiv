@@ -289,17 +289,28 @@ internal sealed class AnnotationStore
     private static bool Include(Member member)
         => member.CanRead
         && member.IsNotIndexed
-        && !IsDeclaredByDotNet(member);
+        && !Exclude(member);
 
-    /// <summary>Gets a value indicating whether the member is declared by a .NET type (in the System namespace, or one of its sub namespaces).</summary>
+    /// <summary>Gets a value indicating whether the member should be excluded from validation.</summary>
+    [Pure]
+    private static bool Exclude(Member member)
+        => DeclaredByDotNet(member)
+        || IsEnumeratorCurrent(member);
+
+    /// <summary>Exclude <see cref="IEnumerator.Current" />.</summary>
     /// <remarks>
-    /// Those are not validated: they lack annotations, and some of them, like
-    /// <see cref="Type"/> and <see cref="System.IO.DirectoryInfo"/>, can be
-    /// walked (nearly) endlessly. As the items of .NET collections are validated,
-    /// the key-value pairs (the items of dictionaries) are an exception.
+    /// It can be pratical for collections/enumerables to also implement
+    /// <see cref="IEnumerator"/>. When doing so, Validating <see cref="IEnumerator.Current" />
+    /// should still be skipped.
     /// </remarks>
     [Pure]
-    private static bool IsDeclaredByDotNet(Member member)
+    private static bool IsEnumeratorCurrent(Member member)
+        => member is { Name: "Current", DeclaringType: { } type }
+        && typeof(IEnumerator).IsAssignableFrom(type);
+
+    /// <summary>Gets a value indicating whether the member is declared by a .NET type (in the System namespace, or one of its sub namespaces).</summary>
+    [Pure]
+    private static bool DeclaredByDotNet(Member member)
         => member.DeclaringType is { Namespace: { } ns } type
         && (ns is "System" || ns.StartsWith("System.", StringComparison.Ordinal))
         && type != typeof(DictionaryEntry)

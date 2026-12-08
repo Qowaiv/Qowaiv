@@ -213,6 +213,16 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
     [Pure]
     public static Percentage FromJson(double json) => new(Cast.ToDecimal<Percentage>(json));
 
+    /// <summary>Deserializes the percentage from a JSON number.</summary>
+    /// <param name="json">
+    /// The JSON number to deserialize.
+    /// </param>
+    /// <returns>
+    /// The deserialized percentage.
+    /// </returns>
+    [Pure]
+    public static Percentage FromJson(decimal json) => new(json);
+
     /// <summary>Serializes the percentage to a JSON node.</summary>
     /// <returns>
     /// The serialized JSON string.

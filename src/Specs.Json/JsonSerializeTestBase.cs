@@ -1,4 +1,6 @@
 using AwesomeAssertions.Extensions;
+using Qowaiv.Financial;
+using Qowaiv.Humanizer;
 using Qowaiv.Json.UnitTests.Models;
 
 namespace Qowaiv.Json.UnitTests;
@@ -52,21 +54,43 @@ public abstract class JsonSerializeTestBase<TException>  where TException: Excep
     [Test]
     public void Deserialize_Object_Successful()
     {
-        var json = @"{ ""Identifier"": 3, ""Svo"": 2017, ""Message"": ""Hello World!"" }";
+        var json = """{ "Identifier": 3, "Svo": 2017, "Amount": 123456789012.345, "Percentage": 6789012.123456 }""";
         var dto = Deserialize<DtoClass>(json);
 
         dto.Should().BeEquivalentTo(new
         {
             Identifier = 3,
             Svo = new SvoWithFromJson(2017L),
-            Message = "Hello World!",
+            Amount = 123_456_789_012.345m.Amount(),
+            Percentage = Percentage.Create(6_789_012.123456m),
         });
     }
 
     [Test]
+    [MethodDataSource(nameof(Numbers))]
+    public void Deserialize_Object_With_Numbers_Successful(string samnt, decimal amnt, string spct, decimal pct)
+    {
+        var json = $$"""{ "Amount": {{samnt}}, "Percentage": {{spct}} }""";
+        var dto = Deserialize<DtoClass>(json);
+
+        dto.Should().BeEquivalentTo(new
+        {
+            Amount = amnt.Amount(),
+            Percentage = Percentage.Create(pct),
+        });
+    }
+
+    public static IEnumerable<(string, decimal, string, decimal)> Numbers() =>
+    [
+        ("1.04", 1.04m, "0.03", 0.03m),
+        ("123456789012.345", 123456789012.345m, "923456789012.999", 923456789012.999m),
+        ("0.00001298", 0.00001298m, "0.00001299", 0.00001299m),
+    ];
+
+    [Test]
     public void Deserialize_DtoWithNullSvo_Successful()
     {
-        var json = @"{ ""Identifier"": 3, ""Svo"": null, ""Message"": ""Hello World!"" }";
+        var json = """{ "Identifier": 3, "Svo": null, "Message": "Hello World!" }""";
         var dto = Deserialize<DtoClass>(json);
 
         dto.Should().BeEquivalentTo(new

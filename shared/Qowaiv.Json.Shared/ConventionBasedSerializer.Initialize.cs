@@ -16,22 +16,23 @@ internal sealed partial class ConventionBasedSerializer<TSvo>
         foreach (var factory in factories)
         {
             var parameterType = factory.GetParameters()[0].ParameterType;
-
-            if (parameterType == typeof(string))
+            switch (Type.GetTypeCode(parameterType))
             {
-                fromJsonString = CompileDeserialize<string?>(factory);
-            }
-            else if (parameterType == typeof(double))
-            {
-                fromJsonDouble = CompileDeserialize<double>(factory);
-            }
-            else if (parameterType == typeof(long))
-            {
-                fromJsonLong = CompileDeserialize<long>(factory);
-            }
-            else if (parameterType == typeof(bool))
-            {
-                fromJsonBool = CompileDeserialize<bool>(factory);
+                case TypeCode.String:
+                    fromJsonString = CompileDeserialize<string?>(factory);
+                    break;
+                case TypeCode.Decimal:
+                    fromJsonDecimal = CompileDeserialize<decimal>(factory);
+                    break;
+                case TypeCode.Double:
+                    fromJsonDouble = CompileDeserialize<double>(factory);
+                    break;
+                case TypeCode.Int64:
+                    fromJsonLong = CompileDeserialize<long>(factory);
+                    break;
+                case TypeCode.Boolean:
+                    fromJsonBool = CompileDeserialize<bool>(factory);
+                    break;
             }
         }
 
@@ -54,7 +55,7 @@ internal sealed partial class ConventionBasedSerializer<TSvo>
         => method.ReturnType == SvoType
         && method.Name == nameof(FromJson)
         && method.GetParameters() is [var param]
-        && IsSuportedNodeType(param.ParameterType);
+        && IsSupportedNodeType(param.ParameterType);
 
     [Pure]
     private static bool IsToJson(MethodInfo method)
@@ -100,9 +101,13 @@ internal sealed partial class ConventionBasedSerializer<TSvo>
     }
 
     [Pure]
-    private static bool IsSuportedNodeType(Type type)
-        => type == typeof(string)
-        || type == typeof(double)
-        || type == typeof(long)
-        || type == typeof(bool);
+    private static bool IsSupportedNodeType(Type type) => Type.GetTypeCode(type) switch
+    {
+        TypeCode.String or
+        TypeCode.Double or
+        TypeCode.Decimal or
+        TypeCode.Boolean => true,
+        TypeCode.Int64 => !type.IsEnum, // Int64 based enums should not be allowed
+        _ => false,
+    };
 }

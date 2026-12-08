@@ -26,6 +26,8 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
+- Fix deserialization of decimal-based SVOs (Amount, Percentage) using Newtonsoft.Json by supporting FloatParseHandling.Decimal. (BUG)
+- Fix deserialization of decimal-based SVOs (Amount, Percentage) from BSON by rounding to 15 decimal places.
 - Added + and - operators for DateTime and DateOnly with DateSpan.
 - Added ++ and -- operators to WeekDate.
 ]]>

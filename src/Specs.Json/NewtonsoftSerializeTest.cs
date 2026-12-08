@@ -8,7 +8,11 @@ public class NewtonsoftSerializeTest : JsonSerializeTestBase<JsonSerializationEx
 {
     public NewtonsoftSerializeTest()
     {
-        JsonConvert.DefaultSettings ??= () => new JsonSerializerSettings { Converters = { new QowaivJsonConverter() } };
+        JsonConvert.DefaultSettings ??= () => new JsonSerializerSettings
+        {
+            FloatParseHandling = FloatParseHandling.Decimal,
+            Converters = { new QowaivJsonConverter() },
+        };
         QowaivJsonConverter.Register();
     }
 

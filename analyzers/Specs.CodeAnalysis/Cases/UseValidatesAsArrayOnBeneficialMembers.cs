@@ -44,7 +44,7 @@ class Compliant
     public IEnumerable Untyped { get; init; } = System.Array.Empty<object>();
 
     [ValidatesAsArray] // Compliant
-    public int[] PlainArray { get; init; } = [];
+    public SealedNonGenericCollection SealedNonGeneric { get; init; } = new();
 }
 
 readonly struct Child { }
@@ -55,4 +55,9 @@ class NonSealedCollection : IEnumerable<Child>
 {
     public IEnumerator<Child> GetEnumerator() => throw new System.NotImplementedException();
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+}
+
+sealed class SealedNonGenericCollection : IEnumerable
+{
+    public IEnumerator GetEnumerator() => throw new System.NotImplementedException();
 }

@@ -417,9 +417,13 @@ public static partial class Rule
         title: "Use [ValidatesAsArray] on beneficial members only",
         message: "Remove [ValidatesAsArray], it has no effect on this member",
         description:
-            "The [ValidatesAsArray] attribute is only useful for collection " +
-            "members that are not sealed arrays, structs, or sealed classes, " +
-            "because only then it can avoid circular-dependency tracking.",
+            "The [ValidatesAsArray] attribute is only useful for enumerable " +
+            "members: for a non-sealed collection type it avoids " +
+            "circular-dependency tracking, and for a member without an " +
+            "element type (a non-generic IEnumerable) it resolves the items " +
+            "by their runtime type. Arrays, structs, and sealed classes that " +
+            "implement IEnumerable<T> are already resolved as a fixed type, " +
+            "so the attribute has no effect there.",
         category: Category.Design,
         tags: [DataAnnotations, Validation],
         analyzeTestCode: true);

@@ -16,7 +16,7 @@ public sealed class UseValidatesAsArrayOnBeneficialMembers()
 
     private void Report(SyntaxNodeAnalysisContext context)
     {
-        if (context.Node.MemberDeclaration(context.SemanticModel) is { } member
+        if (context.Node.MemberDeclaration(context.SemanticModel) is { Symbol: not null } member
             && member.Attributes.FirstOrDefault(ValidatesAsArray) is { } attr
             && !IsBeneficial(member.Symbol))
         {
@@ -25,14 +25,21 @@ public sealed class UseValidatesAsArrayOnBeneficialMembers()
     }
 
     [Pure]
-    private static bool IsBeneficial(INamedTypeSymbol? type)
-        => type is { IsSealed: false, TypeKind: TypeKind.Class or TypeKind.Interface }
-        && IsEnumerable(type);
+    private static bool IsBeneficial(INamedTypeSymbol type)
+        => IsEnumerable(type)
+        // A non-generic IEnumerable has no element type, so the attribute
+        // is beneficial even when the member type is sealed.
+        && (!type.IsSealed || !IsGenericEnumerable(type));
 
     [Pure]
     private static bool IsEnumerable(ITypeSymbol type)
-        => type is { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T }
-        || type.AllInterfaces.Any(i => i is { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T });
+        => type is { OriginalDefinition.SpecialType: SpecialType.System_Collections_IEnumerable }
+        || type.AllInterfaces.Any(i => i.OriginalDefinition.SpecialType == SpecialType.System_Collections_IEnumerable);
+
+    [Pure]
+    private static bool IsGenericEnumerable(ITypeSymbol type)
+        => type.OriginalDefinition.SpecialType == SpecialType.System_Collections_Generic_IEnumerable_T
+        || type.AllInterfaces.Any(i => i.OriginalDefinition.SpecialType == SpecialType.System_Collections_Generic_IEnumerable_T);
 
     [Pure]
     private static bool ValidatesAsArray(AttributeDecoration attr)

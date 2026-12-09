@@ -530,8 +530,8 @@
       "qowaiv.domainmodel": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.1.0, )",
-          "Qowaiv.Validation.Guarding": "[11.1.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
+          "Qowaiv.Validation.Guarding": "[11.2.0, )"
         }
       },
       "qowaiv.validation.abstractions": {
@@ -540,21 +540,21 @@
       "qowaiv.validation.dataannotations": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.1.0, )",
-          "Qowaiv.Validation.Abstractions": "[11.1.0, )"
+          "Qowaiv": "[11.2.0, )",
+          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
         }
       },
       "qowaiv.validation.guarding": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.1.0, )",
-          "Qowaiv.Validation.Messages": "[11.1.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
+          "Qowaiv.Validation.Messages": "[11.2.0, )"
         }
       },
       "qowaiv.validation.messages": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.1.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
         }
       },
       "Microsoft.CodeAnalysis.CSharp": {

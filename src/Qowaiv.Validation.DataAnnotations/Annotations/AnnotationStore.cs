@@ -94,19 +94,17 @@ internal sealed class AnnotationStore
             : null;
 
     [Pure]
-    private (TypeAnnotations? Annotations, Type NotCircularType, bool IsArrayLike) ResolveTypeAnnotations(Member info, bool validatesAsArray, HashSet<Type> visited)
-    {
-        if (validatesAsArray && info.MemberType != typeof(string))
-        {
-            var element = info.MemberType.GetArrayElementType() ?? info.MemberType.GetEnumerableType();
-            if (element is { })
-            {
-                return (CollectionAnnotations(element, visited), element, true);
-            }
-        }
+    private ArrayAnnotations ResolveTypeAnnotations(Member info, bool validatesAsArray, HashSet<Type> visited)
+        => (validatesAsArray && info.MemberType != typeof(string)) switch
+         {
+             true when (info.MemberType.GetArrayElementType() ?? info.MemberType.GetEnumerableType()) is { } element
+                => new(CollectionAnnotations(element, visited), element),
 
-        return (Get(info.MemberType, visited), info.MemberType, false);
-    }
+             true when typeof(IEnumerable).IsAssignableFrom(info.MemberType)
+                => new(Collection(notCircular: false), null),
+
+             _ => new(Get(info.MemberType, visited), info.MemberType, false),
+         };
 
     [Pure]
     private TypeAnnotations? Annotate(Type type, HashSet<Type> visited)
@@ -196,11 +194,11 @@ internal sealed class AnnotationStore
         // A cyclic reference (the member type is being annotated higher up the call stack)
         // has no annotations (yet), but the member should not be dropped: at runtime the
         // annotations are resolved via the store, so its nested members are validated.
-        return checks != AnnotationChecks.None || attributes is { Count: > 0 } || IsInProgress(notCircularType, visited)
+        return checks != AnnotationChecks.None || attributes is { Count: > 0 } || (notCircularType is { } inProgress && IsInProgress(inProgress, visited))
             ? new(Extend(checks, notCircularType, isArrayLike), typeAnnotations, info.Name, display, attributes.ToArray(), info.Get)
             : null;
 
-        AnnotationChecks Extend(AnnotationChecks checks, Type type, bool asArray)
+        AnnotationChecks Extend(AnnotationChecks checks, Type? type, bool asArray)
         {
             // Whether the member value can be circular is decided by the
             // member type, not (just) by the annotations of that type.
@@ -234,8 +232,8 @@ internal sealed class AnnotationStore
     };
 
     [Pure]
-    private static bool IsFixedType(Type type)
-        => !type.IsGenericParameter
+    private static bool IsFixedType(Type? type)
+        => type is { IsGenericParameter: false }
         && (type.IsNonNullableValueType() || (!type.IsArray && type.IsSealed));
 
     /// <summary>Gets a value indicating whether the default value of the (struct) type is not initialized.</summary>
@@ -254,8 +252,9 @@ internal sealed class AnnotationStore
     /// could always contain a circular structure.
     /// </remarks>
     [Pure]
-    private bool IsNotCircular(Type type, HashSet<Type> visited) => type switch
+    private bool IsNotCircular(Type? type, HashSet<Type> visited) => type switch
     {
+        null => false,
         _ when type.GetArrayElementType() is { } element => IsNotCircular(element, visited),
         _ when LackAnnotations(type) => true,
         _ when !IsFixedType(type) => false,

@@ -18,9 +18,6 @@ class Noncompliant
 
     [ValidatesAsArray] // Noncompliant
     public int Number { get; init; }
-
-    [ValidatesAsArray] // Noncompliant
-    public IEnumerable Untyped { get; init; } = System.Array.Empty<object>();
 }
 
 class Compliant
@@ -43,6 +40,10 @@ class Compliant
     [ValidatesAsArray] // Compliant
     public NonSealedCollection NonSealed { get; init; } = new();
 
+    [ValidatesAsArray] // Compliant
+    public IEnumerable Untyped { get; init; } = System.Array.Empty<object>();
+
+    [ValidatesAsArray] // Compliant
     public int[] PlainArray { get; init; } = [];
 }
 

@@ -46,6 +46,40 @@ public class Next
 		}
 	}
 
+    public class Dates
+    {
+        [Test]
+        public void In_range_inclusive() => Rnd.Shared
+            .NextSequence(r => r.NextDate(new(2017, 06, 11), new(2026, 02, 14)))
+            .Take(100_000)
+            .Should().AllSatisfy(date => date.Should().BeInRange(new(2017, 06, 11), new(2026, 02, 15)));
+
+        [Test]
+        public void Full_range() => Rnd.New()
+            .NextSequence(r => r.NextDate(new(2017, 06, 11), new(2026, 02, 14)))
+            .Take(100_000)
+            .Distinct()
+            .Should().HaveCount(new Date(2026, 02, 15).DayNumber - new Date(2017, 06, 11).DayNumber);
+    }
+
+#if !NET48
+    public class DateOnlys
+    {
+        [Test]
+        public void In_range_inclusive() => Rnd.Shared
+            .NextSequence(r => r.NextDateOnly(new(2017, 06, 11), new(2026, 02, 14)))
+            .Take(100_000)
+            .Should().AllSatisfy(date => date.DayNumber.Should().BeInRange(new Date(2017, 06, 11).DayNumber, new Date(2026, 02, 15).DayNumber));
+
+        [Test]
+        public void Full_range() => Rnd.New()
+            .NextSequence(r => r.NextDateOnly(new(2017, 06, 11), new(2026, 02, 14)))
+            .Take(100_000)
+            .Distinct()
+            .Should().HaveCount(new Date(2026, 02, 15).DayNumber - new Date(2017, 06, 11).DayNumber);
+    }
+#endif
+
     public class Fractions
     {
         [Test]

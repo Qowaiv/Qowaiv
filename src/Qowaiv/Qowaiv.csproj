@@ -26,7 +26,8 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
-- ?
+- Add DayNumber to Date (same value as DateOnly).
+- Add Random.NextDate()/Random.NextDateOnly().
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

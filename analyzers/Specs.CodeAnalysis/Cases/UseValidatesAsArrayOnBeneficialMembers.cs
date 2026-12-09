@@ -18,6 +18,9 @@ class Noncompliant
 
     [ValidatesAsArray] // Noncompliant
     public int Number { get; init; }
+
+    [ValidatesAsArray] // Noncompliant
+    public IEnumerable Untyped { get; init; } = System.Array.Empty<object>();
 }
 
 class Compliant
@@ -36,9 +39,6 @@ class Compliant
 
     [ValidatesAsArray] // Compliant
     public ISet<Child> Set { get; init; } = new HashSet<Child>();
-
-    [ValidatesAsArray] // Compliant
-    public IEnumerable numerable { get; init; } = [];
 
     [ValidatesAsArray] // Compliant
     public NonSealedCollection NonSealed { get; init; } = new();

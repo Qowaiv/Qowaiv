@@ -26,7 +26,7 @@ public sealed class UseValidatesAsArrayOnBeneficialMembers()
 
     [Pure]
     private static bool IsBeneficial(INamedTypeSymbol? type)
-        => type is { TypeKind: TypeKind.Class, IsSealed: false }
+        => type is { IsSealed: false, TypeKind: TypeKind.Class or TypeKind.Interface }
         && IsEnumerable(type);
 
     [Pure]

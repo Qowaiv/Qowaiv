@@ -78,7 +78,7 @@ public static class QowaivRandom
         [Impure]
         public DateOnly NextDateOnly(DateOnly minValue, DateOnly maxValue)
         {
-            var dt = maxValue.DayNumber - minValue.DayNumber +1;
+            var dt = maxValue.DayNumber - minValue.DayNumber + 1;
             return dt <= 0
                 ? throw new ArgumentOutOfRangeException(nameof(maxValue), "The max value should not be smaller than the min value.")
                 : minValue.AddDays(rnd.Next(dt));

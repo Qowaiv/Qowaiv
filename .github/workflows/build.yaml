@@ -120,7 +120,7 @@ jobs:
       - name: Test Report
         # Fork and Dependabot PRs have a read-only token, which cannot create check runs.
         if: ${{ !cancelled() && github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         with:
           name: Unit test results
           path: "TestResults/*.trx"

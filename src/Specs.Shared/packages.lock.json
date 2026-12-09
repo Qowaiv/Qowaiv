@@ -139,7 +139,7 @@
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.1.0, )"
+          "Qowaiv": "[11.2.0, )"
         }
       },
       "Microsoft.CSharp": {
@@ -236,7 +236,7 @@
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.1.0, )"
+          "Qowaiv": "[11.2.0, )"
         }
       }
     },
@@ -295,7 +295,7 @@
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.1.0, )"
+          "Qowaiv": "[11.2.0, )"
         }
       }
     }

@@ -4,8 +4,8 @@
     <Project Path="example/Specs.ConquerClub/Specs.ConquerClub.csproj" />
   </Folder>
   <Folder Name="/analyzers/">
-    <Project Path="analyzers/Qowaiv.CodeAnalysis.CSharp/Qowaiv.CodeAnalysis.CSharp.csproj" />
     <Project Path="analyzers/Qowaiv.CodeAnalysis.CSharp.CodeFixes/Qowaiv.CodeAnalysis.CSharp.CodeFixes.csproj" />
+    <Project Path="analyzers/Qowaiv.CodeAnalysis.CSharp/Qowaiv.CodeAnalysis.CSharp.csproj" />
     <Project Path="analyzers/Qowaiv.CodeAnalysis.Pack/Qowaiv.CodeAnalysis.Pack.csproj" />
     <Project Path="analyzers/Specs.CodeAnalysis/Specs.CodeAnalysis.csproj" />
   </Folder>
@@ -18,12 +18,13 @@
   <Project Path="specs/Qowaiv.Specs/Qowaiv.Specs.csproj" />
   <Project Path="specs/WikiScraper/WikiScraper.csproj" />
   <Project Path="src/Bench.Validation/Bench.Validation.csproj" />
+  <Project Path="src/Bench/Bench.csproj" />
   <Project Path="src/Qowaiv.Bson.MongoDB/Qowaiv.Bson.MongoDB.csproj" />
   <Project Path="src/Qowaiv.Data.SqlClient/Qowaiv.Data.SqlClient.csproj" />
   <Project Path="src/Qowaiv.DomainModel.TestTools/Qowaiv.DomainModel.TestTools.csproj" />
   <Project Path="src/Qowaiv.DomainModel/Qowaiv.DomainModel.csproj" />
-  <Project Path="src/Qowaiv.Locale.NL/Qowaiv.Locale.NL.csproj" />
   <Project Path="src/Qowaiv.Json.Newtonsoft/Qowaiv.Json.Newtonsoft.csproj" />
+  <Project Path="src/Qowaiv.Locale.NL/Qowaiv.Locale.NL.csproj" />
   <Project Path="src/Qowaiv.TestTools/Qowaiv.TestTools.csproj" />
   <Project Path="src/Qowaiv.Text.Json.Serialization/Qowaiv.Text.Json.Serialization.csproj" />
   <Project Path="src/Qowaiv.Validation.Abstractions/Qowaiv.Validation.Abstractions.csproj" />
@@ -38,8 +39,8 @@
   <Project Path="src/Specs.Diagnostics.Contracts/Specs.Diagnostics.Contracts.csproj" />
   <Project Path="src/Specs.DomainModel/Specs.DomainModel.csproj" />
   <Project Path="src/Specs.Generated/Specs.Generated.csproj" />
-  <Project Path="src/Specs.Locale/Specs.Locale.csproj" />
   <Project Path="src/Specs.Json/Specs.Json.csproj" />
+  <Project Path="src/Specs.Locale/Specs.Locale.csproj" />
   <Project Path="src/Specs.Shared/Specs.Shared.csproj" />
   <Project Path="src/Specs.TestTools/Specs.TestTools.csproj" />
   <Project Path="src/Specs.Validation.TestData/Specs.Validation.TestData.csproj" />

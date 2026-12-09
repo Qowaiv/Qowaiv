@@ -5,6 +5,7 @@
     <RootNamespace>Qowaiv.CodeAnalysis</RootNamespace>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <IncludeAnalyzer>false</IncludeAnalyzer>
+    <IsPackable>false</IsPackable>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <Import Project="../../props/package-analyzers.props" />
   
@@ -41,16 +41,18 @@
   </Target>
 
   <PropertyGroup Label="Version and release notes">
-    <Version>2.9.0</Version>
+    <Version>2.10.0</Version>
     <ToBeReleased>
       <![CDATA[
 v2.*
-- QW0021: Crash on constructors with params arguments. (BUG)
-- GetFixAllProvider() disabled for "Seal Class" and "Apply [Obsolete] suggestion" as they might break the code.
+- ?
       ]]>
     </ToBeReleased>
     <PackageReleaseNotes>
       <![CDATA[
+v2.10.0
+- QW0021: Crash on constructors with params arguments. (BUG)
+- GetFixAllProvider() disabled for "Seal Class" and "Apply [Obsolete] suggestion" as they might break the code.
 v2.9.0
 - QW0003: Early exit on void and obsolete. (PERFORMANCE)
 - QW0010, QW0019, QW0020: Early exit on name mismatch. (PERFORMANCE)

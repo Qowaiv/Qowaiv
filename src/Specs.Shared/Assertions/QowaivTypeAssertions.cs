@@ -43,7 +43,7 @@ public static class QowaivTypeAssertions
         public AndConstraint<DateOnlyAssertions> BeInRange(DateOnly minimumValue, DateOnly maximumValue, string because = "", params object[] becauseArgs)
         {
             assertions.CurrentAssertionChain
-                .ForCondition(assertions.Subject >= minimumValue && assertions.Subject < maximumValue)
+                .ForCondition(assertions.Subject >= minimumValue && assertions.Subject <= maximumValue)
                 .BecauseOf(because, becauseArgs)
                 .FailWith(
                     "Expected {context:object} to be between {0} and {1}{reason}, but found {2}.",

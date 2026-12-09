@@ -34,7 +34,7 @@ public abstract class ImmutablePropertiesBase(DescriptorContainer supportedDiagn
         || type.SelfAndAncestorTypes().Any(IsQowaivDomainModelAggregate);
 
     [Pure]
-    private static bool IsQowaivDomainModelAggregate(INamedTypeSymbol type)
+    private static bool IsQowaivDomainModelAggregate(ITypeSymbol type)
         => type.Name is "Aggregate"
         && type.ContainingNamespace.ToDisplayString() is "Qowaiv.DomainModel";
 

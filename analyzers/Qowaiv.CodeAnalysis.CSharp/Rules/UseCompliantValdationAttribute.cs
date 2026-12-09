@@ -28,7 +28,7 @@ public sealed class UseCompliantValdationAttribute() : CodingRule(Rule.UseCompli
         }
     }
 
-    private static bool CanValidate(INamedTypeSymbol member, INamedTypeSymbol? attribute)
+    private static bool CanValidate(ITypeSymbol member, ITypeSymbol? attribute)
     {
         if (attribute is null
             || !attribute.IsAssignableTo(SystemType.System.ComponentModel.DataAnnotations.ValidationAttribute))
@@ -54,7 +54,7 @@ public sealed class UseCompliantValdationAttribute() : CodingRule(Rule.UseCompli
         return data is { Length: 0 } || data.Any(type => member.IsAssignableTo(type) || member.Implements(type));
     }
 
-    private static SystemType[] Validates(INamedTypeSymbol attribute) => [..attribute
+    private static SystemType[] Validates(ITypeSymbol attribute) => [..attribute
         .GetAttributes()
         .Where(data => data.AttributeClass.Is(SystemType.Qowaiv.Validation.DataAnnotations.ValidatesAttribute))
         .Select(data => GetType(data) ?? GetStringType(data) ?? GetGeneric(data, attribute))
@@ -72,17 +72,17 @@ public sealed class UseCompliantValdationAttribute() : CodingRule(Rule.UseCompli
        ? SystemType.Parse(validates)
        : null;
 
-    private static SystemType? GetGeneric(AttributeData data, INamedTypeSymbol attribute)
-        => attribute.IsGenericType
+    private static SystemType? GetGeneric(AttributeData data, ITypeSymbol attribute)
+        => attribute is INamedTypeSymbol { IsGenericType: true } named
         && data.NamedArguments.FirstOrDefault(kvp => kvp.Key == "GenericArgument").Value.Value is true
-        ? SystemType.New(attribute.TypeArguments[0])
+        ? SystemType.New(named.TypeArguments[0])
         : null;
 
 #pragma warning disable RS1008
     // Avoid storing per-compilation data into the fields of a diagnostic analyzer
     // We do this to cache the annoatations on Validation Attributes. This reduces
     // The analysis times.
-    private static readonly ConcurrentDictionary<INamedTypeSymbol, SystemType[]> Lookup = [];
+    private static readonly ConcurrentDictionary<ITypeSymbol, SystemType[]> Lookup = [];
 
     internal static readonly Dictionary<SystemType, SystemType[]> Known = new()
     {

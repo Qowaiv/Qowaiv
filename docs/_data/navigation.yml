@@ -318,6 +318,8 @@ tree:
         url: /rules/QW0103/
       - title: "QW0104: Validates attribute"
         url: /rules/QW0104/
+      - title: "QW0105: Beneficial ValidatesAsArray"
+        url: /rules/QW0105/
       # A code fix for compiler warnings, not a rule of Qowaiv's: the menu shows `codes` after the title
       - section: Code fixes
       - title: Obsolete code

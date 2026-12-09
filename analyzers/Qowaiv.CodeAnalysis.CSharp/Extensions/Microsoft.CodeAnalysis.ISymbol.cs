@@ -120,7 +120,7 @@ public static class SymbolExtensions
         [Pure]
         public bool IsAssignableTo(SystemType other)
             => (type is { } && type.IsMatch(other))
-            || (type?.BaseType is { } @base && @base.IsAssignableTo(other));
+            || (type is { BaseType: { } @base } && @base.IsAssignableTo(other));
 
         [Pure]
         public bool Implements(SystemType other)
@@ -130,10 +130,10 @@ public static class SymbolExtensions
         public IEnumerable<IPropertySymbol> Properties => type?.GetMembers().OfType<IPropertySymbol>() ?? [];
     }
 
-    extension(INamedTypeSymbol? type)
+    extension(ITypeSymbol? type)
     {
         [Pure]
-        public IEnumerable<INamedTypeSymbol> SelfAndAncestorTypes()
+        public IEnumerable<ITypeSymbol> SelfAndAncestorTypes()
         {
             var current = type;
 
@@ -145,21 +145,23 @@ public static class SymbolExtensions
         }
 
         [Pure]
-        public INamedTypeSymbol? NotNullable => type is { IsNullableValueType: true }
-                    && type.TypeArguments[0] is INamedTypeSymbol inner
-                        ? inner
-                        : null;
+        public INamedTypeSymbol? NotNullable
+            => type is INamedTypeSymbol { IsNullableValueType: true, TypeArguments: [INamedTypeSymbol inner] }
+                ? inner
+                : null;
     }
 
     extension(IMethodSymbol method)
     {
-        public bool IsObsolete => method.GetAttributes().Any(attr => attr.AttributeClass.Is(SystemType.System.ObsoleteAttribute))
-                    || method.ContainingType.IsObsolete;
+        public bool IsObsolete
+            => method.GetAttributes().Any(attr => attr.AttributeClass.Is(SystemType.System.ObsoleteAttribute))
+            || method.ContainingType.IsObsolete;
     }
 
     extension(IPropertySymbol property)
     {
-        public bool IsObsolete => property.GetAttributes().Any(attr => attr.AttributeClass.Is(SystemType.System.ObsoleteAttribute))
-                    || property.ContainingType.IsObsolete;
+        public bool IsObsolete
+            => property.GetAttributes().Any(attr => attr.AttributeClass.Is(SystemType.System.ObsoleteAttribute))
+            || property.ContainingType.IsObsolete;
     }
 }

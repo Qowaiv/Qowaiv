@@ -25,7 +25,7 @@ public sealed class UseValidatesAsArrayOnBeneficialMembers()
     }
 
     [Pure]
-    private static bool IsBeneficial(INamedTypeSymbol type)
+    private static bool IsBeneficial(ITypeSymbol type)
         => IsEnumerable(type)
         // A non-generic IEnumerable has no element type, so the attribute
         // is beneficial even when the member type is sealed.

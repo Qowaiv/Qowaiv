@@ -1,7 +1,7 @@
 namespace Qowaiv.CodeAnalysis.Syntax;
 
 public abstract partial class MemberDeclaration(SyntaxNode node, SemanticModel semanticModel)
-    : SyntaxAbstraction<INamedTypeSymbol>(node, semanticModel)
+    : SyntaxAbstraction<ITypeSymbol>(node, semanticModel)
 {
     public abstract SyntaxList<AttributeListSyntax> AttributeLists { get; }
 

@@ -9,7 +9,7 @@ public partial class MemberDeclaration
         public override SyntaxList<AttributeListSyntax> AttributeLists => TypedNode.AttributeLists;
 
         [Pure]
-        protected override INamedTypeSymbol? GetSymbol(SemanticModel semanticModel)
-            => semanticModel.GetTypeInfo(TypedNode.Declaration.Type).Type as INamedTypeSymbol;
+        protected override ITypeSymbol? GetSymbol(SemanticModel semanticModel)
+            => semanticModel.GetTypeInfo(TypedNode.Declaration.Type).Type;
     }
 }

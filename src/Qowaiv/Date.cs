@@ -81,6 +81,12 @@ public readonly partial struct Date : IXmlSerializable, IFormattable, IEquatable
     /// <summary>Gets the day of the year represented by this instance.</summary>
     public int DayOfYear => m_Value.DayOfYear;
 
+    /// <summary>
+    /// Gets the number of days since January 1, 0001 in the Proleptic
+    /// Gregorian calendar represented by this instance.
+    /// </summary>
+    public int DayNumber => (int)(Ticks / TimeSpan.TicksPerDay);
+
     /// <summary>The inner value of the date.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private readonly DateTime m_Value;

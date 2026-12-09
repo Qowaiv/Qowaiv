@@ -1,3 +1,6 @@
+using AwesomeAssertions.Execution;
+using AwesomeAssertions.Primitives;
+
 namespace AwesomeAssertions;
 
 public static class QowaivTypeAssertions
@@ -32,4 +35,23 @@ public static class QowaivTypeAssertions
             return new AndConstraint<TypeAssertions>(assertions);
         } 
     }
+
+#if !NETSTANDARD2_0
+
+    extension(DateOnlyAssertions assertions)
+    {
+        public AndConstraint<DateOnlyAssertions> BeInRange(DateOnly minimumValue, DateOnly maximumValue, string because = "", params object[] becauseArgs)
+        {
+            assertions.CurrentAssertionChain
+                .ForCondition(assertions.Subject >= minimumValue && assertions.Subject <= maximumValue)
+                .BecauseOf(because, becauseArgs)
+                .FailWith(
+                    "Expected {context:object} to be between {0} and {1}{reason}, but found {2}.",
+                    minimumValue, maximumValue, assertions.Subject);
+
+            return new AndConstraint<DateOnlyAssertions>(assertions);
+        }
+    }
+
+#endif
 }

@@ -46,6 +46,66 @@ public class Next
 		}
 	}
 
+    public class Dates
+    {
+        [Test]
+        public void In_range_inclusive() => Rnd.Shared
+            .NextSequence(r => r.NextDate(new(2017, 06, 11), new(2026, 02, 14)))
+            .Take(100_000)
+            .Should().AllSatisfy(date => date.Should().BeInRange(new(2017, 06, 11), new(2026, 02, 14)));
+
+        [Test]
+        public void Full_range() => Rnd.New()
+            .NextSequence(r => r.NextDate(new(2017, 06, 11), new(2026, 02, 14)))
+            .Take(100_000)
+            .Distinct()
+            .Should().HaveCount(new Date(2026, 02, 15).DayNumber - new Date(2017, 06, 11).DayNumber);
+
+        [Test]
+        public void Unbounded() => Rnd.Shared
+            .NextDate()
+            .Should().BeInRange(Date.MinValue, Date.MaxValue);
+
+        [Test]
+        [Arguments("2017-06-11", "2017-06-10")]
+        [Arguments("2017-06-11", "2016-01-01")]
+        public void Does_not_allow_max_before_min(Date min, Date max)
+            => Rnd.Shared.Invoking(r => r.NextDate(min, max))
+            .Should().Throw<ArgumentOutOfRangeException>()
+            .WithMessage("The max value should not be smaller than the min value.*");
+    }
+
+#if !NET48
+    public class DateOnlys
+    {
+        [Test]
+        public void In_range_inclusive() => Rnd.Shared
+            .NextSequence(r => r.NextDateOnly(new(2017, 06, 11), new(2026, 02, 14)))
+            .Take(100_000)
+            .Should().AllSatisfy(date => date.Should().BeInRange(new(2017, 06, 11), new(2026, 02, 14)));
+
+        [Test]
+        public void Full_range() => Rnd.New()
+            .NextSequence(r => r.NextDateOnly(new(2017, 06, 11), new(2026, 02, 14)))
+            .Take(100_000)
+            .Distinct()
+            .Should().HaveCount(new Date(2026, 02, 15).DayNumber - new Date(2017, 06, 11).DayNumber);
+
+        [Test]
+        public void Unbounded() => Rnd.Shared
+            .NextDateOnly()
+            .Should().BeInRange(DateOnly.MinValue, DateOnly.MaxValue);
+
+        [Test]
+        [Arguments("2017-06-11", "2017-06-10")]
+        [Arguments("2017-06-11", "2016-01-01")]
+        public void Does_not_allow_max_before_min(DateOnly min, DateOnly max)
+            => Rnd.Shared.Invoking(r => r.NextDateOnly(min, max))
+            .Should().Throw<ArgumentOutOfRangeException>()
+            .WithMessage("The max value should not be smaller than the min value.*");
+    }
+#endif
+
     public class Fractions
     {
         [Test]

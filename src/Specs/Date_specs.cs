@@ -155,6 +155,13 @@ public class Has_properties
     [Test]
     public void day_of_year()
         => new Date(1970, 02, 14).DayOfYear.Should().Be(45);
+
+    [Test]
+    [Arguments("0001-01-01", 0)]
+    [Arguments("2017-06-11", 0_736_490)]
+    [Arguments("9999-12-31", 3_652_058)]
+    public void day_number(Date date, int dayNumber)
+        => date.DayNumber.Should().Be(dayNumber);
 }
 
 public class Can_be_adjusted_with

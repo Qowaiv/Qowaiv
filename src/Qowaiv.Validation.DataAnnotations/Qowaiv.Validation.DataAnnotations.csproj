@@ -30,6 +30,12 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
+- ?
+]]>
+    </ToBeReleased>
+    <PackageReleaseNotes>
+      <![CDATA[
+v11.2.0
 - Nullable value types are validated as their underlying value (drop ".Value" from path).
 - Skip tracking for non-circular models. (speed improvement)
 - [ValidatesAsArray] to treat collection members as sealed arrays. (speed improvement)
@@ -43,10 +49,6 @@ v11.*
 - Not initialized ImmutableArray<T> and ArraySegment<T> members are reported instead of crashing the validation. (BUG)
 - An IValidatableObject.Validate() that returns null results in no messages, instead of crashing. (BUG)
 - Excude IEnumerator.Current from type validation. (BUG)
-]]>
-    </ToBeReleased>
-    <PackageReleaseNotes>
-      <![CDATA[
 v11.1.0
 - Exclude Array (like) types from nested validation when element type is not annotated. (BUG)
 v11.0.0

@@ -20,11 +20,13 @@
     <ToBeReleased>
       <![CDATA[
 v6.*
-- Exclude types that are decorated with [JsonConverter].
+- ?
       ]]>
     </ToBeReleased>
     <PackageReleaseNotes>
       <![CDATA[
+v6.2.0
+- Exclude types that are decorated with [JsonConverter].
 v6.0.0
 - Only support netstandard2.0;net10.0;net11.0. (BREAKING)
 - Drop support for Id<TBehavior> and Svo<TSvoBehavior>. (BREAKING)

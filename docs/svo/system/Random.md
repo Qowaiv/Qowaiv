@@ -40,6 +40,18 @@ var dutchIban = rnd.NextInternationalBankAccountNumber(Country.NL);
 var bsn = rnd.NextBurgerservicenummer();
 ```
 
+## [Date(../Date.md)]
+```csharp
+var date = rnd.NextDate();
+var inrange = rnd.NextDate(new(2017, 06, 11), new(2000, 02, 14));
+```
+
+## [DateOnly(https://learn.microsoft.com/dotnet/api/system.dateonly)]
+```csharp
+var date = rnd.NextDateOnly();
+var inrange = rnd.NextDateOnly(new(2017, 06, 11), new(2000, 02, 14));
+```
+
 ## [RSIN](../../locale/nl/RSIN.md)
 ```csharp
 var rsin = rnd.NextRsin();

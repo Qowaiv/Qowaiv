@@ -72,8 +72,8 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.CSharp": "[4.7.0, )",
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
-          "Qowaiv.Validation.Guarding": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )",
+          "Qowaiv.Validation.Guarding": "[11.2.1, )"
         }
       },
       "qowaiv.validation.abstractions": {
@@ -85,14 +85,14 @@
       "qowaiv.validation.guarding": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
-          "Qowaiv.Validation.Messages": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )",
+          "Qowaiv.Validation.Messages": "[11.2.1, )"
         }
       },
       "qowaiv.validation.messages": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )"
         }
       },
       "Microsoft.CSharp": {
@@ -165,8 +165,8 @@
       "qowaiv.domainmodel": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
-          "Qowaiv.Validation.Guarding": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )",
+          "Qowaiv.Validation.Guarding": "[11.2.1, )"
         }
       },
       "qowaiv.validation.abstractions": {
@@ -175,14 +175,14 @@
       "qowaiv.validation.guarding": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
-          "Qowaiv.Validation.Messages": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )",
+          "Qowaiv.Validation.Messages": "[11.2.1, )"
         }
       },
       "qowaiv.validation.messages": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )"
         }
       }
     },
@@ -232,8 +232,8 @@
       "qowaiv.domainmodel": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
-          "Qowaiv.Validation.Guarding": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )",
+          "Qowaiv.Validation.Guarding": "[11.2.1, )"
         }
       },
       "qowaiv.validation.abstractions": {
@@ -242,14 +242,14 @@
       "qowaiv.validation.guarding": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )",
-          "Qowaiv.Validation.Messages": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )",
+          "Qowaiv.Validation.Messages": "[11.2.1, )"
         }
       },
       "qowaiv.validation.messages": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )"
         }
       }
     }

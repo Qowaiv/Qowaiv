@@ -114,6 +114,10 @@ tree:
       - title: UUID
         url: /svo/Uuid/
       - section: Security
+      - title: Claim
+        url: /svo/Claim/
+      - title: Claim collection
+        url: /svo/ClaimCollection/
       - title: Secret
         url: /svo/Secret/
       - title: Cryptographic seed

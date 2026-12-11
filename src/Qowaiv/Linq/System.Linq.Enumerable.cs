@@ -5,7 +5,7 @@ using Qowaiv.Statistics;
 namespace Qowaiv.Linq;
 
 /// <summary>Extensions on <see cref="IEnumerable{T}" />.</summary>
-public static class QowaivEnumerable
+public static partial class QowaivEnumerable
 {
     /// <typeparam name="TSource">
     /// The type of the elements of source.

@@ -26,6 +26,7 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
+- Add Qowaiv.Security.Claims with typed claims and an ordered ClaimCollection.
 - EmailAddress lowercases the domain while parsing again, so that domains compare case-insensitive. (BUG)
 ]]>
     </ToBeReleased>

@@ -26,12 +26,14 @@
     <ToBeReleased>
       <![CDATA[
 v11.*
-- Add DayNumber to Date (same value as DateOnly).
-- Add Random.NextDate()/Random.NextDateOnly().
+- ?
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>
       <![CDATA[
+v11.2.1
+- Add DayNumber to Date (same value as DateOnly).
+- Add Random.NextDate()/Random.NextDateOnly().
 v11.2.0
 - Fix deserialization of decimal-based SVOs (Amount, Percentage) using Newtonsoft.Json by supporting FloatParseHandling.Decimal. (BUG)
 - Fix deserialization of decimal-based SVOs (Amount, Percentage) from BSON by rounding to 15 decimal places.

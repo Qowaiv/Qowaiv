@@ -77,7 +77,7 @@
       "qowaiv.validation.messages": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )"
         }
       },
       "System.Memory": {
@@ -147,7 +147,7 @@
       "qowaiv.validation.messages": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )"
         }
       }
     },
@@ -200,7 +200,7 @@
       "qowaiv.validation.messages": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )"
         }
       }
     }

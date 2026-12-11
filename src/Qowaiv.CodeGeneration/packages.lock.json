@@ -59,8 +59,8 @@
       "qowaiv.validation.dataannotations": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.2.0, )",
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv": "[11.2.1, )",
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )"
         }
       }
     },
@@ -122,8 +122,8 @@
       "qowaiv.validation.dataannotations": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.2.0, )",
-          "Qowaiv.Validation.Abstractions": "[11.2.0, )"
+          "Qowaiv": "[11.2.1, )",
+          "Qowaiv.Validation.Abstractions": "[11.2.1, )"
         }
       }
     }

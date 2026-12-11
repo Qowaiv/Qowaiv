@@ -29,6 +29,8 @@ v6.*
     </ToBeReleased>
     <PackageReleaseNotes>
       <![CDATA[
+v6.2.1
+- Rollback deletion of QowaivBsonConverter. (FIX)
 v6.2.0
 - Exclude types that are decorated with [BsonSerializer].
 v6.0.0

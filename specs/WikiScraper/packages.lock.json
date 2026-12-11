@@ -38,7 +38,7 @@
       "qowaiv.testtools": {
         "type": "Project",
         "dependencies": {
-          "Qowaiv": "[11.2.0, )"
+          "Qowaiv": "[11.2.1, )"
         }
       }
     }

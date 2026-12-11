@@ -105,6 +105,8 @@ tree:
         url: /svo/Country/
       - title: Countries
         url: /svo/Countries/
+      - title: Countries and currencies over time
+        url: /svo/CountriesAndCurrencies/
       - title: CultureInfoScope
         url: /svo/CultureInfoScope/
       - section: Identifiers

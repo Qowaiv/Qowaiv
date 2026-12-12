@@ -287,94 +287,94 @@ public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEqu
     public StreamSize Divide(ushort factor) => Divide((decimal)factor);
 
     /// <summary>Increases the stream size with one byte.</summary>
-    public static StreamSize operator ++(StreamSize streamSize) => streamSize.Increment();
+    public static StreamSize operator ++(StreamSize value) => value.Increment();
 
     /// <summary>Decreases the stream size with one byte.</summary>
-    public static StreamSize operator --(StreamSize streamSize) => streamSize.Decrement();
+    public static StreamSize operator --(StreamSize value) => value.Decrement();
 
     /// <summary>Unitary plusses the stream size.</summary>
-    public static StreamSize operator +(StreamSize streamSize) => streamSize.Plus();
+    public static StreamSize operator +(StreamSize value) => value.Plus();
 
     /// <summary>Negates the stream size.</summary>
-    public static StreamSize operator -(StreamSize streamSize) => streamSize.Negate();
+    public static StreamSize operator -(StreamSize value) => value.Negate();
 
     /// <summary>Adds the left and the right stream size.</summary>
-    public static StreamSize operator +(StreamSize l, StreamSize r) => l.Add(r);
+    public static StreamSize operator +(StreamSize left, StreamSize right) => left.Add(right);
 
     /// <summary>Subtracts the right from the left stream size.</summary>
-    public static StreamSize operator -(StreamSize l, StreamSize r) => l.Subtract(r);
+    public static StreamSize operator -(StreamSize left, StreamSize right) => left.Subtract(right);
 
     /// <summary>Adds the percentage to the stream size.</summary>
-    public static StreamSize operator +(StreamSize streamSize, Percentage p) => streamSize.Add(p);
+    public static StreamSize operator +(StreamSize left, Percentage right) => left.Add(right);
 
     /// <summary>Subtracts the percentage from the stream size.</summary>
-    public static StreamSize operator -(StreamSize streamSize, Percentage p) => streamSize.Subtract(p);
+    public static StreamSize operator -(StreamSize left, Percentage right) => left.Subtract(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, decimal factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, decimal right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, double factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, double right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
     public static StreamSize operator *(StreamSize streamSize, float factor) => streamSize.Multiply(factor);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, Percentage factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, Percentage right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, long factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, long right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, int factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, int right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, short factor) => streamSize.Multiply(factor);
-
-    /// <summary>Multiplies the stream size with the factor.</summary>
-    [CLSCompliant(false)]
-    public static StreamSize operator *(StreamSize streamSize, ulong factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, short right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
     [CLSCompliant(false)]
-    public static StreamSize operator *(StreamSize streamSize, uint factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, ulong right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
     [CLSCompliant(false)]
-    public static StreamSize operator *(StreamSize streamSize, ushort factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, uint right) => left.Multiply(right);
+
+    /// <summary>Multiplies the stream size with the factor.</summary>
+    [CLSCompliant(false)]
+    public static StreamSize operator *(StreamSize left, ushort right) => left.Multiply(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, decimal factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, decimal right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, double factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, double right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
     public static StreamSize operator /(StreamSize streamSize, float factor) => streamSize.Divide(factor);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, Percentage factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, Percentage right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, long factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, long right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, int factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, int right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, short factor) => streamSize.Divide(factor);
-
-    /// <summary>Divides the stream size by the factor.</summary>
-    [CLSCompliant(false)]
-    public static StreamSize operator /(StreamSize streamSize, ulong factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, short right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
     [CLSCompliant(false)]
-    public static StreamSize operator /(StreamSize streamSize, uint factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, ulong right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
     [CLSCompliant(false)]
-    public static StreamSize operator /(StreamSize streamSize, ushort factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, uint right) => left.Divide(right);
+
+    /// <summary>Divides the stream size by the factor.</summary>
+    [CLSCompliant(false)]
+    public static StreamSize operator /(StreamSize left, ushort right) => left.Divide(right);
 
     /// <summary>Deserializes the stream size from a JSON number.</summary>
     /// <param name="json">

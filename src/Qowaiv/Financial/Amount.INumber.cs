@@ -9,97 +9,97 @@ public readonly partial struct Amount
     public static Amount One => new(1);
 
     /// <summary>Unitary plusses the amount.</summary>
-    public static Amount operator +(Amount amount) => amount;
+    public static Amount operator +(Amount value) => value;
 
     /// <summary>Negates the amount.</summary>
-    public static Amount operator -(Amount amount) => new(-amount.m_Value);
+    public static Amount operator -(Amount value) => new(-value.m_Value);
 
     /// <summary>Increases the amount with one.</summary>
-    public static Amount operator ++(Amount amount) => amount + One;
+    public static Amount operator ++(Amount value) => value + One;
 
     /// <summary>Decreases the amount with one.</summary>
-    public static Amount operator --(Amount amount) => amount - One;
+    public static Amount operator --(Amount value) => value - One;
 
     /// <summary>Adds the left and the right amount.</summary>
-    public static Amount operator +(Amount l, Amount r) => new(l.m_Value + r.m_Value);
+    public static Amount operator +(Amount left, Amount right) => new(left.m_Value + right.m_Value);
 
     /// <summary>Subtracts the right from the left amount.</summary>
-    public static Amount operator -(Amount l, Amount r) => new(l.m_Value - r.m_Value);
+    public static Amount operator -(Amount left, Amount right) => new(left.m_Value - right.m_Value);
 
     /// <summary>Multiplies the amount with the factor.</summary>
-    public static Amount operator *(Amount amount, Percentage factor) => new(amount.m_Value * factor);
+    public static Amount operator *(Amount left, Percentage right) => new(left.m_Value * right);
 
     /// <summary>Divides the amount by the percentage.</summary>
-    public static Amount operator /(Amount amount, Percentage p) => new(amount.m_Value / p);
+    public static Amount operator /(Amount left, Percentage right) => new(left.m_Value / right);
 
     /// <summary>Adds the percentage to the amount.</summary>
-    public static Amount operator +(Amount amount, Percentage p) => new(amount.m_Value + p);
+    public static Amount operator +(Amount left, Percentage right) => new(left.m_Value + right);
 
     /// <summary>Subtracts the percentage from the amount.</summary>
-    public static Amount operator -(Amount amount, Percentage p) => new(amount.m_Value - p);
+    public static Amount operator -(Amount left, Percentage right) => new(left.m_Value - right);
 
     /// <summary>Multiplies the amount with the factor.</summary>
-    public static Amount operator *(Amount amount, decimal factor) => new(amount.m_Value * factor);
+    public static Amount operator *(Amount left, decimal right) => new(left.m_Value * right);
 
     /// <summary>Multiplies the amount with the factor.</summary>
-    public static Amount operator *(Amount amount, double factor) => new(amount.m_Value * factor.ToDecimal());
+    public static Amount operator *(Amount left, double right) => new(left.m_Value * right.ToDecimal());
 
     /// <summary>Multiplies the amount with the factor.</summary>
     public static Amount operator *(Amount amount, float factor) => new(amount.m_Value * (decimal)factor);
 
     /// <summary>Multiplies the amount with the factor.</summary>
-    public static Amount operator *(Amount amount, long factor) => new(amount.m_Value * factor);
+    public static Amount operator *(Amount left, long right) => new(left.m_Value * right);
 
     /// <summary>Multiplies the amount with the factor.</summary>
-    public static Amount operator *(Amount amount, int factor) => new(amount.m_Value * factor);
+    public static Amount operator *(Amount left, int right) => new(left.m_Value * right);
 
     /// <summary>Multiplies the amount with the factor.</summary>
-    public static Amount operator *(Amount amount, short factor) => new(amount.m_Value * factor);
-
-    /// <summary>Multiplies the amount with the factor.</summary>
-    [CLSCompliant(false)]
-    public static Amount operator *(Amount amount, ulong factor) => new(amount.m_Value * factor);
+    public static Amount operator *(Amount left, short right) => new(left.m_Value * right);
 
     /// <summary>Multiplies the amount with the factor.</summary>
     [CLSCompliant(false)]
-    public static Amount operator *(Amount amount, uint factor) => new(amount.m_Value * factor);
+    public static Amount operator *(Amount left, ulong right) => new(left.m_Value * right);
 
     /// <summary>Multiplies the amount with the factor.</summary>
     [CLSCompliant(false)]
-    public static Amount operator *(Amount amount, ushort factor) => new(amount.m_Value * factor);
+    public static Amount operator *(Amount left, uint right) => new(left.m_Value * right);
+
+    /// <summary>Multiplies the amount with the factor.</summary>
+    [CLSCompliant(false)]
+    public static Amount operator *(Amount left, ushort right) => new(left.m_Value * right);
 
     /// <summary>Divides the amount by an other amount.</summary>
     public static decimal operator /(Amount numerator, Amount denominator) => numerator.m_Value / denominator.m_Value;
 
     /// <summary>Divides the amount by the factor.</summary>
-    public static Amount operator /(Amount amount, decimal factor) => new(amount.m_Value / factor);
+    public static Amount operator /(Amount left, decimal right) => new(left.m_Value / right);
 
     /// <summary>Divides the amount by the factor.</summary>
-    public static Amount operator /(Amount amount, double factor) => new(amount.m_Value / factor.ToDecimal());
+    public static Amount operator /(Amount left, double right) => new(left.m_Value / right.ToDecimal());
 
     /// <summary>Divides the amount by the factor.</summary>
     public static Amount operator /(Amount amount, float factor) => new(amount.m_Value / (decimal)factor);
 
     /// <summary>Divides the amount by the factor.</summary>
-    public static Amount operator /(Amount amount, long factor) => new(amount.m_Value / factor);
+    public static Amount operator /(Amount left, long right) => new(left.m_Value / right);
 
     /// <summary>Divides the amount by the factor.</summary>
-    public static Amount operator /(Amount amount, int factor) => new(amount.m_Value / factor);
+    public static Amount operator /(Amount left, int right) => new(left.m_Value / right);
 
     /// <summary>Divides the amount by the factor.</summary>
-    public static Amount operator /(Amount amount, short factor) => new(amount.m_Value / factor);
-
-    /// <summary>Divides the amount by the factor.</summary>
-    [CLSCompliant(false)]
-    public static Amount operator /(Amount amount, ulong factor) => new(amount.m_Value / factor);
+    public static Amount operator /(Amount left, short right) => new(left.m_Value / right);
 
     /// <summary>Divides the amount by the factor.</summary>
     [CLSCompliant(false)]
-    public static Amount operator /(Amount amount, uint factor) => new(amount.m_Value / factor);
+    public static Amount operator /(Amount left, ulong right) => new(left.m_Value / right);
 
     /// <summary>Divides the amount by the factor.</summary>
     [CLSCompliant(false)]
-    public static Amount operator /(Amount amount, ushort factor) => new(amount.m_Value / factor);
+    public static Amount operator /(Amount left, uint right) => new(left.m_Value / right);
+
+    /// <summary>Divides the amount by the factor.</summary>
+    [CLSCompliant(false)]
+    public static Amount operator /(Amount left, ushort right) => new(left.m_Value / right);
 
     /// <summary>Gets the remainder of the amount.</summary>
     public static Amount operator %(Amount left, Amount right) => new(left.m_Value % right.m_Value);

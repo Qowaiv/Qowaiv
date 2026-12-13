@@ -3,10 +3,10 @@ namespace Qowaiv.Mathematics;
 public readonly partial struct Fraction
 {
     /// <summary>Pluses the fraction.</summary>
-    public static Fraction operator +(Fraction fraction) => fraction;
+    public static Fraction operator +(Fraction value) => value;
 
     /// <summary>Negates the fraction.</summary>
-    public static Fraction operator -(Fraction fraction) => New(-fraction.numerator, fraction.denominator);
+    public static Fraction operator -(Fraction value) => New(-value.numerator, value.denominator);
 
     /// <summary>Increases the fraction with one.</summary>
     public static Fraction operator ++(Fraction value) => value + One;
@@ -30,13 +30,13 @@ public readonly partial struct Fraction
     public static Fraction operator *(int left, Fraction right) => Create(left) * right;
 
     /// <summary>Divide the fraction by a specified factor.</summary>
-    public static Fraction operator /(Fraction fraction, Fraction factor) => fraction * factor.Inverse();
+    public static Fraction operator /(Fraction left, Fraction right) => left * right.Inverse();
 
     /// <summary>Divide the fraction by a specified factor.</summary>
-    public static Fraction operator /(Fraction fraction, long factor) => fraction * New(1, factor);
+    public static Fraction operator /(Fraction left, long right) => left * New(1, right);
 
     /// <summary>Divide the fraction by a specified factor.</summary>
-    public static Fraction operator /(Fraction fraction, int factor) => fraction * New(1, factor);
+    public static Fraction operator /(Fraction left, int right) => left * New(1, right);
 
     /// <summary>Divide the fraction by a specified factor.</summary>
     public static Fraction operator /(long number, Fraction factor) => Create(number) * factor.Inverse();
@@ -75,13 +75,13 @@ public readonly partial struct Fraction
     public static Fraction operator -(int left, Fraction right) => Create(left) - right;
 
     /// <summary>Gets the remainder of the fraction.</summary>
-    public static Fraction operator %(Fraction fraction, Fraction divider) => fraction.Modulo(divider);
+    public static Fraction operator %(Fraction left, Fraction right) => left.Modulo(right);
 
     /// <summary>Gets the remainder of the fraction.</summary>
-    public static Fraction operator %(Fraction fraction, int divider) => fraction % Create(divider);
+    public static Fraction operator %(Fraction left, int right) => left % Create(right);
 
     /// <summary>Gets the remainder of the fraction.</summary>
-    public static Fraction operator %(Fraction fraction, long divider) => fraction % Create(divider);
+    public static Fraction operator %(Fraction left, long right) => left % Create(right);
 
     /// <summary>Gets the remainder of the fraction.</summary>
     public static Fraction operator %(int number, Fraction divider) => Create(number) % divider;

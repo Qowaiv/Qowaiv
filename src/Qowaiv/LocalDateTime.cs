@@ -514,25 +514,25 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     public static implicit operator LocalDateTime(WeekDate val) => (LocalDateTime)val.Date;
 
     /// <summary>Adds the time span to the local date time.</summary>
-    public static LocalDateTime operator +(LocalDateTime d, TimeSpan t) => d.Add(t);
+    public static LocalDateTime operator +(LocalDateTime left, TimeSpan right) => left.Add(right);
 
     /// <summary>Subtracts the Time Span from the local date time.</summary>
-    public static LocalDateTime operator -(LocalDateTime d, TimeSpan t) => d.Subtract(t);
+    public static LocalDateTime operator -(LocalDateTime left, TimeSpan right) => left.Subtract(right);
 
     /// <summary>Adds the month span to the date.</summary>
-    public static LocalDateTime operator +(LocalDateTime date, MonthSpan span) => date.Add(span);
+    public static LocalDateTime operator +(LocalDateTime left, MonthSpan right) => left.Add(right);
 
     /// <summary>Subtracts the month span from the date.</summary>
-    public static LocalDateTime operator -(LocalDateTime date, MonthSpan span) => date.Add(-span);
+    public static LocalDateTime operator -(LocalDateTime left, MonthSpan right) => left.Add(-right);
 
     /// <summary>Adds one day to the local date time.</summary>
-    public static LocalDateTime operator ++(LocalDateTime d) => d.Increment();
+    public static LocalDateTime operator ++(LocalDateTime value) => value.Increment();
 
     /// <summary>Subtracts one day from the local date time.</summary>
-    public static LocalDateTime operator --(LocalDateTime d) => d.Decrement();
+    public static LocalDateTime operator --(LocalDateTime value) => value.Decrement();
 
     /// <summary>Subtracts the right local date time from the left date.</summary>
-    public static TimeSpan operator -(LocalDateTime l, LocalDateTime r) => l.Subtract(r);
+    public static TimeSpan operator -(LocalDateTime left, LocalDateTime right) => left.Subtract(right);
 
     /// <summary>Converts the string to a local date time.
     /// A return value indicates whether the conversion succeeded.

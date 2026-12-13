@@ -236,16 +236,16 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     public override int GetHashCode() => m_Value.GetHashCode();
 
     /// <summary>Unary plus the date span.</summary>
-    public static DateSpan operator +(DateSpan span) => span.Plus();
+    public static DateSpan operator +(DateSpan value) => value.Plus();
 
     /// <summary>Negates the date span.</summary>
-    public static DateSpan operator -(DateSpan span) => span.Negate();
+    public static DateSpan operator -(DateSpan value) => value.Negate();
 
     /// <summary>Adds two date spans.</summary>
-    public static DateSpan operator +(DateSpan l, DateSpan r) => l.Add(r);
+    public static DateSpan operator +(DateSpan left, DateSpan right) => left.Add(right);
 
     /// <summary>Subtracts two date spans.</summary>
-    public static DateSpan operator -(DateSpan l, DateSpan r) => l.Subtract(r);
+    public static DateSpan operator -(DateSpan left, DateSpan right) => left.Subtract(right);
 
     /// <summary>Adds a date span to the date time.</summary>
     public static DateTime operator +(DateTime dt, DateSpan span) => dt.Add(span);

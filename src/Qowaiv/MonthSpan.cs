@@ -169,19 +169,19 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     public MonthSpan Divide(double factor) => Divide(Cast.ToDecimal<MonthSpan>(factor));
 
     /// <summary>Unary plus the month span.</summary>
-    public static MonthSpan operator +(MonthSpan span) => span.Plus();
+    public static MonthSpan operator +(MonthSpan value) => value.Plus();
 
     /// <summary>Negates the month span.</summary>
-    public static MonthSpan operator -(MonthSpan span) => span.Negate();
+    public static MonthSpan operator -(MonthSpan value) => value.Negate();
 
     /// <summary>Increases the month span with one month.</summary>
-    public static MonthSpan operator ++(MonthSpan span) => span.Increment();
+    public static MonthSpan operator ++(MonthSpan value) => value.Increment();
 
     /// <summary>Decreases the month span with one month.</summary>
-    public static MonthSpan operator --(MonthSpan span) => span.Decrement();
+    public static MonthSpan operator --(MonthSpan value) => value.Decrement();
 
     /// <summary>Adds two month spans.</summary>
-    public static MonthSpan operator +(MonthSpan l, MonthSpan r) => l.Add(r);
+    public static MonthSpan operator +(MonthSpan left, MonthSpan right) => left.Add(right);
 
     /// <summary>Adds a year span to a month span.</summary>
     public static MonthSpan operator +(MonthSpan months, YearSpan years) => new(months.m_Value + ((int)years * 12));
@@ -190,7 +190,7 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     public static MonthSpan operator +(YearSpan years, MonthSpan months) => new(months.m_Value + ((int)years * 12));
 
     /// <summary>Subtracts two month spans.</summary>
-    public static MonthSpan operator -(MonthSpan l, MonthSpan r) => l.Subtract(r);
+    public static MonthSpan operator -(MonthSpan left, MonthSpan right) => left.Subtract(right);
 
     /// <summary>Subtracts a year span from a month span.</summary>
     public static MonthSpan operator -(MonthSpan months, YearSpan years) => new(months.m_Value - ((int)years * 12));
@@ -199,28 +199,28 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     public static MonthSpan operator -(YearSpan years, MonthSpan months) => new(((int)years * 12) - months.m_Value);
 
     /// <summary>Multiplies the month span with a factor.</summary>
-    public static MonthSpan operator *(MonthSpan span, int factor) => span.Multiply(factor);
+    public static MonthSpan operator *(MonthSpan left, int right) => left.Multiply(right);
 
     /// <summary>Multiplies the month span with a factor.</summary>
-    public static MonthSpan operator *(MonthSpan span, short factor) => span.Multiply(factor);
+    public static MonthSpan operator *(MonthSpan left, short right) => left.Multiply(right);
 
     /// <summary>Multiplies the month span with a factor.</summary>
-    public static MonthSpan operator *(MonthSpan span, decimal factor) => span.Multiply(factor);
+    public static MonthSpan operator *(MonthSpan left, decimal right) => left.Multiply(right);
 
     /// <summary>Multiplies the month span with a factor.</summary>
-    public static MonthSpan operator *(MonthSpan span, double factor) => span.Multiply(factor);
+    public static MonthSpan operator *(MonthSpan left, double right) => left.Multiply(right);
 
     /// <summary>Divides the month span by a factor.</summary>
-    public static MonthSpan operator /(MonthSpan span, int factor) => span.Divide(factor);
+    public static MonthSpan operator /(MonthSpan left, int right) => left.Divide(right);
 
     /// <summary>Divides the month span by a factor.</summary>
-    public static MonthSpan operator /(MonthSpan span, short factor) => span.Divide(factor);
+    public static MonthSpan operator /(MonthSpan left, short right) => left.Divide(right);
 
     /// <summary>Divides the month span by a factor.</summary>
-    public static MonthSpan operator /(MonthSpan span, decimal factor) => span.Divide(factor);
+    public static MonthSpan operator /(MonthSpan left, decimal right) => left.Divide(right);
 
     /// <summary>Divides the month span by a factor.</summary>
-    public static MonthSpan operator /(MonthSpan span, double factor) => span.Divide(factor);
+    public static MonthSpan operator /(MonthSpan left, double right) => left.Divide(right);
 
     /// <summary>Adds a month span to the date time.</summary>
     public static DateTime operator +(DateTime dt, MonthSpan span) => dt.Add(span);

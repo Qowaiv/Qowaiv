@@ -49,6 +49,6 @@ public sealed class ApplyArithmeticOperationsOnNonNullablesOnly() : CodingRule(R
         }
 
         bool IsNullable(ExpressionSyntax expression)
-            => context.SemanticModel.GetTypeInfo(expression, context.).Type is { IsNullableValueType: true };
+            => context.SemanticModel.GetTypeInfo(expression, context.CancellationToken).Type is { IsNullableValueType: true };
     }
 }

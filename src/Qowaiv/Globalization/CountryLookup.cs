@@ -36,7 +36,7 @@ internal readonly struct CountryLookup<T>(params T[] lookup) : IEnumerable<T>
     [
         .. Lookup
         .Select((item, id) => new KeyValuePair<CountryId, T>(new CountryId(id), item))
-        .Where(kvp => !Equals(kvp.Value, default(T)))
+        .Where(kvp => !Equals(kvp.Value, default(T))),
     ];
 
     /// <inheritdoc />

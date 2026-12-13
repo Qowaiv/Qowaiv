@@ -1,6 +1,6 @@
 using MathNet.Numerics.Random;
+using Qowaiv.Extensions;
 using System.Collections.Immutable;
-using System.Linq;
 using System.Net;
 
 namespace Benchmarks;
@@ -9,6 +9,8 @@ internal static class Data
 {
     public static class Enums
     {
+        public const int Iterations = 1_000_000;
+
         [Flags]
         public enum Bits
         {
@@ -24,12 +26,10 @@ internal static class Data
 
         private static readonly HttpStatusCode[] codes = Enum.GetValues<HttpStatusCode>();
 
-        public static readonly ImmutableArray<HttpStatusCode> Values = [.. Seeds().Select(_ => codes[Rnd.Next(codes.Length)])];
+        public static readonly ImmutableArray<HttpStatusCode> Values = [.. Rnd.NextSequence(r => codes[r.Next(codes.Length)]).Take(1_000_000)];
 
-        public static readonly ImmutableArray<Bits> Flags = [.. Seeds().Select(_ => (Bits)Rnd.Next(256))];
+        public static readonly ImmutableArray<Bits> Flags = [.. Rnd.NextSequence(r => (Bits)r.Next(256)).Take(1_000_000)];
     }
 
     public static readonly MersenneTwister Rnd = new(42);
-
-    private static IEnumerable<int> Seeds(int count = 1_000_000) => Enumerable.Range(0, count);
 }

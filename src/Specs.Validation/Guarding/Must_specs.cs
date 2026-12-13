@@ -80,4 +80,5 @@ public class ToString_as_type
     }
 }
 
+[EmptyTestClass]
 internal class TestModel { }

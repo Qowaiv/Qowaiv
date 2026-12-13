@@ -122,6 +122,7 @@ public sealed record OpenApiDataType
     // This is a convenience helper for specifying Open API specs. Failing to resolve the
     // defined values should not crash the generation of those specs, hence no exception is thrown.
     [Pure]
+#pragma warning disable CA1859 // Return type must be an interface as the ?? expresion would otherwise not compile.
     private static IReadOnlyList<string>? DefinedValues(Type type)
 #if NETSTANDARD2_0
         => null;
@@ -144,7 +145,10 @@ public sealed record OpenApiDataType
         }
         return null;
 
-        void Add(object value, List<string> values) => values.Add(value is IFormattable formattable ? formattable.ToString(null, CultureInfo.InvariantCulture) : value.ToString()!);
+        static void Add(object value, List<string> values) => values.Add(
+            value is IFormattable formattable
+                ? formattable.ToString(null, CultureInfo.InvariantCulture)
+                : value.ToString()!);
 
         IEnumerable DefinedValues()
             => (IEnumerable)type

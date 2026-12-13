@@ -48,6 +48,7 @@ public class Default_behavior
     }
 
     [After(Test)]
+    [SuppressMessage("Major Code Smell", "S6354:Use a testable date/time provider", Justification = "Tests the date/time provider")]
     public void TearDown()
     {
         Clock.SetTime(() => DateTime.UtcNow);

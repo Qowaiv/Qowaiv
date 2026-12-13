@@ -1,4 +1,4 @@
-﻿# Qowaiv (static code) analyzers
+# Qowaiv (static code) analyzers
 Contains [Roslyn](https://learn.microsoft.com/dotnet/csharp/roslyn-sdk/) (static code) [diagnostic analyzers](https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.diagnostics.diagnosticanalyzer).
 
 ## Rules

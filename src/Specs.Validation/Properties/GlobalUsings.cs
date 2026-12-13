@@ -1,5 +1,6 @@
 global using AwesomeAssertions;
 global using Qowaiv;
+global using Qowaiv.Diagnostics.Contracts;
 global using Qowaiv.Extensions;
 global using Qowaiv.Globalization;
 global using Qowaiv.Humanizer;

@@ -1,4 +1,4 @@
-﻿# Rules
+# Rules
 * [**QW0001** - Use a testable Time Provider](QW0001.md)
 * [**QW0003** - Decorate pure functions](QW0003.md)
 * [**QW0004** - Characters with Trojan Horse potential are not allowed](QW0004.md)

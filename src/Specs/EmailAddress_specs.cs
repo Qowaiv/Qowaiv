@@ -119,6 +119,20 @@ public class Is_equal_by_value
         => Svo.EmailAddress.Equals(EmailAddress.Parse("info@qowaiv.org")).Should().BeTrue();
 
     [Test]
+    public void equal_when_only_the_domain_case_differs()
+    {
+        var upper = EmailAddress.Parse("info@QOWAIV.ORG");
+        var lower = EmailAddress.Parse("info@qowaiv.org");
+
+        upper.Should().Be(lower);
+        upper.GetHashCode().Should().Be(lower.GetHashCode());
+    }
+
+    [Test]
+    public void not_equal_when_the_local_case_differs()
+        => EmailAddress.Parse("Info@qowaiv.org").Should().NotBe(Svo.EmailAddress);
+
+    [Test]
     public void equal_operator_returns_true_for_same_values()
         => (Svo.EmailAddress == EmailAddress.Parse("info@qowaiv.org")).Should().BeTrue();
 
@@ -194,6 +208,15 @@ public class Can_be_parsed
     [Test]
     public void with_TryParse_returns_SVO()
         => EmailAddress.TryParse("info@qowaiv.org").Should().Be(Svo.EmailAddress);
+
+    [Test]
+    [Arguments("info@qowaiv.org", "info@QOWAIV.ORG")]
+    [Arguments("info@qowaiv.org", "info@qowaiv.ORG")]
+    [Arguments("INFO@qowaiv.org", "INFO@QOWAIV.ORG")]
+    [Arguments(@"""info""@qowaiv.org", @"""info""@QOWAIV.ORG")]
+    [Arguments("info@qowaiv.xn--bcher-kva", "info@qowaiv.XN--BCHER-KVA")]
+    public void lower_cases_the_domain(string expected, string parsed)
+        => EmailAddress.Parse(parsed).ToString().Should().Be(expected);
 }
 
 public class Has_custom_formatting

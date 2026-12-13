@@ -69,7 +69,7 @@ public class Can_be_resolved_for
     public void reference_type_with_unknown_value()
         => Unknown.Value(typeof(ClassWithUnknownValue)).Should().Be(ClassWithUnknownValue.Unknown);
 
-    private class ClassWithUnknownValue
+    private sealed class ClassWithUnknownValue
     {
         public static ClassWithUnknownValue Unknown { get; } = new ClassWithUnknownValue();
     }
@@ -92,7 +92,7 @@ public class Can_not_be_resolved_for
     public void reference_type_without_unknown_value()
         => Unknown.Value(typeof(object)).Should().BeNull();
 
-    private class ClassWithUnknownValueOfWrongType
+    private sealed class ClassWithUnknownValueOfWrongType
     {
         private ClassWithUnknownValueOfWrongType() { }
         public static object Unknown { get; } = new object();

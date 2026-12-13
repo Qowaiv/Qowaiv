@@ -218,6 +218,6 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
     [
         .. Bbans.All
         .Where(d => d is { IsGeneric: false, Pattern: not null })
-        .Select(d => CountryData.All[d.Id].Country)
+        .Select(d => CountryData.All[d.Id].Country),
     ]);
 }

@@ -1,5 +1,6 @@
 using FluentValidation;
 using MathNet.Numerics.Random;
+using Qowaiv.Validation.Abstractions;
 using Qowaiv.Validation.DataAnnotations;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -110,7 +111,9 @@ public sealed class ChildValdator : Fluent.ModelValidator<BenchmarkModel.Child>
     {
         RuleFor(m => m.Email).Required();
         RuleFor(m => m).Must(AddUp);
+#pragma warning disable CS8620 // Nullabillity does not matter here.
         RuleFor(m => m.SomeChild).SetValidator(this);
+#pragma warning restore CS8620 // Argument cannot be used for parameter due to differences in the nullability of reference types.
     }
 
     private static bool AddUp(BenchmarkModel.Child child) => child.JustIgnore1 + child.JustIgnore2 + child.JustIgnore3 <= short.MaxValue;

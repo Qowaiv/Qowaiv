@@ -9,7 +9,7 @@ public sealed class UseTestableTimeProvider() : CodingRule(Rule.UseTestableTimeP
     private void Report(SyntaxNodeAnalysisContext context)
     {
         if (IsDateTimeProvider(context.Node.Name())
-            && context.SemanticModel.GetSymbolInfo(context.Node).Symbol is IPropertySymbol property
+            && context.SemanticModel.GetSymbolInfo(context.Node, context.CancellationToken).Symbol is IPropertySymbol property
             && (property.MemberOf(SystemType.System.DateTime) || property.MemberOf(SystemType.System.DateTimeOffset)))
         {
             context.ReportDiagnostic(Diagnostic, context.Node.Parent!);

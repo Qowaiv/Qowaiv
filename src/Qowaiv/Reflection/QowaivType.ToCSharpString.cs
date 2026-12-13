@@ -171,10 +171,12 @@ public static partial class QowaivType
         private TypeInfo(Type type, Type[] genericArgs)
         {
             Type = type;
-            GenericTypeArguments = [.. genericArgs
+            GenericTypeArguments =
+            [
+                .. genericArgs
                 .Select(New)
-                .Take(type.GetGenericArguments().Length)];
-
+                .Take(type.GetGenericArguments().Length),
+            ];
             DeclaringType = IsNestedType && type.DeclaringType is { } declaring
                 ? new(declaring, genericArgs)
                 : null;

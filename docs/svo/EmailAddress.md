@@ -4,8 +4,9 @@ Represents a (single) email address. Supports:
 * Comments (are removed)
 * IP-based domains (normalized and surrounded by brackets)
 
-The case is kept as it was parsed, and comparing is case-sensitive:
-`Info@Qowaiv.org` does not equal `info@qowaiv.org`.
+The domain is lowercased while parsing, as domain names are case-insensitive.
+The local part keeps the case as it was parsed, and comparing is case-sensitive:
+`Info@qowaiv.org` does not equal `info@qowaiv.org`, but `info@QOWAIV.ORG` does.
 
 ```csharp
 var email = EmailAddress.Parse("Test Account <mailto:TEST@qowaiv.org>");

@@ -1,4 +1,20 @@
-# Qowaiv Benchmarks
+# Qowaiv benchmarks
+
+This folder contains [BenchmarkDotNet](https://benchmarkdotnet.org/) benchmarks
+for Qowaiv. The published, indexable overview is on
+[qowaiv.org](https://qowaiv.org/benchmarks/).
+
+Run all benchmarks:
+
+``` bash
+dotnet run --project src/Bench -c Release -- --filter "*"
+```
+
+Run only the IBAN benchmark:
+
+``` bash
+dotnet run --project src/Bench -c Release -- --filter "*Iban*"
+```
 
 ## Amount
 Amount JSON serialization is equivalent to decimal JSON serialization:

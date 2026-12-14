@@ -1,4 +1,4 @@
-![Qowaiv](design/qowaiv-logo_linkedin_100x060.jpg)
+﻿![Qowaiv](design/qowaiv-logo_linkedin_100x060.jpg)
 
 [![Build](https://github.com/Qowaiv/Qowaiv/actions/workflows/build.yaml/badge.svg?branch=main)](https://github.com/Qowaiv/Qowaiv/actions/workflows/build.yaml?query=branch%3Amain)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Qowaiv_Qowaiv&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Qowaiv_Qowaiv)
@@ -22,6 +22,7 @@ The documentation is on [qowaiv.org](https://qowaiv.org):
 * [Single Value Objects](https://qowaiv.org/svo/)
 * [Validation](https://qowaiv.org/validation/Result/)
 * [Analyzer rules](https://qowaiv.org/rules/)
+* [Benchmarks](https://qowaiv.org/benchmarks/)
 
 ## Packages
 | Group         | Package | Version | Downloads | Docs |
@@ -55,3 +56,4 @@ dotnet test --solution qowaiv.slnx --configuration Release --no-build
 ```
 
 [ARCHITECTURE.md](ARCHITECTURE.md) has the design decisions for contributors.
+

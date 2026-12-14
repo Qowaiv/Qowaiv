@@ -1,4 +1,4 @@
-<Solution>
+﻿<Solution>
   <Folder Name="/analyzers/">
     <Project Path="analyzers/Qowaiv.CodeAnalysis.CSharp/Qowaiv.CodeAnalysis.CSharp.csproj" />
   </Folder>
@@ -6,7 +6,7 @@
     <Project Path="src/Qowaiv.Diagnostics.Contracts/Qowaiv.Diagnostics.Contracts.csproj" />
   </Folder>
   <Project Path=".net.csproj" />
-  <Project Path="src/Bench.Validation/Bench.Validation.csproj" />
+  <Project Path="benchmarks/Bench.Validation/Bench.Validation.csproj" />
   <Project Path="src/Qowaiv.TestTools/Qowaiv.TestTools.csproj" />
   <Project Path="src/Qowaiv.Validation.Abstractions/Qowaiv.Validation.Abstractions.csproj" />
   <Project Path="src/Qowaiv.Validation.DataAnnotations/Qowaiv.Validation.DataAnnotations.csproj" />
@@ -19,3 +19,4 @@
   <Project Path="src/Specs.Validation.TestData/Specs.Validation.TestData.csproj" />
   <Project Path="src/Specs.Validation/Specs.Validation.csproj" />
 </Solution>
+

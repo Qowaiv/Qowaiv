@@ -1,15 +1,18 @@
-﻿# Benchmarks
+# Benchmarks
 
 Qowaiv publishes [BenchmarkDotNet](https://benchmarkdotnet.org/) benchmarks to
 make performance characteristics transparent and comparable. The benchmark
-source lives in [`src/Bench`](https://github.com/Qowaiv/Qowaiv/tree/main/src/Bench)
+source lives in [`benchmarks/Bench`](https://github.com/Qowaiv/Qowaiv/tree/main/benchmarks/Bench)
 and can be run locally.
 
 ``` bash
-dotnet run --project src/Bench -c Release -- --filter "*"
+cd benchmarks
+dotnet run --project Bench -c Release -- --filter "*"
 ```
 
-Use `--filter` to run a specific benchmark, for example
+Run from `benchmarks/` so the local `Directory.Build.rsp` applies; it disables
+analyzers for both the benchmark project and the projects BenchmarkDotNet
+generates. Use `--filter` to run a specific benchmark, for example
 `--filter "*Iban*"`.
 
 ## Qowaiv IBAN vs IBAN.NET performance benchmark
@@ -47,7 +50,7 @@ Notes:
 - Results depend on machine, runtime, and BenchmarkDotNet version. Reproduce
   them with the command above.
 
-Source: [`IbanBenchmark.cs`](https://github.com/Qowaiv/Qowaiv/blob/main/src/Bench/IbanBenchmark.cs)
+Source: [`IbanBenchmark.cs`](https://github.com/Qowaiv/Qowaiv/blob/main/benchmarks/Bench/IbanBenchmark.cs)
 
 ## Other benchmarks
 
@@ -55,5 +58,6 @@ The same benchmark project also contains measurements for other Qowaiv types,
 including amount JSON serialization, decimal rounding, email parsing,
 percentage operations, UUID parsing/formatting, and `System.Text.Json`
 serialization. See
-[`src/Bench/README.md`](https://github.com/Qowaiv/Qowaiv/blob/main/src/Bench/README.md)
+[`benchmarks/Bench/README.md`](https://github.com/Qowaiv/Qowaiv/blob/main/benchmarks/Bench/README.md)
 for the full set of results.
+

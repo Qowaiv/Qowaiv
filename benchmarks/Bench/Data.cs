@@ -1,8 +1,11 @@
-using Qowaiv.Financial;
-using System.Collections.Immutable;
-using Qowaiv.Mathematics;
-using Qowaiv.Humanizer;
+using IbanNet;
+using IbanNet.Registry;
 using Qowaiv.Extensions;
+using Qowaiv.Financial;
+using Qowaiv.Globalization;
+using Qowaiv.Humanizer;
+using Qowaiv.Mathematics;
+using System.Collections.Immutable;
 
 namespace Bench;
 
@@ -22,13 +25,27 @@ internal static class Data
 
     public static class Iban
     {
-        public const int Iterations = 1_000;
+        private static readonly Country[] Supported =
+        [
+            .. InternationalBankAccountNumber.Supported
+            .Where(country => IbanRegistry.Default.TryGetValue(country.IsoAlpha2Code, out _)),
+        ];
 
-        public static readonly ImmutableArray<InternationalBankAccountNumber> Svo = [.. Rnd.NextSequence(r => r.NextInternationalBankAccountNumber()).Take(Iterations)];
+        private static readonly IbanParser IbanParser = new(IbanRegistry.Default);
 
-        public static readonly ImmutableArray<string> HumanReadable = [.. Svo.Select(svo => svo.HumanReadable())];
+        public const int Iterations = 100_000;
+
+        public static readonly ImmutableArray<InternationalBankAccountNumber> Svo =
+        [
+            .. Rnd.NextSequence(r => r.NextInternationalBankAccountNumber(Supported[r.Next(Supported.Length)]))
+            .Take(Iterations),
+        ];
+
+        public static readonly ImmutableArray<string> HumanReadable = [.. Svo.Select(svo => svo.HumanReadable(' '))];
 
         public static readonly ImmutableArray<string> String = [.. Svo.Select(s => s.MachineReadable())];
+
+        public static readonly ImmutableArray<IbanNet.Iban> Iban_NET = [.. String.Select(IbanParser.Parse)];
     }
 
     public static class ModifyTypeInfo

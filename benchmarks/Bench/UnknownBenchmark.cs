@@ -1,5 +1,4 @@
 using BenchmarkDotNet.Columns;
-using BenchmarkDotNet.Jobs;
 using System.Buffers;
 using System.Collections.Frozen;
 
@@ -10,8 +9,6 @@ public class UnknownBenchmark
     private const int Iterations = 1_000_000;
 
     [HideColumns(Column.StdDev, Column.Error, Column.Median, Column.RatioSD)]
-    [SimpleJob(RuntimeMoniker.Net10_0)]
-    [SimpleJob(RuntimeMoniker.Net11_0)]
     public class Unknown_TryParse
     {
         private readonly FrozenSet<string> Frozen = new HashSet<string>(["?", "UNKNOWN", "NOT KNOWN", "NOTKNOWN"]).ToFrozenSet(StringComparer.OrdinalIgnoreCase);

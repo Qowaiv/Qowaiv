@@ -1,29 +1,17 @@
-using BenchmarkDotNet.Columns;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Bench;
 
-[MemoryDiagnoser(true)]
-[HideColumns(Column.StdDev, Column.Error, Column.Median, Column.RatioSD, Column.AllocRatio)]
-public class JsonWriterBenchmark : IDisposable
+public class JsonReaderBenchmark : IDisposable
 {
-    public JsonWriterBenchmark()
-    {
-        Stream1 = new MemoryStream(4096);
-        Stream2 = new MemoryStream(4096);
-        Writer1 = new(Stream1);
-        Writer2 = new(Stream2);
-    }
-
     [IterationSetup]
     public void Setup()
     {
         Stream1.Position = 0;
         Stream2.Position = 0;
-        Writer1.Reset();
-        Writer2.Reset();
+        Stream3.Position = 0;
     }
 
     protected static JsonSerializerOptions Options(JsonConverter converter)
@@ -41,10 +29,9 @@ public class JsonWriterBenchmark : IDisposable
         WriteIndented = false,
     };
 
-    protected readonly MemoryStream Stream1;
-    protected readonly MemoryStream Stream2;
-    protected readonly Utf8JsonWriter Writer1;
-    protected readonly Utf8JsonWriter Writer2;
+    protected readonly MemoryStream Stream1 = new();
+    protected readonly MemoryStream Stream2 = new();
+    protected readonly MemoryStream Stream3 = new();
 
     protected virtual void Dispose(bool disposing)
     {
@@ -54,8 +41,7 @@ public class JsonWriterBenchmark : IDisposable
             {
                 Stream1.Dispose();
                 Stream2.Dispose();
-                Writer1.Dispose();
-                Writer2.Dispose();
+                Stream3.Dispose();
             }
             disposed = true;
         }

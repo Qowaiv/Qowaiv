@@ -7,14 +7,20 @@ for Qowaiv. The published, indexable overview is on
 Run all benchmarks:
 
 ``` bash
-dotnet run --project src/Bench -c Release -- --filter "*"
+cd benchmarks
+dotnet run --project Bench -c Release -- --filter "*"
 ```
 
 Run only the IBAN benchmark:
 
 ``` bash
-dotnet run --project src/Bench -c Release -- --filter "*Iban*"
+cd benchmarks
+dotnet run --project Bench -c Release -- --filter "*IbanBenchmark.IBAN_Parse*"
 ```
+
+Run from `benchmarks/` so `Directory.Build.rsp` disables analyzers for both this
+project and the generated BenchmarkDotNet projects. Reports are written to
+`BenchmarkDotNet.Artifacts/results/` relative to the launch directory.
 
 ## Amount
 Amount JSON serialization is equivalent to decimal JSON serialization:
@@ -213,3 +219,4 @@ store the different values.
 | String     | .NET 11.0 |  20.41 ns |  1.00 |      32 B |
 | Bool       | .NET 11.0 |  13.22 ns |  0.65 |      32 B |
 | YesNo      | .NET 11.0 |  15.83 ns |  0.78 |      32 B |
+

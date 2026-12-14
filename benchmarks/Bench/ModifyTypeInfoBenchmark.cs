@@ -1,9 +1,6 @@
-using BenchmarkDotNet.Jobs;
 
 namespace Bench;
 
-[SimpleJob(RuntimeMoniker.Net10_0)]
-[SimpleJob(RuntimeMoniker.Net11_0)]
 public class ModifyTypeInfoBenchmark
 {
     private readonly Func<object, bool> useEquals = (o) => !o.Equals(EmailAddress.Empty);

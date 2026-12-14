@@ -15,14 +15,10 @@
     <PackageReference Include="MathNet.Numerics" />
   </ItemGroup>
 
-  <ItemGroup Label="Analyzers">
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
-  </ItemGroup>
-
   <ItemGroup>
-    <ProjectReference Include="../Qowaiv/Qowaiv.csproj" />
-    <ProjectReference Include="../Qowaiv.TestTools/Qowaiv.TestTools.csproj" />
-    <ProjectReference Include="../Specs.Generated/Specs.Generated.csproj" />
+    <ProjectReference Include="../../src/Qowaiv/Qowaiv.csproj" />
+    <ProjectReference Include="../../src/Qowaiv.TestTools/Qowaiv.TestTools.csproj" />
+    <ProjectReference Include="../../src/Specs.Generated/Specs.Generated.csproj" />
   </ItemGroup>
 
 </Project>

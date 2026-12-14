@@ -1,4 +1,4 @@
-<Solution>
+﻿<Solution>
   <Folder Name="/examples/">
     <Project Path="example/ConquerClub.Domain/ConquerClub.Domain.csproj" />
     <Project Path="example/Specs.ConquerClub/Specs.ConquerClub.csproj" />
@@ -22,8 +22,9 @@
     <Project Path="src/Specs.Shared/Specs.Shared.csproj" />
   </Folder>
   <Project Path=".net.csproj" />
-  <Project Path="src/Bench.DomainModel/Bench.DomainModel.csproj" />
+  <Project Path="benchmarks/Bench.DomainModel/Bench.DomainModel.csproj" />
   <Project Path="src/Qowaiv.DomainModel.TestTools/Qowaiv.DomainModel.TestTools.csproj" />
   <Project Path="src/Qowaiv.DomainModel/Qowaiv.DomainModel.csproj" />
   <Project Path="src/Specs.DomainModel/Specs.DomainModel.csproj" />
 </Solution>
+

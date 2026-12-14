@@ -1,10 +1,10 @@
 using BenchmarkDotNet.Running;
 
-namespace Benchmarks;
+namespace Bench.Validation;
 
 internal static class Program
 {
     public static void Main(string[] args) => BenchmarkSwitcher
-        .FromAssembly(typeof(Program).Assembly)
-        .Run(args);
+        .FromAssembly(typeof(QowaivBenchmark).Assembly)
+        .Run(args, QowaivBenchmark.Config);
 }

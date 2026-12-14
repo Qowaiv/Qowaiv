@@ -5,7 +5,6 @@ namespace Bench;
 
 [GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByCategory)]
 [CategoriesColumn]
-[MinColumn]
 public partial class GuidBenchmark(Uuid[] uuids)
 {
     public GuidBenchmark() : this([.. Enumerable.Range(0, Iterations).Select(_ => Uuid.NewUuid())]) { }

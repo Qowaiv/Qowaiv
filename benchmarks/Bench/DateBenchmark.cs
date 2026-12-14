@@ -1,4 +1,3 @@
-using BenchmarkDotNet.Jobs;
 using System.IO;
 using System.Text.Json;
 
@@ -6,8 +5,6 @@ namespace Bench;
 
 public class DateBenchmark
 {
-    [SimpleJob(RuntimeMoniker.Net10_0)]
-    [SimpleJob(RuntimeMoniker.Net11_0)]
     public class Date_read_JSON : JsonReaderBenchmark
     {
         public Date_read_JSON()
@@ -22,8 +19,6 @@ public class DateBenchmark
             => JsonSerializer.Deserialize<Date[]>(Stream1, options: Default);
     }
 
-    [SimpleJob(RuntimeMoniker.Net10_0)]
-    [SimpleJob(RuntimeMoniker.Net11_0)]
     public class Date_write_JSON : JsonWriterBenchmark
     {
         [Benchmark(Baseline = true)]

@@ -1,4 +1,3 @@
-using BenchmarkDotNet.Jobs;
 using System.IO;
 using System.Text.Json;
 
@@ -6,8 +5,6 @@ namespace Bench;
 
 public class YesNoBenchmark
 {
-    [SimpleJob(RuntimeMoniker.Net10_0)]
-    [SimpleJob(RuntimeMoniker.Net11_0)]
     public class YesNo_read_JSON : JsonReaderBenchmark
     {
         public YesNo_read_JSON()
@@ -30,8 +27,6 @@ public class YesNoBenchmark
             => JsonSerializer.Deserialize<YesNo[]>(Stream3, options: Default);
     }
 
-    [SimpleJob(RuntimeMoniker.Net10_0)]
-    [SimpleJob(RuntimeMoniker.Net11_0)]
     public class YesNo_write_JSON : JsonWriterBenchmark
     {
         [Benchmark(Baseline = true)]

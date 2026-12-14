@@ -9,8 +9,6 @@ namespace Bench;
 
 [GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByCategory)]
 [CategoriesColumn]
-[MemoryDiagnoser(true)]
-[MinColumn]
 public class AmountBenchmark : IDisposable
 {
     private const int Iterations = 1000;

@@ -1,5 +1,5 @@
 using BenchmarkDotNet.Configs;
-using BenchmarkDotNet.Jobs;
+using BenchmarkDotNet.Running;
 using IbanNet;
 using IbanNet.Registry;
 using System.IO;
@@ -11,46 +11,50 @@ namespace Bench;
 
 public partial class IbanBenchmark
 {
-    [SimpleJob(RuntimeMoniker.Net10_0)]
-    [SimpleJob(RuntimeMoniker.Net11_0)]
     public class IBAN_read_JSON : JsonReaderBenchmark
     {
         public IBAN_read_JSON()
             => JsonSerializer.Serialize(Stream1, Data.Iban.String, options: Default);
 
-        [Benchmark(Baseline = true)]
-        [IterationCount(Data.Iban.Iterations)]
+        [Benchmark(OperationsPerInvoke = Data.Iban.Iterations)]
         public string[]? String()
             => JsonSerializer.Deserialize<string[]>(Stream1, options: Default);
 
-        [Benchmark(OperationsPerInvoke = Data.Iban.Iterations)]
-        public Iban[]? Iban()
+        [Benchmark(Baseline = true, OperationsPerInvoke = Data.Iban.Iterations)]
+        public Iban[]? Qowaiv()
             => JsonSerializer.Deserialize<Iban[]>(Stream1, options: Default);
+
+        [Benchmark(Description = "Iban.NET", OperationsPerInvoke = Data.Iban.Iterations)]
+        public IbanObject[]? Iban_NET()
+           => JsonSerializer.Deserialize<IbanObject[]>(Stream1, options: Default);
     }
 
-    [SimpleJob(RuntimeMoniker.Net10_0)]
-    [SimpleJob(RuntimeMoniker.Net11_0)]
     public class IBAN_write_JSON : JsonWriterBenchmark
     {
-        [Benchmark(Baseline = true, OperationsPerInvoke = Data.Iban.Iterations)]
+        [Benchmark(OperationsPerInvoke = Data.Iban.Iterations)]
         public Stream String()
         {
             JsonSerializer.Serialize(Writer1, Data.Iban.String, options: Default);
             return Stream1;
         }
 
-        [Benchmark(OperationsPerInvoke = Data.Iban.Iterations)]
-        public Stream Iban()
+        [Benchmark(Baseline = true, OperationsPerInvoke = Data.Iban.Iterations)]
+        public Stream Qowaiv()
         {
             JsonSerializer.Serialize(Writer1, Data.Iban.Svo, options: Default);
+            return Stream1;
+        }
+
+        [Benchmark(Description = "Iban.NET", OperationsPerInvoke = Data.Iban.Iterations)]
+        public Stream Iban_NET()
+        {
+            JsonSerializer.Serialize(Writer1, Data.Iban.Iban_NET, options: Default);
             return Stream1;
         }
     }
 
     [GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByCategory)]
     [CategoriesColumn]
-    [MemoryDiagnoser(true)]
-    [MinColumn]
     public class IBAN_Parse : IbanBenchmark
     {
         public readonly string?[] Outputs = new string?[Data.Iban.Iterations];

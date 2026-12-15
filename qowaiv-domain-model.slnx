@@ -1,4 +1,4 @@
-﻿<Solution>
+<Solution>
   <Folder Name="/examples/">
     <Project Path="example/ConquerClub.Domain/ConquerClub.Domain.csproj" />
     <Project Path="example/Specs.ConquerClub/Specs.ConquerClub.csproj" />
@@ -27,4 +27,3 @@
   <Project Path="src/Qowaiv.DomainModel/Qowaiv.DomainModel.csproj" />
   <Project Path="src/Specs.DomainModel/Specs.DomainModel.csproj" />
 </Solution>
-

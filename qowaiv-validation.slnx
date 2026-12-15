@@ -22,4 +22,3 @@
   <Project Path="src/Specs.Validation.TestData/Specs.Validation.TestData.csproj" />
   <Project Path="src/Specs.Validation/Specs.Validation.csproj" />
 </Solution>
-

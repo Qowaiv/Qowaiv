@@ -323,6 +323,7 @@
         "type": "Project",
         "dependencies": {
           "MathNet.Numerics": "[5.0.0, )",
+          "Qowaiv.Locale.NL": "[11.2.1, )",
           "Qowaiv.Validation.DataAnnotations": "[11.2.1, )",
           "Qowaiv.Validation.Fluent": "[5.2.1, )",
           "Qowaiv.Validation.Guarding": "[11.2.1, )",
@@ -597,6 +598,7 @@
         "type": "Project",
         "dependencies": {
           "MathNet.Numerics": "[5.0.0, )",
+          "Qowaiv.Locale.NL": "[11.2.1, )",
           "Qowaiv.Validation.DataAnnotations": "[11.2.1, )",
           "Qowaiv.Validation.Fluent": "[5.2.1, )",
           "Qowaiv.Validation.Guarding": "[11.2.1, )",

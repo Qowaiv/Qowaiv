@@ -1,4 +1,4 @@
-﻿<Solution>
+<Solution>
   <Folder Name="/examples/">
     <Project Path="example/ConquerClub.Domain/ConquerClub.Domain.csproj" />
     <Project Path="example/Specs.ConquerClub/Specs.ConquerClub.csproj" />

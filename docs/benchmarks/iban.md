@@ -93,7 +93,6 @@ InvocationCount=1  UnrollFactor=1  Alloc Ratio=NA
 | Qowaiv   | .NET 11.0 | 27.68 ns | 0.954 ns |  1.02 |         - | 
 | Iban.NET | .NET 11.0 | 29.67 ns | 1.007 ns |  1.09 |         - | 
 
-
 ### Why Qowaiv is fast
 
 - Specialized parser instead of a regular expression.

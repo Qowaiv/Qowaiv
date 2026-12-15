@@ -1,9 +1,12 @@
-﻿<Solution>
+<Solution>
   <Folder Name="/analyzers/">
     <Project Path="analyzers/Qowaiv.CodeAnalysis.CSharp/Qowaiv.CodeAnalysis.CSharp.csproj" />
   </Folder>
   <Folder Name="/generators/">
     <Project Path="src/Qowaiv.Diagnostics.Contracts/Qowaiv.Diagnostics.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/references/">
+    <Project Path="src/Qowaiv.Locale.NL/Qowaiv.Locale.NL.csproj" />
   </Folder>
   <Project Path=".net.csproj" />
   <Project Path="benchmarks/Bench.Validation/Bench.Validation.csproj" />

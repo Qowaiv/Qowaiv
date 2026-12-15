@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../../src/Qowaiv.Locale.NL/Qowaiv.Locale.NL.csproj" />
     <ProjectReference Include="../../src/Qowaiv.Validation.DataAnnotations/Qowaiv.Validation.DataAnnotations.csproj" />
     <ProjectReference Include="../../src/Qowaiv.Validation.Fluent/Qowaiv.Validation.Fluent.csproj" />
     <ProjectReference Include="../../src/Specs.Validation.TestData/Specs.Validation.TestData.csproj" />

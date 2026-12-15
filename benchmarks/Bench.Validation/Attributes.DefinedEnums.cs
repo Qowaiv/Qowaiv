@@ -1,7 +1,8 @@
 using Qowaiv.Validation.DataAnnotations;
+using Specs.Validation.TestData;
 using System.ComponentModel.DataAnnotations;
 using System.Net;
-using Bits = Benchmarks.Data.Enums.Bits;
+using Bits = Specs.Validation.TestData.Data.Enums.Bits;
 
 namespace Benchmarks;
 

@@ -1,88 +1,73 @@
-using Bench.Validation;
-using Bench.Validation.Models.Complex;
+using BenchmarkDotNet.Configs;
 using FluentValidation.Results;
 using Qowaiv.Validation.Abstractions;
 using Qowaiv.Validation.DataAnnotations;
-using Qowaiv.Validation.TestData;
-using System.ComponentModel;
+using Qowaiv.Validation.TestData.Complex;
+using Specs.Validation.TestData;
+using Specs.Validation.TestData.Small;
 
 namespace Benchmarks;
 
+[GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByCategory)]
+[CategoriesColumn]
 public class DataAnnotationsBenchmark
 {
+    private const int Operations = 10_000;
     internal static readonly IDictionary<string, string[]> Empty = new Dictionary<string, string[]>();
 
-    internal readonly OfferteAanvraag Complex = Model.Complex;
+    private readonly OfferteAanvraag Complex = Data.Complex;
+    private readonly SmallModel Small = Data.Small(Operations);
+    private readonly NotCircularModel NotCircular = Data.NotCircular(Operations);
 
     private readonly OfferteAanvraagValidator ComplexValidator = new();
+    private readonly SmallModelValidator SmallValidator = new();
+    private readonly NotCircularModelValidator NotCircularValidator = new();
 
-    [Benchmark(Baseline = true)]
-    [Category(nameof(Complex))]
-    public Result Qowaiv() => AnnotatedModelValidator.Validate(Complex);
+    [BenchmarkCategory(nameof(Complex))]
+    [Benchmark(Description = "Qowaiv", Baseline = true)]
+    public Result Qowaiv_Complex() => AnnotatedModelValidator.Validate(Complex);
 
-    [Benchmark]
-    [Category(nameof(Complex))]
-    public IDictionary<string, string[]> MiniValidator()
+    [Benchmark(Description = "MiniValidaton")]
+    [BenchmarkCategory(nameof(Complex))]
+    public IDictionary<string, string[]> MiniValidator_Complex()
         => MiniValidation.MiniValidator.TryValidate(Complex, out var errors)
         ? Empty
         : errors;
 
-    [Benchmark]
-    [Category(nameof(Complex))]
+    [Benchmark(Description = "FluentValidation")]
+    [BenchmarkCategory(nameof(Complex))]
     public ValidationResult FluentValidator_Complex()
         => ComplexValidator.Validate(Complex);
 
+    [BenchmarkCategory(nameof(Small))]
+    [Benchmark(Description = "Qowaiv", Baseline = true, OperationsPerInvoke = Operations)]
+    public Result Qowaiv_Small() => AnnotatedModelValidator.Validate(Small);
 
-    public class Validate_small
-    {
-        internal readonly BenchmarkModelValidator FluentValidator = new();
-        internal BenchmarkModel Model = new();
+    [Benchmark(Description = "MiniValidaton", OperationsPerInvoke = Operations)]
+    [BenchmarkCategory(nameof(Small))]
+    public IDictionary<string, string[]> MiniValidator_Small()
+        => MiniValidation.MiniValidator.TryValidate(Small, out var errors)
+        ? Empty
+        : errors;
 
-        [IterationSetup]
-        public void Setup() => Model = BenchmarkModel.New(Count);
+    [Benchmark(Description = "FluentValidation", OperationsPerInvoke = Operations)]
+    [BenchmarkCategory(nameof(Small))]
+    public ValidationResult FluentValidator_Small()
+        => SmallValidator.Validate(Small);
 
-        [Params(10, 100, 1000, 10_000)]
-        public int Count { get; set; }
+    [BenchmarkCategory(nameof(NotCircular))]
+    [Benchmark(Description = "Qowaiv", Baseline = true, OperationsPerInvoke = Operations)]
+    public Result Qowaiv_NotCircular() => AnnotatedModelValidator.Validate(NotCircular);
 
-        [Benchmark]
-        public Result Qowaiv() => AnnotatedModelValidator.Validate(Model);
+    [Benchmark(Description = "MiniValidaton", OperationsPerInvoke = Operations)]
+    [BenchmarkCategory(nameof(NotCircular))]
+    public IDictionary<string, string[]> MiniValidator_NotCircular()
+        => MiniValidation.MiniValidator.TryValidate(NotCircular, out var errors)
+        ? Empty
+        : errors;
 
-
-        [Benchmark]
-        public FluentValidation.Results.ValidationResult Fluent() => FluentValidator.Validate(Model);
-
-        [Benchmark(Baseline = true)]
-        public IDictionary<string, string[]> MiniValidator()
-            => MiniValidation.MiniValidator.TryValidate(Model, out var errors)
-            ? Empty
-            : errors;
-    }
-
-    /// <summary>
-    /// The model can not contain a circular structure, so the validated
-    /// instances do not have to be tracked.
-    /// </summary>
-    public class Validate_not_circular
-    {
-        internal readonly NotCircularBenchmarkModelValidator FluentValidator = new();
-        internal NotCircularBenchmarkModel Model = new();
-
-        [IterationSetup]
-        public void Setup() => Model = NotCircularBenchmarkModel.New(Count);
-
-        [Params(10, 100, 1000, 10_000)]
-        public int Count { get; set; }
-
-        [Benchmark]
-        public Result Qowaiv() => AnnotatedModelValidator.Validate(Model);
-
-        [Benchmark]
-        public FluentValidation.Results.ValidationResult Fluent() => FluentValidator.Validate(Model);
-
-        [Benchmark(Baseline = true)]
-        public IDictionary<string, string[]> MiniValidator()
-            => MiniValidation.MiniValidator.TryValidate(Model, out var errors)
-            ? Empty
-            : errors;
-    }
+    [Benchmark(Description = "FluentValidation", OperationsPerInvoke = Operations)]
+    [BenchmarkCategory(nameof(NotCircular))]
+    public ValidationResult FluentValidator_NotCircular()
+        => NotCircularValidator.Validate(NotCircular);
 }

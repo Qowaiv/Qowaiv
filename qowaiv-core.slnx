@@ -1,4 +1,4 @@
-﻿<Solution>
+<Solution>
   <Project Path=".net.csproj" />
   <Project Path="benchmarks/Bench/Bench.csproj" />
   <Project Path="src/Qowaiv.TestTools/Qowaiv.TestTools.csproj" />
@@ -7,4 +7,3 @@
   <Project Path="src/Specs.Generated/Specs.Generated.csproj" />
   <Project Path="src/Specs.Shared/Specs.Shared.csproj" />
 </Solution>
-

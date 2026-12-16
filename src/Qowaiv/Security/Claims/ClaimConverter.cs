@@ -24,9 +24,12 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
     /// <summary>
     /// A global singleton instance of the <see cref="ClaimConverter"/>,
     /// initialized with all built-in typed claims and supplemented with typed
-    /// claims found in the loaded assemblies (except <c>Qowaiv</c>).
+    /// claims found in the assemblies that are loaded on first access (except
+    /// <c>Qowaiv</c>, <c>System.*</c>, and <c>Microsoft.*</c>).
     /// </summary>
-    public static ClaimConverter Global => field ??= new ClaimConverter().Add(AppDomain.CurrentDomain.GetAssemblies().Where(a => !Exclude(a)));
+    public static ClaimConverter Global => LazyGlobal.Value;
+
+    private static readonly Lazy<ClaimConverter> LazyGlobal = new(() => new ClaimConverter().Add(AppDomain.CurrentDomain.GetAssemblies().Where(a => !Exclude(a))));
 
     /// <summary>Initializes a new instance of the <see cref="ClaimConverter"/> class with all built-in typed claims.</summary>
     public ClaimConverter()

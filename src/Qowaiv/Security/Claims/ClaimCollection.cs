@@ -111,6 +111,14 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
         return null;
     }
 
+    /// <summary>Contains the claims of the specified type.</summary>
+    /// <typeparam name="TClaim">
+    /// The claim type.
+    /// </typeparam>
+    [Pure]
+    public IEnumerable<TClaim> OfType<TClaim>() where TClaim : Claim
+        => Enumerable.OfType<TClaim>(Items);
+
     /// <inheritdoc />
     [Pure]
     public IEnumerator<Claim> GetEnumerator() => Items.AsEnumerable().GetEnumerator();

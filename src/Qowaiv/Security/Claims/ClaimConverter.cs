@@ -1,11 +1,10 @@
-using Qowaiv.Security.Claims;
 using System.Collections.Concurrent;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Security.Claims;
 using static System.Linq.Expressions.Expression;
 
-namespace Qowaiv.Security;
+namespace Qowaiv.Security.Claims;
 
 /// <summary>
 /// A converter that maps a claim type to a function that converts a non-generic

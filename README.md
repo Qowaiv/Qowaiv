@@ -22,6 +22,7 @@ The documentation is on [qowaiv.org](https://qowaiv.org):
 * [Single Value Objects](https://qowaiv.org/svo/)
 * [Validation](https://qowaiv.org/validation/Result/)
 * [Analyzer rules](https://qowaiv.org/rules/)
+* [Benchmarks](https://qowaiv.org/benchmarks/)
 
 ## Packages
 | Group         | Package | Version | Downloads | Docs |

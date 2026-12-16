@@ -66,6 +66,13 @@ An order with an empty second line and an empty address gives:
 
 A model that implements `IValidatableObject` is also validated by its `Validate` method.
 
+## Performance
+In BenchmarkDotNet runs, `AnnotatedModelValidator` validates 2–8× faster than
+MiniValidation and 1.2–4.3× faster than FluentValidation, and allocates about a
+quarter of what MiniValidation does. See the
+[Qowaiv.Validation.DataAnnotations vs MiniValidation vs FluentValidation performance benchmark](../../benchmarks/DataAnnotations.md)
+for the results and how to reproduce them.
+
 ## Validation messages
 `Qowaiv.Validation.DataAnnotations.ValidationMessage` inherits Microsoft's
 `ValidationResult`, and implements `Qowaiv.Validation.Abstractions.IValidationMessage`.

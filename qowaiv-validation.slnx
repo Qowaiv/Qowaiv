@@ -5,8 +5,11 @@
   <Folder Name="/generators/">
     <Project Path="src/Qowaiv.Diagnostics.Contracts/Qowaiv.Diagnostics.Contracts.csproj" />
   </Folder>
+  <Folder Name="/references/">
+    <Project Path="src/Qowaiv.Locale.NL/Qowaiv.Locale.NL.csproj" />
+  </Folder>
   <Project Path=".net.csproj" />
-  <Project Path="src/Bench.Validation/Bench.Validation.csproj" />
+  <Project Path="benchmarks/Bench.Validation/Bench.Validation.csproj" />
   <Project Path="src/Qowaiv.TestTools/Qowaiv.TestTools.csproj" />
   <Project Path="src/Qowaiv.Validation.Abstractions/Qowaiv.Validation.Abstractions.csproj" />
   <Project Path="src/Qowaiv.Validation.DataAnnotations/Qowaiv.Validation.DataAnnotations.csproj" />

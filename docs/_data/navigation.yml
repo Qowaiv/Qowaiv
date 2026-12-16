@@ -224,6 +224,15 @@ tree:
       - title: TUnit conversions
         url: /test-tools/TUnit/
 
+  - title: Benchmarks
+    group: start
+    pages:
+      - title: Overview
+        url: /benchmarks/
+      - title: IBAN
+        url: /benchmarks/Iban/
+      - title: Data Annotations
+        url: /benchmarks/DataAnnotations/
   - title: Helpers
     group: start
     pages:

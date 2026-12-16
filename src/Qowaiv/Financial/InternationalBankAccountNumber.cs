@@ -52,6 +52,9 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
         _ => CountryData.All[CountryId.Iso(m_Value)].Country,
     };
 
+    /// <summary>Gets the BBAN part of the IBAN.</summary>
+    public string? Bban => m_Value is { Length: > 4 } ? m_Value[4..] : null;
+
     /// <summary>Serializes the IBAN to a JSON node.</summary>
     /// <returns>
     /// The serialized JSON string.

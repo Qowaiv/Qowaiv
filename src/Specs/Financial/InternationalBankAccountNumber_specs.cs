@@ -91,6 +91,13 @@ public class With_domain_logic
     [Arguments("NL", "NL20INGB0001234567")]
     public void with_county(Country country, InternationalBankAccountNumber svo)
         => svo.Country.Should().Be(country);
+
+    [Test]
+    [Arguments("", null)]
+    [Arguments("?", null)]
+    [Arguments("NL20INGB0001234567", "INGB0001234567")]
+    public void with_BBAN(InternationalBankAccountNumber svo, string? bban)
+        => svo.Bban.Should().Be(bban);
 }
 
 public class Has_constant

@@ -52,7 +52,7 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
     public ClaimCollection Add(Claim? claim)
         => claim is null
             ? this
-            : New([.. Items, claim]);
+            : new([.. Items, ClaimConverter.Global.Convert(claim)]);
 
     /// <summary>
     /// Returns a copy of the claims collection with the specified claims added
@@ -72,7 +72,7 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
     public ClaimCollection AddRange(params IEnumerable<Claim?> claims)
         => claims is null
             ? this
-            : New([.. Items, ..claims]);
+            : new([.. Items, ..Enumerable.OfType<Claim>(claims).Select(ClaimConverter.Global.Convert)]);
 
     /// <inheritdoc />
     [Pure]

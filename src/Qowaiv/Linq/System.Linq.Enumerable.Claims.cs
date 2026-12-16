@@ -16,15 +16,10 @@ public static partial class QowaivEnumerable
         [Pure]
         public TClaim? FindFirst<TClaim>(ClaimConverter? converter) where TClaim : Claim
         {
-            if (claims is ClaimCollection collection)
-            {
-                return collection.FindFirst<TClaim>();
-            }
-            else
-            {
-                converter ??= ClaimConverter.Global;
-                return claims.Select(converter.Convert).OfType<TClaim>().FirstOrDefault();
-            }
+            converter ??= ClaimConverter.Global;
+            return claims is ClaimCollection collection && converter == ClaimConverter.Global
+                ? collection.FindFirst<TClaim>()
+                : claims.Select(converter.Convert).OfType<TClaim>().FirstOrDefault();
         }
 
         /// <inheritdoc cref="ClaimCollection.FindLast{TClaim}" />
@@ -36,15 +31,26 @@ public static partial class QowaivEnumerable
         [Pure]
         public TClaim? FindLast<TClaim>(ClaimConverter? converter) where TClaim : Claim
         {
-            if (claims is ClaimCollection collection)
-            {
-                return collection.FindLast<TClaim>();
-            }
-            else
-            {
-                converter ??= ClaimConverter.Global;
-                return claims.Select(converter.Convert).OfType<TClaim>().LastOrDefault();
-            }
+            converter ??= ClaimConverter.Global;
+            return claims is ClaimCollection collection && converter == ClaimConverter.Global
+                ? collection.FindLast<TClaim>()
+                : claims.Select(converter.Convert).OfType<TClaim>().LastOrDefault();
+        }
+
+        /// <inheritdoc cref="ClaimCollection.OfType{TClaim}" />
+        [Pure]
+        [OverloadResolutionPriority(16)]
+        public IEnumerable<TClaim> OfType<TClaim>() where TClaim : Claim
+            => claims.OfType<TClaim>(null);
+
+        /// <inheritdoc cref="ClaimCollection.OfType{TClaim}" />
+        [Pure]
+        public IEnumerable<TClaim> OfType<TClaim>(ClaimConverter? converter) where TClaim : Claim
+        {
+            converter ??= ClaimConverter.Global;
+            return claims is ClaimCollection collection && converter == ClaimConverter.Global
+                ? collection.OfType<TClaim>()
+                : claims.Select(converter.Convert).OfType<TClaim>();
         }
     }
 }

@@ -2,13 +2,12 @@ using System.Security.Claims;
 
 namespace Qowaiv.Security.Claims;
 
-/// <summary>Represents a <see cref="ClaimTypes.Locality"/> <see cref="Claim"/>.</summary>
-[ClaimType(ClaimTypes.Locality)]
+/// <summary>Represents an OpenID Connect <c>locale</c> <see cref="Claim"/>.</summary>
 [ClaimType("locale")]
 public sealed class LocalityClaim : Claim<CultureInfo>
 {
     /// <summary>Initializes a new instance of the <see cref="LocalityClaim" /> class.</summary>
-    public LocalityClaim(string value) : base(ClaimTypes.Locality, value, ClaimValueTypes.String) { }
+    public LocalityClaim(string value) : base("locale", value, ClaimValueTypes.String) { }
 
     /// <summary>Initializes a new instance of the <see cref="LocalityClaim"/> class.</summary>
     public LocalityClaim(CultureInfo value) : this(value.ToString())

@@ -11,7 +11,7 @@ public sealed class DateOfBirthClaim : Claim<Date>
     public DateOfBirthClaim(string value) : base(ClaimTypes.DateOfBirth, value, ClaimValueTypes.Date) { }
 
     /// <summary>Initializes a new instance of the <see cref="DateOfBirthClaim"/> class.</summary>
-    public DateOfBirthClaim(Date value) : this(value.ToString("yyyy-MM-dd"))
+    public DateOfBirthClaim(Date value) : this(value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
         => Value = value;
 
     /// <summary>Initializes a new instance of the <see cref="DateOfBirthClaim"/> class.</summary>
@@ -19,5 +19,5 @@ public sealed class DateOfBirthClaim : Claim<Date>
 
     /// <inheritdoc />
     protected override bool TryConvert(out Date value)
-        => Date.TryParse(Raw, out value);
+        => Date.TryParse(Raw, CultureInfo.InvariantCulture, out value);
 }

@@ -28,6 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference ExcludeAssets="runtime" Include="Microsoft.CodeAnalysis.Common" VersionOverride="$(Microsoft_CodeAnalysis_Version)" />
     <PackageReference ExcludeAssets="runtime" Include="Microsoft.CodeAnalysis.CSharp.Workspaces" VersionOverride="$(Microsoft_CodeAnalysis_Version)" />
   </ItemGroup>
 

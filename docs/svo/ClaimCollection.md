@@ -38,7 +38,7 @@ To use a different converter, pass it as the first element of a collection
 expression with `with(...)`, or call `ClaimCollection.New` directly:
 
 ```csharp
-var converter = new ClaimConverter().Add(typeof(MyCustomClaim));
+var converter = new ClaimConverter().AddRange(typeof(MyCustomClaim));
 
 ClaimCollection claims = [with(converter), new Claim("custom", "42")];
 var same = ClaimCollection.New(converter, new Claim("custom", "42"));

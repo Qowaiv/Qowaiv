@@ -35,7 +35,7 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
     /// The claim to base this claim on.
     /// </param>
     protected Claim(Claim claim)
-        : base(Guard.NotNull(claim).Type, claim.Value, claim.ValueType, claim.Issuer, claim.OriginalIssuer, claim.Subject) { }
+        : base(Guard.NotNull(claim)) { }
 
     /// <summary>Initializes a new instance of the <see cref="Claim{TValue}"/> class.</summary>
     /// <param name="type">The claim type.</param>

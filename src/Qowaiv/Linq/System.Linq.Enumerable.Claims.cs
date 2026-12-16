@@ -19,7 +19,7 @@ public static partial class QowaivEnumerable
             converter ??= ClaimConverter.Global;
             return claims is ClaimCollection collection && converter == ClaimConverter.Global
                 ? collection.FindFirst<TClaim>()
-                : claims.Select(converter.Convert).OfType<TClaim>().FirstOrDefault();
+                : Enumerable.OfType<TClaim>(claims.Select(converter.Convert)).FirstOrDefault();
         }
 
         /// <inheritdoc cref="ClaimCollection.FindLast{TClaim}" />
@@ -34,12 +34,12 @@ public static partial class QowaivEnumerable
             converter ??= ClaimConverter.Global;
             return claims is ClaimCollection collection && converter == ClaimConverter.Global
                 ? collection.FindLast<TClaim>()
-                : claims.Select(converter.Convert).OfType<TClaim>().LastOrDefault();
+                : Enumerable.OfType<TClaim>(claims.Select(converter.Convert)).LastOrDefault();
         }
 
         /// <inheritdoc cref="ClaimCollection.OfType{TClaim}" />
         [Pure]
-        [OverloadResolutionPriority(16)]
+        [OverloadResolutionPriority(15)]
         public IEnumerable<TClaim> OfType<TClaim>() where TClaim : Claim
             => claims.OfType<TClaim>(null);
 
@@ -50,7 +50,7 @@ public static partial class QowaivEnumerable
             converter ??= ClaimConverter.Global;
             return claims is ClaimCollection collection && converter == ClaimConverter.Global
                 ? collection.OfType<TClaim>()
-                : claims.Select(converter.Convert).OfType<TClaim>();
+                : Enumerable.OfType<TClaim>(claims.Select(converter.Convert));
         }
     }
 }

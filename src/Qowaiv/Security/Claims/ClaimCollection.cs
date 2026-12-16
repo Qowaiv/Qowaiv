@@ -89,6 +89,7 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
     /// The first matching claim, or null when no claim of that type exists.
     /// </returns>
     [Pure]
+    [OverloadResolutionPriority(16)]
     public TClaim? FindFirst<TClaim>() where TClaim : Claim
     {
         for (var i = 0; i < Items.Length; i++)
@@ -104,6 +105,7 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
     /// The last matching claim, or null when no claim of that type exists.
     /// </returns>
     [Pure]
+    [OverloadResolutionPriority(16)]
     public TClaim? FindLast<TClaim>() where TClaim : Claim
     {
         for (var i = Items.Length - 1; i >= 0; i--)
@@ -116,6 +118,7 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
     /// The claim type.
     /// </typeparam>
     [Pure]
+    [OverloadResolutionPriority(16)]
     public IEnumerable<TClaim> OfType<TClaim>() where TClaim : Claim
         => Enumerable.OfType<TClaim>(Items);
 

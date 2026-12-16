@@ -62,6 +62,22 @@ public class Json
 public class Custom
 {
     [Test]
+    public void Not_automatically_selected_for_non_global()
+    {
+        var converter = new ClaimConverter();
+        var claim = converter.Convert(new Claim("resource_access", """{"app":{"roles":["admin","poweruser"]}}"""));
+        claim.Should().NotBeOfType<ResourceAccessClaim>();
+    }
+
+    [Test]
+    public void Automatically_selected_forglobal()
+    {
+        var converter = ClaimConverter.Global;
+        var claim = converter.Convert(new Claim("resource_access", """{"app":{"roles":["admin","poweruser"]}}"""));
+        claim.Should().BeOfType<ResourceAccessClaim>();
+    }
+
+    [Test]
     public void Can_convert()
     {
         var claim = new ResourceAccessClaim("""{"app":{"roles":["admin","poweruser"]}}""");

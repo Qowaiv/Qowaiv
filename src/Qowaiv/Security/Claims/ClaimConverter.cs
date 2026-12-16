@@ -26,37 +26,35 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
     /// claims found in the assemblies that are loaded on first access (except
     /// <c>Qowaiv</c>, <c>System.*</c>, and <c>Microsoft.*</c>).
     /// </summary>
-    public static ClaimConverter Global => LazyGlobal.Value;
-
-    private static readonly Lazy<ClaimConverter> LazyGlobal = new(() => new ClaimConverter().Add(AppDomain.CurrentDomain.GetAssemblies().Where(a => !Exclude(a))));
+    public static ClaimConverter Global { get; } = new([]);
 
     /// <summary>Initializes a new instance of the <see cref="ClaimConverter"/> class with all built-in typed claims.</summary>
-    public ClaimConverter()
-        => AddRange(
+    public ClaimConverter() : this(null) { }
+
+    private ClaimConverter(ConcurrentDictionary<string, byte>? assemblies)
+    {
+        Assemblies = assemblies;
+        AddRange(
             typeof(CountryClaim),
             typeof(DateOfBirthClaim),
             typeof(EmailClaim),
             typeof(LocalityClaim),
             typeof(PostalCodeClaim));
-
-    [Pure]
-    private static bool Exclude(Assembly assembly)
-        => assembly.GetName().Name is not { Length: > 0 } name
-        || (name is "Qowaiv" || name.StartsWith("System.", StringComparison.Ordinal) || name.StartsWith("Microsoft.", StringComparison.Ordinal));
+    }
 
     /// <inheritdoc />
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    public IEnumerable<string> Keys => Converters.Keys;
+    public IEnumerable<string> Keys => GetConverters().Keys;
 
     /// <inheritdoc />
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    public IEnumerable<Func<Claim, Claim>> Values => Converters.Values;
+    public IEnumerable<Func<Claim, Claim>> Values => GetConverters().Values;
 
     /// <inheritdoc />
     public int Count => Converters.Count;
 
     /// <inheritdoc />
-    public Func<Claim, Claim> this[string key] => Converters[key];
+    public Func<Claim, Claim> this[string key] => GetConverters()[key];
 
     /// <summary>Converts a claim to a typed claim if possible.</summary>
     /// <param name="claim">
@@ -70,7 +68,7 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
     /// <exception cref="ArgumentNullException"><paramref name="claim"/> is null.</exception>
     [Pure]
     public Claim Convert(Claim claim)
-        => Converters.TryGetValue(Guard.NotNull(claim).Type, out var converter)
+        => GetConverters().TryGetValue(Guard.NotNull(claim).Type, out var converter)
             ? converter(claim)
             : claim;
 
@@ -86,17 +84,27 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
     /// <exception cref="ArgumentNullException"><paramref name="type"/> is null.</exception>
     [CollectionMutation]
     public bool Add(Type type)
+        => Add(Guard.NotNull(type), @override: true);
+
+    [CollectionMutation]
+    private bool Add(Type type, bool @override)
     {
-        Guard.NotNull(type);
         if (type is { IsAbstract: false } &&
-            typeof(Claim).IsAssignableFrom(type) &&
-            type.GetConstructor(BindingFlags.Public | BindingFlags.Instance, binder: null, [typeof(Claim)], modifiers: null) is { } ctor &&
-            type.GetCustomAttributes<ClaimTypeAttribute>(false).ToArray() is { Length: > 0 } attributes)
+           typeof(Claim).IsAssignableFrom(type) &&
+           type.GetConstructor(BindingFlags.Public | BindingFlags.Instance, binder: null, [typeof(Claim)], modifiers: null) is { } ctor &&
+           type.GetCustomAttributes<ClaimTypeAttribute>(false).ToArray() is { Length: > 0 } attributes)
         {
             var converter = Converter(ctor);
             foreach (var attr in attributes)
             {
-                Converters[attr.Type] = converter;
+                if (@override)
+                {
+                    Converters[attr.Type] = converter;
+                }
+                else
+                {
+                    Converters.TryAdd(attr.Type, converter);
+                }
             }
             return true;
         }
@@ -152,9 +160,6 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
         }
     }
 
-    [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-    private readonly ConcurrentDictionary<string, Func<Claim, Claim>> Converters = [];
-
     /// <summary>Creates a function that can execute the conversion.</summary>
     /// <remarks>
     /// An expression of the following structure:
@@ -173,13 +178,13 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
 
     /// <inheritdoc />
     [Pure]
-    public bool ContainsKey(string key) => ((IReadOnlyDictionary<string, Func<Claim, Claim>>)Converters).ContainsKey(key);
+    public bool ContainsKey(string key) => Converters.ContainsKey(key);
 
     /// <inheritdoc />
     [Pure]
     public bool TryGetValue(string key, [NotNullWhen(true)] out Func<Claim, Claim> value)
     {
-        if (Converters.TryGetValue(key, out var converter))
+        if (GetConverters().TryGetValue(key, out var converter))
         {
             value = converter;
             return true;
@@ -188,9 +193,39 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
         return false;
     }
 
+    [Impure]
+    private ConcurrentDictionary<string, Func<Claim, Claim>> GetConverters()
+    {
+        if (Assemblies is null) return Converters;
+
+        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            if (Exclude(assembly) || !Assemblies.TryAdd(assembly.GetName().Name!, 0)) continue;
+
+            foreach (var type in LoadableTypes(assembly))
+            {
+                Add(type, @override: false);
+            }
+        }
+
+        return Converters;
+    }
+
+    [Pure]
+    private static bool Exclude(Assembly assembly)
+        => assembly.IsDynamic
+        || assembly.GetName().Name is not { Length: > 0 } name
+        || (name is "Qowaiv" or "netstandard" || name.StartsWith("System.", StringComparison.Ordinal) || name.StartsWith("Microsoft.", StringComparison.Ordinal));
+
+    [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
+    private readonly ConcurrentDictionary<string, Func<Claim, Claim>> Converters = [];
+
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    private readonly ConcurrentDictionary<string, byte>? Assemblies;
+
     /// <inheritdoc />
     [Pure]
-    public IEnumerator<KeyValuePair<string, Func<Claim, Claim>>> GetEnumerator() => ((IEnumerable<KeyValuePair<string, Func<Claim, Claim>>>)Converters).GetEnumerator();
+    public IEnumerator<KeyValuePair<string, Func<Claim, Claim>>> GetEnumerator() => Converters.GetEnumerator();
 
     /// <inheritdoc />
     [Pure]

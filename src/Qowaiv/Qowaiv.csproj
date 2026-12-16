@@ -27,6 +27,7 @@
       <![CDATA[
 v11.*
 - EmailAddress lowercases the domain while parsing again, so that domains compare case-insensitive. (BUG)
+- Added InternationalBankAccount.Bban to simplify retrieving the BBAN part.
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

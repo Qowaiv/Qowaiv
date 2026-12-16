@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <Import Project="../../props/package-analyzers.props" />
   
@@ -28,7 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference ExcludeAssets="runtime" Include="Microsoft.CodeAnalysis.CSharp.Workspaces" VersionOverride="5.6.0" />
+    <PackageReference ExcludeAssets="runtime" Include="Microsoft.CodeAnalysis.CSharp.Workspaces" VersionOverride="$(Microsoft_CodeAnalysis_Version)" />
   </ItemGroup>
 
   <Target Name="VerifyAnalyzers" BeforeTargets="GenerateNuspec" Label="Analyzers">

@@ -518,7 +518,8 @@
       "qowaiv.codeanalysis.csharp": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.CodeAnalysis.CSharp": "[5.9.0, )"
+          "Microsoft.CodeAnalysis.CSharp": "[5.9.0, )",
+          "Microsoft.CodeAnalysis.Common": "[5.9.0, )"
         }
       },
       "qowaiv.codeanalysis.csharp.codefixes": {

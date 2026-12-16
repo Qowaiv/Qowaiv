@@ -22,22 +22,32 @@ versions, environment, interpretation, and reproduction steps.
 
 This benchmark compares parsing and `System.Text.Json` (de)serialization of an
 [International Bank Account Number (IBAN)](../svo/InternationalBankAccountNumber.md)
-with Qowaiv and [IbanNet](https://github.com/skwasjer/IbanNet), with a regex
-parser as reference.
+with Qowaiv's `InternationalBankAccountNumber` (package
+[`Qowaiv`](https://www.nuget.org/packages/Qowaiv)) and
+[IbanNet](https://github.com/skwasjer/IbanNet), with a regex parser as reference.
 
-- Choose Qowaiv when IBAN when the extra functionality of IBAN.NET (access to
-  bank identifier, or branch), otherwise IBAN.NET.
+- Qowaiv parses IBANs 3–7× faster than IbanNet. For machine-readable input it
+  allocates 3 B per IBAN, against 161 B for IbanNet.
+- Qowaiv reads IBANs from JSON more than 3× faster than IbanNet. Writing them
+  to JSON is about equally fast.
+- Choose Qowaiv for IBAN parsing, unless you need IbanNet's extra
+  functionality, such as the bank and branch identifiers from its registry.
 
 See [the full results, including BenchmarkDotNet environment headers and
 reproduction notes](Iban.md).
 
-## Qowaiv DataAnnotations validation vs MiniValidation vs FluentValidation
+## Qowaiv.Validation.DataAnnotations vs MiniValidation vs FluentValidation
 
 This benchmark compares validating the same model fixtures with Qowaiv's
-[AnnotatedModelValidator](../validation/data-annotation/README.md),
+[`AnnotatedModelValidator`](../validation/data-annotation/README.md) (package
+[`Qowaiv.Validation.DataAnnotations`](https://www.nuget.org/packages/Qowaiv.Validation.DataAnnotations)),
 [MiniValidation](https://github.com/DamianEdwards/MiniValidation), and
 [FluentValidation](https://fluentvalidation.net).
 
+- Qowaiv validates 2–8× faster than MiniValidation, and 1.2–4.3× faster than
+  FluentValidation.
+- On a model of more than 50 entities, Qowaiv allocates about 15.6 KB per
+  validation, against 60 KB for MiniValidation and 188 KB for FluentValidation.
 - For repeated validation of attribute-annotated models, Qowaiv is the fastest
   option measured here.
 - FluentValidation remains the better fit for cross-property constraints or
@@ -49,6 +59,5 @@ reproduction notes](DataAnnotations.md).
 The same benchmark projects also contain measurements for other Qowaiv types,
 including amount JSON serialization, decimal rounding, email parsing,
 percentage operations, UUID parsing/formatting, and `System.Text.Json`
-serialization. See [`benchmarks/Bench/README.md`](https://github.com/Qowaiv/Qowaiv/blob/main/benchmarks/Bench/README.md)
-and [`benchmarks/Bench.Validation/README.md`](https://github.com/Qowaiv/Qowaiv/blob/main/benchmarks/Bench.Validation/README.md)
-for the full set of results.
+serialization. Those results are in [`benchmarks/Bench/README.md`](https://github.com/Qowaiv/Qowaiv/blob/main/benchmarks/Bench/README.md)
+and [`benchmarks/Bench.Validation/README.md`](https://github.com/Qowaiv/Qowaiv/blob/main/benchmarks/Bench.Validation/README.md).

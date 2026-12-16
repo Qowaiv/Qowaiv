@@ -33,36 +33,14 @@ Based on a set of 1 milion flag enum values.
 | `[DefinedOnly<T>]`  |  2.940 ms |  0.40 |
 
 ## Data Annotations Validation
-| Validate      | Runtime   | Count | Mean          | Ratio |
-|-------------- |---------- |------ |--------------:|------:|
-| Qowaiv        | .NET 10.0 | 10    |     14.934 us |  0.47 |
-| Fluent        | .NET 10.0 | 10    |     23.649 us |  0.75 |
-| MiniValidator | .NET 10.0 | 10    |     32.332 us |  1.00 |
-|               |           |       |               |       |
-| Qowaiv        | .NET 11.0 | 10    |      8.631 us |  0.25 |
-| Fluent        | .NET 11.0 | 10    |     16.249 us |  0.47 |
-| MiniValidator | .NET 11.0 | 10    |     35.199 us |  1.00 |
-|               |           |       |               |       |
-| Qowaiv        | .NET 10.0 | 100   |     39.130 us |  0.18 |
-| Fluent        | .NET 10.0 | 100   |     82.957 us |  0.38 |
-| MiniValidator | .NET 10.0 | 100   |    216.622 us |  1.00 |
-|               |           |       |               |       |
-| Qowaiv        | .NET 11.0 | 100   |    109.451 us |  0.38 |
-| Fluent        | .NET 11.0 | 100   |    175.939 us |  0.61 |
-| MiniValidator | .NET 11.0 | 100   |    303.057 us |  1.00 |
-|               |           |       |               |       |
-| Qowaiv        | .NET 10.0 | 1000  |    250.557 us |  0.24 |
-| Fluent        | .NET 10.0 | 1000  |    622.577 us |  0.61 |
-| MiniValidator | .NET 10.0 | 1000  |  1,033.479 us |  1.00 |
-|               |           |       |               |       |
-| Qowaiv        | .NET 11.0 | 1000  |    226.575 us |  0.24 |
-| Fluent        | .NET 11.0 | 1000  |    568.043 us |  0.60 |
-| MiniValidator | .NET 11.0 | 1000  |    946.635 us |  1.00 |
-|               |           |       |               |       |
-| Qowaiv        | .NET 10.0 | 10000 |  2,791.428 us |  0.25 |
-| Fluent        | .NET 10.0 | 10000 |  7,271.195 us |  0.64 |
-| MiniValidator | .NET 10.0 | 10000 | 11,412.311 us |  1.00 |
-|               |           |       |               |       |
-| Qowaiv        | .NET 11.0 | 10000 |  2,498.105 us |  0.20 |
-| Fluent        | .NET 11.0 | 10000 |  7,902.884 us |  0.64 |
-| MiniValidator | .NET 11.0 | 10000 | 12,510.327 us |  1.00 |
+`DataAnnotationsBenchmark` compares Qowaiv's `AnnotatedModelValidator` with
+MiniValidation and FluentValidation. The results are published on
+[qowaiv.org](https://qowaiv.org/benchmarks/DataAnnotations/), with versions,
+environment, and reproduction steps. In short: Qowaiv validates 2–8× faster
+than MiniValidation and 1.2–4.3× faster than FluentValidation, and allocates
+about a quarter of what MiniValidation does on the complex model.
+
+``` bash
+cd benchmarks
+dotnet run --project Bench.Validation -c Release -- --filter "*DataAnnotationsBenchmark*"
+```

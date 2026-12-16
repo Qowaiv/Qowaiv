@@ -11,6 +11,13 @@ var validator = new AnnotatedModelValidator<SomeModel>();
 Result<SomeModel> result = validator.Validate(model);
 ```
 
+## Performance
+In BenchmarkDotNet runs, `AnnotatedModelValidator` validates 2–8× faster than
+MiniValidation and 1.2–4.3× faster than FluentValidation, and allocates about a
+quarter of what MiniValidation does. See the
+[Qowaiv.Validation.DataAnnotations vs MiniValidation vs FluentValidation performance benchmark](https://qowaiv.org/benchmarks/DataAnnotations/)
+for the results and how to reproduce them.
+
 ## Validation messages
 `Qowaiv.Validation.DataAnnotations.ValidationMessage` inherits Microsoft's
 `ValidationResult`, and implements `Qowaiv.Validation.Abstractions.IValidationMessage`.
@@ -107,7 +114,7 @@ public class Model
 ### Defined enum values only
 The `[DefinedOnly<TEnum>]` attribute limits the allowed values to defined
 enums only. By default it supports all possible combinations of defined enums
-when dealing with flags, but that can be restricted by setting 
+when dealing with flags, but that can be restricted by setting
 `OnlyAllowDefinedFlagsCombinations` to true.
 
 ``` C#

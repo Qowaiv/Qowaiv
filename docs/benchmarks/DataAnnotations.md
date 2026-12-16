@@ -1,9 +1,14 @@
-# Qowaiv DataAnnotations validation vs MiniValidation vs FluentValidation
+# Qowaiv.Validation.DataAnnotations vs MiniValidation vs FluentValidation performance benchmark
 
 Microsoft's [data annotations](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations)
 allow decorating models to define their constraints/invariants. Although using
 [SVOs](../svo/README.md) can reduce the need for data annotations dramatically,
 annotations still have their role.
+
+This benchmark compares the `AnnotatedModelValidator` of the
+[`Qowaiv.Validation.DataAnnotations`](https://www.nuget.org/packages/Qowaiv.Validation.DataAnnotations)
+package with [MiniValidation](https://github.com/DamianEdwards/MiniValidation)
+and [FluentValidation](https://fluentvalidation.net).
 
 ## Recommendation
 
@@ -21,6 +26,31 @@ different parts of the model, or when validators should live outside the model.
 It is not replaced by these results. MiniValidation can still be a reasonable
 choice in dependency-sensitive applications where validation throughput is not
 a bottleneck. These are microbenchmarks, not a full feature comparison.
+
+## Usage
+
+``` bash
+dotnet add package Qowaiv.Validation.DataAnnotations
+```
+
+```csharp
+using Qowaiv.Validation.Abstractions;
+using Qowaiv.Validation.DataAnnotations;
+
+Result<Order> result = AnnotatedModelValidator.Validate(order);
+
+if (!result.IsValid)
+{
+    foreach (var message in result.Messages)
+    {
+        Console.WriteLine($"{message.PropertyName}: {message.Message}");
+    }
+}
+```
+
+The validator also validates nested models and the items of collections. See
+[Qowaiv DataAnnotations based validation](../validation/data-annotation/README.md)
+for the attributes and options.
 
 ## Published run
 
@@ -55,6 +85,13 @@ BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.9974)
   `OperationsPerInvoke` is 10,000, so the timings and allocations are per child.
 - All three validators receive the same pre-built model instances. Model and validator construction is outside the timed methods.
 - Qowaiv uses `AnnotatedModelValidator.Validate`, MiniValidation uses `MiniValidator.TryValidate`, and FluentValidation uses pre-built `AbstractValidator<T>` instances. The rule definitions are linked above for review.
+
+## Why .NET's built-in `Validator` is not included
+
+`System.ComponentModel.DataAnnotations.Validator` (`Validator.TryValidateObject`)
+only validates the properties of the object it is given. It does not validate
+nested models or the items of collections, so it can not validate the object
+graphs used in this benchmark. Qowaiv, MiniValidation, and FluentValidation can.
 
 ## How to read the results
 

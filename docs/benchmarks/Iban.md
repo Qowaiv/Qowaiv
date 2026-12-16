@@ -1,10 +1,12 @@
 # Qowaiv IBAN vs IbanNet performance benchmark
 
 This benchmark compares parsing an [IBAN](../svo/InternationalBankAccountNumber.md)
-with Qowaiv and [IbanNet](https://github.com/skwasjer/IbanNet) (also written as
-IBAN.NET). For reference, a regex-based parser has been added too. The regex
-parser returns a formatted `string`, not an IBAN object, so it is a reference
-point rather than a drop-in alternative.
+with Qowaiv's `InternationalBankAccountNumber` (package
+[`Qowaiv`](https://www.nuget.org/packages/Qowaiv)) and
+[IbanNet](https://github.com/skwasjer/IbanNet) (also written as IBAN.NET). For
+reference, a regex-based parser has been added too. The regex parser returns a
+formatted `string`, not an IBAN object, so it is a reference point rather than a
+drop-in alternative.
 
 ## Recommendation
 
@@ -17,9 +19,32 @@ For hot-path IBAN parsing and deserialization, choose Qowaiv. In these Benchmark
 - JSON deserialization is about **3.5× faster** on .NET 10 and **3.3× faster** on .NET 11.
 - JSON serialization differs by only a few nanoseconds; that difference should not drive library choice.
 
-Choose IbanNet when its API or registry is specifically required, or when IBAN
-parsing is not a bottleneck. These are microbenchmarks, not a full feature
-comparison.
+Choose IbanNet when you need its extra functionality, such as the bank and
+branch identifiers from its registry, or when IBAN parsing is not a bottleneck.
+These are microbenchmarks, not a full feature comparison.
+
+## Usage
+
+``` bash
+dotnet add package Qowaiv
+```
+
+```csharp
+using Qowaiv.Financial;
+
+var iban = InternationalBankAccountNumber.Parse("NL20INGB0001234567");
+iban.ToString("F"); // NL20 INGB 0001 2345 67
+
+if (InternationalBankAccountNumber.TryParse("NL20 INGB 0001 2345 67", out var parsed))
+{
+    // Human-readable input with spaces is accepted too.
+}
+```
+
+`InternationalBankAccountNumber` has a built-in `System.Text.Json` converter, so
+no extra configuration is needed for the JSON results below. See
+[International Bank Account Number (IBAN)](../svo/InternationalBankAccountNumber.md)
+for formatting options and supported countries.
 
 ## Published run
 
@@ -141,9 +166,9 @@ InvocationCount=1  UnrollFactor=1  Alloc Ratio=NA
 | Scenario | Recommendation | Reason |
 |----------|----------------|--------|
 | Many valid IBANs are parsed per request or per batch | Qowaiv | Largest measured throughput and allocation advantage. |
-| IBANs are deserialized from JSON in a hot path | Qowaiv | About 3× faster and roughly half the allocations in these runs. |
+| IBANs are deserialized from JSON in a hot path | Qowaiv | About 3× faster and less than half the allocations in these runs. |
 | Only serializing an already-parsed IBAN | Either | Serialization differs by only a few nanoseconds; choose on API fit. |
-| IbanNet's registry or API is required | IbanNet | Feature/API fit outweighs the measured parser difference. |
+| Bank or branch identifiers, or IbanNet's API, are required | IbanNet | Feature/API fit outweighs the measured parser difference. |
 | Occasional parsing with no measurable bottleneck | Either | Microbenchmark differences are unlikely to affect the application. |
 
 ## What this benchmark does not measure

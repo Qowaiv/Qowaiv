@@ -27,7 +27,7 @@ public class DataAnnotationsBenchmark
     [Benchmark(Description = "Qowaiv", Baseline = true)]
     public Result Qowaiv_Complex() => AnnotatedModelValidator.Validate(Complex);
 
-    [Benchmark(Description = "MiniValidaton")]
+    [Benchmark(Description = "MiniValidation")]
     [BenchmarkCategory(nameof(Complex))]
     public IDictionary<string, string[]> MiniValidator_Complex()
         => MiniValidation.MiniValidator.TryValidate(Complex, out var errors)
@@ -43,7 +43,7 @@ public class DataAnnotationsBenchmark
     [Benchmark(Description = "Qowaiv", Baseline = true, OperationsPerInvoke = Operations)]
     public Result Qowaiv_Small() => AnnotatedModelValidator.Validate(Small);
 
-    [Benchmark(Description = "MiniValidaton", OperationsPerInvoke = Operations)]
+    [Benchmark(Description = "MiniValidation", OperationsPerInvoke = Operations)]
     [BenchmarkCategory(nameof(Small))]
     public IDictionary<string, string[]> MiniValidator_Small()
         => MiniValidation.MiniValidator.TryValidate(Small, out var errors)
@@ -59,7 +59,7 @@ public class DataAnnotationsBenchmark
     [Benchmark(Description = "Qowaiv", Baseline = true, OperationsPerInvoke = Operations)]
     public Result Qowaiv_NotCircular() => AnnotatedModelValidator.Validate(NotCircular);
 
-    [Benchmark(Description = "MiniValidaton", OperationsPerInvoke = Operations)]
+    [Benchmark(Description = "MiniValidation", OperationsPerInvoke = Operations)]
     [BenchmarkCategory(nameof(NotCircular))]
     public IDictionary<string, string[]> MiniValidator_NotCircular()
         => MiniValidation.MiniValidator.TryValidate(NotCircular, out var errors)

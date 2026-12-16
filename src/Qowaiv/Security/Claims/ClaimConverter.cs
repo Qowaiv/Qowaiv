@@ -130,11 +130,27 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
     [FluentSyntax]
     public ClaimConverter Add(params IEnumerable<Assembly> assemblies)
     {
+        Guard.NotNull(assemblies);
+
         foreach (var assembly in assemblies)
         {
-            AddRange(assembly.GetTypes());
+            AddRange(LoadableTypes(assembly));
         }
         return this;
+    }
+
+    /// <summary>Gets the types of the assembly that could be loaded.</summary>
+    [Pure]
+    private static IEnumerable<Type> LoadableTypes(Assembly assembly)
+    {
+        try
+        {
+            return assembly.GetTypes();
+        }
+        catch (ReflectionTypeLoadException e)
+        {
+            return e.Types.OfType<Type>();
+        }
     }
 
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]

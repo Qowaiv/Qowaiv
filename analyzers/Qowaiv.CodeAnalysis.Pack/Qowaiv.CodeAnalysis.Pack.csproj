@@ -28,7 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" ExcludeAssets="runtime" />
+    <PackageReference ExcludeAssets="runtime" Include="Microsoft.CodeAnalysis.CSharp.Workspaces" VersionOverride="5.6.0" />
   </ItemGroup>
 
   <Target Name="VerifyAnalyzers" BeforeTargets="GenerateNuspec" Label="Analyzers">

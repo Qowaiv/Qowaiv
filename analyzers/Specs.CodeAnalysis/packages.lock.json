@@ -518,13 +518,14 @@
       "qowaiv.codeanalysis.csharp": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.CodeAnalysis.CSharp": "[5.13.0, )"
+          "Microsoft.CodeAnalysis.CSharp": "[5.9.0, )"
         }
       },
       "qowaiv.codeanalysis.csharp.codefixes": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.CodeAnalysis.CSharp.Workspaces": "[5.13.0, )",
+          "Microsoft.CodeAnalysis.CSharp": "[5.9.0, )",
+          "Microsoft.CodeAnalysis.CSharp.Workspaces": "[5.9.0, )",
           "Qowaiv.CodeAnalysis.CSharp": "[1.0.0, )"
         }
       },

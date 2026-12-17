@@ -21,4 +21,8 @@ public sealed class CountryClaim : Claim<Country>
     /// <inheritdoc />
     protected override bool TryConvert(out Country value)
         => Country.TryParse(Raw, out value);
+
+    /// <summary>Converts claims all non-<see cref="CountryClaim"/>s.</summary>
+    [Pure]
+    internal static Claim Convert(Claim c) => c is CountryClaim ? c : new CountryClaim(c);
 }

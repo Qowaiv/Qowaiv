@@ -31,16 +31,7 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
     /// <summary>Initializes a new instance of the <see cref="ClaimConverter"/> class with all built-in typed claims.</summary>
     public ClaimConverter() : this(null) { }
 
-    private ClaimConverter(ConcurrentDictionary<string, byte>? assemblies)
-    {
-        Assemblies = assemblies;
-        AddRange(
-            typeof(CountryClaim),
-            typeof(DateOfBirthClaim),
-            typeof(EmailClaim),
-            typeof(LocalityClaim),
-            typeof(PostalCodeClaim));
-    }
+    private ClaimConverter(ConcurrentDictionary<string, byte>? assemblies) => Assemblies = assemblies;
 
     /// <inheritdoc />
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -218,7 +209,22 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
         || (name is "Qowaiv" or "netstandard" || name.StartsWith("System.", StringComparison.Ordinal) || name.StartsWith("Microsoft.", StringComparison.Ordinal));
 
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-    private readonly ConcurrentDictionary<string, Func<Claim, Claim>> Converters = [];
+    private readonly ConcurrentDictionary<string, Func<Claim, Claim>> Converters = new()
+    {
+        [ClaimTypes.Country] /*....*/ = CountryClaim.Convert,
+        ["country"] /*.............*/ = CountryClaim.Convert,
+
+        [ClaimTypes.DateOfBirth]/*.*/ = DateOfBirthClaim.Convert,
+        ["birthdate"] /*...........*/ = DateOfBirthClaim.Convert,
+
+        [ClaimTypes.Email] /*......*/ = EmailClaim.Convert,
+        ["email"] /*...............*/ = EmailClaim.Convert,
+
+        ["locale"] /*..............*/ = LocalityClaim.Convert,
+
+        [ClaimTypes.PostalCode] /*.*/ = PostalCodeClaim.Convert,
+        ["postal_code"] /*.........*/ = PostalCodeClaim.Convert,
+    };
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private readonly ConcurrentDictionary<string, byte>? Assemblies;

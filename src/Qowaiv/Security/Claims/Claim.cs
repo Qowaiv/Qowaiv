@@ -171,54 +171,47 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
     /// method, and a <see cref="TypeConverter"/> for <typeparamref name="TValue"/>.
     /// Override this method to provide a custom conversion; the result is cached.
     /// </remarks>
-    protected virtual bool TryConvert(out TValue value)
-        => TryString(out value)
-        || TryJson(out value)
-        || TryParse(out value)
-        || TryTypeConverter(out value);
+    protected virtual bool TryConvert(out TValue value) => ValueType switch
+    {
+        _ when typeof(TValue) == typeof(string)
+            => TryString(out value),
+
+#if !NETSTANDARD2_0
+      JsonClaimValueTypes.Json or JsonClaimValueTypes.JsonArray or JsonClaimValueTypes.JsonNull
+            => TryJson(out value),
+#endif
+        _ => TryParse(out value)
+            || TryTypeConverter(out value),
+    };
 
     /// <summary>Returns true if <typeparamref name="TValue"/> is <see cref="string"/>.</summary>
     private bool TryString(out TValue value)
     {
-        if (typeof(TValue) == typeof(string))
+        value = (TValue)(object)Raw;
+        return Raw is { Length: > 0 };
+    }
+
+#if !NETSTANDARD2_0
+    /// <summary>Tries to deserialize the JSON <see cref="Raw"/> value into a (typed) <see cref="Value"/>.</summary>
+    private bool TryJson(out TValue value)
+    {
+        if (Raw is null && ValueType is JsonClaimValueTypes.JsonNull)
         {
-            value = (TValue)(object)Raw;
+            value = default!;
             return true;
         }
-        else
+        try
+        {
+            value = System.Text.Json.JsonSerializer.Deserialize<TValue>(Raw)!;
+            return value is not null;
+        }
+        catch
         {
             value = default!;
             return false;
         }
     }
-
-    /// <summary>Tries to deserialize the JSON <see cref="Raw"/> value into a (typed) <see cref="Value"/>.</summary>
-    private bool TryJson(out TValue value)
-    {
-#if NETSTANDARD2_0
-        value = default!;
-        return ValueType is "JSON_NULL";
-#else
-        if (ValueType is JsonClaimValueTypes.Json or JsonClaimValueTypes.JsonArray)
-        {
-            try
-            {
-                value = System.Text.Json.JsonSerializer.Deserialize<TValue>(Raw)!;
-                return true;
-            }
-            catch
-            {
-                value = default!;
-                return false;
-            }
-        }
-        else
-        {
-            value = default!;
-            return ValueType is JsonClaimValueTypes.JsonNull;
-        }
 #endif
-    }
 
     /// <summary>Tries to parse the <see cref="Raw"/> into a (typed) <see cref="Value"/>.</summary>
     private bool TryParse(out TValue value)

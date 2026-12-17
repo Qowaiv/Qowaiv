@@ -70,6 +70,23 @@ public class Initializes
     }
 }
 
+public class Typed
+{
+    public class String
+    {
+        [Test]
+        public void Has_no_value_for_string_empty()
+            => new StringClaim(string.Empty).HasValue.Should().BeFalse();
+
+        private sealed class StringClaim : Claim<string>
+        {
+            public StringClaim(string value) : base("string_type", value)
+                => Value = value;
+        }
+    }
+
+}
+
 public class With_logic
 {
     private static int Calls { get; set; }

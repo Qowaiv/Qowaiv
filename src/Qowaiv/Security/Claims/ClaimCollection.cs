@@ -1,3 +1,4 @@
+using Qowaiv.Linq;
 using System.Security.Claims;
 
 namespace Qowaiv.Security.Claims;
@@ -17,6 +18,8 @@ namespace Qowaiv.Security.Claims;
 public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim>
 {
     private ClaimCollection(Claim[] items) => Items = items;
+
+    private ClaimCollection(Claim[] items, IEnumerable<Claim> added) => Items = [.. items, .. added];
 
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
     private Claim[] Items => field ?? [];
@@ -52,7 +55,7 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
     public ClaimCollection Add(Claim? claim)
         => claim is null
             ? this
-            : new([.. Items, ClaimConverter.Global.Convert(claim)]);
+            : new(Items, [ClaimConverter.Global.Convert(claim)]);
 
     /// <summary>
     /// Returns a copy of the claims collection with the specified claims added
@@ -72,7 +75,7 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
     public ClaimCollection AddRange(params IEnumerable<Claim?> claims)
         => claims is null
             ? this
-            : new([.. Items, ..Enumerable.OfType<Claim>(claims).Select(ClaimConverter.Global.Convert)]);
+            : new(Items, Enumerable.OfType<Claim>(claims).Select(ClaimConverter.Global.Convert));
 
     /// <inheritdoc />
     [Pure]
@@ -91,11 +94,7 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
     [Pure]
     [OverloadResolutionPriority(16)]
     public TClaim? FindFirst<TClaim>() where TClaim : Claim
-    {
-        for (var i = 0; i < Items.Length; i++)
-            if (Items[i] is TClaim claim) return claim;
-        return null;
-    }
+        => Items.FindFirst<TClaim>(ClaimConverter.Global);
 
     /// <summary>Tries to find the last claim of the specified type.</summary>
     /// <typeparam name="TClaim">
@@ -107,11 +106,7 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
     [Pure]
     [OverloadResolutionPriority(16)]
     public TClaim? FindLast<TClaim>() where TClaim : Claim
-    {
-        for (var i = Items.Length - 1; i >= 0; i--)
-            if (Items[i] is TClaim claim) return claim;
-        return null;
-    }
+        => Items.FindLast<TClaim>(ClaimConverter.Global);
 
     /// <summary>Contains the claims of the specified type.</summary>
     /// <typeparam name="TClaim">
@@ -120,7 +115,7 @@ public readonly struct ClaimCollection : ICollection<Claim>, IReadOnlyList<Claim
     [Pure]
     [OverloadResolutionPriority(16)]
     public IEnumerable<TClaim> OfType<TClaim>() where TClaim : Claim
-        => Enumerable.OfType<TClaim>(Items);
+        => Items.OfType<TClaim>(ClaimConverter.Global);
 
     /// <inheritdoc />
     [Pure]

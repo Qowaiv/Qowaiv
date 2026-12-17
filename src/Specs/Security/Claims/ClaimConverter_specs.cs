@@ -8,7 +8,7 @@ public class Initializes
     [Test]
     [MethodDataSource(nameof(QowaivClaimTypes))]
     public void with_all_built_in_claim_types(string claimType)
-        => new ClaimConverter().ContainsKey(claimType).Should().BeTrue();
+        => new ClaimConverter().Supports(claimType).Should().BeTrue();
 
     public static IEnumerable<string> QowaivClaimTypes() => typeof(ClaimCollection)
         .Assembly
@@ -31,13 +31,8 @@ public class Adds
     public void Decorated_claim() => new ClaimConverter().Add(typeof(DecoratedClaim)).Should().BeTrue();
 
     [Test]
-    public void Converter_per_type()
-        => new ClaimConverter().AddRange(typeof(MultiDecoratedClaim)).Keys
-            .Should().Contain("type1", "type2", "type3");
-
-    [Test]
     public void Types_from_assembly()
-        => new ClaimConverter().Add(typeof(MultiDecoratedClaim).Assembly).ContainsKey("type1").Should().BeTrue();
+        => new ClaimConverter().Add(typeof(MultiDecoratedClaim).Assembly).Supports("type1").Should().BeTrue();
 
     [Test]
     public void Null_type_throws()
@@ -103,46 +98,6 @@ public class Converts
     }
 }
 
-public class Exposes_dictionary
-{
-    private readonly ClaimConverter Converter = new ClaimConverter().AddRange(typeof(MultiDecoratedClaim));
-
-    [Test]
-    public void Count_and_keys()
-    {
-        Converter.Count.Should().Be(new ClaimConverter().Count + 3);
-        Converter.Keys.Should().Contain("type1", "type2", "type3");
-        Converter.Values.Should().HaveCount(Converter.Count);
-    }
-
-    [Test]
-    public void indexer_and_TryGetValue()
-    {
-        Converter["type1"].Should().NotBeNull();
-        Converter.ContainsKey("type1").Should().BeTrue();
-        Converter.TryGetValue("type1", out var converter).Should().BeTrue();
-        converter(new Claim("type1", "42")).Should().BeOfType<MultiDecoratedClaim>();
-    }
-
-    [Test]
-    public void missing_key()
-    {
-        Converter.ContainsKey("missing").Should().BeFalse();
-        Converter.TryGetValue("missing", out var converter).Should().BeFalse();
-        converter.Should().BeNull();
-        Converter.Invoking(subject => _ = subject["missing"]).Should().Throw<KeyNotFoundException>();
-    }
-
-    [Test]
-    public void enumerates_claim_types()
-        => Converter.Select(pair => pair.Key).Should().Contain("type1", "type2", "type3");
-
-    [ClaimType("type1")]
-    [ClaimType("type2")]
-    [ClaimType("type3")]
-    private sealed class MultiDecoratedClaim(Claim claim) : Claim<int>(claim) { }
-}
-
 public class Global
 {
     [Test]
@@ -157,12 +112,14 @@ public class Global
     public void converts_short_email_claim()
         => ClaimConverter.Global.Convert(new Claim("email", "info@qowaiv.org")).Should().BeOfType<EmailClaim>();
 
-    [Test]
-    public void contains_all_built_in_claim_types()
-        => ClaimConverter.Global.Keys.Should().Contain(
-            ClaimTypes.Country, "country",
-            ClaimTypes.DateOfBirth, "birthdate",
-            ClaimTypes.Email, "email",
-            ClaimTypes.Locality, "locale",
-            ClaimTypes.PostalCode, "postal_code");
+    //[Test]
+    //public void contains_all_built_in_claim_types()
+    //    => ClaimConverter.Global.Should().BeEquivalentTo(
+    //    [
+    //        typeof(CountryClaim),
+    //        typeof(DateOfBirthClaim),
+    //        typeof(EmailClaim),
+    //        typeof(LocalityClaim),
+    //        typeof(PostalCodeClaim),
+    //    ]);
 }

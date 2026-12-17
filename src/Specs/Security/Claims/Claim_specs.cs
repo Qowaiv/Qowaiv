@@ -80,8 +80,7 @@ public class Typed
 
         private sealed class StringClaim : Claim<string>
         {
-            public StringClaim(string value) : base("string_type", value)
-                => Value = value;
+            public StringClaim(string value) : base("string_type", value) { }
         }
     }
 

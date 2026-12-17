@@ -1,8 +1,6 @@
 using System.Collections.Concurrent;
-using System.Linq.Expressions;
 using System.Reflection;
 using System.Security.Claims;
-using static System.Linq.Expressions.Expression;
 
 namespace Qowaiv.Security.Claims;
 
@@ -18,7 +16,7 @@ namespace Qowaiv.Security.Claims;
 /// of relying on discovery order.
 /// </remarks>
 [Mutable]
-public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Claim>>
+public sealed class ClaimConverter : IReadOnlyCollection<Type>
 {
     /// <summary>
     /// A global singleton instance of the <see cref="ClaimConverter"/>,
@@ -26,26 +24,56 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
     /// claims found in the assemblies that are loaded on first access (except
     /// <c>Qowaiv</c>, <c>System.*</c>, and <c>Microsoft.*</c>).
     /// </summary>
-    public static ClaimConverter Global { get; } = new([]);
+    public static ClaimConverter Global { get; } = new(true);
+
+    [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
+    private readonly ConcurrentDictionary<Type, ClaimInfo> Converters;
+
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    private readonly ConcurrentDictionary<string, Func<Claim, Claim>> Types;
 
     /// <summary>Initializes a new instance of the <see cref="ClaimConverter"/> class with all built-in typed claims.</summary>
-    public ClaimConverter() : this(null) { }
+    public ClaimConverter() : this(false) { }
 
-    private ClaimConverter(ConcurrentDictionary<string, byte>? assemblies) => Assemblies = assemblies;
+    private ClaimConverter(bool isGlobal)
+    {
+        Converters = new()
+        {
+            [typeof(CountryClaim)] /*.....*/ = new(CountryClaim.Convert, ClaimTypes.Country, "country"),
+            [typeof(DateOfBirthClaim)] /*.*/ = new(DateOfBirthClaim.Convert, ClaimTypes.DateOfBirth, "birthdate"),
+            [typeof(EmailClaim)] /*.......*/ = new(EmailClaim.Convert, ClaimTypes.Email, "email"),
+            [typeof(LocalityClaim)] /*....*/ = new(LocalityClaim.Convert, "locale"),
+            [typeof(PostalCodeClaim)] /*..*/ = new(PostalCodeClaim.Convert, ClaimTypes.PostalCode, "postal_code"),
+        };
 
-    /// <inheritdoc />
-    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    public IEnumerable<string> Keys => GetConverters().Keys;
+        Types = new(Converters.Values
+            .SelectMany(r => r.ClaimTypes
+                .Select(t => new KeyValuePair<string, Func<Claim, Claim>>(t, r.Converts))));
 
-    /// <inheritdoc />
-    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    public IEnumerable<Func<Claim, Claim>> Values => GetConverters().Values;
+        if (isGlobal)
+        {
+            Add(AppDomain.CurrentDomain.GetAssemblies());
+            AppDomain.CurrentDomain.AssemblyLoad += (_, args) => Add(args.LoadedAssembly);
+        }
+    }
 
     /// <inheritdoc />
     public int Count => Converters.Count;
 
-    /// <inheritdoc />
-    public Func<Claim, Claim> this[string key] => GetConverters()[key];
+    /// <summary>Returns true if the claim type is supported.</summary>
+    /// <remarks>
+    /// Based on the strongly typed <see cref="Claim" /> being registered.
+    /// </remarks>
+    [Pure]
+    public bool Supports(Type claim) => Converters.ContainsKey(claim);
+
+    /// <summary>Returns true if the claim type is supported.</summary>
+    /// <remarks>
+    /// Based <see cref="ClaimTypeAttribute" />s that deocrated the registered
+    /// strongly typed base types.
+    /// </remarks>
+    [Pure]
+    public bool Supports(string claimType) => Types.ContainsKey(claimType);
 
     /// <summary>Converts a claim to a typed claim if possible.</summary>
     /// <param name="claim">
@@ -59,48 +87,30 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
     /// <exception cref="ArgumentNullException"><paramref name="claim"/> is null.</exception>
     [Pure]
     public Claim Convert(Claim claim)
-        => GetConverters().TryGetValue(Guard.NotNull(claim).Type, out var converter)
+        => Types.TryGetValue(Guard.NotNull(claim).Type, out var converter)
             ? converter(claim)
             : claim;
 
-    /// <summary>Adds a typed claim type to the <see cref="ClaimConverter"/>.</summary>
-    /// <param name="type">
-    /// The type to add. It must be a non-abstract <see cref="Claim"/> type with
-    /// a public constructor accepting a <see cref="Claim"/> and at least one
-    /// <see cref="ClaimTypeAttribute"/>.
+    /// <summary>Converts a claim to a typed claim if possible.</summary>
+    /// <param name="claim">
+    /// The <see cref="Claim"/> to convert.
     /// </param>
+    /// <typeparam name="TClaim">
+    /// The type of the claim that is expected.
+    /// </typeparam>
     /// <returns>
-    /// true when the type was added; otherwise false.
+    /// The typed claim registered for <see cref="Claim.Type"/>, or the original
+    /// claim when no converter is registered. Already typed claims are returned
+    /// as-is.
     /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="type"/> is null.</exception>
-    [CollectionMutation]
-    public bool Add(Type type)
-        => Add(Guard.NotNull(type), @override: true);
-
-    [CollectionMutation]
-    private bool Add(Type type, bool @override)
-    {
-        if (type is { IsAbstract: false } &&
-           typeof(Claim).IsAssignableFrom(type) &&
-           type.GetConstructor(BindingFlags.Public | BindingFlags.Instance, binder: null, [typeof(Claim)], modifiers: null) is { } ctor &&
-           type.GetCustomAttributes<ClaimTypeAttribute>(false).ToArray() is { Length: > 0 } attributes)
-        {
-            var converter = Converter(ctor);
-            foreach (var attr in attributes)
-            {
-                if (@override)
-                {
-                    Converters[attr.Type] = converter;
-                }
-                else
-                {
-                    Converters.TryAdd(attr.Type, converter);
-                }
-            }
-            return true;
-        }
-        else return false;
-    }
+    /// <exception cref="ArgumentNullException"><paramref name="claim"/> is null.</exception>
+    [Impure]
+    public TClaim? Convert<TClaim>(Claim claim) where TClaim : Claim
+        => TryAdd(typeof(TClaim), out _) is { HasValue: true } info
+        && info.ClaimTypes.Contains(Guard.NotNull(claim).Type)
+        && info.Converts(claim) is TClaim converted
+            ? converted
+            : null;
 
     /// <summary>Adds a range of types to the <see cref="ClaimConverter" />.</summary>
     /// <param name="types">
@@ -118,6 +128,38 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
         return this;
     }
 
+    /// <summary>Adds a typed claim type to the <see cref="ClaimConverter"/>.</summary>
+    /// <param name="type">
+    /// The type to add. It must be a non-abstract <see cref="Claim"/> type with
+    /// a public constructor accepting a <see cref="Claim"/> and at least one
+    /// <see cref="ClaimTypeAttribute"/>.
+    /// </param>
+    /// <returns>
+    /// true when the type was added; otherwise false.
+    /// </returns>
+    /// <exception cref="ArgumentNullException"><paramref name="type"/> is null.</exception>
+    [CollectionMutation]
+    public bool Add(Type type)
+        => TryAdd(type, out var added) is { HasValue: true } && added;
+
+    [Impure]
+    private ClaimInfo TryAdd(Type type, out bool added)
+    {
+        added = false;
+        if (Converters.TryGetValue(type, out var info)) return info;
+        if (ClaimInfo.Create(type) is { HasValue: true } result)
+        {
+            Converters[type] = result;
+            foreach (var claimType in result.ClaimTypes)
+            {
+                Types[claimType] = result.Converts;
+            }
+            added = true;
+            return result;
+        }
+        return default;
+    }
+
     /// <summary>
     /// Adds all applicable types defined by the provided <see cref="Assembly" />s
     /// to the <see cref="ClaimConverter" />.
@@ -130,7 +172,7 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
     {
         Guard.NotNull(assemblies);
 
-        foreach (var assembly in assemblies)
+        foreach (var assembly in assemblies.Where(Include))
         {
             AddRange(LoadableTypes(assembly));
         }
@@ -151,87 +193,17 @@ public sealed class ClaimConverter : IReadOnlyDictionary<string, Func<Claim, Cla
         }
     }
 
-    /// <summary>Creates a function that can execute the conversion.</summary>
-    /// <remarks>
-    /// An expression of the following structure:
-    /// <code>
-    /// c => c is TClaim ? c : new TClaim(c);
-    /// </code>.
-    /// </remarks>
     [Pure]
-    private static Func<Claim, Claim> Converter(ConstructorInfo info)
-    {
-        var para = Parameter(typeof(Claim), "c");
-        var ctor = Expression.Convert(New(info, para), typeof(Claim));
-        var body = Condition(TypeIs(para, info.DeclaringType!), para, ctor);
-        return Lambda<Func<Claim, Claim>>(body, para).Compile();
-    }
+    private static bool Include(Assembly assembly)
+        => assembly is { IsDynamic: false }
+        && assembly.GetName().Name is { Length: > 0 } name
+        && name is not "Qowaiv" and not "netstandard"
+        && !name.StartsWith("System.", StringComparison.Ordinal)
+        && !name.StartsWith("Microsoft.", StringComparison.Ordinal);
 
     /// <inheritdoc />
     [Pure]
-    public bool ContainsKey(string key) => Converters.ContainsKey(key);
-
-    /// <inheritdoc />
-    [Pure]
-    public bool TryGetValue(string key, [NotNullWhen(true)] out Func<Claim, Claim> value)
-    {
-        if (GetConverters().TryGetValue(key, out var converter))
-        {
-            value = converter;
-            return true;
-        }
-        value = null!;
-        return false;
-    }
-
-    [Impure]
-    private ConcurrentDictionary<string, Func<Claim, Claim>> GetConverters()
-    {
-        if (Assemblies is null) return Converters;
-
-        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-        {
-            if (Exclude(assembly) || !Assemblies.TryAdd(assembly.GetName().Name!, 0)) continue;
-
-            foreach (var type in LoadableTypes(assembly))
-            {
-                Add(type, @override: false);
-            }
-        }
-
-        return Converters;
-    }
-
-    [Pure]
-    private static bool Exclude(Assembly assembly)
-        => assembly.IsDynamic
-        || assembly.GetName().Name is not { Length: > 0 } name
-        || (name is "Qowaiv" or "netstandard" || name.StartsWith("System.", StringComparison.Ordinal) || name.StartsWith("Microsoft.", StringComparison.Ordinal));
-
-    [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-    private readonly ConcurrentDictionary<string, Func<Claim, Claim>> Converters = new()
-    {
-        [ClaimTypes.Country] /*....*/ = CountryClaim.Convert,
-        ["country"] /*.............*/ = CountryClaim.Convert,
-
-        [ClaimTypes.DateOfBirth]/*.*/ = DateOfBirthClaim.Convert,
-        ["birthdate"] /*...........*/ = DateOfBirthClaim.Convert,
-
-        [ClaimTypes.Email] /*......*/ = EmailClaim.Convert,
-        ["email"] /*...............*/ = EmailClaim.Convert,
-
-        ["locale"] /*..............*/ = LocalityClaim.Convert,
-
-        [ClaimTypes.PostalCode] /*.*/ = PostalCodeClaim.Convert,
-        ["postal_code"] /*.........*/ = PostalCodeClaim.Convert,
-    };
-
-    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    private readonly ConcurrentDictionary<string, byte>? Assemblies;
-
-    /// <inheritdoc />
-    [Pure]
-    public IEnumerator<KeyValuePair<string, Func<Claim, Claim>>> GetEnumerator() => Converters.GetEnumerator();
+    public IEnumerator<Type> GetEnumerator() => Converters.Keys.GetEnumerator();
 
     /// <inheritdoc />
     [Pure]

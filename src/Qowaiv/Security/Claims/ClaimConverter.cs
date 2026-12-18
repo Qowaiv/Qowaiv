@@ -143,7 +143,7 @@ public sealed class ClaimConverter : IReadOnlyCollection<Type>
         => TryAdd(type, out var added) is { HasValue: true } && added;
 
     [Impure]
-    private ClaimInfo TryAdd(Type type, out bool added)
+    internal ClaimInfo TryAdd(Type type, out bool added)
     {
         added = false;
         if (Converters.TryGetValue(type, out var info)) return info;

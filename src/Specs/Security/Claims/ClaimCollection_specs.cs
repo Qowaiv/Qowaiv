@@ -124,6 +124,7 @@ public class Queries
         new DateOfBirthClaim(Svo.Date),
         new EmailClaim("last@qowaiv.org"),
         new LocalityClaim(TestCultures.fr_BE),
+        new UnconventionalClaim("42"),
     ];
 
     [Test]
@@ -139,12 +140,25 @@ public class Queries
         => Collection.FindFirst<Claim>().Should().BeSameAs(Collection[0]);
 
     [Test]
-    public void Finds_null_if_first_not_present()
+    public void Finds_none_if_first_not_present()
         => Collection.FindFirst<PostalCodeClaim>().Should().BeNull();
 
     [Test]
-    public void Finds_null_if_last_not_present()
+    public void Finds_none_if_last_not_present()
         => Collection.FindLast<PostalCodeClaim>().Should().BeNull();
+
+    [Test]
+    public void Finds_without_ClaimInfo_when_already_typed()
+        => Collection.FindFirst<UnconventionalClaim>()!.Value.Should().Be("42");
+
+    [Test]
+    public void Finds_none_without_ClaimInfo_when_not_typed()
+    {
+        ClaimCollection collection = [.. Collection.Take(Collection.Count -1), new Claim("unconventional", "42")];
+        collection.OfType<UnconventionalClaim>().Should().BeEmpty();
+    }
+
+    private sealed class UnconventionalClaim(string value) : Claim("unconventional", value);
 }
 
 public class Collection_interface

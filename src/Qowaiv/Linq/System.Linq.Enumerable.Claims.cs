@@ -36,43 +36,6 @@ public static partial class QowaivEnumerable
         /// <inheritdoc cref="ClaimCollection.OfType{TClaim}" />
         [Pure]
         public IEnumerable<TClaim> OfType<TClaim>(ClaimConverter? converter) where TClaim : Claim
-            => new ClaimIterator<TClaim>(claims.GetEnumerator(), converter);
-    }
-
-    private struct ClaimIterator<TClaim>(IEnumerator<Claim> iterator, ClaimConverter? converter)
-        : IEnumerator<TClaim>, IEnumerable<TClaim> where TClaim : Claim
-    {
-        private readonly IEnumerator<Claim> Iterator = iterator;
-        private readonly ClaimConverter Converter = converter ?? ClaimConverter.Global;
-
-        public TClaim Current { get; private set; } = null!;
-
-        readonly object IEnumerator.Current => Current;
-
-        [Impure]
-        public bool MoveNext()
-        {
-            while (Iterator.MoveNext())
-            {
-                if (Iterator.Current is { } claim &&
-                    (claim as TClaim ?? Converter.Convert<TClaim>(claim)) is { } typed)
-                {
-                    Current = typed;
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        [DoesNotReturn]
-        public readonly void Reset() => throw new NotSupportedException();
-
-        public readonly void Dispose() => Iterator.Dispose();
-
-        [Pure]
-        public readonly IEnumerator<TClaim> GetEnumerator() => this;
-
-        [Pure]
-        readonly IEnumerator IEnumerable.GetEnumerator() => this;
+            => new ClaimEnumerable<TClaim>(claims, converter);
     }
 }

@@ -177,7 +177,7 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
             => TryString(out value),
 
 #if !NETSTANDARD2_0
-      JsonClaimValueTypes.Json or JsonClaimValueTypes.JsonArray or JsonClaimValueTypes.JsonNull
+        JsonClaimValueTypes.Json or JsonClaimValueTypes.JsonArray or JsonClaimValueTypes.JsonNull
             => TryJson(out value),
 #endif
         _ => TryParse(out value)
@@ -202,7 +202,7 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
         }
         try
         {
-            value = System.Text.Json.JsonSerializer.Deserialize<TValue>(Raw)!;
+            value = System.Text.Json.JsonSerializer.Deserialize<TValue>(Raw!)!;
             return value is not null;
         }
         catch

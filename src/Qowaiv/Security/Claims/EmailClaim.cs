@@ -8,7 +8,7 @@ namespace Qowaiv.Security.Claims;
 public sealed class EmailClaim : Claim<EmailAddress>
 {
     /// <summary>Initializes a new instance of the <see cref="EmailClaim"/> class.</summary>
-    public EmailClaim(string value) : base(ClaimTypes.Email, value, ClaimValueTypes.String) { }
+    public EmailClaim(string raw) : base(ClaimTypes.Email, raw, ClaimValueTypes.String) { }
 
     /// <summary>Initializes a new instance of the <see cref="EmailClaim"/> class.</summary>
     public EmailClaim(Claim claim) : base(claim) { }

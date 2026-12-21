@@ -7,7 +7,7 @@ namespace Qowaiv.Security.Claims;
 public sealed class LocalityClaim : Claim<CultureInfo>
 {
     /// <summary>Initializes a new instance of the <see cref="LocalityClaim" /> class.</summary>
-    public LocalityClaim(string value) : base("locale", value, ClaimValueTypes.String) { }
+    public LocalityClaim(string raw) : base("locale", raw, ClaimValueTypes.String) { }
 
     /// <summary>Initializes a new instance of the <see cref="LocalityClaim"/> class.</summary>
     public LocalityClaim(CultureInfo value) : this(value.ToString())

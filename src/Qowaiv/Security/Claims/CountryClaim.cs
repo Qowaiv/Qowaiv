@@ -9,7 +9,7 @@ namespace Qowaiv.Security.Claims;
 public sealed class CountryClaim : Claim<Country>
 {
     /// <summary>Initializes a new instance of the <see cref="CountryClaim" /> class.</summary>
-    public CountryClaim(string value) : base(ClaimTypes.Country, value, ClaimValueTypes.String) { }
+    public CountryClaim(string raw) : base(ClaimTypes.Country, raw, ClaimValueTypes.String) { }
 
     /// <summary>Initializes a new instance of the <see cref="CountryClaim"/> class.</summary>
     public CountryClaim(Country value) : this(value.ToString())

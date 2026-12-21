@@ -58,8 +58,9 @@ internal readonly struct ClaimEnumerable<TClaim>(IEnumerable<Claim> claims, Clai
                 ? Info.Converts(claim) as TClaim
                 : null;
 
-        public readonly void Reset() => Iterator.Reset();
-
         public readonly void Dispose() => Iterator.Dispose();
+
+        [DoesNotReturn]
+        public readonly void Reset() => throw new NotSupportedException();
     }
 }

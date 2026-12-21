@@ -134,8 +134,8 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
     /// <summary>The (typed) value of the <see cref="Claim{TValue}" />.</summary>
     /// <remarks>
     /// The value is converted from <see cref="Raw"/> on first access. A value
-    /// that cannot be converted results in <c>default</c> and sets
-    /// <see cref="HasValue"/> to false.
+    /// that cannot be converted or is not valid results in <c>default</c> and
+    /// sets <see cref="HasValue"/> to false.
     /// </remarks>
     public new TValue Value
     {
@@ -143,7 +143,7 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
         {
             if (state is State.Uninitialized)
             {
-                if (TryConvert(out var init))
+                if (TryConvert(out var init) && IsValid(init))
                 {
                     field = init;
                     state = State.HasValue;

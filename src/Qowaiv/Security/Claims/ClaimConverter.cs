@@ -58,7 +58,7 @@ public sealed class ClaimConverter : IReadOnlyCollection<Type>
     /// Based on the strongly typed <see cref="Claim" /> being registered.
     /// </remarks>
     [Pure]
-    public bool Supports(Type claim) => Converters.ContainsKey(claim);
+    public bool Supports(Type claimType) => Converters.ContainsKey(claimType);
 
     /// <summary>Converts a claim to a typed claim if possible.</summary>
     /// <param name="claim">

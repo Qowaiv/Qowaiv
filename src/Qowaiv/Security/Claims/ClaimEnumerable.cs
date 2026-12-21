@@ -24,8 +24,8 @@ internal readonly struct ClaimEnumerable<TClaim>(IEnumerable<Claim> claims, Clai
     /// <summary>Enumerates a collection of <see cref="Claim"/>s.</summary>
     /// <remarks>
     /// A claim is yielded if
-    /// 1. It already of the requested <typeparamref name="TClaim"/>,
-    /// 2. It has the supported type claim and the conversion results in <typeparamref name="TClaim"/>.
+    /// 1. It is already of the requested <typeparamref name="TClaim"/>,
+    /// 2. It has a supported claim type and the conversion results in <typeparamref name="TClaim"/>.
     /// </remarks>
     public struct Enumerator(IEnumerator<Claim> iterator, ClaimInfo info) : IEnumerator<TClaim>
     {

@@ -7,33 +7,72 @@ public static partial class QowaivEnumerable
 {
     extension(IEnumerable<Claim> claims)
     {
-        /// <inheritdoc cref="ClaimCollection.FindFirst{TClaim}" />
+        /// <summary>Tries to find the first claim of the specified type.</summary>
+        /// <typeparam name="TClaim">
+        /// The claim type.
+        /// </typeparam>
+        /// <returns>
+        /// The last matching claim, or null when no claim of that type exists.
+        /// </returns>
         [Pure]
         public TClaim? FindFirst<TClaim>() where TClaim : Claim
             => claims.FindFirst<TClaim>(null);
 
-        /// <inheritdoc cref="ClaimCollection.FindFirst{TClaim}" />
+        /// <summary>Tries to find the first claim of the specified type.</summary>
+        /// <typeparam name="TClaim">
+        /// The claim type.
+        /// <param name="converter">
+        /// The converter to apply (<see cref="ClaimConverter.Global"/> if null).
+        /// </param>
+        /// </typeparam>
+        /// <returns>
+        /// The last matching claim, or null when no claim of that type exists.
+        /// </returns>
         [Pure]
         public TClaim? FindFirst<TClaim>(ClaimConverter? converter) where TClaim : Claim
             => claims.OfType<TClaim>(converter).FirstOrDefault();
 
-        /// <inheritdoc cref="ClaimCollection.FindLast{TClaim}" />
+        /// <summary>Tries to find the last claim of the specified type.</summary>
+        /// <typeparam name="TClaim">
+        /// The claim type.
+        /// </typeparam>
+        /// <returns>
+        /// The last matching claim, or null when no claim of that type exists.
+        /// </returns>
         [Pure]
         public TClaim? FindLast<TClaim>() where TClaim : Claim
             => claims.FindLast<TClaim>(null);
 
-        /// <inheritdoc cref="ClaimCollection.FindLast{TClaim}" />
+        /// <summary>Tries to find the last claim of the specified type.</summary>
+        /// <typeparam name="TClaim">
+        /// The claim type.
+        /// <param name="converter">
+        /// The converter to apply (<see cref="ClaimConverter.Global"/> if null).
+        /// </param>
+        /// </typeparam>
+        /// <returns>
+        /// The last matching claim, or null when no claim of that type exists.
+        /// </returns>
         [Pure]
         public TClaim? FindLast<TClaim>(ClaimConverter? converter) where TClaim : Claim
             => claims.Reverse().OfType<TClaim>(converter).FirstOrDefault();
 
-        /// <inheritdoc cref="ClaimCollection.OfType{TClaim}" />
+        /// <summary>Contains the claims of the specified type.</summary>
+        /// <typeparam name="TClaim">
+        /// The claim type.
+        /// </typeparam>
         [Pure]
         [OverloadResolutionPriority(15)]
         public IEnumerable<TClaim> OfType<TClaim>() where TClaim : Claim
             => claims.OfType<TClaim>(null);
 
-        /// <inheritdoc cref="ClaimCollection.OfType{TClaim}" />
+        /// <summary>Contains the claims of the specified type.</summary>
+        /// <param name="converter">
+        /// The converter to apply (<see cref="ClaimConverter.Global"/> if null).
+        /// </param>
+        /// <typeparam name="TClaim">
+        /// The claim type.
+        /// </typeparam>
         [Pure]
         public IEnumerable<TClaim> OfType<TClaim>(ClaimConverter? converter) where TClaim : Claim
             => new ClaimEnumerable<TClaim>(claims, converter);

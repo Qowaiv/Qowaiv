@@ -8,7 +8,7 @@ namespace Qowaiv.Security.Claims;
 public sealed class PostalCodeClaim : Claim<PostalCode>
 {
     /// <summary>Initializes a new instance of the <see cref="PostalCodeClaim"/> class.</summary>
-    public PostalCodeClaim(string value) : base(ClaimTypes.PostalCode, value, ClaimValueTypes.String) { }
+    public PostalCodeClaim(string raw) : base(ClaimTypes.PostalCode, raw, ClaimValueTypes.String) { }
 
     /// <summary>Initializes a new instance of the <see cref="PostalCodeClaim"/> class.</summary>
     public PostalCodeClaim(Claim claim) : base(claim) { }

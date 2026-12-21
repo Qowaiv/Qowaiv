@@ -159,10 +159,20 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
 
         protected init
         {
-            state = State.HasValue;
+            state = IsValid(value) ? State.HasValue : State.Invalid;
             field = value;
         }
     }
+
+    /// <summary>Indicates if the value is considered a valid value.</summary>
+    [Pure]
+    protected virtual bool IsValid(TValue value) => value switch
+    {
+        IUnknown i => i.IsKnown,
+        IEmpty i => i.HasValue,
+        string s => s.Length > 0,
+        _ => value is not null,
+    };
 
     /// <summary>Tries to convert the <see cref="Raw"/> into a (typed) <see cref="Value"/>.</summary>
     /// <remarks>
@@ -188,7 +198,7 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
     private bool TryString(out TValue value)
     {
         value = (TValue)(object)Raw;
-        return Raw is { Length: > 0 };
+        return IsValid(value);
     }
 
 #if !NETSTANDARD2_0
@@ -203,7 +213,7 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
         try
         {
             value = System.Text.Json.JsonSerializer.Deserialize<TValue>(Raw!)!;
-            return value is not null;
+            return IsValid(value);
         }
         catch
         {
@@ -226,7 +236,7 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
             var args = new object?[] { Raw, CultureInfo.InvariantCulture, null };
             var result = (bool)method.Invoke(null, args)!;
             value = result && args[2] is TValue parsed ? parsed : default!;
-            return result;
+            return result && IsValid(value);
         }
         else
         {
@@ -247,7 +257,7 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
             try
             {
                 value = (TValue)converter.ConvertFromInvariantString(null, Raw)!;
-                return true;
+                return IsValid(value);
             }
             catch { return false; }
         }

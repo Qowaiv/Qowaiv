@@ -4,11 +4,16 @@ using static System.Linq.Expressions.Expression;
 
 namespace Qowaiv.Security.Claims;
 
-[DebuggerDisplay("""{Converts}, [{string.Join(", ", ClaimTypes)}]""")]
+[DebuggerDisplay("{DebuggerDisplay}")]
 internal readonly record struct ClaimInfo(Func<Claim, Claim> Converts, params string[] ClaimTypes)
 {
     /// <summary>Indicates to contain actual info.</summary>
     public bool HasValue => ClaimTypes is { Length: > 0 };
+
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    private string DebuggerDisplay => HasValue
+        ? $"{Converts}, [{string.Join(", ", ClaimTypes)}]"
+        : "{empty}";
 
     /// <summary>
     /// Tries to build a convert method for the claim.
@@ -65,7 +70,7 @@ internal readonly record struct ClaimInfo(Func<Claim, Claim> Converts, params st
 
         var para = Parameter(typeof(Claim), "c");
         var ctor = Convert(New(info, para), typeof(Claim));
-        var body = Condition(TypeIs(para, info.DeclaringType!), para, ctor);
+        var body = Condition(TypeIs(para, type), para, ctor);
         return Lambda<Func<Claim, Claim>>(body, para).Compile();
     }
 }

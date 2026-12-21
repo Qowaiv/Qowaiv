@@ -27,7 +27,7 @@ public sealed class LocalityClaim : Claim<CultureInfo>
         catch
         {
             // Not a valid culture.
-            value = CultureInfo.InvariantCulture;
+            value = default!;
             return false;
         }
     }

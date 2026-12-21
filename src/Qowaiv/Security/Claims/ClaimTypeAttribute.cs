@@ -15,5 +15,5 @@ namespace Qowaiv.Security.Claims;
 public sealed class ClaimTypeAttribute(string type) : Attribute
 {
     /// <summary>The claim type this attribute registers.</summary>
-    public string Type { get; init; } = type;
+    public string Type { get; } = type;
 }

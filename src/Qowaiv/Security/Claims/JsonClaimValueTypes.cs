@@ -2,7 +2,7 @@ using System.Security.Claims;
 
 namespace Qowaiv.Security.Claims;
 
-/// <summary>Json related <see cref="ClaimValueTypes"/>.</summary>
+/// <summary>JSON-related <see cref="ClaimValueTypes"/>.</summary>
 public static class JsonClaimValueTypes
 {
     /// <summary>Indicates the Value is a JSON object.</summary>

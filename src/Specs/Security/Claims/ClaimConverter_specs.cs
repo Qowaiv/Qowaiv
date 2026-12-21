@@ -7,14 +7,13 @@ public class Initializes
 {
     [Test]
     [MethodDataSource(nameof(QowaivClaimTypes))]
-    public void with_all_built_in_claim_types(string claimType)
+    public void with_all_built_in_claim_types(Type claimType)
         => new ClaimConverter().Supports(claimType).Should().BeTrue();
 
-    public static IEnumerable<string> QowaivClaimTypes() => typeof(ClaimCollection)
+    public static IEnumerable<Type> QowaivClaimTypes() => typeof(ClaimConverter)
         .Assembly
         .GetTypes()
-        .SelectMany(t => t.GetCustomAttributes<ClaimTypeAttribute>(false))
-        .Select(a => a.Type);
+        .Where(t => t.GetCustomAttributes<ClaimTypeAttribute>().Any());
 }
 
 public class Adds
@@ -32,7 +31,7 @@ public class Adds
 
     [Test]
     public void Types_from_assembly()
-        => new ClaimConverter().Add(typeof(MultiDecoratedClaim).Assembly).Supports("type1").Should().BeTrue();
+        => new ClaimConverter().Add(typeof(MultiDecoratedClaim).Assembly).Supports(typeof(MultiDecoratedClaim)).Should().BeTrue();
 
     [Test]
     public void Null_type_throws()
@@ -60,35 +59,28 @@ public class Converts
     public void raw_claim_to_typed_claim()
     {
         var raw = new Claim("typed", "42", ClaimValueTypes.Integer, "issuer", "original");
-        var converted = Converter.Convert(raw);
-
-        converted.Should().BeOfType<TypedClaim>();
-
-        var typed = (TypedClaim)converted;
-        typed.Raw.Should().Be("42");
-        typed.Value.Should().Be(42);
-        typed.ValueType.Should().Be(ClaimValueTypes.Integer);
-        typed.Issuer.Should().Be("issuer");
-        typed.OriginalIssuer.Should().Be("original");
+        Converter.Convert<TypedClaim>(raw)
+            .Should().NotBeNull()
+            .And.Subject.Should().BeEquivalentTo(new
+            {
+                Raw = "42",
+                Value = 42,
+                ValueType = ClaimValueTypes.Integer,
+                Issuer = "issuer",
+                OriginalIssuer = "original",
+            });
     }
 
     [Test]
     public void typed_claim_is_returned_as_is()
     {
         var typed = new TypedClaim(new Claim("typed", "42"));
-        Converter.Convert(typed).Should().BeSameAs(typed);
-    }
-
-    [Test]
-    public void unmapped_claim_is_returned_as_is()
-    {
-        var raw = new Claim("unknown", "42");
-        Converter.Convert(raw).Should().BeSameAs(raw);
+        Converter.Convert<TypedClaim>(typed).Should().BeSameAs(typed);
     }
 
     [Test]
     public void null_claim_throws()
-        => Converter.Invoking(converter => converter.Convert(null!))
+        => Converter.Invoking(converter => converter.Convert<TypedClaim>(null!))
             .Should().Throw<ArgumentNullException>();
 
     [ClaimType("typed")]
@@ -103,23 +95,8 @@ public class Global
     [Test]
     public void converts_standard_email_claim()
     {
-        var converted = ClaimConverter.Global.Convert(new Claim(ClaimTypes.Email, "info@qowaiv.org"));
+        var converted = ClaimConverter.Global.Convert<EmailClaim>(new Claim(ClaimTypes.Email, "info@qowaiv.org"));
         converted.Should().BeOfType<EmailClaim>();
-        ((EmailClaim)converted).Value.Should().Be(EmailAddress.Parse("info@qowaiv.org"));
+        converted.Value.Should().Be(EmailAddress.Parse("info@qowaiv.org"));
     }
-
-    [Test]
-    public void converts_short_email_claim()
-        => ClaimConverter.Global.Convert(new Claim("email", "info@qowaiv.org")).Should().BeOfType<EmailClaim>();
-
-    //[Test]
-    //public void contains_all_built_in_claim_types()
-    //    => ClaimConverter.Global.Should().BeEquivalentTo(
-    //    [
-    //        typeof(CountryClaim),
-    //        typeof(DateOfBirthClaim),
-    //        typeof(EmailClaim),
-    //        typeof(LocalityClaim),
-    //        typeof(PostalCodeClaim),
-    //    ]);
 }

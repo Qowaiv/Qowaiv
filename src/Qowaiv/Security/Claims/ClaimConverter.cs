@@ -68,9 +68,8 @@ public sealed class ClaimConverter : IReadOnlyCollection<Type>
     /// The type of the claim that is expected.
     /// </typeparam>
     /// <returns>
-    /// The typed claim registered for <see cref="Claim.Type"/>, or the original
-    /// claim when no converter is registered. Already typed claims are returned
-    /// as-is.
+    /// The converted typed claim when <typeparamref name="TClaim"/> is registered
+    /// for <see cref="Claim.Type"/>; otherwise <see langword="null"/>.
     /// </returns>
     /// <exception cref="ArgumentNullException"><paramref name="claim"/> is null.</exception>
     [Impure]

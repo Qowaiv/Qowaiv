@@ -29,9 +29,6 @@ public sealed class ClaimConverter : IReadOnlyCollection<Type>
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
     private readonly ConcurrentDictionary<Type, ClaimInfo> Converters;
 
-    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    private readonly ConcurrentDictionary<string, Func<Claim, Claim>> Types;
-
     /// <summary>Initializes a new instance of the <see cref="ClaimConverter"/> class with all built-in typed claims.</summary>
     public ClaimConverter() : this(false) { }
 
@@ -45,10 +42,6 @@ public sealed class ClaimConverter : IReadOnlyCollection<Type>
             [typeof(LocalityClaim)] /*....*/ = new(LocalityClaim.Convert, "locale"),
             [typeof(PostalCodeClaim)] /*..*/ = new(PostalCodeClaim.Convert, ClaimTypes.PostalCode, "postal_code"),
         };
-
-        Types = new(Converters.Values
-            .SelectMany(r => r.ClaimTypes
-                .Select(t => new KeyValuePair<string, Func<Claim, Claim>>(t, r.Converts))));
 
         if (isGlobal)
         {
@@ -66,30 +59,6 @@ public sealed class ClaimConverter : IReadOnlyCollection<Type>
     /// </remarks>
     [Pure]
     public bool Supports(Type claim) => Converters.ContainsKey(claim);
-
-    /// <summary>Returns true if the claim type is supported.</summary>
-    /// <remarks>
-    /// Based <see cref="ClaimTypeAttribute" />s that deocrated the registered
-    /// strongly typed base types.
-    /// </remarks>
-    [Pure]
-    public bool Supports(string claimType) => Types.ContainsKey(claimType);
-
-    /// <summary>Converts a claim to a typed claim if possible.</summary>
-    /// <param name="claim">
-    /// The <see cref="Claim"/> to convert.
-    /// </param>
-    /// <returns>
-    /// The typed claim registered for <see cref="Claim.Type"/>, or the original
-    /// claim when no converter is registered. Already typed claims are returned
-    /// as-is.
-    /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="claim"/> is null.</exception>
-    [Pure]
-    public Claim Convert(Claim claim)
-        => Types.TryGetValue(Guard.NotNull(claim).Type, out var converter)
-            ? converter(claim)
-            : claim;
 
     /// <summary>Converts a claim to a typed claim if possible.</summary>
     /// <param name="claim">
@@ -150,10 +119,6 @@ public sealed class ClaimConverter : IReadOnlyCollection<Type>
         if (ClaimInfo.Create(type) is { HasValue: true } result)
         {
             Converters[type] = result;
-            foreach (var claimType in result.ClaimTypes)
-            {
-                Types[claimType] = result.Converts;
-            }
             added = true;
             return result;
         }

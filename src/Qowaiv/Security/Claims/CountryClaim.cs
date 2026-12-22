@@ -20,7 +20,7 @@ public sealed class CountryClaim : Claim<Country>
 
     /// <inheritdoc />
     protected override bool TryConvert(out Country value)
-        => Country.TryParse(Raw, out value);
+        => Country.TryParse(Raw, out value) && value.IsKnown;
 
     /// <summary>Converts claims all non-<see cref="CountryClaim"/>s.</summary>
     [Pure]

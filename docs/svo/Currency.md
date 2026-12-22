@@ -78,7 +78,7 @@ Currency.AllCurrencies;                            // all of them
 ```
 
 Which currency each country used in which period is listed in
-[Countries and currencies over time](CountriesAndCurrencies.md).
+[Countries and currencies](CountriesAndCurrencies.md).
 
 ## All currencies
 The currencies in Qowaiv's data: 220, of which 177 have no end date. For a currency

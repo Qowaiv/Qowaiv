@@ -1,10 +1,9 @@
-# Countries and currencies over time
-Which currency a [country](Country.md) used from when, according to Qowaiv's data. This is what
-`Country.GetCurrency(date)` gives; `Currency.GetCountries(date)` gives the same the other way round.
+# Countries and currencies
+Which currency a country used from when. Currencies are given by their
+[ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code.
 
-The latest currency comes first. The date is the first day the country used that currency; a currency
-without a date is the one it had from its start date in [Countries](Countries.md). The names and dates
-of the currencies themselves are listed in [Currency](Currency.md#all-currencies).
+The latest currency comes first, with the first day the country used it. The oldest currency in a row
+has no date; the country can have had others before it.
 
 ## Countries
 Antarctica (`AQ`) is not listed: it has no currency.
@@ -45,7 +44,7 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | BT   | Bhutan                                       | BTN
 | BV   | Bouvet Island                                | NOK
 | BW   | Botswana                                     | BWP
-| BY   | Belarus                                      | BYR
+| BY   | Belarus                                      | BYN (2016-07-01) ← BYR
 | BZ   | Belize                                       | BZD
 | CA   | Canada                                       | CAD
 | CC   | Cocos Islands                                | AUD
@@ -62,7 +61,7 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | CR   | Costa Rica                                   | CRC
 | CU   | Cuba                                         | CUP
 | CV   | Cabo Verde                                   | CVE
-| CW   | Curaçao                                      | ANG
+| CW   | Curaçao                                      | XCG (2025-03-31) ← ANG
 | CX   | Christmas Island                             | AUD
 | CY   | Cyprus                                       | EUR (2008-01-01) ← CYP
 | CZ   | Czechia                                      | CZK
@@ -115,7 +114,7 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | IL   | Israel                                       | ILS
 | IM   | Isle of Man                                  | GBP
 | IN   | India                                        | INR
-| IO   | British Indian Ocean Territory               | GBP
+| IO   | British Indian Ocean Territory               | USD
 | IQ   | Iraq                                         | IQD
 | IR   | Iran                                         | IRR
 | IS   | Iceland                                      | ISK
@@ -160,7 +159,7 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | MO   | Macao                                        | MOP
 | MP   | Northern Mariana Islands                     | USD
 | MQ   | Martinique                                   | EUR (2002-01-01) ← FRF
-| MR   | Mauritania                                   | MRO
+| MR   | Mauritania                                   | MRU (2018-01-01) ← MRO
 | MS   | Montserrat                                   | XCD
 | MT   | Malta                                        | EUR (2008-01-01) ← MTL
 | MU   | Mauritius                                    | MUR
@@ -212,15 +211,15 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | SI   | Slovenia                                     | EUR (2007-01-01) ← SIT
 | SJ   | Svalbard and Jan Mayen                       | NOK
 | SK   | Slovakia                                     | EUR (2009-01-01) ← SKK
-| SL   | Sierra Leone                                 | SLL
+| SL   | Sierra Leone                                 | SLE (2022-07-01) ← SLL
 | SM   | San Marino                                   | EUR (2002-01-01) ← SML
 | SN   | Senegal                                      | XOF
 | SO   | Somalia                                      | SOS
 | SR   | Suriname                                     | SRD
 | SS   | South Sudan                                  | SSP
-| ST   | Sao Tome and Principe                        | STD
+| ST   | Sao Tome and Principe                        | STN (2018-01-01) ← STD
 | SV   | El Salvador                                  | USD
-| SX   | Sint Maarten                                 | ANG
+| SX   | Sint Maarten                                 | XCG (2025-03-31) ← ANG
 | SY   | Syrian Arab Republic                         | SYP
 | SZ   | Eswatini                                     | SZL
 | TC   | Turks and Caicos Islands                     | USD
@@ -247,7 +246,7 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | UZ   | Uzbekistan                                   | UZS
 | VA   | Holy See                                     | EUR (2002-01-01) ← VAL
 | VC   | Saint Vincent and the Grenadines             | XCD
-| VE   | Venezuela                                    | VEF
+| VE   | Venezuela                                    | VES (2018-08-20) ← VEF
 | VG   | Virgin Islands (British)                     | USD
 | VI   | Virgin Islands (U.S.)                        | USD
 | VN   | Viet Nam                                     | VND
@@ -259,12 +258,12 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | YT   | Mayotte                                      | EUR (2002-01-01) ← FRF
 | ZA   | South Africa                                 | ZAR
 | ZM   | Zambia                                       | ZMW
-| ZW   | Zimbabwe                                     | USD (2009-04-12) ← ZWL (2009-02-03) ← ZWR (2008-08-01) ← ZWN (2006-08-01) ← ZWD (1980-04-18) ← ZWC
+| ZW   | Zimbabwe                                     | ZWG (2024-04-08) ← ZWL (2019-02-25) ← USD (2009-04-12) ← ZWL (2009-02-03) ← ZWR (2008-08-01) ← ZWN (2006-08-01) ← ZWD (1980-04-18) ← ZWC
 {: data-flags="Code"}
 
 ## Former countries
-The countries that no longer exist, by their [ISO 3166-3](https://en.wikipedia.org/wiki/ISO_3166-3)
-code. The ones Qowaiv has no currency for, such as East Timor (`TPTL`), are not listed.
+Countries that no longer exist, by their [ISO 3166-3](https://en.wikipedia.org/wiki/ISO_3166-3) code.
+The list is not complete: East Timor (`TPTL`), for example, is missing.
 
 | Code | Country                                      | Currencies
 |:-----|:---------------------------------------------|:------------------------
@@ -272,7 +271,7 @@ code. The ones Qowaiv has no currency for, such as East Timor (`TPTL`), are not 
 | BQAQ | British Antarctic Territory                  | GBP
 | BUMM | Burma                                        | MMK
 | CSHH | Czechoslovakia                               | CSK
-| CSXX | Serbia and Montenegro                        | CSD
+| CSXX | Serbia and Montenegro                        | CSD (2003-07-03) ← YUM
 | DDDE | German Democratic Republic                   | DEM (1990-07-01) ← DDM
 | HVBF | Upper Volta                                  | XOF
 | SUHH | USSR                                         | SUR
@@ -283,7 +282,7 @@ code. The ones Qowaiv has no currency for, such as East Timor (`TPTL`), are not 
 * These tables are the source of `CountryToCurrency.generated.cs`. Run the explicit spec `Generates.Mapping` in
   `CountriesAndCurrencies_generation.cs` after a change; another spec fails when the code and this page differ.
 * Every country has one row, with its currencies from the latest to the first, separated by ` ← `.
-* Add the first day the country used the currency as `(yyyy-MM-dd)`. Leave it out for the currency the country had
-  from its own start date.
+* Add the first day the country used the currency as `(yyyy-MM-dd)`. Leave it out for the oldest currency in the
+  row.
 * A new currency has to be added to Qowaiv first.
 * Sort the rows by `Code`, and keep the columns at a fixed width.

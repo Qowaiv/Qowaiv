@@ -71,7 +71,7 @@ Country.NL.GetCurrency(new Date(2002, 01, 01)); // EUR
 ```
 
 Which currency each country used in which period is listed in
-[Countries and currencies over time](CountriesAndCurrencies.md).
+[Countries and currencies](CountriesAndCurrencies.md).
 
 ## Cultures and regions
 

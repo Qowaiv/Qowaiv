@@ -40,9 +40,9 @@
       },
       "IbanNet": {
         "type": "Direct",
-        "requested": "[6.3.1, )",
-        "resolved": "6.3.1",
-        "contentHash": "MS/GCj/E8XliDszuf5uQw+ChRSs0vqcPyE5brJf2BDNt4OTeXxmJbpc+vsnbvKUVsEs4EJmzB9f9sITFZudT6w=="
+        "requested": "[6.4.0, )",
+        "resolved": "6.4.0",
+        "contentHash": "pY99FfZNwy52TcHWFYEMHHeDYubFD/AIZRMgpibQwdpR7WUC+473SLwryJPYro7jyn6IS6TimKiu1nJNGY3GNg=="
       },
       "MathNet.Numerics": {
         "type": "Direct",
@@ -367,9 +367,9 @@
       },
       "IbanNet": {
         "type": "Direct",
-        "requested": "[6.3.1, )",
-        "resolved": "6.3.1",
-        "contentHash": "MS/GCj/E8XliDszuf5uQw+ChRSs0vqcPyE5brJf2BDNt4OTeXxmJbpc+vsnbvKUVsEs4EJmzB9f9sITFZudT6w=="
+        "requested": "[6.4.0, )",
+        "resolved": "6.4.0",
+        "contentHash": "pY99FfZNwy52TcHWFYEMHHeDYubFD/AIZRMgpibQwdpR7WUC+473SLwryJPYro7jyn6IS6TimKiu1nJNGY3GNg=="
       },
       "MathNet.Numerics": {
         "type": "Direct",

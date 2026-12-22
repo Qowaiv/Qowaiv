@@ -40,25 +40,15 @@
       },
       "IbanNet": {
         "type": "Direct",
-        "requested": "[6.3.1, )",
-        "resolved": "6.3.1",
-        "contentHash": "MS/GCj/E8XliDszuf5uQw+ChRSs0vqcPyE5brJf2BDNt4OTeXxmJbpc+vsnbvKUVsEs4EJmzB9f9sITFZudT6w=="
+        "requested": "[6.4.0, )",
+        "resolved": "6.4.0",
+        "contentHash": "pY99FfZNwy52TcHWFYEMHHeDYubFD/AIZRMgpibQwdpR7WUC+473SLwryJPYro7jyn6IS6TimKiu1nJNGY3GNg=="
       },
       "MathNet.Numerics": {
         "type": "Direct",
         "requested": "[5.0.0, )",
         "resolved": "5.0.0",
         "contentHash": "pg1W2VwaEQMAiTpGK840hZgzavnqjlCMTVSbtVCXVyT+7AX4mc1o89SPv4TBlAjhgCOo9c1Y+jZ5m3ti2YgGgA=="
-      },
-      "Microsoft.CodeAnalysis.CSharp": {
-        "type": "Direct",
-        "requested": "[5.13.0, )",
-        "resolved": "5.13.0",
-        "contentHash": "vMvpCybWy/IpjAwV9ADLBalQ/QWxwNlqCodFgqAqChdIqj/J17Nfr4upaQgmWrKZf5MsBc+RwWw7WPG9/T3EyQ==",
-        "dependencies": {
-          "Microsoft.CodeAnalysis.Analyzers": "5.9.0",
-          "Microsoft.CodeAnalysis.Common": "[5.13.0]"
-        }
       },
       "PolySharp": {
         "type": "Direct",
@@ -131,8 +121,8 @@
       },
       "Microsoft.CodeAnalysis.Common": {
         "type": "Transitive",
-        "resolved": "5.13.0",
-        "contentHash": "3Yh1eSLhMvki0prAEsJPJpp4dl+k3XrGpWwF9mc5aZXJmoHgnM72WoW8rRr+GpYe+L7+tw6mnI36PCR8Q8Fj+w==",
+        "resolved": "5.12.0",
+        "contentHash": "0C7o9ys497xp0kZ64sL7C6nY/5WPQlxia28VlezdonBmjxbC6mIovAYs8mBoh/QooxBBZQCo/wMuZnV1kNk9GA==",
         "dependencies": {
           "Microsoft.CodeAnalysis.Analyzers": "5.9.0"
         }
@@ -377,25 +367,15 @@
       },
       "IbanNet": {
         "type": "Direct",
-        "requested": "[6.3.1, )",
-        "resolved": "6.3.1",
-        "contentHash": "MS/GCj/E8XliDszuf5uQw+ChRSs0vqcPyE5brJf2BDNt4OTeXxmJbpc+vsnbvKUVsEs4EJmzB9f9sITFZudT6w=="
+        "requested": "[6.4.0, )",
+        "resolved": "6.4.0",
+        "contentHash": "pY99FfZNwy52TcHWFYEMHHeDYubFD/AIZRMgpibQwdpR7WUC+473SLwryJPYro7jyn6IS6TimKiu1nJNGY3GNg=="
       },
       "MathNet.Numerics": {
         "type": "Direct",
         "requested": "[5.0.0, )",
         "resolved": "5.0.0",
         "contentHash": "pg1W2VwaEQMAiTpGK840hZgzavnqjlCMTVSbtVCXVyT+7AX4mc1o89SPv4TBlAjhgCOo9c1Y+jZ5m3ti2YgGgA=="
-      },
-      "Microsoft.CodeAnalysis.CSharp": {
-        "type": "Direct",
-        "requested": "[5.13.0, )",
-        "resolved": "5.13.0",
-        "contentHash": "vMvpCybWy/IpjAwV9ADLBalQ/QWxwNlqCodFgqAqChdIqj/J17Nfr4upaQgmWrKZf5MsBc+RwWw7WPG9/T3EyQ==",
-        "dependencies": {
-          "Microsoft.CodeAnalysis.Analyzers": "5.9.0",
-          "Microsoft.CodeAnalysis.Common": "[5.13.0]"
-        }
       },
       "PolySharp": {
         "type": "Direct",
@@ -466,8 +446,8 @@
       },
       "Microsoft.CodeAnalysis.Common": {
         "type": "Transitive",
-        "resolved": "5.13.0",
-        "contentHash": "3Yh1eSLhMvki0prAEsJPJpp4dl+k3XrGpWwF9mc5aZXJmoHgnM72WoW8rRr+GpYe+L7+tw6mnI36PCR8Q8Fj+w==",
+        "resolved": "5.12.0",
+        "contentHash": "0C7o9ys497xp0kZ64sL7C6nY/5WPQlxia28VlezdonBmjxbC6mIovAYs8mBoh/QooxBBZQCo/wMuZnV1kNk9GA==",
         "dependencies": {
           "Microsoft.CodeAnalysis.Analyzers": "5.9.0"
         }

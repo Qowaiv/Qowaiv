@@ -55,7 +55,7 @@ for formatting options and supported countries.
 | Item | Version / value |
 |------|-----------------|
 | Qowaiv | 11.2.1 |
-| IbanNet | 6.3.1 |
+| IbanNet | 6.4.0 |
 | BenchmarkDotNet | 0.16.0-preview.2 |
 | Runtimes | .NET 10.0.15 and .NET 11.0.1 |
 | Published | 2026-12-22 |
@@ -90,30 +90,30 @@ The table below compares parsing machine-readable IBANs (no spaces) and human-re
 ```
 BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10251)
 12th Gen Intel Core i7-12700H 2.69GHz, 1 CPU, 20 logical and 14 physical cores
-Memory: 31,68 GB Total, 11,18 GB Available
+Memory: 31,68 GB Total, 10,94 GB Available
 .NET SDK 11.0.100
   [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v3
   Job-GVKUBM : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
   Job-IHFIKV : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v3
 ```
 
-| Method   | Runtime   | Categories       | Mean      | Error    | Ratio | Gen0   | Gen1   | Gen2   | Allocated |
-|--------- |---------- |----------------- |----------:|---------:|------:|-------:|-------:|-------:|----------:|
-| Qowaiv   | .NET 10.0 | human readable   | 142.77 ns | 2.677 ns |  1.00 | 0.0061 | 0.0059 |      - |      77 B |
-| IbanNet  | .NET 10.0 | human readable   | 444.35 ns | 8.670 ns |  3.12 | 0.0133 | 0.0125 | 0.0008 |     161 B |
-| Regex    | .NET 10.0 | human readable   | 406.98 ns | 7.095 ns |  2.85 | 0.0254 | 0.0092 | 0.0008 |     309 B |
-|          |           |                  |           |          |       |        |        |        |           |
-| Qowaiv   | .NET 11.0 | human readable   | 143.66 ns | 2.799 ns |  1.00 | 0.0061 | 0.0059 |      - |      77 B |
-| IbanNet  | .NET 11.0 | human readable   | 401.21 ns | 5.935 ns |  2.79 | 0.0131 | 0.0125 | 0.0006 |     161 B |
-| Regex    | .NET 11.0 | human readable   | 411.12 ns | 7.831 ns |  2.86 | 0.0254 | 0.0092 | 0.0008 |     309 B |
-|          |           |                  |           |          |       |        |        |        |           |
-| Qowaiv   | .NET 10.0 | machine readable |  72.23 ns | 1.406 ns |  1.00 | 0.0002 |      - |      - |       3 B |
-| IbanNet  | .NET 10.0 | machine readable | 425.96 ns | 8.471 ns |  5.90 | 0.0133 | 0.0125 | 0.0008 |     161 B |
-| Regex    | .NET 10.0 | machine readable | 397.01 ns | 7.372 ns |  5.50 | 0.0238 | 0.0085 | 0.0008 |     298 B |
-|          |           |                  |           |          |       |        |        |        |           |
-| Qowaiv   | .NET 11.0 | machine readable |  71.26 ns | 1.409 ns |  1.00 | 0.0002 |      - |      - |       3 B |
-| IbanNet  | .NET 11.0 | machine readable | 403.20 ns | 7.550 ns |  5.66 | 0.0131 | 0.0123 | 0.0008 |     161 B |
-| Regex    | .NET 11.0 | machine readable | 390.78 ns | 7.476 ns |  5.49 | 0.0238 | 0.0085 | 0.0008 |     298 B |
+| Method  | Runtime   | Categories       | Mean      | Error    | Ratio | Gen0   | Gen1   | Gen2   | Allocated |
+|-------- |---------- |----------------- |----------:|---------:|------:|-------:|-------:|-------:|----------:|
+| Qowaiv  | .NET 10.0 | human readable   | 142.35 ns | 2.810 ns |  1.00 | 0.0061 | 0.0059 |      - |      77 B |
+| IbanNet | .NET 10.0 | human readable   | 431.59 ns | 8.227 ns |  3.04 | 0.0133 | 0.0125 | 0.0008 |     161 B |
+| Regex   | .NET 10.0 | human readable   | 411.79 ns | 7.973 ns |  2.90 | 0.0250 | 0.0092 | 0.0008 |     309 B |
+|         |           |                  |           |          |       |        |        |        |           |
+| Qowaiv  | .NET 11.0 | human readable   | 141.47 ns | 2.774 ns |  1.00 | 0.0061 | 0.0059 |      - |      77 B |
+| IbanNet | .NET 11.0 | human readable   | 411.49 ns | 7.490 ns |  2.91 | 0.0133 | 0.0125 | 0.0008 |     161 B |
+| Regex   | .NET 11.0 | human readable   | 406.48 ns | 7.842 ns |  2.87 | 0.0254 | 0.0092 | 0.0008 |     309 B |
+|         |           |                  |           |          |       |        |        |        |           |
+| Qowaiv  | .NET 10.0 | machine readable |  70.83 ns | 0.965 ns |  1.00 | 0.0002 |      - |      - |       3 B |
+| IbanNet | .NET 10.0 | machine readable | 420.23 ns | 8.070 ns |  5.93 | 0.0133 | 0.0125 | 0.0008 |     161 B |
+| Regex   | .NET 10.0 | machine readable | 396.36 ns | 7.677 ns |  5.60 | 0.0238 | 0.0085 | 0.0008 |     298 B |
+|         |           |                  |           |          |       |        |        |        |           |
+| Qowaiv  | .NET 11.0 | machine readable |  70.40 ns | 1.276 ns |  1.00 | 0.0002 |      - |      - |       3 B |
+| IbanNet | .NET 11.0 | machine readable | 404.63 ns | 7.610 ns |  5.75 | 0.0131 | 0.0123 | 0.0008 |     161 B |
+| Regex   | .NET 11.0 | machine readable | 392.37 ns | 7.725 ns |  5.57 | 0.0243 | 0.0086 | 0.0007 |     298 B |
 
 ### JSON Deserialization
 
@@ -122,7 +122,7 @@ The table below compares deserializing an IBAN from a JSON string.
 ```
 BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10251)
 12th Gen Intel Core i7-12700H 2.69GHz, 1 CPU, 20 logical and 14 physical cores
-Memory: 31,68 GB Total, 11,77 GB Available
+Memory: 31,68 GB Total, 10,97 GB Available
 .NET SDK 11.0.100
   [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v3
   Job-ILQBPD : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
@@ -131,13 +131,13 @@ Memory: 31,68 GB Total, 11,77 GB Available
 InvocationCount=1  UnrollFactor=1
 ```
 
-| Method   | Runtime   | Mean      | Error    | Ratio | Gen0   | Allocated |
-|--------- |---------- |----------:|---------:|------:|-------:|----------:|
-| Qowaiv   | .NET 10.0 | 122.19 ns | 3.023 ns |  1.00 |      - |     106 B |
-| IbanNet  | .NET 10.0 | 433.02 ns | 8.602 ns |  3.56 | 0.0100 |     264 B |
-|          |           |           |          |       |        |           |
-| Qowaiv   | .NET 11.0 | 126.45 ns | 2.906 ns |  1.00 |      - |     106 B |
-| IbanNet  | .NET 11.0 | 413.67 ns | 8.259 ns |  3.29 | 0.0100 |     264 B |
+| Method  | Runtime   | Mean      | Error    | Median    | Ratio | Gen0   | Allocated |
+|-------- |---------- |----------:|---------:|----------:|------:|-------:|----------:|
+| Qowaiv  | .NET 10.0 | 121.27 ns | 2.942 ns | 121.67 ns |  1.00 |      - |     106 B |
+| IbanNet | .NET 10.0 | 425.35 ns | 8.465 ns | 424.55 ns |  3.52 | 0.0100 |     264 B |
+|         |           |           |          |           |       |        |           |
+| Qowaiv  | .NET 11.0 | 123.99 ns | 3.896 ns | 122.45 ns |  1.00 |      - |     106 B |
+| IbanNet | .NET 11.0 | 424.43 ns | 8.390 ns | 421.82 ns |  3.45 | 0.0100 |     264 B |
 
 ### JSON Serialization
 
@@ -145,26 +145,26 @@ The table below compares serializing an IBAN to a JSON string. Here the baseline
 These results are from an earlier run (2026-12-16), with IbanNet 6.2.1 and .NET 11.0.0.
 
 ```
-BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.9974)
+BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10251)
 12th Gen Intel Core i7-12700H 2.69GHz, 1 CPU, 20 logical and 14 physical cores
-Memory: 31,68 GB Total, 5,79 GB Available
+Memory: 31,68 GB Total, 11,24 GB Available
 .NET SDK 11.0.100
-  [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+  [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v3
   Job-ILQBPD : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
-  Job-QXIGGE : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+  Job-QXIGGE : .NET 11.0.1 (11.0.1, 11.0.126.57004), X64 RyuJIT x86-64-v3
 
 InvocationCount=1  UnrollFactor=1  Alloc Ratio=NA
 ```
 
 | Method  | Runtime   | Mean     | Error    | Ratio | Allocated |
-|---------|-----------|---------:|---------:|------:|----------:|
-| String  | .NET 10.0 | 30.82 ns | 1.358 ns |  1.00 |         - |
-| Qowaiv  | .NET 10.0 | 27.60 ns | 0.972 ns |  0.91 |         - |
-| IbanNet | .NET 10.0 | 31.57 ns | 1.090 ns |  1.04 |         - |
+|-------- |---------- |---------:|---------:|------:|----------:|
+| String  | .NET 10.0 | 26.09 ns | 0.698 ns |  1.00 |         - |
+| Qowaiv  | .NET 10.0 | 26.21 ns | 0.625 ns |  1.00 |         - |
+| IbanNet | .NET 10.0 | 31.01 ns | 0.701 ns |  1.19 |         - |
 |         |           |          |          |       |           |
-| String  | .NET 11.0 | 27.46 ns | 1.080 ns |  1.00 |         - |
-| Qowaiv  | .NET 11.0 | 27.68 ns | 0.954 ns |  1.02 |         - |
-| IbanNet | .NET 11.0 | 29.67 ns | 1.007 ns |  1.09 |         - |
+| String  | .NET 11.0 | 25.76 ns | 0.528 ns |  1.01 |         - |
+| Qowaiv  | .NET 11.0 | 25.67 ns | 0.640 ns |  1.00 |         - |
+| IbanNet | .NET 11.0 | 28.44 ns | 0.628 ns |  1.11 |         - |
 
 ## Choosing an IBAN library
 

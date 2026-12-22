@@ -1,11 +1,12 @@
 using Qowaiv.Validation.DataAnnotations;
-using Qowaiv.Validation.TestData;
+using Specs.Validation.TestData;
+using Specs.Validation.TestData.Small;
 
 namespace Specs.Benchmarks.Data_Annotations;
 
 public class Validate_is_valid_for
 {
-    private readonly BenchmarkModel Model = BenchmarkModel.New(1000);
+    private readonly SmallModel Model = Data.Small(1000);
 
     [Test]
     public void Qowaiv_AnnotatedModelValidator()
@@ -13,7 +14,7 @@ public class Validate_is_valid_for
 
     [Test]
     public void FluentValidation_AbstractValidator()
-        => new BenchmarkModelValidator().Validate(Model).IsValid.Should().BeTrue();
+        => new SmallModelValidator().Validate(Model).IsValid.Should().BeTrue();
 
     [Test]
     public void MiniValidator()
@@ -22,7 +23,7 @@ public class Validate_is_valid_for
 
 public class Validate_is_valid_for_not_circular
 {
-    private readonly NotCircularBenchmarkModel Model = NotCircularBenchmarkModel.New(1000);
+    private readonly NotCircularModel Model = Data.NotCircular(1000);
 
     [Test]
     public void Qowaiv_AnnotatedModelValidator()
@@ -30,7 +31,7 @@ public class Validate_is_valid_for_not_circular
 
     [Test]
     public void FluentValidation_AbstractValidator()
-        => new NotCircularBenchmarkModelValidator().Validate(Model).IsValid.Should().BeTrue();
+        => new NotCircularModelValidator().Validate(Model).IsValid.Should().BeTrue();
 
     [Test]
     public void MiniValidator()

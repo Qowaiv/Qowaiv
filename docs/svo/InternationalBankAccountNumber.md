@@ -11,6 +11,13 @@ iban.ToString("H"); // NL20 INGB 0001 2345 67 (with non-breaking spaces).
 iban.ToString("O"); // NL20XXXXXXXXXXX567 (obfuscated).
 ```
 
+## Performance
+
+Qowaiv parses IBANs with a specialized span-based parser (no regex, minimal
+allocations). See the
+[Qowaiv IBAN vs IBAN.NET performance benchmark](../benchmarks/Iban.md) for
+reproducible BenchmarkDotNet results.
+
 ## Supported countries
 An overview of all IBANs supported. IBANs for countries not included are
 considered valid if their length is between 12 and 36, and if they satisfy

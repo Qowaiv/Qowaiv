@@ -41,6 +41,12 @@
       "qowaiv": {
         "type": "Project"
       },
+      "qowaiv.locale.nl": {
+        "type": "Project",
+        "dependencies": {
+          "Qowaiv": "[11.2.1, )"
+        }
+      },
       "qowaiv.validation.abstractions": {
         "type": "Project"
       },
@@ -124,6 +130,12 @@
       },
       "qowaiv": {
         "type": "Project"
+      },
+      "qowaiv.locale.nl": {
+        "type": "Project",
+        "dependencies": {
+          "Qowaiv": "[11.2.1, )"
+        }
       },
       "qowaiv.validation.abstractions": {
         "type": "Project"

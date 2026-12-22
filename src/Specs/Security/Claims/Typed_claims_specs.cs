@@ -1,5 +1,3 @@
-using Qowaiv.Globalization;
-using Qowaiv.Linq;
 using Qowaiv.Security.Claims;
 using System.Security.Claims;
 
@@ -128,25 +126,29 @@ public class Converts_from_value
 public class Has_no_value_for
 {
     [Test]
-    public void empty_country()
-        => new CountryClaim(Country.Empty).HasValue.Should().BeFalse();
+    [Arguments("")]
+    [Arguments("?")]
+    public void not_known_country_from_value(Country country)
+        => new CountryClaim(country).HasValue.Should().BeFalse();
 
     [Test]
-    public void unknown_country_from_value()
-        => new CountryClaim(Country.Unknown).HasValue.Should().BeFalse();
+    [Arguments("")]
+    [Arguments("?")]
+
+    public void unknown_country_from_raw(string raw)
+        => new CountryClaim(raw).HasValue.Should().BeFalse();
 
     [Test]
-    public void unknown_country_from_raw()
-    {
-        var claim = new CountryClaim("?");
-
-        claim.HasValue.Should().BeFalse();
-        claim.Value.Should().Be(Qowaiv.Globalization.Country.Empty);
-    }
+    [Arguments("")]
+    [Arguments("?")]
+    public void not_known_email_address_from_value(EmailAddress email)
+        => new EmailClaim(email).HasValue.Should().BeFalse();
 
     [Test]
-    public void empty_email_address()
-        => new EmailClaim(EmailAddress.Empty).HasValue.Should().BeFalse();
+    [Arguments("")]
+    [Arguments("?")]
+    public void not_known_email_address_from_raw(string raw)
+        => new EmailClaim(raw).HasValue.Should().BeFalse();
 
     [Test]
     public void invalid_date_of_birth()

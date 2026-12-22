@@ -10,18 +10,19 @@ drop-in alternative.
 
 ## Recommendation
 
-For hot-path IBAN parsing and deserialization, choose Qowaiv. In these BenchmarkDotNet runs:
+Choose Qowaiv for IBAN parsing and deserialization. In these BenchmarkDotNet runs:
 
-- Machine-readable parsing is about **7.1× faster** on .NET 10 and **5.6×
+- Machine-readable parsing is about **5.9× faster** on .NET 10 and **5.7×
   faster** on .NET 11 than IbanNet, while allocating **3 B** instead of **161 B**
   per operation.
-- Human-readable parsing is about **3.1× faster** on .NET 10 and **2.7× faster** on .NET 11.
-- JSON deserialization is about **3.5× faster** on .NET 10 and **3.3× faster** on .NET 11.
+- Human-readable parsing is about **3.1× faster** on .NET 10 and **2.8× faster** on .NET 11.
+- JSON deserialization is about **3.6× faster** on .NET 10 and **3.3× faster** on .NET 11.
 - JSON serialization differs by only a few nanoseconds; that difference should not drive library choice.
 
-Choose IbanNet when you need its extra functionality, such as the bank and
-branch identifiers from its registry, or when IBAN parsing is not a bottleneck.
-These are microbenchmarks, not a full feature comparison.
+Choose IbanNet only when you need its extra functionality, such as the bank and
+branch identifiers from its registry. When IBAN parsing is not a bottleneck, we
+still prefer Qowaiv: `InternationalBankAccountNumber` is a value type that you
+can parse directly. These are microbenchmarks, not a full feature comparison.
 
 ## Usage
 
@@ -51,10 +52,10 @@ for formatting options and supported countries.
 | Item | Version / value |
 |------|-----------------|
 | Qowaiv | 11.2.1 |
-| IbanNet | 6.2.1 |
+| IbanNet | 6.3.1 |
 | BenchmarkDotNet | 0.16.0-preview.2 |
-| Runtimes | .NET 10.0.15 and .NET 11.0.0 |
-| Published | 2026-12-16 |
+| Runtimes | .NET 10.0.15 and .NET 11.0.1 |
+| Published | 2026-12-22 |
 | Source | [`IbanBenchmark.cs`](https://github.com/Qowaiv/Qowaiv/blob/main/benchmarks/Bench/IbanBenchmark.cs),<br>[`Data.cs`](https://github.com/Qowaiv/Qowaiv/blob/main/benchmarks/Bench/Data.cs) |
 
 Versions reflect the repository at the publication date. Re-run the benchmarks
@@ -96,19 +97,19 @@ Memory: 31,68 GB Total, 11,18 GB Available
 | Method   | Runtime   | Categories       | Mean      | Error    | Ratio | Gen0   | Gen1   | Gen2   | Allocated |
 |--------- |---------- |----------------- |----------:|---------:|------:|-------:|-------:|-------:|----------:|
 | Qowaiv   | .NET 10.0 | human readable   | 142.77 ns | 2.677 ns |  1.00 | 0.0061 | 0.0059 |      - |      77 B |
-| Iban.NET | .NET 10.0 | human readable   | 444.35 ns | 8.670 ns |  3.12 | 0.0133 | 0.0125 | 0.0008 |     161 B |
+| IbanNet  | .NET 10.0 | human readable   | 444.35 ns | 8.670 ns |  3.12 | 0.0133 | 0.0125 | 0.0008 |     161 B |
 | Regex    | .NET 10.0 | human readable   | 406.98 ns | 7.095 ns |  2.85 | 0.0254 | 0.0092 | 0.0008 |     309 B |
 |          |           |                  |           |          |       |        |        |        |           |
 | Qowaiv   | .NET 11.0 | human readable   | 143.66 ns | 2.799 ns |  1.00 | 0.0061 | 0.0059 |      - |      77 B |
-| Iban.NET | .NET 11.0 | human readable   | 401.21 ns | 5.935 ns |  2.79 | 0.0131 | 0.0125 | 0.0006 |     161 B |
+| IbanNet  | .NET 11.0 | human readable   | 401.21 ns | 5.935 ns |  2.79 | 0.0131 | 0.0125 | 0.0006 |     161 B |
 | Regex    | .NET 11.0 | human readable   | 411.12 ns | 7.831 ns |  2.86 | 0.0254 | 0.0092 | 0.0008 |     309 B |
 |          |           |                  |           |          |       |        |        |        |           |
 | Qowaiv   | .NET 10.0 | machine readable |  72.23 ns | 1.406 ns |  1.00 | 0.0002 |      - |      - |       3 B |
-| Iban.NET | .NET 10.0 | machine readable | 425.96 ns | 8.471 ns |  5.90 | 0.0133 | 0.0125 | 0.0008 |     161 B |
+| IbanNet  | .NET 10.0 | machine readable | 425.96 ns | 8.471 ns |  5.90 | 0.0133 | 0.0125 | 0.0008 |     161 B |
 | Regex    | .NET 10.0 | machine readable | 397.01 ns | 7.372 ns |  5.50 | 0.0238 | 0.0085 | 0.0008 |     298 B |
 |          |           |                  |           |          |       |        |        |        |           |
 | Qowaiv   | .NET 11.0 | machine readable |  71.26 ns | 1.409 ns |  1.00 | 0.0002 |      - |      - |       3 B |
-| Iban.NET | .NET 11.0 | machine readable | 403.20 ns | 7.550 ns |  5.66 | 0.0131 | 0.0123 | 0.0008 |     161 B |
+| IbanNet  | .NET 11.0 | machine readable | 403.20 ns | 7.550 ns |  5.66 | 0.0131 | 0.0123 | 0.0008 |     161 B |
 | Regex    | .NET 11.0 | machine readable | 390.78 ns | 7.476 ns |  5.49 | 0.0238 | 0.0085 | 0.0008 |     298 B |
 
 ### JSON Deserialization
@@ -130,14 +131,15 @@ InvocationCount=1  UnrollFactor=1
 | Method   | Runtime   | Mean      | Error    | Ratio | Gen0   | Allocated |
 |--------- |---------- |----------:|---------:|------:|-------:|----------:|
 | Qowaiv   | .NET 10.0 | 122.19 ns | 3.023 ns |  1.00 |      - |     106 B |
-| Iban.NET | .NET 10.0 | 433.02 ns | 8.602 ns |  3.56 | 0.0100 |     264 B |
+| IbanNet  | .NET 10.0 | 433.02 ns | 8.602 ns |  3.56 | 0.0100 |     264 B |
 |          |           |           |          |       |        |           |
 | Qowaiv   | .NET 11.0 | 126.45 ns | 2.906 ns |  1.00 |      - |     106 B |
-| Iban.NET | .NET 11.0 | 413.67 ns | 8.259 ns |  3.29 | 0.0100 |     264 B |
+| IbanNet  | .NET 11.0 | 413.67 ns | 8.259 ns |  3.29 | 0.0100 |     264 B |
 
 ### JSON Serialization
 
 The table below compares serializing an IBAN to a JSON string. Here the baseline is `String`, not Qowaiv.
+These results are from an earlier run (2026-12-16), with IbanNet 6.2.1 and .NET 11.0.0.
 
 ```
 BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.9974)
@@ -167,9 +169,9 @@ InvocationCount=1  UnrollFactor=1  Alloc Ratio=NA
 |----------|----------------|--------|
 | Many valid IBANs are parsed per request or per batch | Qowaiv | Largest measured throughput and allocation advantage. |
 | IBANs are deserialized from JSON in a hot path | Qowaiv | About 3× faster and less than half the allocations in these runs. |
-| Only serializing an already-parsed IBAN | Either | Serialization differs by only a few nanoseconds; choose on API fit. |
+| Only serializing an already-parsed IBAN | Qowaiv | Serialization is about equally fast; Qowaiv's IBAN is a value type that you can parse directly. |
 | Bank or branch identifiers, or IbanNet's API, are required | IbanNet | Feature/API fit outweighs the measured parser difference. |
-| Occasional parsing with no measurable bottleneck | Either | Microbenchmark differences are unlikely to affect the application. |
+| Occasional parsing with no measurable bottleneck | Qowaiv | The speed difference is unlikely to matter; Qowaiv's IBAN is a value type that you can parse directly. |
 
 ## What this benchmark does not measure
 

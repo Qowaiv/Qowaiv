@@ -14,11 +14,6 @@ This package contains multiple Single Value Objects, including but not limited t
 - Generic ID
 - Generic SVO
 
-## Performance
-`InternationalBankAccountNumber` uses a specialized parser, without regular
-expressions, and parses IBANs 3–7× faster than IbanNet (IBAN.NET). See the
-[benchmarks](https://qowaiv.org/benchmarks/) for the results and how to
-reproduce them.
-
 ## Further reading
-More info can be found at https://github.com/Qowaiv/Qowaiv.
+More info can be found at https://github.com/Qowaiv/Qowaiv. Benchmarks are
+published at https://qowaiv.org/benchmarks/.

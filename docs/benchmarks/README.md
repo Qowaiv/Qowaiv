@@ -26,7 +26,7 @@ with Qowaiv's `InternationalBankAccountNumber` (package
 [`Qowaiv`](https://www.nuget.org/packages/Qowaiv)) and
 [IbanNet](https://github.com/skwasjer/IbanNet), with a regex parser as reference.
 
-- Qowaiv parses IBANs 3–7× faster than IbanNet. For machine-readable input it
+- Qowaiv parses IBANs 3–6× faster than IbanNet. For machine-readable input it
   allocates 3 B per IBAN, against 161 B for IbanNet.
 - Qowaiv reads IBANs from JSON more than 3× faster than IbanNet. Writing them
   to JSON is about equally fast.

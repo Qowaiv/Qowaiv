@@ -24,7 +24,7 @@ public partial class IbanBenchmark
         public Iban[]? Qowaiv()
             => JsonSerializer.Deserialize<Iban[]>(Stream1, options: Default);
 
-        [Benchmark(Description = "Iban.NET", OperationsPerInvoke = Data.Iban.Iterations)]
+        [Benchmark(Description = "IbanNet", OperationsPerInvoke = Data.Iban.Iterations)]
         public IbanObject[]? Iban_NET()
            => JsonSerializer.Deserialize<IbanObject[]>(Stream1, options: Default);
     }
@@ -45,7 +45,7 @@ public partial class IbanBenchmark
             return Stream1;
         }
 
-        [Benchmark(Description = "Iban.NET", OperationsPerInvoke = Data.Iban.Iterations)]
+        [Benchmark(Description = "IbanNet", OperationsPerInvoke = Data.Iban.Iterations)]
         public Stream Iban_NET()
         {
             JsonSerializer.Serialize(Writer1, Data.Iban.Iban_NET, options: Default);
@@ -78,7 +78,7 @@ public partial class IbanBenchmark
             return Ibans;
         }
 
-        [Benchmark(Description = "Iban.NET", OperationsPerInvoke = Data.Iban.Iterations)]
+        [Benchmark(Description = "IbanNet", OperationsPerInvoke = Data.Iban.Iterations)]
         [BenchmarkCategory("machine readable")]
         public IbanObject?[] IbanNet_MachineReadable()
         {
@@ -119,7 +119,7 @@ public partial class IbanBenchmark
             return Ibans;
         }
 
-        [Benchmark(Description = "Iban.NET", OperationsPerInvoke = Data.Iban.Iterations)]
+        [Benchmark(Description = "IbanNet", OperationsPerInvoke = Data.Iban.Iterations)]
         [BenchmarkCategory("human readable")]
         public IbanObject?[] IbanNet_HumanReadable()
         {

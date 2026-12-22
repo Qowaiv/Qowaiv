@@ -40,12 +40,10 @@ BBAN lookups, assumes machine readable input first, and tries to reduce the
 `mod 97` operations to the bare minimum.
 
 Both IbanNet (IBAN.NET) and a regex implementation are added for reference.
-Notice that the regex implementation is already way faster than the regex based
-version that was used within Qowaiv in the past.
 
 The results are published on [qowaiv.org](https://qowaiv.org/benchmarks/Iban/),
 with versions, environment, and reproduction steps. In short: Qowaiv parses
-IBANs 3–7× faster than IbanNet, allocates 3 B instead of 161 B per
+IBANs 3–6× faster than IbanNet, allocates 3 B instead of 161 B per
 machine-readable IBAN, and reads IBANs from JSON more than 3× faster.
 
 ## Decimal round

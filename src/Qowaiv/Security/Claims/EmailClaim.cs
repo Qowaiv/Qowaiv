@@ -19,7 +19,7 @@ public sealed class EmailClaim : Claim<EmailAddress>
 
     /// <inheritdoc />
     protected override bool TryConvert(out EmailAddress value)
-        => EmailAddress.TryParse(Raw, out value);
+        => EmailAddress.TryParse(Raw, out value) && Value.IsKnown;
 
     /// <summary>Converts claims all non-<see cref="EmailClaim"/>s.</summary>
     [Pure]

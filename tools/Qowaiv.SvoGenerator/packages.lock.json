@@ -175,7 +175,7 @@
         "dependencies": {
           "AwesomeAssertions": "[9.6.0, )",
           "Qowaiv.TestTools": "[11.2.1, )",
-          "TUnit.Core": "[1.94.1, )"
+          "TUnit.Core": "[1.95.2, )"
         }
       },
       "Newtonsoft.Json": {
@@ -186,9 +186,9 @@
       },
       "TUnit.Core": {
         "type": "CentralTransitive",
-        "requested": "[1.94.1, )",
-        "resolved": "1.94.1",
-        "contentHash": "xcziB/ga6D+lIxkYMGtujy3H2g0VkQX8RGXK0ize6hsziR2Ic9Q29HKIP9i/o3Bi9I93FIeyk3kDypGsg7wzCQ=="
+        "requested": "[1.95.2, )",
+        "resolved": "1.95.2",
+        "contentHash": "oc8bP6t+yib71Xf30zffshjXFCuOZWTTNE4BcIzFCc1kgLfvGugZZdXKjmzTF4FXi3NzuKDsnQSXcP+WucBQwA=="
       }
     }
   }

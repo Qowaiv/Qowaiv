@@ -34,9 +34,9 @@
       },
       "MongoDB.Bson": {
         "type": "Direct",
-        "requested": "[3.14.1, )",
-        "resolved": "3.14.1",
-        "contentHash": "ljmATiszGAAQC1nYudvdCTBJF96x2nOy1c4CBDw7vfUggDTL9NOdO93b2C8t7IAycerWNveDLwsfeELYRDxhjw==",
+        "requested": "[3.14.2, )",
+        "resolved": "3.14.2",
+        "contentHash": "hz8lPIMbL+aX7qDRIxO74bO71n0BN3oVdXO1a5Fn+MyXtk8PuqLNzoayxfhKoa9yFMEHea7oRFyuweGSl7pCgQ==",
         "dependencies": {
           "System.Memory": "4.5.5",
           "System.Runtime.CompilerServices.Unsafe": "5.0.0"
@@ -135,9 +135,9 @@
       },
       "MongoDB.Bson": {
         "type": "Direct",
-        "requested": "[3.14.1, )",
-        "resolved": "3.14.1",
-        "contentHash": "ljmATiszGAAQC1nYudvdCTBJF96x2nOy1c4CBDw7vfUggDTL9NOdO93b2C8t7IAycerWNveDLwsfeELYRDxhjw=="
+        "requested": "[3.14.2, )",
+        "resolved": "3.14.2",
+        "contentHash": "hz8lPIMbL+aX7qDRIxO74bO71n0BN3oVdXO1a5Fn+MyXtk8PuqLNzoayxfhKoa9yFMEHea7oRFyuweGSl7pCgQ=="
       },
       "PolySharp": {
         "type": "Direct",
@@ -191,9 +191,9 @@
       },
       "MongoDB.Bson": {
         "type": "Direct",
-        "requested": "[3.14.1, )",
-        "resolved": "3.14.1",
-        "contentHash": "ljmATiszGAAQC1nYudvdCTBJF96x2nOy1c4CBDw7vfUggDTL9NOdO93b2C8t7IAycerWNveDLwsfeELYRDxhjw=="
+        "requested": "[3.14.2, )",
+        "resolved": "3.14.2",
+        "contentHash": "hz8lPIMbL+aX7qDRIxO74bO71n0BN3oVdXO1a5Fn+MyXtk8PuqLNzoayxfhKoa9yFMEHea7oRFyuweGSl7pCgQ=="
       },
       "PolySharp": {
         "type": "Direct",

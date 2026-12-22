@@ -6,16 +6,19 @@ namespace Qowaiv.Security.Claims;
 /// <typeparam name="TClaim">
 /// The claim type to handle.
 /// </typeparam>
-internal readonly struct ClaimEnumerable<TClaim>(IEnumerable<Claim> claims, ClaimConverter? converter = null) : IEnumerable<TClaim> where TClaim : Claim
+internal readonly struct ClaimEnumerable<TClaim>(IEnumerable<Claim> claims) : IEnumerable<TClaim> where TClaim : Claim
 {
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private readonly IEnumerable<Claim> Claims = claims;
 
-    private readonly ClaimInfo Info = (converter ?? ClaimConverter.Global).TryAdd(typeof(TClaim), out _);
+    private readonly ClaimInfo Info = ClaimConverter.Global.TryAdd(typeof(TClaim), out _);
 
     /// <inheritdoc />
     [Pure]
-    public IEnumerator<TClaim> GetEnumerator() => new Enumerator(Claims.GetEnumerator(), Info);
+    public IEnumerator<TClaim> GetEnumerator()
+        => Info.HasValue
+            ? new Enumerator(Claims.GetEnumerator(), Info)
+            : Enumerable.OfType<TClaim>(Claims).GetEnumerator();
 
     /// <inheritdoc />
     [Pure]

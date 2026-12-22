@@ -1,5 +1,8 @@
 # Qowaiv IBAN vs IbanNet performance benchmark
 
+In these benchmarks, Qowaiv parses IBANs 3–6× faster than IbanNet (IBAN.NET), and
+reads them from JSON more than 3× faster, on both .NET 10 and .NET 11.
+
 This benchmark compares parsing an [IBAN](../svo/InternationalBankAccountNumber.md)
 with Qowaiv's `InternationalBankAccountNumber` (package
 [`Qowaiv`](https://www.nuget.org/packages/Qowaiv)) and

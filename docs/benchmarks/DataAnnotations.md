@@ -1,14 +1,17 @@
 # Qowaiv.Validation.DataAnnotations vs MiniValidation vs FluentValidation performance benchmark
 
-Microsoft's [data annotations](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations)
-allow decorating models to define their constraints/invariants. Although using
-[SVOs](../svo/README.md) can reduce the need for data annotations dramatically,
-annotations still have their role.
+In these benchmarks, Qowaiv.Validation.DataAnnotations validates models 2–8×
+faster than MiniValidation and 1.2–4.3× faster than FluentValidation.
 
 This benchmark compares the `AnnotatedModelValidator` of the
 [`Qowaiv.Validation.DataAnnotations`](https://www.nuget.org/packages/Qowaiv.Validation.DataAnnotations)
 package with [MiniValidation](https://github.com/DamianEdwards/MiniValidation)
 and [FluentValidation](https://fluentvalidation.net).
+
+Microsoft's [data annotations](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations)
+allow decorating models to define their constraints/invariants. Although using
+[SVOs](../svo/README.md) can reduce the need for data annotations dramatically,
+annotations still have their role.
 
 ## Recommendation
 

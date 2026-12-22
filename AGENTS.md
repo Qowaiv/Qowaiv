@@ -8,7 +8,8 @@ Qowaiv is a (Single) Value Object library for DDD (Date, EmailAddress, IBAN, Mon
 ## Layout
 - `qowaiv.slnx` - solution.
 - `src/` - libraries: `Qowaiv` (core), `Qowaiv.Data.SqlClient`, `Qowaiv.EntityFrameworkCore`, `Qowaiv.CodeGeneration*`, `Qowaiv.Diagnostics.Contracts` (analyzer used by core), `Qowaiv.TestTools`.
-- `specs/` - tests: `Qowaiv.Specs` (main), `Qowaiv.Specs.Generated`, `Qowaiv.Diagnostics.Contracts.Specs`, `Specs.EFCore`, `Bench` (BenchmarkDotNet).
+- `specs/` - tests: `Qowaiv.Specs` (main), `Qowaiv.Specs.Generated`, `Qowaiv.Diagnostics.Contracts.Specs`, `Specs.EFCore`.
+- `benchmarks/` - BenchmarkDotNet projects: `Bench`, `Bench.Validation`, `Bench.DomainModel`. The results are published in `docs/benchmarks/`.
 - `tools/Qowaiv.SvoGenerator`, `shared/` (linked source files), `props/` (shared MSBuild props), `example/`.
 
 ## Build & test

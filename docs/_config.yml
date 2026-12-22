@@ -7,5 +7,30 @@ permalink: pretty
 # The site's own layout (_layouts, _includes, assets) instead of a theme. jekyll-seo-tag writes the
 # description and canonical link ({% seo %} in _includes/head.html); GitHub Pages allows it. The
 # layouts write the <title> themselves, in the same form (_includes/page-title.html).
+# jekyll-sitemap writes sitemap.xml, and a robots.txt that points to it.
 plugins:
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Descriptions for search engines, instead of the site's own. They are here and not in the front
+# matter of the pages, as GitHub Pages only serves the Markdown of a page without front matter
+# (_includes/llms-source.html). No results in them: those are in the pages, and change with a new run.
+defaults:
+  - scope:
+      path: benchmarks/README.md
+    values:
+      description: >-
+        BenchmarkDotNet benchmarks of Qowaiv for .NET: IBAN parsing compared with IbanNet, and model
+        validation compared with MiniValidation and FluentValidation.
+  - scope:
+      path: benchmarks/Iban.md
+    values:
+      description: >-
+        Qowaiv vs IbanNet (IBAN.NET): BenchmarkDotNet results for parsing IBANs and for reading and
+        writing them as JSON in .NET, and how to reproduce them.
+  - scope:
+      path: benchmarks/DataAnnotations.md
+    values:
+      description: >-
+        Qowaiv.Validation.DataAnnotations vs MiniValidation vs FluentValidation: BenchmarkDotNet
+        results for validating .NET models, and how to reproduce them.

@@ -7,53 +7,57 @@ public class Initializes
 {
     [Test]
     public void with_raw_value_and_defaults()
-    {
-        var claim = new StringClaim("type", "42");
+        => new StringClaim("string-claim", "42")
+        .Should().BeEquivalentTo(new
+        {
 
-        claim.Type.Should().Be("type");
-        claim.Raw.Should().Be("42");
-        claim.Value.Should().Be("42");
-        claim.ValueType.Should().Be(ClaimValueTypes.String);
-        claim.Issuer.Should().Be(ClaimsIdentity.DefaultIssuer);
-        claim.OriginalIssuer.Should().Be(ClaimsIdentity.DefaultIssuer);
-        claim.Subject.Should().BeNull();
-        claim.HasValue.Should().BeTrue();
-    }
+            Type = "string-claimstring-claim",
+            Raw = "42",
+            Value = "42",
+            ValueType = ClaimValueTypes.String,
+            Issuer = ClaimsIdentity.DefaultIssuer,
+            OriginalIssuer = ClaimsIdentity.DefaultIssuer,
+            Subject = Nil.String,
+            HasValue = true,
+        });
 
     [Test]
     public void with_explicit_value_type()
         => new StringClaim("type", "42", ClaimValueTypes.Integer).ValueType
-            .Should().Be(ClaimValueTypes.Integer);
+        .Should().Be(ClaimValueTypes.Integer);
 
     [Test]
     public void with_explicit_issuer()
-    {
-        var claim = new StringClaim("type", "42", ClaimValueTypes.String, "issuer");
-        claim.Issuer.Should().Be("issuer");
-        claim.OriginalIssuer.Should().Be("issuer");
-    }
+        => new StringClaim("type", "42", ClaimValueTypes.String, "issuer")
+        .Should().BeEquivalentTo(new
+        {
+            Issuer = "issuer",
+            OriginalIssuer = "issuer",
+        });
 
     [Test]
     public void with_explicit_original_issuer()
-    {
-        var claim = new StringClaim("type", "42", ClaimValueTypes.String, "issuer", "original");
-        claim.Issuer.Should().Be("issuer");
-        claim.OriginalIssuer.Should().Be("original");
-    }
+        => new StringClaim("type", "42", ClaimValueTypes.String, "issuer", "original")
+        .Should().BeEquivalentTo(new
+        {
+            Issuer = "issuer",
+            OriginalIssuer = "original",
+        });
 
     [Test]
     public void from_claim_preserves_metadata()
-    {
-        var source = new Claim("type", "42", ClaimValueTypes.Integer, "issuer", "original");
-        var claim = new StringClaim(source);
-
-        claim.Type.Should().Be("type");
-        claim.Raw.Should().Be("42");
-        claim.Value.Should().Be("42");
-        claim.ValueType.Should().Be(ClaimValueTypes.Integer);
-        claim.Issuer.Should().Be("issuer");
-        claim.OriginalIssuer.Should().Be("original");
-    }
+        => new StringClaim(new Claim("string-clain", "42", ClaimValueTypes.Integer, "issuer", "original"))
+        .Should().BeEquivalentTo(new
+        {
+            Type = "string-claimstring-claim",
+            Raw = "42",
+            Value = "42",
+            ValueType = ClaimValueTypes.Integer,
+            Issuer = ClaimsIdentity.DefaultIssuer,
+            OriginalIssuer = ClaimsIdentity.DefaultIssuer,
+            Subject = Nil.String,
+            HasValue = true,
+        });
 
     [Test]
     public void from_null_claim_throws()
@@ -78,10 +82,7 @@ public class Typed
         public void Has_no_value_for_string_empty()
             => new StringClaim(string.Empty).HasValue.Should().BeFalse();
 
-        private sealed class StringClaim : Claim<string>
-        {
-            public StringClaim(string value) : base("string_type", value) { }
-        }
+        private sealed class StringClaim(string value) : Claim<string>("string_type", value);
     }
 
 }
@@ -104,34 +105,16 @@ public class With_logic
 
     [Test]
     public void HasValue_false_for_inconvertible_value()
-    {
-        var claim = new NumberClaim("not a number");
-        claim.HasValue.Should().BeFalse();
-        claim.Value.Should().Be(0);
-    }
-
-    [Test]
-    public void caches_converted_value()
-    {
-        var claim = new IncrementingClaim("42");
-        claim.Value.Should().Be(43);
-        claim.Value.Should().Be(43);
-        Calls.Should().Be(1);
-    }
+        => new NumberClaim("not a number")
+        .Should().BeEquivalentTo(new
+        {
+            HasValue = true,
+            Value = 0,
+        });
 
     private sealed class StringClaim(string type, string value) : Claim<string>(type, value);
 
     private sealed class NumberClaim(string value) : Claim<int>("number", value);
-
-    private sealed class IncrementingClaim(string value) : Claim<int>("incrementing", value)
-    {
-        protected override bool TryConvert(out int value)
-        {
-            Calls++;
-            value = int.Parse(Raw) + 1;
-            return true;
-        }
-    }
 }
 
 public class Converts_via

@@ -5,18 +5,8 @@ using System.Security.Claims;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Security.Claims.Claims_specs;
-
-public class Initializes
-{
-    [Test]
-    public void available_converters()
-        => ClaimConverter.Global.Convert<EmailClaim>(new Claim("email", "info@qowaiv.org"))
-            .Should().BeOfType<EmailClaim>()
-            .And.Subject.As<EmailClaim>().Value.Should().Be(EmailAddress.Parse("info@qowaiv.org"));
-}
-
 #if !NET48
+namespace Security.Claims.Claims_specs;
 
 public class Json
 {
@@ -56,35 +46,11 @@ public class Json
 public class Custom
 {
     [Test]
-    public void Not_automatically_selected_for_non_global()
-    {
-        var converter = new ClaimConverter();
-        var claim = converter.Convert<ResourceAccessClaim>(new Claim("resource_access", """{"app":{"roles":["admin","poweruser"]}}"""));
-        claim.Should().NotBeNull();
-    }
-
-    [Test]
-    public void Automatically_selected_forglobal()
-    {
-        var converter = ClaimConverter.Global;
-        var claim = converter.Convert<ResourceAccessClaim>(new Claim("resource_access", """{"app":{"roles":["admin","poweruser"]}}"""));
-        claim.Should().NotBeNull();
-    }
-
-    [Test]
-    public void Can_convert()
-    {
-        var claim = new ResourceAccessClaim("""{"app":{"roles":["admin","poweruser"]}}""");
-        claim.Should().BeEquivalentTo(new ResourceAccessClaim(["admin", "poweruser"]));
-    }
-
-    [Test]
-    public void Selects()
+    public void Is_found()
     {
         Claim[] claims = [new Claim("resource_access", """{"app":{"roles":["admin","poweruser"]}}""")];
-
-        claims.FindFirst<ResourceAccessClaim>()!.Value
-            .Should().Equal("admin", "poweruser");
+        var typed = claims.OfType<ResourceAccessClaim>().Single();
+        typed.Should().BeEquivalentTo(new ResourceAccessClaim(["admin", "poweruser"]));
     }
 
     [ClaimType("resource_access")]

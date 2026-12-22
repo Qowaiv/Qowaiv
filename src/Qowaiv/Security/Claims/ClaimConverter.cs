@@ -16,7 +16,7 @@ namespace Qowaiv.Security.Claims;
 /// of relying on discovery order.
 /// </remarks>
 [Mutable]
-public sealed class ClaimConverter : IReadOnlyCollection<Type>
+internal sealed class ClaimConverter : IReadOnlyCollection<Type>
 {
     /// <summary>
     /// A global singleton instance of the <see cref="ClaimConverter"/>,
@@ -24,94 +24,23 @@ public sealed class ClaimConverter : IReadOnlyCollection<Type>
     /// claims found in the assemblies that are loaded on first access (except
     /// <c>Qowaiv</c>, <c>System.*</c>, and <c>Microsoft.*</c>).
     /// </summary>
-    public static ClaimConverter Global { get; } = new(true);
+    public static ClaimConverter Global { get; } = new();
 
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-    private readonly ConcurrentDictionary<Type, ClaimInfo> Converters;
-
-    /// <summary>Initializes a new instance of the <see cref="ClaimConverter"/> class with all built-in typed claims.</summary>
-    public ClaimConverter() : this(false) { }
-
-    private ClaimConverter(bool isGlobal)
+    private readonly ConcurrentDictionary<Type, ClaimInfo> Converters = new()
     {
-        Converters = new()
-        {
-            [typeof(CountryClaim)] /*.....*/ = new(CountryClaim.Convert, ClaimTypes.Country, "country"),
-            [typeof(DateOfBirthClaim)] /*.*/ = new(DateOfBirthClaim.Convert, ClaimTypes.DateOfBirth, "birthdate"),
-            [typeof(EmailClaim)] /*.......*/ = new(EmailClaim.Convert, ClaimTypes.Email, "email"),
-            [typeof(LocalityClaim)] /*....*/ = new(LocalityClaim.Convert, "locale"),
-            [typeof(PostalCodeClaim)] /*..*/ = new(PostalCodeClaim.Convert, ClaimTypes.PostalCode, "postal_code"),
-        };
-
-        if (isGlobal)
-        {
-            Add(AppDomain.CurrentDomain.GetAssemblies());
-            AppDomain.CurrentDomain.AssemblyLoad += (_, args) => Add(args.LoadedAssembly);
-        }
-    }
+        [typeof(CountryClaim)] /*.....*/ = new(CountryClaim.Convert, ClaimTypes.Country, "country"),
+        [typeof(DateOfBirthClaim)] /*.*/ = new(DateOfBirthClaim.Convert, ClaimTypes.DateOfBirth, "birthdate"),
+        [typeof(EmailClaim)] /*.......*/ = new(EmailClaim.Convert, ClaimTypes.Email, "email"),
+        [typeof(LocalityClaim)] /*....*/ = new(LocalityClaim.Convert, "locale"),
+        [typeof(PostalCodeClaim)] /*..*/ = new(PostalCodeClaim.Convert, ClaimTypes.PostalCode, "postal_code"),
+    };
 
     /// <inheritdoc />
     public int Count => Converters.Count;
 
-    /// <summary>Returns true if the claim type is supported.</summary>
-    /// <remarks>
-    /// Based on the strongly typed <see cref="Claim" /> being registered.
-    /// </remarks>
-    [Pure]
-    public bool Supports(Type claimType) => Converters.ContainsKey(claimType);
-
-    /// <summary>Converts a claim to a typed claim if possible.</summary>
-    /// <param name="claim">
-    /// The <see cref="Claim"/> to convert.
-    /// </param>
-    /// <typeparam name="TClaim">
-    /// The type of the claim that is expected.
-    /// </typeparam>
-    /// <returns>
-    /// The converted typed claim when <typeparamref name="TClaim"/> is registered
-    /// for <see cref="Claim.Type"/>; otherwise <see langword="null"/>.
-    /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="claim"/> is null.</exception>
     [Impure]
-    public TClaim? Convert<TClaim>(Claim claim) where TClaim : Claim
-        => TryAdd(typeof(TClaim), out _) is { HasValue: true } info
-        && info.ClaimTypes.Contains(Guard.NotNull(claim).Type)
-        && info.Converts(claim) is TClaim converted
-            ? converted
-            : null;
-
-    /// <summary>Adds a range of types to the <see cref="ClaimConverter" />.</summary>
-    /// <param name="types">
-    /// The types to add.
-    /// </param>
-    [FluentSyntax]
-    public ClaimConverter AddRange(params IEnumerable<Type> types)
-    {
-        Guard.NotNull(types);
-
-        foreach (var type in types)
-        {
-            Add(type);
-        }
-        return this;
-    }
-
-    /// <summary>Adds a typed claim type to the <see cref="ClaimConverter"/>.</summary>
-    /// <param name="type">
-    /// The type to add. It must be a non-abstract <see cref="Claim"/> type with
-    /// a public constructor accepting a <see cref="Claim"/> and at least one
-    /// <see cref="ClaimTypeAttribute"/>.
-    /// </param>
-    /// <returns>
-    /// true when the type was added; otherwise false.
-    /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="type"/> is null.</exception>
-    [CollectionMutation]
-    public bool Add(Type type)
-        => TryAdd(type, out var added) is { HasValue: true } && added;
-
-    [Impure]
-    internal ClaimInfo TryAdd(Type type, out bool added)
+    public ClaimInfo TryAdd(Type type, out bool added)
     {
         added = false;
         if (Converters.TryGetValue(type, out var info)) return info;
@@ -123,47 +52,6 @@ public sealed class ClaimConverter : IReadOnlyCollection<Type>
         }
         return default;
     }
-
-    /// <summary>
-    /// Adds all applicable types defined by the provided <see cref="Assembly" />s
-    /// to the <see cref="ClaimConverter" />.
-    /// </summary>
-    /// <param name="assemblies">
-    /// The assemblies to add.
-    /// </param>
-    [FluentSyntax]
-    public ClaimConverter Add(params IEnumerable<Assembly> assemblies)
-    {
-        Guard.NotNull(assemblies);
-
-        foreach (var assembly in assemblies.Where(Include))
-        {
-            AddRange(LoadableTypes(assembly));
-        }
-        return this;
-    }
-
-    /// <summary>Gets the types of the assembly that could be loaded.</summary>
-    [Pure]
-    private static IEnumerable<Type> LoadableTypes(Assembly assembly)
-    {
-        try
-        {
-            return assembly.GetTypes();
-        }
-        catch (ReflectionTypeLoadException e)
-        {
-            return e.Types.OfType<Type>();
-        }
-    }
-
-    [Pure]
-    private static bool Include(Assembly assembly)
-        => assembly is { IsDynamic: false }
-        && assembly.GetName().Name is { Length: > 0 } name
-        && name is not "Qowaiv" and not "netstandard"
-        && !name.StartsWith("System.", StringComparison.Ordinal)
-        && !name.StartsWith("Microsoft.", StringComparison.Ordinal);
 
     /// <inheritdoc />
     [Pure]

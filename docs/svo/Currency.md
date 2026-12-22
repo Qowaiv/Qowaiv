@@ -77,7 +77,7 @@ Currency.GetExisting();                            // the currencies in use toda
 Currency.AllCurrencies;                            // all of them
 ```
 
-How the dates of countries and currencies work together is explained in
+Which currency each country used in which period is listed in
 [Countries and currencies over time](CountriesAndCurrencies.md).
 
 ## All currencies

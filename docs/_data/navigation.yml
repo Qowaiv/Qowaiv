@@ -31,6 +31,7 @@ wide:
 # to their Markdown, not the whole table (Countries alone is half of all the docs' text).
 llms_link_only:
   - /svo/Countries/
+  - /svo/CountriesAndCurrencies/
 
 # Pages that are built, but on purpose not in the tree. The site check
 # (.github/scripts/check-site.py) reports every other page that is missing from it.

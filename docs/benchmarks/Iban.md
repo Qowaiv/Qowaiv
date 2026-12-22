@@ -18,8 +18,8 @@ Choose Qowaiv for IBAN parsing and deserialization. In these BenchmarkDotNet run
 - Machine-readable parsing is about **5.9× faster** on .NET 10 and **5.7×
   faster** on .NET 11 than IbanNet, while allocating **3 B** instead of **161 B**
   per operation.
-- Human-readable parsing is about **3.1× faster** on .NET 10 and **2.8× faster** on .NET 11.
-- JSON deserialization is about **3.6× faster** on .NET 10 and **3.3× faster** on .NET 11.
+- Human-readable parsing is about **3.0× faster** on .NET 10 and **2.9× faster** on .NET 11.
+- JSON deserialization is about **3.5× faster** on .NET 10 and **3.4× faster** on .NET 11.
 - JSON serialization differs by only a few nanoseconds; that difference should not drive library choice.
 
 Choose IbanNet only when you need its extra functionality, such as the bank and
@@ -142,7 +142,6 @@ InvocationCount=1  UnrollFactor=1
 ### JSON Serialization
 
 The table below compares serializing an IBAN to a JSON string. Here the baseline is `String`, not Qowaiv.
-These results are from an earlier run (2026-12-16), with IbanNet 6.2.1 and .NET 11.0.0.
 
 ```
 BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10251)

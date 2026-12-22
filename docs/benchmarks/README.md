@@ -1,8 +1,5 @@
 # Benchmarks
 
-In these benchmarks, Qowaiv parses IBANs 3–6× faster than IbanNet, and validates
-models 2–8× faster than MiniValidation and 1.2–4.3× faster than FluentValidation.
-
 Qowaiv publishes [BenchmarkDotNet](https://benchmarkdotnet.org/) benchmarks to
 make performance characteristics transparent and comparable. The benchmark
 source lives in [`benchmarks/Bench`](https://github.com/Qowaiv/Qowaiv/tree/main/benchmarks/Bench)

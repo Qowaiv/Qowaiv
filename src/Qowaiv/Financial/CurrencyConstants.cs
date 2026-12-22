@@ -18,6 +18,7 @@ public readonly partial struct Currency
     public static readonly Currency AMD = new("AMD");
 
     /// <summary>Describes the currency Netherlands Antillean guilder (ANG).</summary>
+    /// <remarks>End date is 2025-03-30.</remarks>
     public static readonly Currency ANG = new("ANG");
 
     /// <summary>Describes the currency Angolan kwanza (AOA).</summary>
@@ -77,7 +78,11 @@ public readonly partial struct Currency
     /// <summary>Describes the currency Botswana pula (BWP).</summary>
     public static readonly Currency BWP = new("BWP");
 
+    /// <summary>Describes the currency Belarusian ruble (BYN).</summary>
+    public static readonly Currency BYN = new("BYN");
+
     /// <summary>Describes the currency Belarusian ruble (BYR).</summary>
+    /// <remarks>End date is 2016-06-30.</remarks>
     public static readonly Currency BYR = new("BYR");
 
     /// <summary>Describes the currency Belize dollar (BZD).</summary>
@@ -192,6 +197,7 @@ public readonly partial struct Currency
     public static readonly Currency HNL = new("HNL");
 
     /// <summary>Describes the currency Croatian kuna (HRK).</summary>
+    /// <remarks>End date is 2022-12-31.</remarks>
     public static readonly Currency HRK = new("HRK");
 
     /// <summary>Describes the currency Haitian gourde (HTG).</summary>
@@ -294,7 +300,11 @@ public readonly partial struct Currency
     public static readonly Currency MOP = new("MOP");
 
     /// <summary>Describes the currency Mauritanian ouguiya (MRO).</summary>
+    /// <remarks>End date is 2017-12-31.</remarks>
     public static readonly Currency MRO = new("MRO");
+
+    /// <summary>Describes the currency Mauritanian ouguiya (MRU).</summary>
+    public static readonly Currency MRU = new("MRU");
 
     /// <summary>Describes the currency Mauritian rupee (MUR).</summary>
     public static readonly Currency MUR = new("MUR");
@@ -395,7 +405,11 @@ public readonly partial struct Currency
     /// <summary>Describes the currency Saint Helena pound (SHP).</summary>
     public static readonly Currency SHP = new("SHP");
 
+    /// <summary>Describes the currency Sierra Leonean leone (SLE).</summary>
+    public static readonly Currency SLE = new("SLE");
+
     /// <summary>Describes the currency Sierra Leonean leone (SLL).</summary>
+    /// <remarks>End date is 2022-06-30.</remarks>
     public static readonly Currency SLL = new("SLL");
 
     /// <summary>Describes the currency Somali shilling (SOS).</summary>
@@ -408,7 +422,11 @@ public readonly partial struct Currency
     public static readonly Currency SSP = new("SSP");
 
     /// <summary>Describes the currency São Tomé and Príncipe dobra (STD).</summary>
+    /// <remarks>End date is 2017-12-31.</remarks>
     public static readonly Currency STD = new("STD");
+
+    /// <summary>Describes the currency São Tomé and Príncipe dobra (STN).</summary>
+    public static readonly Currency STN = new("STN");
 
     /// <summary>Describes the currency Syrian pound (SYP).</summary>
     public static readonly Currency SYP = new("SYP");
@@ -468,7 +486,11 @@ public readonly partial struct Currency
     public static readonly Currency UZS = new("UZS");
 
     /// <summary>Describes the currency Venezuelan bolívar (VEF).</summary>
+    /// <remarks>End date is 2018-08-19.</remarks>
     public static readonly Currency VEF = new("VEF");
+
+    /// <summary>Describes the currency Venezuelan sovereign bolívar (VES).</summary>
+    public static readonly Currency VES = new("VES");
 
     /// <summary>Describes the currency Vietnamese dong (VND).</summary>
     public static readonly Currency VND = new("VND");
@@ -502,6 +524,9 @@ public readonly partial struct Currency
 
     /// <summary>Describes the currency East Caribbean dollar (XCD).</summary>
     public static readonly Currency XCD = new("XCD");
+
+    /// <summary>Describes the currency Caribbean guilder (XCG).</summary>
+    public static readonly Currency XCG = new("XCG");
 
     /// <summary>Describes the currency Special drawing rights (XDR).</summary>
     public static readonly Currency XDR = new("XDR");
@@ -542,6 +567,9 @@ public readonly partial struct Currency
     /// <summary>Describes the currency Zambian kwacha (ZMW).</summary>
     public static readonly Currency ZMW = new("ZMW");
 
+    /// <summary>Describes the currency Zimbabwe Gold (ZWG).</summary>
+    public static readonly Currency ZWG = new("ZWG");
+
     /// <summary>Describes the currency Andorran peseta (ADP).</summary>
     /// <remarks>End date is 2001-12-31.</remarks>
     public static readonly Currency ADP = new("ADP");
@@ -579,7 +607,7 @@ public readonly partial struct Currency
     public static readonly Currency ECS = new("ECS");
 
     /// <summary>Describes the currency Estonian kroon (EEK).</summary>
-    /// <remarks>End date is 2010-12-13.</remarks>
+    /// <remarks>End date is 2010-12-31.</remarks>
     public static readonly Currency EEK = new("EEK");
 
     /// <summary>Describes the currency Spanish peseta (ESP).</summary>
@@ -695,7 +723,7 @@ public readonly partial struct Currency
     public static readonly Currency ZWD = new("ZWD");
 
     /// <summary>Describes the currency Zimbabwe dollar (ZWL).</summary>
-    /// <remarks>End date is 2009-04-12.</remarks>
+    /// <remarks>End date is 2024-04-07.</remarks>
     public static readonly Currency ZWL = new("ZWL");
 
     /// <summary>Describes the currency Zimbabwe dollar (ZWN).</summary>

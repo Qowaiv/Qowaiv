@@ -27,7 +27,7 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | AX   | Åland Islands                                | EUR (2002-01-01) ← FIM
 | AZ   | Azerbaijan                                   | AZN
 | BA   | Bosnia and Herzegovina                       | BAM
-| BB   | Barbados                                     | USD
+| BB   | Barbados                                     | BBD
 | BD   | Bangladesh                                   | BDT
 | BE   | Belgium                                      | EUR (2002-01-01) ← BEF
 | BF   | Burkina Faso                                 | XOF
@@ -107,8 +107,8 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | HK   | Hong Kong                                    | HKD
 | HM   | Heard Island and McDonald Islands            | AUD
 | HN   | Honduras                                     | HNL
-| HR   | Croatia                                      | HRK
-| HT   | Haiti                                        | USD
+| HR   | Croatia                                      | EUR (2023-01-01) ← HRK
+| HT   | Haiti                                        | HTG
 | HU   | Hungary                                      | HUF
 | ID   | Indonesia                                    | IDR
 | IE   | Ireland                                      | EUR (2002-01-01) ← IEP
@@ -166,7 +166,7 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | MU   | Mauritius                                    | MUR
 | MV   | Maldives                                     | MVR
 | MW   | Malawi                                       | MWK
-| MX   | Mexico                                       | MXV
+| MX   | Mexico                                       | MXN
 | MY   | Malaysia                                     | MYR
 | MZ   | Mozambique                                   | MZN
 | NA   | Namibia                                      | NAD
@@ -182,7 +182,7 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | NU   | Niue                                         | NZD
 | NZ   | New Zealand                                  | NZD
 | OM   | Oman                                         | OMR
-| PA   | Panama                                       | USD
+| PA   | Panama                                       | PAB
 | PE   | Peru                                         | PEN
 | PF   | French Polynesia                             | XPF
 | PG   | Papua New Guinea                             | PGK
@@ -259,7 +259,7 @@ Antarctica (`AQ`) is not listed: it has no currency.
 | YT   | Mayotte                                      | EUR (2002-01-01) ← FRF
 | ZA   | South Africa                                 | ZAR
 | ZM   | Zambia                                       | ZMW
-| ZW   | Zimbabwe                                     | USD (2009-04-12) ← ZWL (2005-02-02) ← ZWR (2004-07-31) ← ZWN (2002-07-31) ← ZWD (1976-04-17) ← ZWC
+| ZW   | Zimbabwe                                     | USD (2009-04-12) ← ZWL (2009-02-03) ← ZWR (2008-08-01) ← ZWN (2006-08-01) ← ZWD (1980-04-18) ← ZWC
 {: data-flags="Code"}
 
 ## Former countries
@@ -276,5 +276,5 @@ code. The ones Qowaiv has no currency for, such as East Timor (`TPTL`), are not 
 | DDDE | German Democratic Republic                   | DEM (1990-07-01) ← DDM
 | HVBF | Upper Volta                                  | XOF
 | SUHH | USSR                                         | SUR
-| YUCS | Yugoslavia                                   | YUM (1990-01-23) ← YUG (1989-12-31) ← YOU (1989-09-30) ← YUR (1988-06-30) ← YUN (1985-12-31) ← YUD
+| YUCS | Yugoslavia                                   | YUM (1994-01-24) ← YUG (1994-01-01) ← YOU (1993-10-01) ← YUR (1992-07-01) ← YUN (1990-01-01) ← YUD
 | ZRCD | Zaire                                        | ZRN (1993-01-01) ← ZRZ

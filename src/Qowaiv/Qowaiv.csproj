@@ -28,6 +28,10 @@
 v11.*
 - EmailAddress lowercases the domain while parsing again, so that domains compare case-insensitive. (BUG)
 - Added InternationalBankAccount.Bban to simplify retrieving the BBAN part.
+- Croatia (HR) uses EUR, instead of HRK since 2023-01-01. (BUG)
+- Barbados (BB), Haiti (HT), Mexico (MX), and Panama (PA) use BBD, HTG, MXN, and PAB, instead of USD, and MXV. (BUG)
+- The currencies of Yugoslavia (YUCS) and Zimbabwe (ZW) start on their own start dates, instead of 1462 days earlier. (BUG)
+- EEK ends on 2010-12-31, instead of 2010-12-13. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

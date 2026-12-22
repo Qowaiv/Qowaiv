@@ -922,7 +922,7 @@
     <value>Estonian kroon</value>
   </data>
   <data name="EEK_EndDate">
-    <value>2010-12-13</value>
+    <value>2010-12-31</value>
   </data>
   <data name="EEK_ISO">
     <value>EEK</value>
@@ -1271,6 +1271,9 @@
   </data>
   <data name="HRK_StartDate">
     <value>0001-01-01</value>
+  </data>
+  <data name="HRK_EndDate">
+    <value>2022-12-31</value>
   </data>
   <data name="HTG_Digits">
     <value>2</value>

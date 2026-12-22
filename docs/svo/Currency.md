@@ -81,7 +81,7 @@ Which currency each country used in which period is listed in
 [Countries and currencies over time](CountriesAndCurrencies.md).
 
 ## All currencies
-The currencies in Qowaiv's data: 220, of which 178 have no end date. For a currency
+The currencies in Qowaiv's data: 220, of which 177 have no end date. For a currency
 without an end date, Countries lists the countries that use it (on 7 December 2026); for the others, every
 country that used it. An empty number or start date is one Qowaiv doesn't have. Besides English, the
 names come in 12 languages (`GetDisplayName(culture)`).
@@ -101,7 +101,7 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | AWG | 533 | Aruban florin |  | 2 |  | - | AW |
 | AZN | 944 | Azerbaijani manat | ₼ | 2 |  | - | AZ |
 | BAM | 977 | Bosnia and Herzegovina convertible mark |  | 2 |  | - | BA |
-| BBD | 052 | Barbados dollar | $ | 2 |  | - |  |
+| BBD | 052 | Barbados dollar | $ | 2 |  | - | BB |
 | BDT | 050 | Bangladeshi taka | ৳ | 2 |  | - | BD |
 | BEF |  | Belgian franc |  | 0 |  | 2001-12-31 | BE |
 | BGN | 975 | Bulgarian lev | лв. | 2 |  | 2025-12-31 | BG |
@@ -143,12 +143,12 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | DOP | 214 | Dominican peso |  | 2 |  | - | DO |
 | DZD | 012 | Algerian dinar |  | 2 |  | - | DZ |
 | ECS |  | Ecuadorian sucre |  | 0 |  | 2000-03-12 | EC |
-| EEK |  | Estonian kroon |  | 0 |  | 2010-12-13 | EE |
+| EEK |  | Estonian kroon |  | 0 |  | 2010-12-31 | EE |
 | EGP | 818 | Egyptian pound |  | 2 |  | - | EG |
 | ERN | 232 | Eritrean nakfa |  | 2 |  | - | ER |
 | ESP |  | Spanish peseta | ₧ | 0 |  | 2001-12-31 | ES |
 | ETB | 230 | Ethiopian birr |  | 2 |  | - | ET |
-| EUR | 978 | Euro | € | 2 | 2002-01-01 | - | AD, AT, AX, BE, BG, BL, CY, DE, EE, ES, FI, FR, GF, GP, GR, IE, IT, LT, LU, LV, MC, ME, MF, MQ, MT, NL, PM, PT, RE, SI, SK, SM, TF, VA, XK, YT |
+| EUR | 978 | Euro | € | 2 | 2002-01-01 | - | AD, AT, AX, BE, BG, BL, CY, DE, EE, ES, FI, FR, GF, GP, GR, HR, IE, IT, LT, LU, LV, MC, ME, MF, MQ, MT, NL, PM, PT, RE, SI, SK, SM, TF, VA, XK, YT |
 | FIM |  | Finnish markka |  | 0 |  | 2001-12-31 | AX, FI |
 | FJD | 242 | Fiji dollar |  | 2 |  | - | FJ |
 | FKP | 238 | Falkland Islands pound |  | 2 |  | - | FK |
@@ -164,8 +164,8 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | GYD | 328 | Guyanese dollar |  | 2 |  | - | GY |
 | HKD | 344 | Hong Kong dollar |  | 2 |  | - | HK |
 | HNL | 340 | Honduran lempira |  | 2 |  | - | HN |
-| HRK | 191 | Croatian kuna |  | 2 |  | - | HR |
-| HTG | 332 | Haitian gourde |  | 2 |  | - |  |
+| HRK | 191 | Croatian kuna |  | 2 |  | 2022-12-31 | HR |
+| HTG | 332 | Haitian gourde |  | 2 |  | - | HT |
 | HUF | 348 | Hungarian forint |  | 2 |  | - | HU |
 | IDR | 360 | Indonesian rupiah |  | 2 |  | - | ID |
 | IEP |  | Irish pound |  | 0 |  | 2001-12-31 | IE |
@@ -209,8 +209,8 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | MUR | 480 | Mauritian rupee |  | 2 |  | - | MU |
 | MVR | 462 | Maldivian rufiyaa | ރ. | 2 |  | - | MV |
 | MWK | 454 | Malawian kwacha |  | 2 |  | - | MW |
-| MXN | 484 | Mexican peso |  | 2 |  | - |  |
-| MXV | 979 | Mexican Unidad de Inversion (UDI) |  | 2 |  | - | MX |
+| MXN | 484 | Mexican peso |  | 2 |  | - | MX |
+| MXV | 979 | Mexican Unidad de Inversion (UDI) |  | 2 |  | - |  |
 | MYR | 458 | Malaysian ringgit |  | 2 |  | - | MY |
 | MZN | 943 | Mozambican metical |  | 2 |  | - | MZ |
 | NAD | 516 | Namibian dollar |  | 2 |  | - | NA |
@@ -221,7 +221,7 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | NPR | 524 | Nepalese rupee | रु | 2 |  | - | NP |
 | NZD | 554 | New Zealand dollar |  | 2 |  | - | CK, NU, NZ, PN, TK |
 | OMR | 512 | Omani rial |  | 3 |  | - | OM |
-| PAB | 590 | Panamanian balboa |  | 2 |  | - |  |
+| PAB | 590 | Panamanian balboa |  | 2 |  | - | PA |
 | PEN | 604 | Peruvian nuevo sol |  | 2 |  | - | PE |
 | PGK | 598 | Papua New Guinean kina |  | 2 |  | - | PG |
 | PHP | 608 | Philippine peso | ₱ | 2 |  | - | PH |
@@ -263,7 +263,7 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | TZS | 834 | Tanzanian shilling |  | 2 |  | - | TZ |
 | UAH | 980 | Ukrainian hryvnia | ₴ | 2 |  | - | UA |
 | UGX | 800 | Ugandan shilling |  | 0 |  | - | UG |
-| USD | 840 | United States dollar | $ | 2 |  | - | AS, BB, BQ, EC, FM, GU, HT, MH, MP, PA, PR, PW, SV, TC, TL, UM, US, VG, VI, ZW |
+| USD | 840 | United States dollar | $ | 2 |  | - | AS, BQ, EC, FM, GU, MH, MP, PR, PW, SV, TC, TL, UM, US, VG, VI, ZW |
 | USN | 997 | United States dollar (next day) |  | 2 |  | - |  |
 | USS | 998 | United States dollar (same day) |  | 2 |  | - |  |
 | UYI | 940 | Uruguay Peso en Unidades Indexadas (URUIURUI) |  | 0 |  | - |  |

@@ -205,14 +205,14 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
     /// <summary>Tries to deserialize the JSON <see cref="Raw"/> value into a (typed) <see cref="Value"/>.</summary>
     private bool TryJson(out TValue value)
     {
-        if (Raw is null && ValueType is JsonClaimValueTypes.JsonNull)
+        if (Raw is not { Length: > 0 } && ValueType is JsonClaimValueTypes.JsonNull)
         {
             value = default!;
             return true;
         }
         try
         {
-            value = System.Text.Json.JsonSerializer.Deserialize<TValue>(Raw!)!;
+            value = System.Text.Json.JsonSerializer.Deserialize<TValue>(Raw)!;
             return IsValid(value);
         }
         catch

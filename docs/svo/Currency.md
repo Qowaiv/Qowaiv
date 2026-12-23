@@ -77,6 +77,9 @@ Currency.GetExisting();                            // the currencies in use toda
 Currency.AllCurrencies;                            // all of them
 ```
 
+Which currency each country used in which period is listed in
+[Countries and currencies](CountriesAndCurrencies.md).
+
 ## All currencies
 The currencies in Qowaiv's data: 220, of which 178 have no end date. For a currency
 without an end date, Countries lists the countries that use it (on 7 December 2026); for the others, every

@@ -11,7 +11,7 @@ internal readonly struct ClaimEnumerable<TClaim>(IEnumerable<Claim> claims) : IE
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private readonly IEnumerable<Claim> Claims = claims;
 
-    private readonly ClaimInfo Info = ClaimConverter.Global.TryAdd(typeof(TClaim), out _);
+    private readonly ClaimInfo Info = ClaimConverter.Global.TryGet(typeof(TClaim));
 
     /// <inheritdoc />
     [Pure]

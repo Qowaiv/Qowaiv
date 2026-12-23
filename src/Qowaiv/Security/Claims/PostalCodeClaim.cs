@@ -22,7 +22,7 @@ public sealed class PostalCodeClaim : Claim<PostalCode>
     protected override bool TryConvert(out PostalCode value)
         => PostalCode.TryParse(Raw, out value);
 
-    /// <summary>Converts claims all non-<see cref="PostalCodeClaim"/>s.</summary>
+    /// <summary>Converts all non-<see cref="PostalCodeClaim"/>s.</summary>
     [Pure]
     internal static Claim Convert(Claim c) => c is PostalCodeClaim ? c : new PostalCodeClaim(c);
 }

@@ -23,7 +23,7 @@ public sealed class CountryClaim : Claim<Country>
     protected override bool TryConvert(out Country value)
         => Country.TryParse(Raw, CultureInfo.InvariantCulture, out value) && value.IsKnown;
 
-    /// <summary>Converts claims all non-<see cref="CountryClaim"/>s.</summary>
+    /// <summary>Converts all non-<see cref="CountryClaim"/>s.</summary>
     [Pure]
     internal static Claim Convert(Claim c) => c is CountryClaim ? c : new CountryClaim(c);
 }

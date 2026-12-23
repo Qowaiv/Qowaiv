@@ -1,4 +1,4 @@
-﻿# Claims
+# Claims
 
 [System.Security.Claims.Claim](https://learn.microsoft.com/dotnet/api/system.security.claims.claim)
 is the preferred way of dealing with authentication and authorization within

@@ -1,4 +1,4 @@
-﻿using Qowaiv.Security.Claims;
+using Qowaiv.Security.Claims;
 using System.Security.Claims;
 
 namespace Security.Claims.Claim_specs;

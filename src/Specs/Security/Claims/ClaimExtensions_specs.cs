@@ -1,4 +1,4 @@
-﻿using Qowaiv.Linq;
+using Qowaiv.Linq;
 using Qowaiv.Security.Claims;
 using System.Security.Claims;
 

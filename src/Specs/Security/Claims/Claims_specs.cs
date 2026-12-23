@@ -78,9 +78,9 @@ public class Date_of_birth_claim
     public class Can_be_resolved_from
     {
         [Test]
-        [Arguments("birth_date")]
+        [Arguments("birthdate")]
         [Arguments(ClaimTypes.DateOfBirth)]
-        public void claim_type(string type) => new DateOfBirthClaim(type, "NL")
+        public void claim_type(string type) => new DateOfBirthClaim(type, "1942-11-27")
             .Should().BeEquivalentTo(new
             {
                 Type = type,
@@ -91,10 +91,10 @@ public class Date_of_birth_claim
             });
 
         [Test]
-        public void raw() => new DateOfBirthClaim("birth_date", "1942-11-27")
+        public void raw() => new DateOfBirthClaim("birthdate", "1942-11-27")
             .Should().BeEquivalentTo(new
             {
-                Type = "birth_date",
+                Type = "birthdate",
                 ValueType = ClaimValueTypes.Date,
                 Raw = "1942-11-27",
                 Value = new Date(1942, 11, 27),
@@ -102,10 +102,10 @@ public class Date_of_birth_claim
             });
 
         [Test]
-        public void valid_value() => new DateOfBirthClaim("birth_date", new Date(1942, 11, 27))
+        public void valid_value() => new DateOfBirthClaim("birthdate", new Date(1942, 11, 27))
             .Should().BeEquivalentTo(new
             {
-                Type = "birth_date",
+                Type = "birthdate",
                 ValueType = ClaimValueTypes.Date,
                 Raw = "1942-11-27",
                 Value = new Date(1942, 11, 27),
@@ -127,7 +127,7 @@ public class Date_of_birth_claim
 
         [Test]
         public void invalid_raw()
-            => new DateOfBirthClaim("brith_date", "not a date").HasValue.Should().BeFalse();
+            => new DateOfBirthClaim("birthdate", "not a date").HasValue.Should().BeFalse();
     }
 }
 
@@ -138,7 +138,7 @@ public class Email_claim
         [Test]
         [Arguments("email")]
         [Arguments(ClaimTypes.Email)]
-        public void claim_type(string type) => new EmailClaim(type, "NL")
+        public void claim_type(string type) => new EmailClaim(type, "info@qowaiv.org")
             .Should().BeEquivalentTo(new
             {
                 Type = type,

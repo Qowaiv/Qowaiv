@@ -23,7 +23,7 @@ public sealed class DateOfBirthClaim : Claim<Date>
     protected override bool TryConvert(out Date value)
         => Date.TryParse(Raw, CultureInfo.InvariantCulture, out value);
 
-    /// <summary>Converts claims all non-<see cref="DateOfBirthClaim"/>s.</summary>
+    /// <summary>Converts all non-<see cref="DateOfBirthClaim"/>s.</summary>
     [Pure]
     internal static Claim Convert(Claim c) => c is DateOfBirthClaim ? c : new DateOfBirthClaim(c);
 }

@@ -39,14 +39,12 @@ internal sealed class ClaimConverter : IReadOnlyCollection<Type>
     public int Count => Converters.Count;
 
     [Impure]
-    public ClaimInfo TryAdd(Type type, out bool added)
+    public ClaimInfo TryGet(Type type)
     {
-        added = false;
         if (Converters.TryGetValue(type, out var info)) return info;
         if (ClaimInfo.Create(type) is { HasValue: true } result)
         {
             Converters[type] = result;
-            added = true;
             return result;
         }
         return default;

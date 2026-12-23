@@ -32,7 +32,7 @@ public sealed class LocalityClaim : Claim<CultureInfo>
         }
     }
 
-    /// <summary>Converts claims all non-<see cref="LocalityClaim"/>s.</summary>
+    /// <summary>Converts all non-<see cref="LocalityClaim"/>s.</summary>
     [Pure]
     internal static Claim Convert(Claim c) => c is LocalityClaim ? c : new LocalityClaim(c);
 }

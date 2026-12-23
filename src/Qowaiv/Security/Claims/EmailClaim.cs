@@ -22,7 +22,7 @@ public sealed class EmailClaim : Claim<EmailAddress>
     protected override bool TryConvert(out EmailAddress value)
         => EmailAddress.TryParse(Raw, out value) && value.IsKnown;
 
-    /// <summary>Converts claims all non-<see cref="EmailClaim"/>s.</summary>
+    /// <summary>Converts all non-<see cref="EmailClaim"/>s.</summary>
     [Pure]
     internal static Claim Convert(Claim c) => c is EmailClaim ? c : new EmailClaim(c);
 }

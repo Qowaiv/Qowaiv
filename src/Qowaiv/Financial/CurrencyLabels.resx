@@ -1284,6 +1284,9 @@
   <data name="HRK_DisplayName">
     <value>Croatian kuna</value>
   </data>
+  <data name="HRK_EndDate">
+    <value>2022-12-31</value>
+  </data>
   <data name="HRK_ISO">
     <value>HRK</value>
   </data>
@@ -1292,9 +1295,6 @@
   </data>
   <data name="HRK_StartDate">
     <value>0001-01-01</value>
-  </data>
-  <data name="HRK_EndDate">
-    <value>2022-12-31</value>
   </data>
   <data name="HTG_Digits">
     <value>2</value>

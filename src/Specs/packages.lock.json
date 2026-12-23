@@ -163,14 +163,14 @@
         "dependencies": {
           "AwesomeAssertions": "[9.6.0, )",
           "Qowaiv.TestTools": "[11.2.1, )",
-          "TUnit.Core": "[1.95.2, )"
+          "TUnit.Core": "[1.95.10, )"
         }
       },
       "TUnit.Core": {
         "type": "CentralTransitive",
-        "requested": "[1.95.2, )",
-        "resolved": "1.95.2",
-        "contentHash": "oc8bP6t+yib71Xf30zffshjXFCuOZWTTNE4BcIzFCc1kgLfvGugZZdXKjmzTF4FXi3NzuKDsnQSXcP+WucBQwA=="
+        "requested": "[1.95.10, )",
+        "resolved": "1.95.10",
+        "contentHash": "3J2HZoZhKFxaied4ydVAW4T6gmeIvdkPP0k9vDcI7A/frtusqaIBBrkRajTfiPK0Hvqg/yy2pijGWXQyvgGDcQ=="
       }
     },
     "net11.0": {
@@ -335,14 +335,14 @@
         "dependencies": {
           "AwesomeAssertions": "[9.6.0, )",
           "Qowaiv.TestTools": "[11.2.1, )",
-          "TUnit.Core": "[1.95.2, )"
+          "TUnit.Core": "[1.95.10, )"
         }
       },
       "TUnit.Core": {
         "type": "CentralTransitive",
-        "requested": "[1.95.2, )",
-        "resolved": "1.95.2",
-        "contentHash": "oc8bP6t+yib71Xf30zffshjXFCuOZWTTNE4BcIzFCc1kgLfvGugZZdXKjmzTF4FXi3NzuKDsnQSXcP+WucBQwA=="
+        "requested": "[1.95.10, )",
+        "resolved": "1.95.10",
+        "contentHash": "3J2HZoZhKFxaied4ydVAW4T6gmeIvdkPP0k9vDcI7A/frtusqaIBBrkRajTfiPK0Hvqg/yy2pijGWXQyvgGDcQ=="
       }
     }
   }

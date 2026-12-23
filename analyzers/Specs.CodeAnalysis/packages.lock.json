@@ -125,15 +125,15 @@
       },
       "TUnit": {
         "type": "Direct",
-        "requested": "[1.94.1, )",
-        "resolved": "1.94.1",
-        "contentHash": "4E3racWFAMaEtrvhB5ZlpmxJBt/nES/978ueeRpzpeahGFSldidRaOrg9A/zatxvem2nuWVS8Nzrc5jgeHWS5A==",
+        "requested": "[1.95.10, )",
+        "resolved": "1.95.10",
+        "contentHash": "TFEeP6lobSEkp7QV2RCkzLcO7+eukjG4emOogUY6j7XE6fhSiMQwLtisyFPb6aXa59HnlPcV6YW75rS7BbHxUA==",
         "dependencies": {
           "Microsoft.Testing.Extensions.CodeCoverage": "18.12.0",
           "Microsoft.Testing.Extensions.Telemetry": "2.5.3",
           "Microsoft.Testing.Extensions.TrxReport": "2.5.3",
-          "TUnit.Assertions": "1.94.1",
-          "TUnit.Engine": "1.94.1"
+          "TUnit.Assertions": "1.95.10",
+          "TUnit.Engine": "1.95.10"
         }
       },
       "Buildalyzer": {
@@ -486,18 +486,18 @@
       },
       "TUnit.Assertions": {
         "type": "Transitive",
-        "resolved": "1.94.1",
-        "contentHash": "IOqJRhFC2BRcahcvRKQaFWaATdq3yL/U0j+Teo+NWKVKsfLK8FkXkuaTbJRzlnul+5OT/PHPPWhApMPJhnVa/g=="
+        "resolved": "1.95.10",
+        "contentHash": "3MiBKS6mnXuoTuQXy7/spIjrb6Fp7m+XweW9dD5OfnUI0k3IuDTEjCZHQ9MRS8M1avkoPDUZueAlPXPn+MiEwg=="
       },
       "TUnit.Engine": {
         "type": "Transitive",
-        "resolved": "1.94.1",
-        "contentHash": "Eqmh+8pnA9zaFAI0QL9DMcv574cIUd3GTkKxRLU+VYSD9HskodBOMUAJluMCtuESa/Hym+Ym+n6AdKDuEz1ssQ==",
+        "resolved": "1.95.10",
+        "contentHash": "y7phrsAwTLFMk62LTzfWAt3kSM+UvFXwZiVG6WziFElIBNb3wUlRjD/v1VhKkOFMM4tjJQOC7mFffvN1vpuLfg==",
         "dependencies": {
           "Microsoft.Testing.Extensions.TrxReport.Abstractions": "2.5.3",
           "Microsoft.Testing.Platform": "2.5.3",
           "Microsoft.Testing.Platform.MSBuild": "2.5.3",
-          "TUnit.Core": "1.94.1"
+          "TUnit.Core": "1.95.10"
         }
       },
       "qowaiv": {
@@ -602,9 +602,9 @@
       },
       "TUnit.Core": {
         "type": "CentralTransitive",
-        "requested": "[1.95.2, )",
-        "resolved": "1.95.2",
-        "contentHash": "oc8bP6t+yib71Xf30zffshjXFCuOZWTTNE4BcIzFCc1kgLfvGugZZdXKjmzTF4FXi3NzuKDsnQSXcP+WucBQwA=="
+        "requested": "[1.95.10, )",
+        "resolved": "1.95.10",
+        "contentHash": "3J2HZoZhKFxaied4ydVAW4T6gmeIvdkPP0k9vDcI7A/frtusqaIBBrkRajTfiPK0Hvqg/yy2pijGWXQyvgGDcQ=="
       }
     }
   }

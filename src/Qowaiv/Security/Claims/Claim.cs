@@ -273,4 +273,11 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
         Uninitialized = 0,
         HasValue,
     }
+
+    /// <summary>Guards the claim-type to be supported.</summary>
+    [Pure]
+    protected static string GuardType(string type, params IEnumerable<string> claimTypes)
+        => claimTypes.Contains(type)
+            ? type
+            : throw new ArgumentOutOfRangeException(nameof(type), $"Claim type `{type}` is not allowed.");
 }

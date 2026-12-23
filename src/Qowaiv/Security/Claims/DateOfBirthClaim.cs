@@ -8,10 +8,12 @@ namespace Qowaiv.Security.Claims;
 public sealed class DateOfBirthClaim : Claim<Date>
 {
     /// <summary>Initializes a new instance of the <see cref="DateOfBirthClaim"/> class.</summary>
-    public DateOfBirthClaim(string raw) : base(ClaimTypes.DateOfBirth, raw, ClaimValueTypes.Date) { }
+    public DateOfBirthClaim(string type, string raw)
+        : base(GuardType(type, "birthdate", ClaimTypes.DateOfBirth), raw, ClaimValueTypes.Date) { }
 
     /// <summary>Initializes a new instance of the <see cref="DateOfBirthClaim"/> class.</summary>
-    public DateOfBirthClaim(Date value) : this(value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
+    public DateOfBirthClaim(string type, Date value)
+        : this(type, value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
         => Value = value;
 
     /// <summary>Initializes a new instance of the <see cref="DateOfBirthClaim"/> class.</summary>

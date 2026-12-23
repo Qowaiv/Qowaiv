@@ -18,10 +18,7 @@ namespace Qowaiv.Security.Claims;
 internal sealed class ClaimConverter : IReadOnlyCollection<Type>
 {
     /// <summary>
-    /// A global singleton instance of the <see cref="ClaimConverter"/>,
-    /// initialized with all built-in typed claims and supplemented with typed
-    /// claims found in the assemblies that are loaded on first access (except
-    /// <c>Qowaiv</c>, <c>System.*</c>, and <c>Microsoft.*</c>).
+    /// A global singleton instance of the <see cref="ClaimConverter"/>.
     /// </summary>
     public static ClaimConverter Global { get; } = new();
 

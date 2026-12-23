@@ -9,10 +9,12 @@ public class Country_claim
     public class Can_be_resolved_from
     {
         [Test]
-        public void raw() => new CountryClaim("NL")
+        [Arguments("country")]
+        [Arguments(ClaimTypes.Country)]
+        public void claim_type(string type) => new CountryClaim(type, "NL")
             .Should().BeEquivalentTo(new
             {
-                Type = ClaimTypes.Country,
+                Type = type,
                 ValueType = ClaimValueTypes.String,
                 Raw = "NL",
                 Value = Country.NL,
@@ -20,9 +22,22 @@ public class Country_claim
             });
 
         [Test]
-        public void valid_value() => new CountryClaim(Country.NL)
+        public void raw() => new CountryClaim("country", "NL")
             .Should().BeEquivalentTo(new
             {
+                Type = "country",
+                ValueType = ClaimValueTypes.String,
+                Raw = "NL",
+                Value = Country.NL,
+                HasValue = true,
+            });
+
+        [Test]
+        public void valid_value() => new CountryClaim("country", Country.NL)
+            .Should().BeEquivalentTo(new
+            {
+                Type = "country",
+                ValueType = ClaimValueTypes.String,
                 Raw = "NL",
                 Value = Country.NL,
                 HasValue = true,
@@ -37,9 +52,16 @@ public class Country_claim
     public class can_not_be_resolved_from
     {
         [Test]
-        public void invalid_raw() => new CountryClaim("?")
+        public void not_supported_claim_type()
+            => "some-other-claim-type".Invoking(type => new CountryClaim(type, "NL"))
+            .Should().Throw<ArgumentOutOfRangeException>();
+
+        [Test]
+        public void invalid_raw() => new CountryClaim("country", "?")
             .Should().BeEquivalentTo(new
             {
+                Type = "country",
+                ValueType = ClaimValueTypes.String,
                 Raw = "?",
                 Value = Country.Empty,
                 HasValue = false,
@@ -47,7 +69,7 @@ public class Country_claim
 
         [Test]
         public void invalid_value()
-            => new CountryClaim(Country.Empty).HasValue.Should().BeFalse();
+            => new CountryClaim("country", Country.Empty).HasValue.Should().BeFalse();
     }
 }
 
@@ -56,10 +78,12 @@ public class Date_of_birth_claim
     public class Can_be_resolved_from
     {
         [Test]
-        public void raw() => new DateOfBirthClaim("1942-11-27")
+        [Arguments("birth_date")]
+        [Arguments(ClaimTypes.DateOfBirth)]
+        public void claim_type(string type) => new DateOfBirthClaim(type, "NL")
             .Should().BeEquivalentTo(new
             {
-                Type = ClaimTypes.DateOfBirth,
+                Type = type,
                 ValueType = ClaimValueTypes.Date,
                 Raw = "1942-11-27",
                 Value = new Date(1942, 11, 27),
@@ -67,9 +91,22 @@ public class Date_of_birth_claim
             });
 
         [Test]
-        public void valid_value() => new DateOfBirthClaim(new Date(1942, 11, 27))
+        public void raw() => new DateOfBirthClaim("birth_date", "1942-11-27")
             .Should().BeEquivalentTo(new
             {
+                Type = "birth_date",
+                ValueType = ClaimValueTypes.Date,
+                Raw = "1942-11-27",
+                Value = new Date(1942, 11, 27),
+                HasValue = true,
+            });
+
+        [Test]
+        public void valid_value() => new DateOfBirthClaim("birth_date", new Date(1942, 11, 27))
+            .Should().BeEquivalentTo(new
+            {
+                Type = "birth_date",
+                ValueType = ClaimValueTypes.Date,
                 Raw = "1942-11-27",
                 Value = new Date(1942, 11, 27),
                 HasValue = true,
@@ -84,8 +121,13 @@ public class Date_of_birth_claim
     public class can_not_be_resolved_from
     {
         [Test]
+        public void not_supported_claim_type()
+            => "some-other-claim-type".Invoking(type => new DateOfBirthClaim(type, Svo.Date))
+            .Should().Throw<ArgumentOutOfRangeException>();
+
+        [Test]
         public void invalid_raw()
-            => new DateOfBirthClaim("not a date").HasValue.Should().BeFalse();
+            => new DateOfBirthClaim("brith_date", "not a date").HasValue.Should().BeFalse();
     }
 }
 
@@ -94,10 +136,12 @@ public class Email_claim
     public class Can_be_resolved_from
     {
         [Test]
-        public void raw() => new EmailClaim("info@qowaiv.org")
+        [Arguments("email")]
+        [Arguments(ClaimTypes.Email)]
+        public void claim_type(string type) => new EmailClaim(type, "NL")
             .Should().BeEquivalentTo(new
             {
-                Type = ClaimTypes.Email,
+                Type = type,
                 ValueType = ClaimValueTypes.String,
                 Raw = "info@qowaiv.org",
                 Value = Svo.EmailAddress,
@@ -105,9 +149,22 @@ public class Email_claim
             });
 
         [Test]
-        public void valid_value() => new EmailClaim(Svo.EmailAddress)
+        public void raw() => new EmailClaim("email", "info@qowaiv.org")
             .Should().BeEquivalentTo(new
             {
+                Type = "email",
+                ValueType = ClaimValueTypes.String,
+                Raw = "info@qowaiv.org",
+                Value = Svo.EmailAddress,
+                HasValue = true,
+            });
+
+        [Test]
+        public void valid_value() => new EmailClaim("email", Svo.EmailAddress)
+            .Should().BeEquivalentTo(new
+            {
+                Type = "email",
+                ValueType = ClaimValueTypes.String,
                 Raw = Svo.EmailAddress.ToString(),
                 Value = Svo.EmailAddress,
                 HasValue = true,
@@ -122,12 +179,17 @@ public class Email_claim
     public class can_not_be_resolved_from
     {
         [Test]
+        public void not_supported_claim_type()
+           => "some-other-claim-type".Invoking(type => new EmailClaim(type, Svo.EmailAddress))
+           .Should().Throw<ArgumentOutOfRangeException>();
+
+        [Test]
         public void invalid_raw()
-            => new EmailClaim("not an email").HasValue.Should().BeFalse();
+            => new EmailClaim("email", "not an email").HasValue.Should().BeFalse();
 
         [Test]
         public void invalid_value()
-            => new EmailClaim(EmailAddress.Empty).HasValue.Should().BeFalse();
+            => new EmailClaim("email", EmailAddress.Empty).HasValue.Should().BeFalse();
     }
 }
 
@@ -174,11 +236,24 @@ public class Postal_code_claim
     public class Can_be_resolved_from
     {
         [Test]
-        public void raw()
-            => new PostalCodeClaim("H0H0H0")
+        [Arguments("postal_code")]
+        [Arguments(ClaimTypes.PostalCode)]
+        public void claim_type(string type) => new PostalCodeClaim(type, "H0H0H0")
             .Should().BeEquivalentTo(new
             {
-                Type = ClaimTypes.PostalCode,
+                Type = type,
+                ValueType = ClaimValueTypes.String,
+                Raw = "H0H0H0",
+                Value = Svo.PostalCode,
+                HasValue = true,
+            });
+
+        [Test]
+        public void raw()
+            => new PostalCodeClaim("postal_code", "H0H0H0")
+            .Should().BeEquivalentTo(new
+            {
+                Type = "postal_code",
                 ValueType = ClaimValueTypes.String,
                 Raw = "H0H0H0",
                 Value = Svo.PostalCode,
@@ -187,9 +262,11 @@ public class Postal_code_claim
 
         [Test]
         public void valid_value()
-            => new PostalCodeClaim(Svo.PostalCode)
+            => new PostalCodeClaim("postal_code", Svo.PostalCode)
             .Should().BeEquivalentTo(new
             {
+                Type = "postal_code",
+                ValueType = ClaimValueTypes.String,
                 Raw = "H0H0H0",
                 Value = Svo.PostalCode,
                 HasValue = true,
@@ -204,11 +281,17 @@ public class Postal_code_claim
     public class can_not_be_resolved_from
     {
         [Test]
+        public void not_supported_claim_type()
+         => "some-other-claim-type".Invoking(type => new PostalCodeClaim(type, Svo.PostalCode))
+         .Should().Throw<ArgumentOutOfRangeException>();
+
+
+        [Test]
         public void invalid_raw()
-            => new PostalCodeClaim("?").HasValue.Should().BeFalse();
+            => new PostalCodeClaim("postal_code", "?").HasValue.Should().BeFalse();
 
         [Test]
         public void invalid_value()
-            => new PostalCodeClaim(PostalCode.Empty).HasValue.Should().BeFalse();
+            => new PostalCodeClaim("postal_code", PostalCode.Empty).HasValue.Should().BeFalse();
     }
 }

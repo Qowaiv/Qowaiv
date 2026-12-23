@@ -35,10 +35,13 @@ internal readonly struct ClaimEnumerable<TClaim>(IEnumerable<Claim> claims) : IE
         private readonly IEnumerator<Claim> Iterator = iterator;
         private readonly ClaimInfo Info = info;
 
+        /// <inheritdoc />
         public TClaim Current { get; private set; } = null!;
 
+        /// <inheritdoc />
         readonly object IEnumerator.Current => Current;
 
+        /// <inheritdoc />
         [Impure]
         public bool MoveNext()
         {
@@ -61,8 +64,10 @@ internal readonly struct ClaimEnumerable<TClaim>(IEnumerable<Claim> claims) : IE
                 ? Info.Converts(claim) as TClaim
                 : null;
 
+        /// <inheritdoc />
         public readonly void Dispose() => Iterator.Dispose();
 
+        /// <inheritdoc />
         [DoesNotReturn]
         public readonly void Reset() => throw new NotSupportedException();
     }

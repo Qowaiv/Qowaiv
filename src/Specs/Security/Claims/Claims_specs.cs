@@ -1,4 +1,4 @@
-﻿using Qowaiv.Globalization;
+using Qowaiv.Globalization;
 using Qowaiv.Linq;
 using Qowaiv.Security.Claims;
 using System.Security.Claims;
@@ -7,9 +7,11 @@ namespace Security.Claims.Claims_specs;
 
 public class Country
 {
-    [Test]
-    public void valid_raw()
-        => new CountryClaim("NL")
+    public class Can_be_resolved_from
+    {
+        [Test]
+        public void raw()
+            => new CountryClaim("NL")
             .Should().BeEquivalentTo(new
             {
                 Type = ClaimTypes.Country,
@@ -19,29 +21,38 @@ public class Country
                 HasValue = true,
             });
 
-    [Test]
-    public void invalid_raw()
-        => new CountryClaim("?")
-            .Should().BeEquivalentTo(new
-            {
-                Raw = "?",
-                Value = Qowaiv.Globalization.Country.Empty,
-                HasValue = false,
-            });
+        [Test]
+        public void valid_value()
+            => new CountryClaim(Qowaiv.Globalization.Country.NL)
+           .Should().BeEquivalentTo(new
+           {
+               Raw = "NL",
+               Value = Qowaiv.Globalization.Country.NL,
+               HasValue = true,
+           });
 
-    [Test]
-    public void valid_value()
-        => new CountryClaim(Qowaiv.Globalization.Country.NL)
-            .Should().BeEquivalentTo(new
-            {
-                Raw = "NL",
-                Value = Qowaiv.Globalization.Country.NL,
-                HasValue = true,
-            });
+        [Test]
+        public void system_security_claims_claim()
+            => array(new Claim("country", "VA")).OfType<CountryClaim>().Single()
+            .Value.Should().Be(Svo.Country);
+    }
 
-    [Test]
-    public void invalid_value()
-        => new CountryClaim(Qowaiv.Globalization.Country.Empty).HasValue.Should().BeFalse();
+    public class can_not_resolved_from
+    {
+        [Test]
+        public void invalid_raw()
+            => new CountryClaim("?")
+                .Should().BeEquivalentTo(new
+                {
+                    Raw = "?",
+                    Value = Qowaiv.Globalization.Country.Empty,
+                    HasValue = false,
+                });
+
+        [Test]
+        public void invalid_value()
+            => new CountryClaim(Qowaiv.Globalization.Country.Empty).HasValue.Should().BeFalse();
+    }    
 }
 
 public class DateOfBirth

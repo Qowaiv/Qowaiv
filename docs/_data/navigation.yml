@@ -1,4 +1,4 @@
-# The site's navigation: the header links, the tree on the left, breadcrumbs, previous/next links,
+﻿# The site's navigation: the header links, the tree on the left, breadcrumbs, previous/next links,
 # the Single Value Objects overview (svo/index.html) and the titles in the search index.
 #
 # Every page under docs/ belongs in the tree once. A new page goes where it fits: a `title` and the
@@ -116,8 +116,6 @@ tree:
       - section: Security
       - title: Claim
         url: /svo/Claim/
-      - title: Claim collection
-        url: /svo/ClaimCollection/
       - title: Secret
         url: /svo/Secret/
       - title: Cryptographic seed
@@ -341,3 +339,5 @@ tree:
       - title: Obsolete code
         codes: CS0618 CS0619
         url: /rules/ObsoleteCode/
+
+

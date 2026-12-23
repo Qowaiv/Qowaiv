@@ -1,4 +1,4 @@
-using Qowaiv.Security.Claims;
+﻿using Qowaiv.Security.Claims;
 using System.Security.Claims;
 
 namespace Security.Claims.Claim_specs;
@@ -8,56 +8,55 @@ public class Initializes
     [Test]
     public void with_raw_value_and_defaults()
         => new StringClaim("string-claim", "42")
-        .Should().BeEquivalentTo(new
-        {
-
-            Type = "string-claimstring-claim",
-            Raw = "42",
-            Value = "42",
-            ValueType = ClaimValueTypes.String,
-            Issuer = ClaimsIdentity.DefaultIssuer,
-            OriginalIssuer = ClaimsIdentity.DefaultIssuer,
-            Subject = Nil.String,
-            HasValue = true,
-        });
+            .Should().BeEquivalentTo(new
+            {
+                Type = "string-claim",
+                Raw = "42",
+                Value = "42",
+                ValueType = ClaimValueTypes.String,
+                Issuer = ClaimsIdentity.DefaultIssuer,
+                OriginalIssuer = ClaimsIdentity.DefaultIssuer,
+                Subject = (ClaimsIdentity?)null,
+                HasValue = true,
+            });
 
     [Test]
     public void with_explicit_value_type()
         => new StringClaim("type", "42", ClaimValueTypes.Integer).ValueType
-        .Should().Be(ClaimValueTypes.Integer);
+            .Should().Be(ClaimValueTypes.Integer);
 
     [Test]
     public void with_explicit_issuer()
         => new StringClaim("type", "42", ClaimValueTypes.String, "issuer")
-        .Should().BeEquivalentTo(new
-        {
-            Issuer = "issuer",
-            OriginalIssuer = "issuer",
-        });
+            .Should().BeEquivalentTo(new
+            {
+                Issuer = "issuer",
+                OriginalIssuer = "issuer",
+            });
 
     [Test]
     public void with_explicit_original_issuer()
         => new StringClaim("type", "42", ClaimValueTypes.String, "issuer", "original")
-        .Should().BeEquivalentTo(new
-        {
-            Issuer = "issuer",
-            OriginalIssuer = "original",
-        });
+            .Should().BeEquivalentTo(new
+            {
+                Issuer = "issuer",
+                OriginalIssuer = "original",
+            });
 
     [Test]
     public void from_claim_preserves_metadata()
-        => new StringClaim(new Claim("string-clain", "42", ClaimValueTypes.Integer, "issuer", "original"))
-        .Should().BeEquivalentTo(new
-        {
-            Type = "string-claimstring-claim",
-            Raw = "42",
-            Value = "42",
-            ValueType = ClaimValueTypes.Integer,
-            Issuer = ClaimsIdentity.DefaultIssuer,
-            OriginalIssuer = ClaimsIdentity.DefaultIssuer,
-            Subject = Nil.String,
-            HasValue = true,
-        });
+        => new StringClaim(new Claim("string-claim", "42", ClaimValueTypes.Integer, "issuer", "original"))
+            .Should().BeEquivalentTo(new
+            {
+                Type = "string-claim",
+                Raw = "42",
+                Value = "42",
+                ValueType = ClaimValueTypes.Integer,
+                Issuer = "issuer",
+                OriginalIssuer = "original",
+                Subject = (ClaimsIdentity?)null,
+                HasValue = true,
+            });
 
     [Test]
     public void from_null_claim_throws()
@@ -84,13 +83,10 @@ public class Typed
 
         private sealed class StringClaim(string value) : Claim<string>("string_type", value);
     }
-
 }
 
 public class With_logic
 {
-    private static int Calls { get; set; }
-
     [Test]
     public void Deconstructs_type_and_value()
     {
@@ -106,11 +102,11 @@ public class With_logic
     [Test]
     public void HasValue_false_for_inconvertible_value()
         => new NumberClaim("not a number")
-        .Should().BeEquivalentTo(new
-        {
-            HasValue = true,
-            Value = 0,
-        });
+            .Should().BeEquivalentTo(new
+            {
+                HasValue = false,
+                Value = 0,
+            });
 
     private sealed class StringClaim(string type, string value) : Claim<string>(type, value);
 

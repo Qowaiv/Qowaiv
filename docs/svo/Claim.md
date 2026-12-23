@@ -11,12 +11,18 @@ Derive from `Qowaiv.Security.Claims.Claim<TValue>`. The raw claim value is
 available as `Raw`; `Value` gives the converted value and `HasValue` indicates
 whether conversion succeeded and the value is considered valid.
 
-The default conversion tries, in order: a direct string value, JSON
-deserialization for `JSON`/`JSON_ARRAY`/`JSON_NULL` value types, a public static
-`TryParse(string, IFormatProvider, out TValue)` method (invariant culture), and
-a `TypeConverter` that can convert from string. Override `TryConvert` to
-customize conversion, and override `IsValid` to reject values such as
-`Unknown`/empty.
+The default conversion of `TryConvert` depends on `TValue` and `ValueType`:
+
+- If `TValue` is `string`, `Raw` is used directly.
+- If `ValueType` is `JSON`, `JSON_ARRAY`, or `JSON_NULL` (on targets with
+  `System.Text.Json`), the raw value is JSON-deserialized.
+- Otherwise, a public static `bool TryParse(string, IFormatProvider, out TValue)`
+  method (called with invariant culture) is tried first, followed by a
+  `TypeConverter` that can convert from string.
+
+The converted value is cached on first access and checked with `IsValid`, which
+rejects values such as `Unknown`/empty. Override `TryConvert` to customize
+conversion, and override `IsValid` to customize validity.
 
 ## Built-in claims
 
@@ -28,9 +34,22 @@ customize conversion, and override `IsValid` to reject values such as
 | `LocalityClaim`    | `CultureInfo`   | `locale`                                  |
 | `PostalCodeClaim`  | `PostalCode`    | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/postalcode`, `postal_code` |
 
+Claims that support multiple claim type strings take the claim type as their
+first constructor argument:
+
+``` csharp
+var country = new CountryClaim("country", "NL");
+var standard = new CountryClaim(ClaimTypes.Country, "NL");
+```
+
+Only the listed claim types are accepted (case-sensitive); any other type
+throws `ArgumentOutOfRangeException`. Claims with a single claim type, such as
+`LocalityClaim`, do not take a type argument.
+
 ## Querying claims
 
-Use the LINQ extensions on `IEnumerable<Claim>` to find and convert claims:
+Use the LINQ extensions in `Qowaiv.Linq` on `IEnumerable<Claim>` to find and
+convert claims:
 
 ``` csharp
 ClaimsIdentity identity = ...;
@@ -41,14 +60,16 @@ IEnumerable<EmailClaim> all = identity.Claims.OfType<EmailClaim>();
 ```
 
 `OfType<TClaim>()` yields claims that are already of `TClaim`, and also converts
-raw claims whose claim type is registered for `TClaim`. Qowaiv's built-in claim
-types are registered automatically.
+raw claims whose claim type is registered for `TClaim`. Built-in claim types are
+registered up front; custom claims decorated with `[ClaimType]` are resolved on
+first use.
 
 ## Custom claims
 
-To make a custom claim convertible from a raw claim, decorate it with
-`[ClaimType]` and provide a public constructor accepting a `Claim` (or a public
-static `Convert(Claim)` method):
+To make a custom claim convertible from a raw claim, decorate the claim class
+itself with one or more `[ClaimType]` attributes and provide a public
+constructor accepting a `Claim` (or a public static `Claim Convert(Claim)`
+method):
 
 ``` csharp
 [ClaimType("role-code")]

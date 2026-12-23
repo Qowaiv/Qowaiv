@@ -176,10 +176,13 @@ public abstract class Claim<TValue> : Claim where TValue : notnull
 
     /// <summary>Tries to convert the <see cref="Raw"/> into a (typed) <see cref="Value"/>.</summary>
     /// <remarks>
-    /// The default implementation tries, in order: a string value, JSON
-    /// deserialization, a static <c>TryParse(string, IFormatProvider, out TValue)</c>
-    /// method, and a <see cref="TypeConverter"/> for <typeparamref name="TValue"/>.
-    /// Override this method to provide a custom conversion; the result is cached.
+    /// If <typeparamref name="TValue"/> is <see cref="string"/>, <see cref="Raw"/>
+    /// is used directly. If <see cref="Claim.ValueType"/> is a
+    /// <see cref="JsonClaimValueTypes"/> value, the raw value is JSON-deserialized.
+    /// Otherwise, a static <c>TryParse(string, IFormatProvider, out TValue)</c>
+    /// method (with invariant culture) is tried first, followed by a
+    /// <see cref="TypeConverter"/> that can convert from string. Override this
+    /// method to provide a custom conversion; the result is cached.
     /// </remarks>
     protected virtual bool TryConvert(out TValue value) => ValueType switch
     {

@@ -22,8 +22,8 @@ internal readonly record struct ClaimInfo(Func<Claim, Claim> Converts, params st
     /// Type to create a convert function for.
     /// </param>
     /// <returns>
-    /// A result containing the convert function and claim types if resolveible,
-    /// otherwise null.
+    /// A result containing the convert function and claim types if resolvable,
+    /// otherwise empty.
     /// </returns>
     [Pure]
     public static ClaimInfo Create(Type type)

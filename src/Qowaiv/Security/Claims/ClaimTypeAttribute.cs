@@ -8,8 +8,9 @@ namespace Qowaiv.Security.Claims;
 /// </param>
 /// <remarks>
 /// Apply the attribute multiple times to register a claim for multiple type
-/// strings. The decorated type must have a public constructor accepting a
-/// <see cref="Claim"/> to be discovered by <see cref="ClaimConverter"/>.
+/// strings. To be discovered by <see cref="ClaimConverter"/>, the decorated
+/// type must provide a public constructor accepting a <see cref="Claim"/> or
+/// a public static <c>Claim Convert(Claim)</c> method.
 /// </remarks>
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]
 public sealed class ClaimTypeAttribute(string type) : Attribute

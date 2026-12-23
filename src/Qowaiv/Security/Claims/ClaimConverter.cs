@@ -4,15 +4,15 @@ using System.Security.Claims;
 namespace Qowaiv.Security.Claims;
 
 /// <summary>
-/// A converter that maps a claim type to a function that converts a non-generic
-/// <see cref="Claim"/> into a typed one.
+/// A registry that maps a typed <see cref="Claim"/> class to the claim type
+/// strings it supports and a function that converts a non-generic
+/// <see cref="Claim"/> into that typed claim.
 /// </summary>
 /// <remarks>
-/// Each claim type maps to a single converter. Typed claims are registered by
-/// decorating them with <see cref="ClaimTypeAttribute"/> and providing a public
-/// constructor that accepts a <see cref="Claim"/>. When multiple typed claims
-/// claim the same type, define a dedicated <see cref="ClaimConverter"/> instead
-/// of relying on discovery order.
+/// Built-in typed claims are pre-registered. Custom typed claims are resolved on
+/// first use by decorating them with <see cref="ClaimTypeAttribute"/> and
+/// providing a public constructor that accepts a <see cref="Claim"/> or a public
+/// static <c>Claim Convert(Claim)</c> method.
 /// </remarks>
 [Mutable]
 internal sealed class ClaimConverter : IReadOnlyCollection<Type>

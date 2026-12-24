@@ -47,7 +47,10 @@ public abstract class BaseGenerator<TParameters> : IIncrementalGenerator
     /// <summary>Gets the full name of <see cref="ITypeSymbol"/>.</summary>
     [Pure]
     protected static string FullName(ITypeSymbol symbol)
-        => symbol.ContainingType is ITypeSymbol containing
-            ? $"{FullName(containing)}.{symbol.Name}"
-            : $"{symbol.ContainingNamespace}.{symbol.Name}";
+        => symbol switch
+        {
+            { ContainingType: ITypeSymbol containing } => $"{FullName(containing)}.{symbol.Name}",
+            { ContainingNamespace.IsGlobalNamespace: true } => symbol.Name,
+            _ => $"{symbol.ContainingNamespace}.{symbol.Name}",
+        };
 }

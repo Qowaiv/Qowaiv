@@ -45,7 +45,7 @@
     <ToBeReleased>
       <![CDATA[
 v1.*
-- 
+- IDs with their own behavior, and custom SVOs, are generated in the global namespace. (BUG)
       ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

@@ -58,9 +58,9 @@
       },
       "TUnit.Core": {
         "type": "Direct",
-        "requested": "[1.95.2, )",
-        "resolved": "1.95.2",
-        "contentHash": "oc8bP6t+yib71Xf30zffshjXFCuOZWTTNE4BcIzFCc1kgLfvGugZZdXKjmzTF4FXi3NzuKDsnQSXcP+WucBQwA==",
+        "requested": "[1.95.10, )",
+        "resolved": "1.95.10",
+        "contentHash": "3J2HZoZhKFxaied4ydVAW4T6gmeIvdkPP0k9vDcI7A/frtusqaIBBrkRajTfiPK0Hvqg/yy2pijGWXQyvgGDcQ==",
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "9.0.10",
           "Microsoft.CSharp": "4.7.0",
@@ -226,9 +226,9 @@
       },
       "TUnit.Core": {
         "type": "Direct",
-        "requested": "[1.95.2, )",
-        "resolved": "1.95.2",
-        "contentHash": "oc8bP6t+yib71Xf30zffshjXFCuOZWTTNE4BcIzFCc1kgLfvGugZZdXKjmzTF4FXi3NzuKDsnQSXcP+WucBQwA=="
+        "requested": "[1.95.10, )",
+        "resolved": "1.95.10",
+        "contentHash": "3J2HZoZhKFxaied4ydVAW4T6gmeIvdkPP0k9vDcI7A/frtusqaIBBrkRajTfiPK0Hvqg/yy2pijGWXQyvgGDcQ=="
       },
       "qowaiv": {
         "type": "Project"
@@ -285,9 +285,9 @@
       },
       "TUnit.Core": {
         "type": "Direct",
-        "requested": "[1.95.2, )",
-        "resolved": "1.95.2",
-        "contentHash": "oc8bP6t+yib71Xf30zffshjXFCuOZWTTNE4BcIzFCc1kgLfvGugZZdXKjmzTF4FXi3NzuKDsnQSXcP+WucBQwA=="
+        "requested": "[1.95.10, )",
+        "resolved": "1.95.10",
+        "contentHash": "3J2HZoZhKFxaied4ydVAW4T6gmeIvdkPP0k9vDcI7A/frtusqaIBBrkRajTfiPK0Hvqg/yy2pijGWXQyvgGDcQ=="
       },
       "qowaiv": {
         "type": "Project"

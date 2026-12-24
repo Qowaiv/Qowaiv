@@ -28,6 +28,15 @@
 v11.*
 - EmailAddress lowercases the domain while parsing again, so that domains compare case-insensitive. (BUG)
 - Added InternationalBankAccount.Bban to simplify retrieving the BBAN part.
+- Croatia (HR) uses EUR, instead of HRK since 2023-01-01. (BUG)
+- Barbados (BB), Haiti (HT), Mexico (MX), and Panama (PA) use BBD, HTG, MXN, and PAB, instead of USD, and MXV. (BUG)
+- Added the currencies BYN, MRU, SLE, STN, VES, XCG, and ZWG.
+- Belarus (BY), Curaçao (CW), Mauritania (MR), Sao Tome and Principe (ST), Sierra Leone (SL), Sint Maarten (SX), Venezuela (VE), and Zimbabwe (ZW) use their current currency: BYN, XCG, MRU, STN, SLE, XCG, VES, and ZWG. (BUG)
+- The British Indian Ocean Territory (IO) uses USD, instead of GBP. (BUG)
+- Serbia and Montenegro (CSXX) uses YUM until 2003-07-02, instead of CSD. (BUG)
+- The currencies of Yugoslavia (YUCS) and Zimbabwe (ZW) start on their own start dates, instead of 1462 days earlier. (BUG)
+- EEK ends on 2010-12-31, instead of 2010-12-13. (BUG)
+- ZWL ends on 2024-04-07, instead of 2009-04-12, and has 932 as numeric code, instead of 933. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

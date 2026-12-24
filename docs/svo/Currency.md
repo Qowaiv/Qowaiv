@@ -81,10 +81,8 @@ Which currency each country used in which period is listed in
 [Countries and currencies](CountriesAndCurrencies.md).
 
 ## All currencies
-The currencies in Qowaiv's data: 220, of which 178 have no end date. For a currency
-without an end date, Countries lists the countries that use it (on 7 December 2026); for the others, every
-country that used it. An empty number or start date is one Qowaiv doesn't have. Besides English, the
-names come in 12 languages (`GetDisplayName(culture)`).
+Historical currencies are in the list too, with the last day they were in use as end date. For those,
+Countries lists every country that used the currency; for the others, the countries that use it now.
 
 | Code | Num | Name | Symbol | Digits | Start date | End date | Countries |
 |:---|--:|:---|:---|--:|:---|:---|:---|
@@ -93,7 +91,7 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | AFN | 971 | Afghan afghani | ؋ | 2 |  | - | AF |
 | ALL | 008 | Albanian lek | Lekë | 2 |  | - | AL |
 | AMD | 051 | Armenian dram | ֏ | 2 |  | - | AM |
-| ANG | 532 | Netherlands Antillean guilder | NAf. | 2 |  | - | CW, SX |
+| ANG | 532 | Netherlands Antillean guilder | NAf. | 2 |  | 2025-03-30 | ANHH, CW, SX |
 | AOA | 973 | Angolan kwanza | Kz | 2 |  | - | AO |
 | ARS | 032 | Argentine peso |  | 2 |  | - | AR |
 | ATS |  | Austrian schilling |  | 0 |  | 2001-12-31 | AT |
@@ -101,7 +99,7 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | AWG | 533 | Aruban florin |  | 2 |  | - | AW |
 | AZN | 944 | Azerbaijani manat | ₼ | 2 |  | - | AZ |
 | BAM | 977 | Bosnia and Herzegovina convertible mark |  | 2 |  | - | BA |
-| BBD | 052 | Barbados dollar | $ | 2 |  | - |  |
+| BBD | 052 | Barbados dollar | $ | 2 |  | - | BB |
 | BDT | 050 | Bangladeshi taka | ৳ | 2 |  | - | BD |
 | BEF |  | Belgian franc |  | 0 |  | 2001-12-31 | BE |
 | BGN | 975 | Bulgarian lev | лв. | 2 |  | 2025-12-31 | BG |
@@ -115,7 +113,8 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | BSD | 044 | Bahamian dollar |  | 2 |  | - | BS |
 | BTN | 064 | Bhutanese ngultrum |  | 2 |  | - | BT |
 | BWP | 072 | Botswana pula | P | 2 |  | - | BW |
-| BYR | 974 | Belarusian ruble |  | 0 |  | - | BY |
+| BYN | 933 | Belarusian ruble |  | 2 | 2016-07-01 | - | BY |
+| BYR | 974 | Belarusian ruble |  | 0 |  | 2016-06-30 | BY |
 | BZD | 084 | Belize dollar |  | 2 |  | - | BZ |
 | CAD | 124 | Canadian dollar |  | 2 |  | - | CA |
 | CDF | 976 | Congolese franc |  | 2 |  | - | CD |
@@ -143,17 +142,17 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | DOP | 214 | Dominican peso |  | 2 |  | - | DO |
 | DZD | 012 | Algerian dinar |  | 2 |  | - | DZ |
 | ECS |  | Ecuadorian sucre |  | 0 |  | 2000-03-12 | EC |
-| EEK |  | Estonian kroon |  | 0 |  | 2010-12-13 | EE |
+| EEK |  | Estonian kroon |  | 0 |  | 2010-12-31 | EE |
 | EGP | 818 | Egyptian pound |  | 2 |  | - | EG |
 | ERN | 232 | Eritrean nakfa |  | 2 |  | - | ER |
 | ESP |  | Spanish peseta | ₧ | 0 |  | 2001-12-31 | ES |
 | ETB | 230 | Ethiopian birr |  | 2 |  | - | ET |
-| EUR | 978 | Euro | € | 2 | 2002-01-01 | - | AD, AT, AX, BE, BG, BL, CY, DE, EE, ES, FI, FR, GF, GP, GR, IE, IT, LT, LU, LV, MC, ME, MF, MQ, MT, NL, PM, PT, RE, SI, SK, SM, TF, VA, XK, YT |
+| EUR | 978 | Euro | € | 2 | 2002-01-01 | - | AD, AT, AX, BE, BG, BL, CY, DE, EE, ES, FI, FR, GF, GP, GR, HR, IE, IT, LT, LU, LV, MC, ME, MF, MQ, MT, NL, PM, PT, RE, SI, SK, SM, TF, VA, XK, YT |
 | FIM |  | Finnish markka |  | 0 |  | 2001-12-31 | AX, FI |
 | FJD | 242 | Fiji dollar |  | 2 |  | - | FJ |
 | FKP | 238 | Falkland Islands pound |  | 2 |  | - | FK |
 | FRF |  | French franc |  | 0 |  | 2001-12-31 | BL, FR, GF, GP, MQ, PM, RE, TF, YT |
-| GBP | 826 | Pound sterling | £ | 2 |  | - | GB, GG, GS, IM, IO, JE |
+| GBP | 826 | Pound sterling | £ | 2 |  | - | GB, GG, GS, IM, JE |
 | GEL | 981 | Georgian lari | ₾ | 2 |  | - | GE |
 | GHS | 936 | Ghanaian cedi |  | 2 |  | - | GH |
 | GIP | 292 | Gibraltar pound |  | 2 |  | - | GI |
@@ -164,8 +163,8 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | GYD | 328 | Guyanese dollar |  | 2 |  | - | GY |
 | HKD | 344 | Hong Kong dollar |  | 2 |  | - | HK |
 | HNL | 340 | Honduran lempira |  | 2 |  | - | HN |
-| HRK | 191 | Croatian kuna |  | 2 |  | - | HR |
-| HTG | 332 | Haitian gourde |  | 2 |  | - |  |
+| HRK | 191 | Croatian kuna |  | 2 |  | 2022-12-31 | HR |
+| HTG | 332 | Haitian gourde |  | 2 |  | - | HT |
 | HUF | 348 | Hungarian forint |  | 2 |  | - | HU |
 | IDR | 360 | Indonesian rupiah |  | 2 |  | - | ID |
 | IEP |  | Irish pound |  | 0 |  | 2001-12-31 | IE |
@@ -204,13 +203,14 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | MMK | 104 | Myanmar kyat |  | 2 |  | - | MM |
 | MNT | 496 | Mongolian tugrik | ₮ | 2 |  | - | MN |
 | MOP | 446 | Macanese pataca |  | 2 |  | - | MO |
-| MRO | 478 | Mauritanian ouguiya |  | 2 |  | - | MR |
+| MRO | 478 | Mauritanian ouguiya |  | 2 |  | 2017-12-31 | MR |
+| MRU | 929 | Mauritanian ouguiya |  | 2 | 2018-01-01 | - | MR |
 | MTL |  | Maltese lira |  | 0 |  | 2007-12-31 | MT |
 | MUR | 480 | Mauritian rupee |  | 2 |  | - | MU |
 | MVR | 462 | Maldivian rufiyaa | ރ. | 2 |  | - | MV |
 | MWK | 454 | Malawian kwacha |  | 2 |  | - | MW |
-| MXN | 484 | Mexican peso |  | 2 |  | - |  |
-| MXV | 979 | Mexican Unidad de Inversion (UDI) |  | 2 |  | - | MX |
+| MXN | 484 | Mexican peso |  | 2 |  | - | MX |
+| MXV | 979 | Mexican Unidad de Inversion (UDI) |  | 2 |  | - |  |
 | MYR | 458 | Malaysian ringgit |  | 2 |  | - | MY |
 | MZN | 943 | Mozambican metical |  | 2 |  | - | MZ |
 | NAD | 516 | Namibian dollar |  | 2 |  | - | NA |
@@ -221,7 +221,7 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | NPR | 524 | Nepalese rupee | रु | 2 |  | - | NP |
 | NZD | 554 | New Zealand dollar |  | 2 |  | - | CK, NU, NZ, PN, TK |
 | OMR | 512 | Omani rial |  | 3 |  | - | OM |
-| PAB | 590 | Panamanian balboa |  | 2 |  | - |  |
+| PAB | 590 | Panamanian balboa |  | 2 |  | - | PA |
 | PEN | 604 | Peruvian nuevo sol |  | 2 |  | - | PE |
 | PGK | 598 | Papua New Guinean kina |  | 2 |  | - | PG |
 | PHP | 608 | Philippine peso | ₱ | 2 |  | - | PH |
@@ -243,12 +243,14 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | SHP | 654 | Saint Helena pound |  | 2 |  | - | SH |
 | SIT |  | Slovenian tolar |  | 0 |  | 2007-01-01 | SI |
 | SKK |  | Slovak koruna |  | 0 |  | 2009-01-01 | SK |
-| SLL | 694 | Sierra Leonean leone |  | 2 |  | - | SL |
+| SLE | 925 | Sierra Leonean leone |  | 2 | 2022-07-01 | - | SL |
+| SLL | 694 | Sierra Leonean leone |  | 2 |  | 2022-06-30 | SL |
 | SML |  | Sammarinese lira |  | 0 |  | 2001-12-31 | SM |
 | SOS | 706 | Somali shilling |  | 2 |  | - | SO |
 | SRD | 968 | Surinamese dollar |  | 2 |  | - | SR |
 | SSP | 728 | South Sudanese pound |  | 2 |  | - | SS |
-| STD | 678 | São Tomé and Príncipe dobra |  | 2 |  | - | ST |
+| STD | 678 | São Tomé and Príncipe dobra |  | 2 |  | 2017-12-31 | ST |
+| STN | 930 | São Tomé and Príncipe dobra |  | 2 | 2018-01-01 | - | ST |
 | SUR |  | Soviet Union ruble |  | 0 |  | 1990-12-31 | SUHH |
 | SYP | 760 | Syrian pound |  | 2 |  | - | SY |
 | SZL | 748 | Swazi lilangeni |  | 2 |  | - | SZ |
@@ -263,14 +265,15 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | TZS | 834 | Tanzanian shilling |  | 2 |  | - | TZ |
 | UAH | 980 | Ukrainian hryvnia | ₴ | 2 |  | - | UA |
 | UGX | 800 | Ugandan shilling |  | 0 |  | - | UG |
-| USD | 840 | United States dollar | $ | 2 |  | - | AS, BB, BQ, EC, FM, GU, HT, MH, MP, PA, PR, PW, SV, TC, TL, UM, US, VG, VI, ZW |
+| USD | 840 | United States dollar | $ | 2 |  | - | AS, BQ, EC, FM, GU, IO, MH, MP, PR, PW, SV, TC, TL, UM, US, VG, VI |
 | USN | 997 | United States dollar (next day) |  | 2 |  | - |  |
 | USS | 998 | United States dollar (same day) |  | 2 |  | - |  |
 | UYI | 940 | Uruguay Peso en Unidades Indexadas (URUIURUI) |  | 0 |  | - |  |
 | UYU | 858 | Uruguayan peso |  | 2 |  | - | UY |
 | UZS | 860 | Uzbekistan som |  | 2 |  | - | UZ |
 | VAL |  | Vatican lira |  | 0 |  | 2001-12-31 | VA |
-| VEF | 937 | Venezuelan bolívar |  | 2 |  | - | VE |
+| VEF | 937 | Venezuelan bolívar |  | 2 |  | 2018-08-19 | VE |
+| VES | 928 | Venezuelan sovereign bolívar |  | 2 | 2018-08-20 | - | VE |
 | VND | 704 | Vietnamese dong | ₫ | 0 |  | - | VN |
 | VUV | 548 | Vanuatu vatu |  | 0 |  | - | VU |
 | WST | 882 | Samoan tala |  | 2 |  | - | WS |
@@ -282,6 +285,7 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | XBC | 957 | European Unit of Account 9 (E.U.A.-9) (bond market unit) |  | 0 |  | - |  |
 | XBD | 958 | European Unit of Account 17(E.U.A.-17) (bond market unit) |  | 0 |  | - |  |
 | XCD | 951 | East Caribbean dollar |  | 2 |  | - | AG, AI, DM, GD, KN, LC, MS, VC |
+| XCG | 532 | Caribbean guilder |  | 2 | 2025-03-31 | - | CW, SX |
 | XDR | 960 | Special drawing rights |  | 0 |  | - |  |
 | XFU |  | UIC franc (special settlement currency) |  | 0 |  | - |  |
 | XOF | 952 | CFA franc BCEAO |  | 0 |  | - | BF, BJ, CI, GW, ML, NE, SN, TG |
@@ -296,7 +300,7 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | YOU |  | Yugoslav dinar |  | 2 | 1993-10-01 | 1993-12-31 | YUCS |
 | YUD |  | Yugoslav dinar |  | 2 | 1966-01-01 | 1989-12-31 | YUCS |
 | YUG |  | Yugoslav dinar |  | 2 | 1994-01-01 | 1994-01-23 | YUCS |
-| YUM | 891 | Yugoslav dinar |  | 2 | 1994-01-24 | 2003-07-02 | YUCS |
+| YUM | 891 | Yugoslav dinar |  | 2 | 1994-01-24 | 2003-07-02 | CSXX, YUCS |
 | YUN |  | Yugoslav dinar |  | 2 | 1990-01-01 | 1992-06-30 | YUCS |
 | YUR |  | Yugoslav dinar |  | 2 | 1992-07-01 | 1993-09-30 | YUCS |
 | ZAR | 710 | South African rand |  | 2 |  | - | ZA |
@@ -305,7 +309,8 @@ names come in 12 languages (`GetDisplayName(culture)`).
 | ZRZ |  | Zaïrean zaïre |  | 3 |  | 1992-12-31 | ZRCD |
 | ZWC |  | Zimbabwe dollar |  | 2 | 1970-02-17 | 1980-04-17 | ZW |
 | ZWD | 716 | Zimbabwe dollar |  | 2 | 1980-04-18 | 2006-07-31 | ZW |
-| ZWL | 933 | Zimbabwe dollar |  | 2 | 2009-02-03 | 2009-04-12 | ZW |
+| ZWG | 924 | Zimbabwe Gold |  | 2 | 2024-04-08 | - | ZW |
+| ZWL | 932 | Zimbabwe dollar |  | 2 | 2009-02-03 | 2024-04-07 | ZW |
 | ZWN | 942 | Zimbabwe dollar |  | 2 | 2006-08-01 | 2008-07-31 | ZW |
 | ZWR | 935 | Zimbabwe dollar |  | 2 | 2008-08-01 | 2009-02-02 | ZW |
 {: .wrap-text}

@@ -114,6 +114,8 @@ tree:
       - title: UUID
         url: /svo/Uuid/
       - section: Security
+      - title: Claim
+        url: /svo/Claim/
       - title: Secret
         url: /svo/Secret/
       - title: Cryptographic seed
@@ -337,3 +339,5 @@ tree:
       - title: Obsolete code
         codes: CS0618 CS0619
         url: /rules/ObsoleteCode/
+
+

@@ -59,6 +59,13 @@ public class Row
 }
 
 /// <summary>Generates the mapping from countries to currencies, based on the tables of the documentation page.</summary>
+/// <remarks>
+/// To update the mapping, change the tables in <c>docs/svo/CountriesAndCurrencies.md</c>, and run <see cref="Generates.Mapping"/>:
+/// - Every country has one row, with its currencies from the latest to the first, separated by <c> ← </c>.
+/// - The first day the country used the currency is added as <c>(yyyy-MM-dd)</c>, except for the oldest currency in the row.
+/// - A new currency has to be added to <see cref="Qowaiv.Financial.Currency"/> first.
+/// - The rows are sorted by code, and the columns have a fixed width.
+/// </remarks>
 internal static class CurrencyMapping
 {
     public const string CodeFile = "../../../../../src/Qowaiv/Generated/Globalization/CountryToCurrency.generated.cs";

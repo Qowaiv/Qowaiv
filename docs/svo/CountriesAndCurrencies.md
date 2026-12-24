@@ -277,12 +277,3 @@ The list is not complete: East Timor (`TPTL`), for example, is missing.
 | SUHH | USSR                                         | SUR
 | YUCS | Yugoslavia                                   | YUM (1994-01-24) ← YUG (1994-01-01) ← YOU (1993-10-01) ← YUR (1992-07-01) ← YUN (1990-01-01) ← YUD
 | ZRCD | Zaire                                        | ZRN (1993-01-01) ← ZRZ
-
-## How to update
-* These tables are the source of `CountryToCurrency.generated.cs`. Run the explicit spec `Generates.Mapping` in
-  `CountriesAndCurrencies_generation.cs` after a change; another spec fails when the code and this page differ.
-* Every country has one row, with its currencies from the latest to the first, separated by ` ← `.
-* Add the first day the country used the currency as `(yyyy-MM-dd)`. Leave it out for the oldest currency in the
-  row.
-* A new currency has to be added to Qowaiv first.
-* Sort the rows by `Code`, and keep the columns at a fixed width.

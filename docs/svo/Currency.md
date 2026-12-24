@@ -81,10 +81,8 @@ Which currency each country used in which period is listed in
 [Countries and currencies](CountriesAndCurrencies.md).
 
 ## All currencies
-The currencies in Qowaiv's data: 227, of which 178 have no end date. For a currency
-without an end date, Countries lists the countries that use it (on 7 December 2026); for the others, every
-country that used it. An empty number or start date is one Qowaiv doesn't have. Besides English, the
-names come in 12 languages (`GetDisplayName(culture)`).
+Historical currencies are in the list too, with the last day they were in use as end date. For those,
+Countries lists every country that used the currency; for the others, the countries that use it now.
 
 | Code | Num | Name | Symbol | Digits | Start date | End date | Countries |
 |:---|--:|:---|:---|--:|:---|:---|:---|

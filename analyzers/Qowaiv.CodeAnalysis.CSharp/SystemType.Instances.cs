@@ -40,6 +40,7 @@ public partial class SystemType
             {
                 public static readonly SystemType ICollection_T = New(typeof(global::System.Collections.Generic.ICollection<>), SpecialType.System_Collections_Generic_ICollection_T);
                 public static readonly SystemType IDictionary_TKey_TValue = new("System.Collections.Generic.IDictionary<TKey, TValue>");
+                public static readonly SystemType IEnumerable_T = New(typeof(global::System.Collections.Generic.IEnumerable<>), SpecialType.System_Collections_Generic_IEnumerable_T);
                 public static readonly SystemType IList_T = New(typeof(global::System.Collections.Generic.IList<>), SpecialType.System_Collections_Generic_IList_T);
                 public static readonly SystemType ISet_T = new("System.Collections.Generic.ISet<T>");
 
@@ -138,6 +139,7 @@ public partial class SystemType
         {
             public static class DataAnnotations
             {
+                public static readonly SystemType ValidatesAsArrayAttribute = new("Qowaiv.Validation.DataAnnotations.ValidatesAsArrayAttribute");
                 public static readonly SystemType ValidatesAttribute = new("Qowaiv.Validation.DataAnnotations.ValidatesAttribute");
             }
         }

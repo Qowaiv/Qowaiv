@@ -34,6 +34,10 @@ class Compliant
     public static readonly DateOnly Named = new(day: 12, month: 16, year: 2003);
 
     public static readonly NoDate NoDate = new(12, 2, 4);
+
+    public static readonly WithParams WithParams = new(1503, "message", "Id", "7");
 }
 
 class NoDate(int year, int month, int day);
+
+class WithParams(int code, string message, params object[] args);

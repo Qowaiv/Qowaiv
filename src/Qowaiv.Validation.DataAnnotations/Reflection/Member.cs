@@ -28,22 +28,63 @@ internal abstract class Member
     /// <summary>Members that can safely be accessed to not need a try catch.</summary>
     public abstract bool IsSafe { get; }
 
+    /// <inheritdoc cref="MemberInfo.DeclaringType" />
+    public abstract Type? DeclaringType { get; }
+
+    /// <inheritdoc cref="MemberInfo.GetCustomAttributesData()" />
+    [Pure]
+    public abstract IList<CustomAttributeData> GetCustomAttributesData();
+
     /// <summary>
     /// Get the <see cref="RequiredMemberAttribute"/> attribute instance for reference types
-    /// that are not nullable and defined as required properties.
+    /// that are not nullable and defined as required members.
     /// </summary>
     [Pure]
     public RequiredAttribute? GetRequiredMemberAttribute()
+        => !MemberType.IsValueType
+        && GetCustomAttributesData().Any(a => a.AttributeType.FullName == "System.Runtime.CompilerServices.RequiredMemberAttribute")
+        && !IsNullable()
+            ? RequiredMember
+            : null;
+
+    /// <summary>Gets a value indicating whether the member (type) is annotated as nullable.</summary>
+    /// <remarks>
+    /// The compiler decorates a member with [Nullable] when its annotation differs
+    /// from the [NullableContext] of its declaring type (or the types that type is
+    /// nested in). The first flag applies to the member type itself, the others to
+    /// its type arguments and array elements.
+    /// </remarks>
+    [Pure]
+    private bool IsNullable()
+        => (NullableFlag(GetCustomAttributesData(), "System.Runtime.CompilerServices.NullableAttribute")
+        ?? DeclaringTypes()
+            .Select(type => NullableFlag(type.GetCustomAttributesData(), "System.Runtime.CompilerServices.NullableContextAttribute"))
+            .FirstOrDefault(flag => flag is { }))
+        is Annotated;
+
+    [Pure]
+    private IEnumerable<Type> DeclaringTypes()
     {
-        if (MemberType.IsNonNullableValueType()) return null;
-
-        var attributes = GetCustomAttributes().Select(a => a.GetType());
-
-        return attributes.Any(a => a.FullName == "System.Runtime.CompilerServices.RequiredMemberAttribute")
-            && !attributes.Any(a => a.FullName == "System.Runtime.CompilerServices.NullableAttribute")
-                ? RequiredMember
-                : null;
+        for (var type = DeclaringType; type is { }; type = type.DeclaringType)
+        {
+            yield return type;
+        }
     }
+
+    /// <summary>Gets the first flag of the (compiler generated) nullable attribute, if decorated with it.</summary>
+    [Pure]
+    private static byte? NullableFlag(IEnumerable<CustomAttributeData> attributes, string name)
+        => attributes.FirstOrDefault(attribute => attribute.AttributeType.FullName == name)?.ConstructorArguments is [{ Value: var value }]
+            ? value switch
+            {
+                byte flag => flag,
+                IReadOnlyList<CustomAttributeTypedArgument> { Count: > 0 } flags => (byte)flags[0].Value!,
+                _ => null,
+            }
+            : null;
+
+    /// <summary>The flag of a type annotated as nullable (<c>?</c>); 0 means oblivious, and 1 not annotated.</summary>
+    private const byte Annotated = 2;
 
     private static readonly RequiredMemberAttribute RequiredMember = new();
 
@@ -67,8 +108,13 @@ internal abstract class Member
 
         public override bool IsSafe => true;
 
+        public override Type? DeclaringType => Info.DeclaringType;
+
         [Pure]
         public override object[] GetCustomAttributes() => Info.GetCustomAttributes(inherit: true);
+
+        [Pure]
+        public override IList<CustomAttributeData> GetCustomAttributesData() => Info.GetCustomAttributesData();
 
         [Pure]
         public override Func<object, object?> Get => field ??= Compile();
@@ -97,8 +143,13 @@ internal abstract class Member
 
         public override bool IsSafe { get; } = prop.IsSimpleFieldAccessor;
 
+        public override Type? DeclaringType => Info.DeclaringType;
+
         [Pure]
         public override object[] GetCustomAttributes() => Info.GetCustomAttributes(inherit: true);
+
+        [Pure]
+        public override IList<CustomAttributeData> GetCustomAttributesData() => Info.GetCustomAttributesData();
 
         [Pure]
         public override Func<object, object?> Get => Accessor ??= Compile();

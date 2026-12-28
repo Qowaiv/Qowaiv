@@ -13,7 +13,7 @@ dotnet add package Qowaiv.Json.Newtonsoft
 
 ## Register the converter
 To globally register the converter:
-``` C#
+```csharp
 QowaivJsonConverter.Register();
 ```
 
@@ -23,7 +23,7 @@ Or, if you work with .NET core Web API:
 dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson
 ```
 
-``` C#
+```csharp
 using Qowaiv.Json.Newtonsoft;
 
 public class Startup
@@ -32,7 +32,17 @@ public class Startup
         .AddMvc()
         .AddNewtonsoftJson(options =>
         {
+            options.FloatParseHandling = FloatParseHandling.Decimal,
             options.SerializerSettings.Converters.Add(new QowaivJsonConverter());
         });
 }
 ```
+
+## Amount and Percentage Deserialization with Newtonsoft.Json and .NET 11.0
+When deserializing decimal-based SVOs using Newtonsoft.Json, the new double-to-decimal
+conversion behavior introduced in .NET 11.0 can lead to unexpected results.
+
+For example, parsing "1.04" may result in an Amount value of 1.0400000000000000355271367880.
+
+By default, Newtonsoft.Json uses FloatParseHandling.Double. Changing this to FloatParseHandling.Decimal
+avoids the precision loss, ensuring that parsing "1.04" results in an Amount value of 1.04.

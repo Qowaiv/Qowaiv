@@ -37,13 +37,14 @@
 * [**QW0102** - Use compliant validation attributes](QW0102.md)
 * [**QW0103** - Decorate validation attributes](QW0103.md)
 * [**QW0104** - Use validates attribute on validation attributes only](QW0104.md)
+* [**QW0105** - Use [ValidatesAsArray] on beneficial members only](QW0105.md)
 
-# Code fixes
+## Code fixes
 * Use Qowaiv.Clock ([QW0001](QW0001.md), [S6354](https://www.sonarsource.com))
 * Seal class ([QW0005](QW0005.md))
 * Change property type to not-nullable ([QW0008](QW0008.md), [QW0009](QW0009.md))
 * Change type System.DateOnly ([QW0010](QW0010.md))
-* Apply suggestions of obsolete code attribute [CS0618, CS0619](ObsoleteCode.md))
+* Apply suggestions of obsolete code attribute ([CS0618, CS0619](ObsoleteCode.md))
 * Use Qowaiv round extensions ([QW0013](QW0013.md))
 * Convert positional properties ([QW0016](QW0016.md))
 * Use Qowaiv.Clock.TimeProvider ([QW0018](QW0018.md))
@@ -53,9 +54,10 @@
 * Format amount ([QW0031](QW0031.md))
 * Use decimal suffix ([QW0032](QW0032.md))
 
-# Configuration
+## Configuration
 Some of the rules are not intended for (unit) test code. Unit tests that set
 `IsTestProject` to `true` are excluded. When setting `IsTestProject` is undesirable,
 a project can set `IsTestCode` to `true` instead. It is worth to
 mention that only a subset of the rules is considered irrelevant for test code,
 the rest is always executed.
+

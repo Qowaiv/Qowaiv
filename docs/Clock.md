@@ -6,7 +6,7 @@ This can be problematic for writing proper tests that rely on its behavior.
 
 The default way to tackle this problem is by providing a lightweight service
 like this one:
-``` CSharp
+```csharp
 public interface IClock
 {
     DateTime UtcNow();
@@ -24,7 +24,7 @@ you just call `Clock.UtcNow()` or one of its derived methods. In a test you
 change the behaviour, in most cases just for the scope of your current
 (execution) context:
 
-``` CSharp
+```csharp
 [Test]
 public void TestSomething()
 {

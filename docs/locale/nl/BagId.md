@@ -33,7 +33,7 @@ groups them as `gggg.tt.nnnnnnnnnn`. `Unknown` is represented as `?` by both
 formats, in JSON, and in debugger displays.
 
 ## Usage
-``` C#
+```csharp
 var bagId = BagId.Parse("0363010123456789");
 var created = BagId.Create(363_010_123_456_789L);
 var human = 363_010_123_456_789L.BagId(); // humanizer extension

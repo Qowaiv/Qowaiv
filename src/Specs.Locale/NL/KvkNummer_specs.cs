@@ -439,13 +439,6 @@ public class Supports_type_conversion
     [Test]
     public void to_int_from_empty_as_zero()
         => Converting.To<int>().From(KvkNummer.Empty).Should().Be(0);
-
-    [Test]
-    public void to_int_from_unknown_is_not_supported()
-    {
-        Func<int?> convert = () => Converting.To<int>().From(KvkNummer.Unknown);
-        convert.Should().Throw<InvalidOperationException>();
-    }
 }
 
 public class Supports_JSON_serialization

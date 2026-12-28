@@ -26,8 +26,9 @@ public class Is_valid_for
         => new MandatoryAttribute { AllowUnknownValue = true }.IsValid(EmailAddress.Unknown).Should().BeTrue();
 
     [Test]
-    public void ReferenceType_without_parameterless_ctor()
-        => new MandatoryAttribute().IsValid(new Uri("https://qowaiv.org"))
+    [Arguments("https://qowaiv.org")]
+    public void ReferenceType_without_parameterless_ctor(Uri url)
+        => new MandatoryAttribute().IsValid(url)
         .Should().BeTrue();
 
     [Test]
@@ -146,4 +147,5 @@ public class With_message
     }
 }
 
+[EmptyTestClass]
 file sealed record AllDefault;

@@ -17,6 +17,7 @@
     <IncludeGuard>true</IncludeGuard>
     <IncludeDiagnostics>true</IncludeDiagnostics>
     <IncludeLock>true</IncludeLock>
+    <Microsoft_CodeAnalysis_Version>5.9.0</Microsoft_CodeAnalysis_Version>
   </PropertyGroup>
 
   <PropertyGroup Label="Diagnostics">

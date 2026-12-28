@@ -39,7 +39,7 @@ public class Gets_null
     [Test]
     public void SVO_with_FromJson_bool_only()
         => provider.GetSerializer(typeof(SvoWithFromJsonBoolOnly)).Should().BeNull();
- 
+
     [Test]
     public void DTO()
         => provider.GetSerializer(typeof(DtoClass)).Should().BeNull();

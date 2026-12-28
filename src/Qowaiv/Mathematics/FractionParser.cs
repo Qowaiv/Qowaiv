@@ -41,8 +41,7 @@ internal static class FractionParser
     private static CharSpan? Vulgar(CharSpan span, out Fraction fraction)
     {
         var next = span.Last(out var ch);
-        return Vulgars.TryGetValue(ch, out fraction)
-            ? next : null;
+        return Vulgars.TryGetValue(ch, out fraction) ? next : null;
     }
 
     private static CharSpan? Regular(CharSpan span, IFormatProvider? provider, out Fraction fraction)
@@ -97,7 +96,8 @@ internal static class FractionParser
 
         var next = span.TrimRight(ch => !exit.Contains(ch), out var trimmed);
         return long.TryParse(trimmed.ToString(), IntegerStyle, provider, out integer)
-            ? next : null;
+            ? next
+            : null;
     }
 
     public static bool Sign(CharSpan span, IFormatProvider? provider, out int sign)

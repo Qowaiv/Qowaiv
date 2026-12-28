@@ -104,6 +104,10 @@
     <value>Pula</value>
     <comment>Botswana pula (BWP)</comment>
   </data>
+  <data name="BYN_DisplayName">
+    <value>Rublo bielorrusso</value>
+    <comment>Belarusian ruble (BYN)</comment>
+  </data>
   <data name="BYR_DisplayName">
     <value>Rublo bielorrusso</value>
     <comment>Belarusian ruble (BYR)</comment>
@@ -392,6 +396,10 @@
     <value>Ouguiya</value>
     <comment>Mauritanian ouguiya (MRO)</comment>
   </data>
+  <data name="MRU_DisplayName">
+    <value>Ouguiya</value>
+    <comment>Mauritanian ouguiya (MRU)</comment>
+  </data>
   <data name="MUR_DisplayName">
     <value>Rupia da Maurícia</value>
     <comment>Mauritian rupee (MUR)</comment>
@@ -524,6 +532,10 @@
     <value>Libra de Santa Helena</value>
     <comment>Saint Helena pound (SHP)</comment>
   </data>
+  <data name="SLE_DisplayName">
+    <value>Leone</value>
+    <comment>Sierra Leonean leone (SLE)</comment>
+  </data>
   <data name="SLL_DisplayName">
     <value>Leone</value>
     <comment>Sierra Leonean leone (SLL)</comment>
@@ -543,6 +555,10 @@
   <data name="STD_DisplayName">
     <value>Dobra</value>
     <comment>São Tomé and Príncipe dobra (STD)</comment>
+  </data>
+  <data name="STN_DisplayName">
+    <value>Dobra</value>
+    <comment>São Tomé and Príncipe dobra (STN)</comment>
   </data>
   <data name="SYP_DisplayName">
     <value>Libra da Síria</value>

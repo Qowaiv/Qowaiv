@@ -153,7 +153,9 @@ internal static partial class Email
         {
             if (Failure) return None();
 
-            var (ch, index, len) = Next(-1, Length);
+            // Domain names are case-insensitive (RFC 1035, section 2.3.3), so
+            // they are stored in lower case.
+            var (ch, index, len) = Next(-1, Length, lower: true);
             char prev = default;
             var part = 0;
 
@@ -174,7 +176,7 @@ internal static partial class Email
                 else return None();
 
                 prev = ch;
-                (ch, index, len) = Next(index, len);
+                (ch, index, len) = Next(index, len, lower: true);
             }
             var result = Buffer[..len];
             var last = result[^part..];
@@ -241,7 +243,7 @@ internal static partial class Email
         }
 
         [Pure]
-        private readonly (char Ch, int Index, int Length) Next(int index, int length)
+        private readonly (char Ch, int Index, int Length) Next(int index, int length, bool lower = false)
         {
             var comment = false;
 
@@ -263,7 +265,7 @@ internal static partial class Email
                     default:
                         if (!comment)
                         {
-                            Buffer[length] = ch;
+                            Buffer[length] = lower ? char.ToLowerInvariant(ch) : ch;
                             return (ch, index, length + 1);
                         }
                         break;

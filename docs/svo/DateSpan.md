@@ -6,7 +6,7 @@ than adding one month to a date in March.
 Date spans are particularly useful in scenarios for defining (and doing calculations on)
 month-based periods, and ages (mostly in years and days).
 
-``` C#
+```csharp
 var span = new DateSpan(years: 3, months: 2, days: -4);
 var age = DateSpan.Age(new Date(2017, 06, 11)); // 2Y+0M+121D on 2019-10-10
 var duration = DateSpan.Subtract(new Date(2019, 06, 10), new Date(2017, 06, 11)); // 1Y+11M+30D

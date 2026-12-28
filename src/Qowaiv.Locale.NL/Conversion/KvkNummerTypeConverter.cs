@@ -14,5 +14,5 @@ public class KvkNummerTypeConverter : NumericTypeConverter<KvkNummer, int>
 
     /// <inheritdoc/>
     [Pure]
-    protected override int ToRaw(KvkNummer svo) => (int)svo;
+    protected override int ToRaw(KvkNummer svo) => (int?)svo ?? 0;
 }

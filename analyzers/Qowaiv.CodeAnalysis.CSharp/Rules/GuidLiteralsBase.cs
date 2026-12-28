@@ -43,7 +43,7 @@ public abstract class GuidLiteralsBase(DescriptorContainer supportedDiagnostic, 
 
         if (access?.Name() is "Parse")
         {
-            var info = context.SemanticModel.GetSymbolInfo(access);
+            var info = context.SemanticModel.GetSymbolInfo(access, context.CancellationToken);
 
             if (info.Symbol?.ContainingType.Is(Type) is true
                 && invocation.ArgumentList.Arguments[0].Expression is LiteralExpressionSyntax literal)

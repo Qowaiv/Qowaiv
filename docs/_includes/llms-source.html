@@ -1,0 +1,11 @@
+{%- comment -%}
+  Sets `source` to the URL of a page's Markdown. GitHub Pages serves the original next to the HTML
+  (/svo/Date.md) for a page without front matter. README.md has (empty) front matter for the
+  layout, so its original is only on GitHub.
+  Used by llms.txt, llms-full.txt, _includes/head.html and _layouts/default.html.
+{%- endcomment -%}
+{%- if include.page.path == 'README.md' -%}
+  {%- assign source = 'https://raw.githubusercontent.com/Qowaiv/Qowaiv/main/docs/README.md' -%}
+{%- else -%}
+  {%- assign source = include.page.path | prepend: '/' | absolute_url -%}
+{%- endif -%}

@@ -172,11 +172,13 @@ internal static class QowaivCodeGenerationTypeExtensions
         private TypeInfo(Type type, IEnumerable<Type> genericArguments)
         {
             Type = type;
-            GenericTypeArguments = [.. genericArguments
-            .Select(t => t.Info())
-            .Take(type.GetGenericArguments().Length)
-            .OfType<TypeInfo>()];
-
+            GenericTypeArguments =
+            [
+                .. genericArguments
+                .Select(t => t.Info())
+                .Take(type.GetGenericArguments().Length)
+                .OfType<TypeInfo>(),
+            ];
             DeclaringType = IsNestedType && type.DeclaringType is { } declaringType
                 ? new(declaringType, genericArguments)
                 : null;

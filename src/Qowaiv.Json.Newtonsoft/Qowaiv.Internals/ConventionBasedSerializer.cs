@@ -19,15 +19,16 @@ internal partial class ConventionBasedSerializer<TSvo> : JsonConverter
 
         try
         {
-            return reader.TokenType switch
+            return (reader.TokenType, reader.Value) switch
             {
                 // Empty value for null-ables.
-                JsonToken.Null /*....*/ => isNullable ? null : Activator.CreateInstance(objectType),
-                JsonToken.String /*..*/ => fromJsonString(reader.Value as string),
-                JsonToken.Float /*...*/ => fromJsonDouble((double)reader.Value!),
-                JsonToken.Integer /*.*/ => fromJsonLong((long)reader.Value!),
-                JsonToken.Boolean /*.*/ => fromJsonBool(true.Equals(reader.Value)),
-                JsonToken.Date /*....*/ => fromJsonString(((DateTime)reader.Value!).ToString(CultureInfo.InvariantCulture)),
+                (JsonToken.Null, _) /*...........*/ => isNullable ? null : Activator.CreateInstance(objectType),
+                (JsonToken.String, string s) /*..*/ => fromJsonString(s),
+                (JsonToken.Float, decimal d) /*..*/ => fromJsonDecimal is { } fromjson ? fromjson(d) : fromJsonDouble(Convert.ToDouble(d)),
+                (JsonToken.Float, double d) /*...*/ => fromJsonDouble(d),
+                (JsonToken.Integer, long l) /*...*/ => fromJsonLong(l),
+                (JsonToken.Boolean, bool b) /*...*/ => fromJsonBool(b),
+                (JsonToken.Date, DateTime dt) /*.*/ => fromJsonString(dt.ToString(CultureInfo.InvariantCulture)),
 
                 // Other scenario's are not supported.
                 _ => throw new JsonSerializationException($"Unexpected token parsing {objectType.FullName}. {reader.TokenType} is not supported."),

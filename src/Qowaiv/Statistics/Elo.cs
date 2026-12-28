@@ -101,28 +101,28 @@ public readonly partial struct Elo : IXmlSerializable, IFormattable, IEquatable<
     public Elo Subtract(Elo p) => m_Value - p.m_Value;
 
     /// <summary>Increases the Elo with one.</summary>
-    public static Elo operator ++(Elo elo) => elo.Increment();
+    public static Elo operator ++(Elo value) => value.Increment();
 
     /// <summary>Decreases the Elo with one.</summary>
-    public static Elo operator --(Elo elo) => elo.Decrement();
+    public static Elo operator --(Elo value) => value.Decrement();
 
     /// <summary>Unitary plusses the Elo.</summary>
-    public static Elo operator +(Elo elo) => elo.Plus();
+    public static Elo operator +(Elo value) => value.Plus();
 
     /// <summary>Negates the Elo.</summary>
-    public static Elo operator -(Elo elo) => elo.Negate();
+    public static Elo operator -(Elo value) => value.Negate();
 
     /// <summary>Multiplies the Elo with the factor.</summary>
-    public static Elo operator *(Elo elo, double factor) => elo.Multiply(factor);
+    public static Elo operator *(Elo left, double right) => left.Multiply(right);
 
     /// <summary>Divides the Elo by the factor.</summary>
-    public static Elo operator /(Elo elo, double factor) => elo.Divide(factor);
+    public static Elo operator /(Elo left, double right) => left.Divide(right);
 
     /// <summary>Adds the left and the right Elo.</summary>
-    public static Elo operator +(Elo l, Elo r) => l.Add(r);
+    public static Elo operator +(Elo left, Elo right) => left.Add(right);
 
     /// <summary>Subtracts the right from the left Elo.</summary>
-    public static Elo operator -(Elo l, Elo r) => l.Subtract(r);
+    public static Elo operator -(Elo left, Elo right) => left.Subtract(right);
 
     /// <summary>Deserializes the Elo from a JSON number.</summary>
     /// <param name="json">

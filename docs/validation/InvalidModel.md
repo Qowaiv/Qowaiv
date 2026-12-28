@@ -3,7 +3,7 @@
 Thrown when accessing `Value` on an invalid [result](Result.md). Contains the
 `Errors` collection:
 
-``` C#
+```csharp
 try
 {
     var value = invalidResult.Value;

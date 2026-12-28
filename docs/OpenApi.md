@@ -199,7 +199,7 @@ resolves it from the defined values of the SVO (see [Contracts](Contracts.md)).
 ## Open API using Swagger 
 When using [Swagger](https://swagger.io/resources/open-api/) to communicate
 an Open API definition, this could be done like below:
-``` C#
+```csharp
 /// <summary>Extensions on <see cref="SwaggerGenOptions" />.</summary>
 public static class SwaggerGenOptionsSvoExtensions
 {
@@ -235,7 +235,7 @@ When using the OpenAPI support of ASP.NET Core (`Microsoft.AspNetCore.OpenApi`,
 based on `Microsoft.OpenApi` v2), the generated document can be enriched with
 a schema transformer:
 
-``` C#
+```csharp
 builder.Services.AddOpenApi(options => options.AddSvoSchemas());
 
 /// <summary>Extensions on <see cref="OpenApiOptions" />.</summary>

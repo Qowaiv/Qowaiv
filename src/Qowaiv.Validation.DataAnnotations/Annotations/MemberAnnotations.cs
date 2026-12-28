@@ -38,6 +38,9 @@ internal sealed class MemberAnnotations : Annotations
     /// <inheritdoc cref="AnnotationChecks.FixedType" />
     public bool FixedType => Checks.HasFlag(AnnotationChecks.FixedType);
 
+    /// <inheritdoc cref="AnnotationChecks.Initialized" />
+    public bool CheckInitialized => Checks.HasFlag(AnnotationChecks.Initialized);
+
     /// <summary>Gets the name of the member.</summary>
     public readonly string Name;
 

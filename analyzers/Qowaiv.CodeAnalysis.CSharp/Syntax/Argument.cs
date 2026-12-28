@@ -20,8 +20,23 @@ public sealed class Argument(SyntaxAbstraction<IMethodSymbol> parent, ArgumentSy
 
     /// <inheritdoc />
     protected override IParameterSymbol? GetSymbol(SemanticModel semanticModel)
-        => TypedNode.NameColon?.Name() is { } name
-        && TypedParent.LazySymbol.Value?.Parameters.FirstOrDefault(p => p.Name == name) is { } named
-        ? named
-        : TypedParent.LazySymbol.Value?.Parameters[Index];
+    {
+        if (TypedParent.LazySymbol.Value is not { Parameters: var parameters })
+        {
+            return null;
+        }
+        else if (TypedNode.NameColon?.Name() is { } name)
+        {
+            return parameters.FirstOrDefault(p => p.Name == name);
+        }
+        else if (Index < parameters.Length)
+        {
+            return parameters[Index];
+        }
+        else
+        {
+            // Arguments beyond the last parameter belong to a trailing params parameter.
+            return parameters.LastOrDefault() is { IsParams: true } last ? last : null;
+        }
+    }
 }

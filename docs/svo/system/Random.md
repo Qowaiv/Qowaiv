@@ -7,7 +7,7 @@ data. The generation of the following SVOs is supported:
 `NextSequence()` turns any random selector into an unbounded, lazily evaluated
 sequence:
 
-``` C#
+```csharp
 // Calls Next() an infinite number of times.
 foreach (var value in rnd.NextSequence(r => r.Next()))
 {
@@ -21,27 +21,39 @@ repeat.
 ## [Fraction](../Fraction.md)
 `NextFraction()` returns a random fraction.
 
-``` C#
+```csharp
 var fraction = rnd.NextFraction();
-var fraction = rnd.NextFraction(minValue: 1.DividedBy(3), maxValue: 2.DividedBy(3), maxDenominator: 256);
+var bounded = rnd.NextFraction(minValue: 1.DividedBy(3), maxValue: 2.DividedBy(3), maxDenominator: 256);
 ```
 
 ## [International Bank Account Number](../InternationalBankAccountNumber.md)
-``` C#
+```csharp
 // Generates an IBAN for a random supported country.
 var iban = rnd.NextInternationalBankAccountNumber();
 
 // Generates an IBAN for the given country.
-var iban = rnd.NextInternationalBankAccountNumber(Country.NL);
+var dutchIban = rnd.NextInternationalBankAccountNumber(Country.NL);
 ```
 
 ## [Burgerservicenummer](../../locale/nl/Burgerservicenummer.md)
-``` C#
+```csharp
 var bsn = rnd.NextBurgerservicenummer();
 ```
 
+## [Date(../Date.md)]
+```csharp
+var date = rnd.NextDate();
+var inrange = rnd.NextDate(new(2017, 06, 11), new(2000, 02, 14));
+```
+
+## [DateOnly(https://learn.microsoft.com/dotnet/api/system.dateonly)]
+```csharp
+var date = rnd.NextDateOnly();
+var inrange = rnd.NextDateOnly(new(2017, 06, 11), new(2000, 02, 14));
+```
+
 ## [RSIN](../../locale/nl/RSIN.md)
-``` C#
+```csharp
 var rsin = rnd.NextRsin();
 ```
 

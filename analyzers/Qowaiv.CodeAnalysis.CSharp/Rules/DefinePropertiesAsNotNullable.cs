@@ -26,7 +26,7 @@ public sealed class DefinePropertiesAsNotNullable() : CodingRule(
     {
         foreach (var sub in syntax.SubTypes())
         {
-            if (context.SemanticModel.GetTypeInfo(sub).Type is INamedTypeSymbol type
+            if (context.SemanticModel.GetTypeInfo(sub, context.CancellationToken).Type is INamedTypeSymbol type
                 && type.NotNullable is { } inner
                 && Description(inner) is { } diagnostic)
             {

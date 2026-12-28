@@ -38,3 +38,24 @@ internal class Get_Currency
         => Country.NL.GetCurrency(Svo.DateOnly).Should().Be(Currency.EUR);
 #endif
 }
+
+internal class Get_Countries
+{
+    /// <remarks>
+    /// Serbia and Montenegro (CSXX) has CSD until 2006-12-31, CSD itself ends on 2005-12-31.
+    /// The USSR (SUHH) has SUR until 1991-12-31, SUR itself ends on 1990-12-31.
+    /// </remarks>
+    private static readonly Currency[] EndsBeforeCountry = [Currency.CSD, Currency.SUR];
+    private static IEnumerable<Currency> WithStartDate => Currency.AllCurrencies.Where(c => c.StartDate > Date.MinValue);
+    private static IEnumerable<Currency> WithEndDate => Currency.AllCurrencies.Where(c => c.EndDate.HasValue).Except(EndsBeforeCountry);
+
+    [Test]
+    [MethodDataSource(nameof(WithStartDate))]
+    public void none_before_the_currency_starts(Currency currency)
+        => currency.GetCountries(currency.StartDate.AddDays(-1)).Should().BeEmpty();
+
+    [Test]
+    [MethodDataSource(nameof(WithEndDate))]
+    public void none_after_the_currency_ends(Currency currency)
+        => currency.GetCountries(currency.EndDate!.Value.AddDays(+1)).Should().BeEmpty();
+}

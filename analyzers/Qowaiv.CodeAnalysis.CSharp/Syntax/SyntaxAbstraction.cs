@@ -5,8 +5,8 @@ public abstract class SyntaxAbstraction<TSymbol> where TSymbol : ISymbol
     /// <summary>Initializes a new instance of the <see cref="SyntaxAbstraction{TSymbol}"/> class.</summary>
     protected SyntaxAbstraction(SyntaxNode node, SemanticModel semanticModel)
     {
-        Node = Guard.NotNull(node, nameof(node));
-        SemanticModel = Guard.NotNull(semanticModel, nameof(semanticModel));
+        Node = Guard.NotNull(node);
+        SemanticModel = Guard.NotNull(semanticModel);
         LazySymbol = new(() => GetSymbol(SemanticModel));
     }
 

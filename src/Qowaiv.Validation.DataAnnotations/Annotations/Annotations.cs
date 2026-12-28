@@ -11,4 +11,7 @@ internal abstract class Annotations(AnnotationChecks checks)
     public bool CheckValidatable => Checks.HasFlag(AnnotationChecks.Validatable);
 
     public bool CheckRecursive => (Checks & AnnotationChecks.Recursive) != AnnotationChecks.None;
+
+    /// <inheritdoc cref="AnnotationChecks.NotCircular" />
+    public bool NotCircular => Checks.HasFlag(AnnotationChecks.NotCircular);
 }

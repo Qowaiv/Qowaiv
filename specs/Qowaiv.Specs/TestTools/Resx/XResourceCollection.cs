@@ -73,7 +73,7 @@ public sealed class XResourceCollection : IReadOnlyDictionary<CultureInfo, XReso
     }
 
     public bool ContainsKey(CultureInfo key) => ((IReadOnlyDictionary<CultureInfo, XResourceFile>)lookup).ContainsKey(key);
-    public bool TryGetValue(CultureInfo key, [MaybeNullWhen(false)] out XResourceFile value) => ((IReadOnlyDictionary<CultureInfo, XResourceFile>)lookup).TryGetValue(key, out value);
+    public bool TryGetValue(CultureInfo key, [NotNullWhen(true)] out XResourceFile value) => ((IReadOnlyDictionary<CultureInfo, XResourceFile>)lookup).TryGetValue(key, out value);
     public IEnumerator<KeyValuePair<CultureInfo, XResourceFile>> GetEnumerator() => ((IEnumerable<KeyValuePair<CultureInfo, XResourceFile>>)lookup).GetEnumerator();
     IEnumerator IEnumerable.GetEnumerator() => ((IEnumerable)lookup).GetEnumerator();
 }

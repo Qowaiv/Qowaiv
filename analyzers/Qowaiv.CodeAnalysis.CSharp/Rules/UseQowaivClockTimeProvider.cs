@@ -30,7 +30,7 @@ public sealed class UseQowaivClockTimeProvider() : CodingRule(Rule.UseQowaivCloc
 
     private void Report(SyntaxNodeAnalysisContext context, ExpressionSyntax node)
     {
-        if (context.SemanticModel.GetTypeInfo(node).Type is { } type
+        if (context.SemanticModel.GetTypeInfo(node, context.CancellationToken).Type is { } type
             && type.IsAssignableTo(SystemType.System.TimeProvider)
             && !IsQowaivClockTrimeProvider(context, node))
         {
@@ -40,7 +40,7 @@ public sealed class UseQowaivClockTimeProvider() : CodingRule(Rule.UseQowaivCloc
 
     private static bool IsQowaivClockTrimeProvider(SyntaxNodeAnalysisContext context, ExpressionSyntax node)
         => node is MemberAccessExpressionSyntax
-        && context.SemanticModel.GetSymbolInfo(node).Symbol is IFieldSymbol field
+        && context.SemanticModel.GetSymbolInfo(node, context.CancellationToken).Symbol is IFieldSymbol field
         && field.ContainingType.Is(SystemType.Qowaiv.Clock)
         && field.Name == "TimeProvider";
 }

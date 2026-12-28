@@ -10,7 +10,7 @@ public sealed class TrojanCharactersAreNotAllowed() : CodingRule(Rule.TrojanChar
 
     private void Report(SyntaxTreeAnalysisContext context)
     {
-        foreach (var point in context.Tree.GetText().Lines
+        foreach (var point in context.Tree.GetText(context.CancellationToken).Lines
             .SelectMany(line => CodePoint.Parse(line.ToString(), line.Start))
             .Where(point => IsVulnerability(point.Utf32)))
         {
@@ -30,11 +30,11 @@ public sealed class TrojanCharactersAreNotAllowed() : CodingRule(Rule.TrojanChar
         => char.ConvertFromUtf32(utf32)
         .Any(ch => IsSuspiciousCategory(char.GetUnicodeCategory(ch)));
 
-    private static bool IsSuspiciousCategory(UnicodeCategory cat)
-        => cat == UnicodeCategory.Control
-        || cat == UnicodeCategory.Format
-        || cat == UnicodeCategory.Surrogate
-        || cat == UnicodeCategory.OtherNotAssigned;
+    private static bool IsSuspiciousCategory(UnicodeCategory cat) => cat
+        is UnicodeCategory.Control
+        or UnicodeCategory.Format
+        or UnicodeCategory.Surrogate
+        or UnicodeCategory.OtherNotAssigned;
 
     private static bool InAllowedRange(int utf32)
         => utf32 == '\t'

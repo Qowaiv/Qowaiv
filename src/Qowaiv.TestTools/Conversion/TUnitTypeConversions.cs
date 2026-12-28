@@ -69,7 +69,7 @@ public static class TUnitTypeConversions
     [Pure]
     private static Type[] ParameterTypes(MethodInfo method) =>
     [
-        ..method.GetParameters().Select(p => p.ParameterType.GetNotNullableType())
+        ..method.GetParameters().Select(p => p.ParameterType.GetNotNullableType()),
     ];
 
     extension(TypeConversion conversion)

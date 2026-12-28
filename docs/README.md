@@ -1,3 +1,5 @@
+---
+---
 # Qowaiv
 
 ## Domain-driven design bottom up
@@ -15,7 +17,7 @@ can be represented by a single scalar/primitive type.
 seen as bad design, as it leads to error-prone, cluttered code. Using SVO's
 instead, prevents this.
 
-### Struct v.s. Class
+### Struct vs. Class
 All Qowaiv SVO's have been created as a `struct`, not as a `class`. The reason for
 doing this, is that for primitive like SVO's they should behave similar to the
 known primitives, like `double`, `int`, `DateTime`, `Guid`, etcetera.
@@ -98,7 +100,7 @@ your own. How to do that can be read [here](CustomSingleValueObject.md).
 * [BAG-identificatienummer](locale/nl/BagId.md)
 * [Burgerservicenummer](locale/nl/Burgerservicenummer.md)
 * [Kadastrale gemeente](locale/nl/KadastraleGemeente.md)
-* [Kvk-nummer](locale/nl/KvkNummer.md)
+* [KvK-nummer](locale/nl/KvkNummer.md)
 * [RSIN](locale/nl/RSIN.md)
 
 ## Qowaiv mathematical types
@@ -150,7 +152,7 @@ criteria, Qowaiv can offer some extensions to improve usage.
 ### XML
 .NET supports XML Serialization out-of-the-box. All SVOs implement `IXmlSerialization`
 with the same approach:
-``` C#
+```csharp
 XmlSchema IXmlSerializable.GetSchema() => null;
 
 void IXmlSerializable.ReadXml(XmlReader reader)
@@ -177,7 +179,7 @@ and are not implemented on all.
 
 Therefore
 
-``` CSharp
+```csharp
 #pragma warning disable S1210
 // "Equals" and the comparison operators should be overridden when implementing "IComparable"
 // See README.md => Sortable
@@ -236,6 +238,6 @@ country will be created (if possible) based on the current culture.
 ## Qowaiv clock
 * [Clock](Clock.md)
 
-# Qowaiv Diagnostics Contracts
+## Qowaiv Diagnostics Contracts
 This package contains attributes to define (expected) behavior on code
 [(..)](https://github.com/Qowaiv/Qowaiv/blob/main/src/Qowaiv.Diagnostics.Contracts/README.md)

@@ -4,7 +4,7 @@ global using Models.Events;
 global using Qowaiv;
 global using Qowaiv.DomainModel.Collections;
 global using Qowaiv.DomainModel.Commands;
-global using Qowaiv.DomainModel.UnitTests;
+global using Qowaiv.Diagnostics.Contracts;
 global using Qowaiv.Validation.Abstractions;
 global using Qowaiv.Validation.TestTools;
 global using System;

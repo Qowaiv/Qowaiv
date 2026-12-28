@@ -1,0 +1,89 @@
+---
+layout: home
+title: Qowaiv
+description: Single Value Objects for .NET, such as percentages, IBANs, email addresses, money and postal codes.
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1>Domain-driven design, <em>bottom up</em></h1>
+    <p class="lead">Qowaiv is a library of Single Value Objects for .NET, such as percentages, IBANs, email addresses, money and postal codes.</p>
+    <div class="buttons">
+      <a class="button primary" href="{{ '/GettingStarted/' | relative_url }}">Get started</a>
+      <a class="button" href="{{ '/svo/' | relative_url }}">Browse Single Value Objects</a>
+    </div>
+    <div class="install"><span class="prompt" aria-hidden="true">&gt;</span><code>dotnet add package Qowaiv</code></div>
+  </div>
+  <div class="hero-code">
+
+{% highlight csharp %}
+var vat = 21.Percent();
+var price = 100.0;
+price += vat;                 // 121
+
+Percentage.Parse("31.4‰");    // 3.14%
+25.Percent().Complement();    // 75%
+
+var iban = InternationalBankAccountNumber.Parse("nl20ingb0001234567");
+var country = iban.Country;   // Country.NL
+iban.ToString("F");           // NL20 INGB 0001 2345 67
+
+var email = EmailAddress.Parse("Qowaiv <info@qowaiv.org>");
+email.ToString();             // info@qowaiv.org
+{% endhighlight %}
+
+  </div>
+</section>
+
+<section class="section">
+  <h2>What every Single Value Object supports</h2>
+  <div class="points">
+    <div><div class="point-icon" aria-hidden="true">&#10003;</div><h3>Valid by definition</h3><p><code>Parse</code> and <code>TryParse</code> reject invalid input.</p></div>
+    <div><div class="point-icon" aria-hidden="true">Aa</div><h3>Format</h3><p>Custom format strings, <code>ICustomFormatter</code> support and labels in 14 languages.</p></div>
+    <div><div class="point-icon" aria-hidden="true">{ }</div><h3>Serialize</h3><p>System.Text.Json, Newtonsoft, XML, MongoDB BSON and SQL parameters.</p></div>
+    <div><div class="point-icon" aria-hidden="true">&empty;</div><h3>Never null</h3><p>Every type is a <code>struct</code> with a meaningful default, such as <code>Empty</code> or <code>Zero</code>.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 id="packages">Packages</h2>
+  <table class="rows">
+    <thead><tr><th>Package</th><th>What it is for</th><th class="num">Version</th><th class="num">Downloads</th><th><span class="sr-only">Links</span></th></tr></thead>
+    <tbody>
+      <tr class="group"><th colspan="5" scope="colgroup">Single Value Objects</th></tr>
+      <tr data-package="Qowaiv"><td>Qowaiv</td><td>The Single Value Objects: dates, finance, email, postal codes, IDs and more.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/svo/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Locale.NL"><td>Qowaiv.Locale.NL</td><td>Dutch Single Value Objects: BSN, KvK number, BAG ID, RSIN and more.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/locale/nl/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Locale.NL">NuGet</a></td></tr>
+    </tbody>
+    <tbody>
+      <tr class="group"><th colspan="5" scope="colgroup">Serialization and SQL</th></tr>
+      <tr data-package="Qowaiv.Text.Json.Serialization"><td>Qowaiv.Text.Json.Serialization</td><td>System.Text.Json converters, for frameworks before .NET 10.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/json/Qowaiv.Text.Json.Serialization/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Text.Json.Serialization">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Json.Newtonsoft"><td>Qowaiv.Json.Newtonsoft</td><td>Newtonsoft.Json converter.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/json/Qowaiv.Json.Newtonsoft/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Json.Newtonsoft">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Bson.MongoDB"><td>Qowaiv.Bson.MongoDB</td><td>MongoDB BSON serializer.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/json/Qowaiv.Bson.MongoDB/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Bson.MongoDB">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Data.SqlClient"><td>Qowaiv.Data.SqlClient</td><td>Single Value Objects as SQL parameters.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/sql-client/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Data.SqlClient">NuGet</a></td></tr>
+    </tbody>
+    <tbody>
+      <tr class="group"><th colspan="5" scope="colgroup">Validation</th></tr>
+      <tr data-package="Qowaiv.Validation.Abstractions"><td>Qowaiv.Validation.Abstractions</td><td><code>Result</code>, <code>Result&lt;T&gt;</code> and <code>IValidator&lt;T&gt;</code>.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/validation/Result/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Validation.Abstractions">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Validation.DataAnnotations"><td>Qowaiv.Validation.DataAnnotations</td><td>A validator that reads a model's data annotations, and extra validation attributes.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/validation/data-annotation/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Validation.DataAnnotations">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Validation.Fluent"><td>Qowaiv.Validation.Fluent</td><td>FluentValidation validators that return <code>Result&lt;T&gt;</code>.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/validation/Fluent/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Validation.Fluent">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Validation.Guarding"><td>Qowaiv.Validation.Guarding</td><td>Pre-condition guards with <code>.Must()</code> that return <code>Result&lt;T&gt;</code>.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/validation/Guarding/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Validation.Guarding">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Validation.Messages"><td>Qowaiv.Validation.Messages</td><td>Validation messages that are also exceptions, such as access denied and entity not found.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/validation/ValidationMessage/' | relative_url }}#messages-that-are-exceptions">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Validation.Messages">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Validation.Xml"><td>Qowaiv.Validation.Xml</td><td>Validates XML documents and models against XSD schemas.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/validation/Xsd/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Validation.Xml">NuGet</a></td></tr>
+    </tbody>
+    <tbody>
+      <tr class="group"><th colspan="5" scope="colgroup">Domain model</th></tr>
+      <tr data-package="Qowaiv.DomainModel"><td>Qowaiv.DomainModel</td><td>Building blocks for a domain-driven, event-sourced application.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/domain-model/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.DomainModel">NuGet</a></td></tr>
+    </tbody>
+    <tbody>
+      <tr class="group"><th colspan="5" scope="colgroup">Test tools</th></tr>
+      <tr data-package="Qowaiv.TestTools"><td>Qowaiv.TestTools</td><td>Helpers for testing Single Value Objects.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/test-tools/HashCodes/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.TestTools">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Validation.TestTools"><td>Qowaiv.Validation.TestTools</td><td>Assertions on <code>Result</code> and <code>Result&lt;T&gt;</code>.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/validation/TestTools/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Validation.TestTools">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.DomainModel.TestTools"><td>Qowaiv.DomainModel.TestTools</td><td>Helpers for testing aggregates.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/domain-model/' | relative_url }}#testing-aggregates">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.DomainModel.TestTools">NuGet</a></td></tr>
+    </tbody>
+    <tbody>
+      <tr class="group"><th colspan="5" scope="colgroup">Analyzers and code generation</th></tr>
+      <tr data-package="Qowaiv.Analyzers.CSharp"><td>Qowaiv.Analyzers.CSharp</td><td>Roslyn analyzers and code fixes.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/rules/' | relative_url }}">Rules</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Analyzers.CSharp">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.CodeGeneration.SingleValueObjects"><td>Qowaiv.CodeGeneration.SingleValueObjects</td><td>Source generator for strongly typed IDs and your own Single Value Objects.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="{{ '/StronglyTypedId/' | relative_url }}">Docs</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.CodeGeneration.SingleValueObjects">NuGet</a></td></tr>
+      <tr data-package="Qowaiv.Diagnostics.Contracts"><td>Qowaiv.Diagnostics.Contracts</td><td>Attributes that state how code is meant to be used, such as <code>[Impure]</code>, <code>[Inheritable]</code> and <code>[Mutable]</code>.</td><td class="num version"></td><td class="num downloads"></td><td class="go"><a href="https://github.com/Qowaiv/Qowaiv/blob/main/src/Qowaiv.Diagnostics.Contracts/README.md">README</a> &middot; <a href="https://www.nuget.org/packages/Qowaiv.Diagnostics.Contracts">NuGet</a></td></tr>
+    </tbody>
+  </table>
+</section>

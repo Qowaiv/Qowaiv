@@ -1,7 +1,7 @@
 # Year
 Represents a year in the range [1-9999].
 
-``` C#
+```csharp
 Year year = 2017.CE(); // Extension, Common Era
 bool isLeap = year.IsLeapYear;
 

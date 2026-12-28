@@ -3,15 +3,15 @@ Represents a percentage. It supports parsing from per mile and per ten thousand
 too. The basic thought is that `Percentage.Parse("14%")` represents the same value
 as `0.14m`.
 
-``` C#
+```csharp
 // Creation
-var p = Percentage.Parse("3.14");  // Parse: 3.14%;
-var p = Percentage.Parse("3.14%"); // Parse: 3.14%;
-var p = Percentage.Parse("31.4‰"); // Parse: 3.14%;
-var p = 3.14m.Percent(); // Extension on decimal: 3.14%;
+var parsed = Percentage.Parse("3.14");        // Parse: 3.14%;
+var withSign = Percentage.Parse("3.14%");     // Parse: 3.14%;
+var fromPerMille = Percentage.Parse("31.4‰"); // Parse: 3.14%;
+var extension = 3.14m.Percent(); // Extension on decimal: 3.14%;
 
 // Explicit casting
-var p = (Percentage)0.500; // 50%
+var cast = (Percentage)0.500; // 50%
 
 // Manipulation
 var p = 13.2m.Percent();

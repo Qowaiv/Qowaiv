@@ -66,7 +66,7 @@ the behavior can be changed.
 
 ## Example 1
 A (simplified) real life example of a financial entry, using `Aggregate<TAggregate, TId>`:
-``` C#
+```csharp
 public sealed class FinancialEntry : Aggregate<FinancialEntry, Guid>
 {
     // Note that FinancialEntryValidator is passed in for validation purposes.
@@ -111,17 +111,16 @@ public sealed class FinancialEntry : Aggregate<FinancialEntry, Guid>
 
 And the implementation of the validator for `FinancialEntry` might look like this:
 
-``` C#
+```csharp
 public class FinancialEntryValidator : ModelValidator<FinancialEntry>
 {
     public FinancialEntryValidator()
     {
         RuleFor(entry => entry.Lines).NotEmpty().Custom(BeBalanced);
-        RuleFor(entry => entry.Report).NotEmpty();
         RuleForEach(entry => entry.Lines).SetValidator(new EntryLineValidator());
     }
 
-    private void BeBalanced(IReadOnlyCollection<EntryLine> lines, CustomContext context)
+    private void BeBalanced(IReadOnlyCollection<EntryLine> lines, ValidationContext<FinancialEntry> context)
     {
         if (lines.Select(line => line.Amount.Currency).Distinct().Count() > 1)
         {
@@ -161,7 +160,7 @@ When applying changes to an aggregate, you might want to apply a different type
 and number of events, based on the current state of the aggregate. This use-case
 is supported in the following way:
 
-``` C#
+```csharp
 public Result<Game> Attack(Country attacker, Country defender, AttackResult result)
 => Apply(Events
     .If(result.IsSuccess)
@@ -186,7 +185,7 @@ public Result<Game> Attack(Country attacker, Country defender, AttackResult resu
 
 Alternatively:
 
-``` C#
+```csharp
 public Result<Game> Attack(Country attacker, Country defender, AttackResult result)
 {
     var events = Events;
@@ -226,7 +225,7 @@ public Result<Game> Attack(Country attacker, Country defender, AttackResult resu
 The `EventBuffer<TId>`, as used by `Aggregate<TAggregate, TId>`, is an
 immutable collection with the following API:
 
-``` C#
+```csharp
 // Creation
 var id = NewId();
 var buffer = EventBuffer.Empty(id, version: 5); // version optional.
@@ -239,8 +238,53 @@ var updated = buffer.Add(events); // accepts arrays, enumerables or a single eve
 var export = buffer.SelectUncommitted((id, version, e) => Export(id, version, e));
 
 // After successful export
-var updated = buffer.MarkAllAsCommitted();
+var committed = buffer.MarkAllAsCommitted();
 ```
+
+## Testing aggregates
+The [Qowaiv.DomainModel.TestTools](https://www.nuget.org/packages/Qowaiv.DomainModel.TestTools/)
+package has assertions on the event buffer of an aggregate. Together with the
+result assertions of [Qowaiv.Validation.TestTools](../validation/TestTools.md),
+a test of the `FinancialEntry` of Example 1 can look like this:
+
+```csharp
+using AwesomeAssertions;
+using Qowaiv.Validation.TestTools;
+
+public class Financial_entry_specs
+{
+    [Test]
+    public void Adds_an_event_per_line()
+    {
+        var debit = new FinancialEntryLine { GlAccount = "1300", Amount = 100 + Currency.EUR };
+        var credit = new FinancialEntryLine { GlAccount = "8000", Amount = -100 + Currency.EUR };
+
+        var result = new FinancialEntry().AddLines(debit, credit);
+
+        result.Should().BeValid()
+            .And.Value.Buffer.Should().HaveUncommittedEvents(
+                new EntryLineAdded { GlAccount = "1300", Amount = 100 + Currency.EUR },
+                new EntryLineAdded { GlAccount = "8000", Amount = -100 + Currency.EUR });
+    }
+}
+```
+
+`HaveUncommittedEvents()` compares the uncommitted events in order: first by
+type, then by the values of their public properties. `HaveCount()` checks the
+number of events in the buffer.
+
+When the events differ, the assertion throws. Its message lists the events by
+their position in the buffer, with the properties that differ:
+
+```
+[0] EntryLineAdded
+[1] Expected: { GlAccount: 8100 }
+    Actual:   { GlAccount: 8000 }
+```
+
+`Should()` on an event buffer is defined in both the `AwesomeAssertions` and the
+`Qowaiv.DomainModel.TestTools` namespace. Import one of them: with both, the
+call is ambiguous.
 
 ## Command Processor
 An approach often used when applying event sourcing is the [command pattern](https://en.wikipedia.org/wiki/Command_pattern);
@@ -264,7 +308,7 @@ provided but not available - ignored.
 A typical implementation, using Microsoft's `System.IServiceProvider`,
 looks like this:
 
-``` C#
+```csharp
 class CommandProcessor : CommandProcessor<Task<Result>>
 {
     CommandProcessor(IServiceProvider provider) => Provider = provider;

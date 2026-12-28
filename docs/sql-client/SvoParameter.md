@@ -3,7 +3,7 @@ To create a (SQL) parameter with an SVO as its value, use the `SvoParameter` fac
 class. Its `CreateForSql` method returns a `SqlParameter` with a value SQL Server
 can store.
 
-``` csharp
+```csharp
 using Qowaiv.Data;
 
 using var command = new SqlCommand("SELECT Name FROM Customer WHERE Birthday = @Birthday", connection);
@@ -19,7 +19,7 @@ command.Parameters.Add(SvoParameter.CreateForSql("@Birthday", birthday));
 | Any other SVO                              | The SVO cast to its underlying type |
 | Anything else                              | The value itself                    |
 
-``` csharp
+```csharp
 SvoParameter.CreateForSql("@Birthday", new Date(2017, 06, 11));          // DateTime 2017-06-11
 SvoParameter.CreateForSql("@Vat", 21.Percent());                          // 0.21m
 SvoParameter.CreateForSql("@Sex", Sex.Female);                            // (byte)2
@@ -50,7 +50,7 @@ public cast from the type to the underlying type the attribute names. If the
 attribute includes `SingleValueStaticOptions.HasEmptyValue`, the type's `default`
 is passed as `DBNull.Value`.
 
-``` csharp
+```csharp
 [SingleValueObject(SingleValueStaticOptions.HasEmptyValue, typeof(string))]
 public readonly struct CustomerCode
 {

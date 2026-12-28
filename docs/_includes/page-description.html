@@ -1,0 +1,20 @@
+{%- comment -%}
+  The first paragraph of a page as plain text, at most 170 characters, for the lists of pages in
+  svo/index.html and llms.txt: {% include page-description.html page=target %}. The text is still
+  HTML-escaped (&amp;, &lt;). A paragraph that ends in a colon introduces a list the caller doesn't
+  show ("Represents an email address. Supports:"), so then only the sentences before it are used.
+{%- endcomment -%}
+{%- assign desc = '' -%}
+{%- assign paragraphs = include.page.content | markdownify | split: '<p>' -%}
+{%- if paragraphs.size > 1 -%}{%- assign desc = paragraphs[1] | split: '</p>' | first | strip_html | normalize_whitespace | truncate: 170 -%}{%- endif -%}
+{%- assign last_char = desc | slice: -1 -%}
+{%- if last_char == ':' -%}
+  {%- assign sentences = desc | split: '. ' -%}
+  {%- if sentences.size > 1 -%}
+    {%- assign desc = sentences | pop | join: '. ' | append: '.' -%}
+  {%- else -%}
+    {%- assign keep = desc.size | minus: 1 -%}
+    {%- assign desc = desc | slice: 0, keep | append: '.' -%}
+  {%- endif -%}
+{%- endif -%}
+{{- desc -}}

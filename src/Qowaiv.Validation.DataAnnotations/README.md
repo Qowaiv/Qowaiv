@@ -11,6 +11,13 @@ var validator = new AnnotatedModelValidator<SomeModel>();
 Result<SomeModel> result = validator.Validate(model);
 ```
 
+## Performance
+In BenchmarkDotNet runs, `AnnotatedModelValidator` validates 2–8× faster than
+MiniValidation and 1.2–4.3× faster than FluentValidation, and allocates about a
+quarter of what MiniValidation does. See the
+[Qowaiv.Validation.DataAnnotations vs MiniValidation vs FluentValidation performance benchmark](https://qowaiv.org/benchmarks/DataAnnotations/)
+for the results and how to reproduce them.
+
 ## Validation messages
 `Qowaiv.Validation.DataAnnotations.ValidationMessage` inherits Microsoft's
 `ValidationResult`, and implements `Qowaiv.Validation.Abstractions.IValidationMessage`.
@@ -24,7 +31,7 @@ var error = ValidationMessage.Error(message, args);
 ```
 
 ## Required modifier
-The [`required`](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/required) modifier is available since C# 11.
+The [`required`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/required) modifier is available since C# 11.
 When a model has a property with a `required` modifier, it is considered being
 decorated with a `[Required]` attribute via the `required` modifier when the
 property:
@@ -107,7 +114,7 @@ public class Model
 ### Defined enum values only
 The `[DefinedOnly<TEnum>]` attribute limits the allowed values to defined
 enums only. By default it supports all possible combinations of defined enums
-when dealing with flags, but that can be restricted by setting 
+when dealing with flags, but that can be restricted by setting
 `OnlyAllowDefinedFlagsCombinations` to true.
 
 ``` C#
@@ -166,6 +173,25 @@ public class Model
 
 By defining either `ErrorMessage` or both `ErrorMessageResourceName` and `ErrorMessageResourceType`,
 those values are set to the `TValidator` allowing full control of the error message generation.
+
+### Validates as array
+The `[ValidatesAsArray]` attribute treats a collection member as a sealed,
+array-like collection of its element type. This is useful when a member is
+declared as an interface or non-sealed collection type such as
+`IEnumerable<T>`, `IList<T>`, or `ICollection<T>`.
+
+When the element type cannot contain a circular structure, this avoids
+circular-dependency tracking for that member. The collection items are still
+validated. If the element type can be circular, circular tracking is still
+applied for those items.
+
+``` C#
+public class Model
+{
+    [ValidatesAsArray]
+    public IList<Child> Children { get; init; } = [];
+}
+```
 
 ### Is finite
 The `[IsFinite]` attribute validates that the floating point value of the field

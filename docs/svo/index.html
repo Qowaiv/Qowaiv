@@ -1,0 +1,40 @@
+---
+layout: default
+title: Single Value Objects
+permalink: /svo/
+search_text: "Every Single Value Object in Qowaiv, by subject: general, financial, globalization, identifiers, security, mathematics, statistics, sustainability, web, extensions on .NET types, and the Dutch types of Qowaiv.Locale.NL."
+---
+{% comment %}
+  The overview of all Single Value Objects: the svo groups of _data/navigation.yml, one heading per section,
+  each type with the first paragraph of its own page. A new type only needs its entry in the
+  navigation to show up here.
+{% endcomment %}
+<h1>Single Value Objects</h1>
+{% for group in site.data.navigation.tree %}
+  {% if group.group != 'svo' %}{% continue %}{% endif %}
+  {% assign list_open = false %}
+  {% for item in group.pages %}
+    {% if item.section %}
+      {% if list_open %}</ul>{% endif %}
+<h2 id="{{ item.section | slugify }}">{{ item.section }}</h2>
+<ul class="type-list">
+      {% assign list_open = true %}
+      {% continue %}
+    {% endif %}
+    {% if item.url == page.url %}{% continue %}{% endif %}
+    {% unless list_open %}
+<h2 id="{{ group.title | slugify }}">{{ group.title }}</h2>
+<ul class="type-list">
+      {% assign list_open = true %}
+    {% endunless %}
+    {% assign desc = '' %}
+    {% if item.url contains '://' %}
+  <li><a href="{{ item.url }}" class="external">{{ item.title }}</a></li>
+    {% else %}
+      {% assign target = site.pages | where: 'url', item.url | first %}
+      {% if target %}{% capture desc %}{% include page-description.html page=target %}{% endcapture %}{% endif %}
+  <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% if desc != '' %}<span>{{ desc }}</span>{% endif %}</li>
+    {% endif %}
+  {% endfor %}
+  {% if list_open %}</ul>{% endif %}
+{% endfor %}

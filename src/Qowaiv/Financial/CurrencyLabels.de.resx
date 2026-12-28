@@ -104,6 +104,10 @@
     <value>Pula</value>
     <comment>Botswana pula (BWP)</comment>
   </data>
+  <data name="BYN_DisplayName">
+    <value>Rubel</value>
+    <comment>Belarusian ruble (BYN)</comment>
+  </data>
   <data name="BYR_DisplayName">
     <value>Rubel</value>
     <comment>Belarusian ruble (BYR)</comment>
@@ -380,6 +384,10 @@
     <value>Ouguiya</value>
     <comment>Mauritanian ouguiya (MRO)</comment>
   </data>
+  <data name="MRU_DisplayName">
+    <value>Ouguiya</value>
+    <comment>Mauritanian ouguiya (MRU)</comment>
+  </data>
   <data name="MUR_DisplayName">
     <value>Rupie</value>
     <comment>Mauritian rupee (MUR)</comment>
@@ -512,6 +520,10 @@
     <value>Pfund</value>
     <comment>Saint Helena pound (SHP)</comment>
   </data>
+  <data name="SLE_DisplayName">
+    <value>Leone</value>
+    <comment>Sierra Leonean leone (SLE)</comment>
+  </data>
   <data name="SLL_DisplayName">
     <value>Leone</value>
     <comment>Sierra Leonean leone (SLL)</comment>
@@ -531,6 +543,10 @@
   <data name="STD_DisplayName">
     <value>Dobra</value>
     <comment>São Tomé and Príncipe dobra (STD)</comment>
+  </data>
+  <data name="STN_DisplayName">
+    <value>Neuer Dobra</value>
+    <comment>São Tomé and Príncipe dobra (STN)</comment>
   </data>
   <data name="SYP_DisplayName">
     <value>Lira</value>
@@ -612,6 +628,10 @@
     <value>Bolívar Fuerte</value>
     <comment>Venezuelan bolívar (VEF)</comment>
   </data>
+  <data name="VES_DisplayName">
+    <value>Bolívar soberano</value>
+    <comment>Venezuelan sovereign bolívar (VES)</comment>
+  </data>
   <data name="VND_DisplayName">
     <value>Vietnamesischer Đồng</value>
     <comment>Vietnamese dong (VND)</comment>
@@ -655,6 +675,10 @@
   <data name="XCD_DisplayName">
     <value>Dollar</value>
     <comment>East Caribbean dollar (XCD)</comment>
+  </data>
+  <data name="XCG_DisplayName">
+    <value>Karibischer Gulden</value>
+    <comment>Caribbean guilder (XCG)</comment>
   </data>
   <data name="XDR_DisplayName">
     <value>#N/A!</value>

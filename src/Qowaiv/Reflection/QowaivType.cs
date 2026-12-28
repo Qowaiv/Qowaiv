@@ -68,6 +68,6 @@ public static partial class QowaivType
         typeof(LocalDateTime),
         typeof(Date),
         typeof(WeekDate),
-        typeof(YearMonth)
+        typeof(YearMonth),
     ];
 }

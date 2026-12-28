@@ -60,6 +60,9 @@
   <data name="NotInFuture">
     <value>Il valore del campo {0} non dovrebbe essere nel futuro.</value>
   </data>
+  <data name="NotInitialized">
+    <value>Il campo {0} non è stato inizializzato.</value>
+  </data>
   <data name="NotInPast">
     <value>Il valore del campo {0} non dovrebbe essere nel passato.</value>
   </data>

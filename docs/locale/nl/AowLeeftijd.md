@@ -21,7 +21,7 @@ for expected ones.
 
 ## usage
 
-``` C#
+```csharp
 var aow = AowLeeftijd.Geboortedatum(new Date(1980, 02, 14));
 
 aow.Van;        // 1978-10

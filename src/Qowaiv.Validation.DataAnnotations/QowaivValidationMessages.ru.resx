@@ -60,6 +60,9 @@
   <data name="NotInFuture">
     <value>Значение поля {0} не должно быть в будущем.</value>
   </data>
+  <data name="NotInitialized">
+    <value>Поле {0} не инициализировано.</value>
+  </data>
   <data name="NotInPast">
     <value>Значение поля {0} не должно быть в прошлом.</value>
   </data>

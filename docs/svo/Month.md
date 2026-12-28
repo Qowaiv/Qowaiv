@@ -1,7 +1,7 @@
 # Month
 Represents a month in the range [1-12].
 
-``` C#
+```csharp
 Month feb = Month.Parse("February");
 Month may = Month.May;
 Month dec = (Month)12;

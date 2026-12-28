@@ -1,0 +1,16 @@
+TwemojiCountryFlags.woff2
+
+The flags of Twemoji (https://twemoji.twitter.com/), as a font with only the
+flags. The font is a subset of Twemoji Mozilla, made by the
+country-flag-emoji-polyfill package (version 0.1.10, file
+dist/TwemojiCountryFlags.woff2, https://github.com/talkjs/country-flag-emoji-polyfill).
+
+qowaiv.org uses it for the flag columns of its tables (assets/js/site.js),
+because Windows shows two letters instead of a flag. The tables credit the
+flags under each table.
+
+Twemoji graphics: Twitter, Inc and other contributors, licensed under
+CC-BY 4.0: https://creativecommons.org/licenses/by/4.0/
+See https://github.com/twitter/twemoji#license
+
+Changes: only the flag glyphs are kept (by country-flag-emoji-polyfill).

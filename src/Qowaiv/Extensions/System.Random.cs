@@ -37,7 +37,55 @@ public static class QowaivRandom
         [Impure]
         public char NextChar(char minValue, char maxValue) => (char)rnd.Next(minValue, maxValue + 1);
 
-        /// <summary>Returns a random <see cref="Fraction"/>.</summary>
+        /// <summary>Returns a <see cref="Date"/>.</summary>
+        [Impure]
+        public Date NextDate() => rnd.NextDate(Date.MinValue, Date.MaxValue);
+
+        /// <summary>Returns a <see cref="Date"/>.</summary>
+        /// <param name="minValue">
+        /// The minimum fraction to pick from.
+        /// </param>
+        /// <param name="maxValue">
+        /// The maximum fraction to pick from (included).
+        /// </param>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="maxValue"/> is less than or equal to <paramref name="minValue"/>.
+        /// </exception>
+        [Impure]
+        public Date NextDate(Date minValue, Date maxValue)
+        {
+            var dt = maxValue.DayNumber - minValue.DayNumber + 1;
+            return dt <= 0
+                ? throw new ArgumentOutOfRangeException(nameof(maxValue), "The max value should not be smaller than the min value.")
+                : minValue.AddDays(rnd.Next(dt));
+        }
+
+#if !NETSTANDARD2_0
+        /// <summary>Returns a <see cref="Date"/>.</summary>
+        [Impure]
+        public DateOnly NextDateOnly() => rnd.NextDateOnly(DateOnly.MinValue, DateOnly.MaxValue);
+
+        /// <summary>Returns a <see cref="DateOnly"/>.</summary>
+        /// <param name="minValue">
+        /// The minimum fraction to pick from.
+        /// </param>
+        /// <param name="maxValue">
+        /// The maximum fraction to pick from (included).
+        /// </param>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="maxValue"/> is less than or equal to <paramref name="minValue"/>.
+        /// </exception>
+        [Impure]
+        public DateOnly NextDateOnly(DateOnly minValue, DateOnly maxValue)
+        {
+            var dt = maxValue.DayNumber - minValue.DayNumber + 1;
+            return dt <= 0
+                ? throw new ArgumentOutOfRangeException(nameof(maxValue), "The max value should not be smaller than the min value.")
+                : minValue.AddDays(rnd.Next(dt));
+        }
+#endif
+
+        /// <summary>Returns a <see cref="Fraction"/>.</summary>
         /// <remarks>
         /// The defaults are <see cref="Fraction.Zero"/> (inclusive), <see cref="Fraction.One"/>
         /// (exclusive), and <see cref="int.MaxValue"/> as the maximum denominator.

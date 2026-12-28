@@ -1,7 +1,7 @@
 # Business Identifier Code (BIC)
 Represents a BIC as specified in ISO 9362.
 
-``` C#
+```csharp
 var bic = BusinessIdentifierCode.Parse("AEGONL2UXXX");
 
 var business = bic.Business; // "AEGO"

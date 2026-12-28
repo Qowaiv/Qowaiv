@@ -31,6 +31,7 @@ internal partial class ConventionBasedSerializer<TSvo> : JsonConverter<TSvo>
         TSvo ReadNumber(ref Utf8JsonReader reader) => true switch
         {
             _ when reader.TryGetInt64(out long num) => FromJson(num),
+            _ when reader.TryGetDecimal(out decimal dec) && fromJsonDecimal is { } fromDec => fromDec(dec),
             _ when reader.TryGetDouble(out double dec) => FromJson(dec),
             _ => throw new JsonException($"QowaivJsonConverter does not support writing from {reader.GetString()}."),
         };

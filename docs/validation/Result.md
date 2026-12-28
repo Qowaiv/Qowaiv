@@ -2,7 +2,7 @@
 
 A validation result containing messages. Created only via factory methods.
 
-``` C#
+```csharp
 Result ok = Result.OK;
 Result ok_ = Result.WithMessages(ValidationMessage.Warn("Check"));
 Result<DataType> withValue = Result.For(value);
@@ -24,7 +24,7 @@ A `Result<TModel>` can be turned into a `Task<Result<TModel>>` with `Async()`.
 The generic `Result<TModel>` wraps a `Value` that is only accessible when
 valid. Accessing `Value` on an invalid result throws [`InvalidModel`](InvalidModel.md).
 
-``` C#
+```csharp
 Result<MyModel> result = Validate(model);
 if (result.IsValid)
 {
@@ -36,18 +36,18 @@ if (result.IsValid)
 
 When you want to fail fast:
 
-``` C#
+```csharp
 result.ThrowIfInvalid(); // throws InvalidModel if invalid
 ```
 
 ## Implicit and explicit casts
 
-``` C#
+```csharp
 // Implicit: valid values auto-wrap into Result<T>
-Result<MyModel> implicit = validModel;
+Result<MyModel> wrapped = validModel;
 
 // Explicit: extracts the value, throws if invalid
-MyModel explicit = (MyModel)result;
+MyModel unwrapped = (MyModel)result;
 
 // Cast: changes the wrapped type (the value must be convertible to TOut)
 Result<DerivedModel> casted = result.Cast<DerivedModel>();
@@ -56,18 +56,18 @@ Result<DerivedModel> casted = result.Cast<DerivedModel>();
 ## Combining Results
 Both collections of `Result` and collections of `Task<Result>` can be combined:
 
-``` C#
-Result[] f = [..];
-Result[] s = [..];
+```csharp
+Result[] f = [/* ... */];
+Result[] s = [/* ... */];
 
 Result combined = Results.Combine([.. f, .. s]);
 ```
 
 And async:
 
-``` C#
-Task<Result>[] f = [..];
-Task<Result>[] s = [..];
+```csharp
+Task<Result>[] f = [/* ... */];
+Task<Result>[] s = [/* ... */];
 
 Result combined = await Results.Combine([.. f, .. s]);
 ```

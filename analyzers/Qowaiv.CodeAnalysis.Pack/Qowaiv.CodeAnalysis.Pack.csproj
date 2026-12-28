@@ -28,7 +28,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" ExcludeAssets="runtime" />
+    <PackageReference ExcludeAssets="runtime" Include="Microsoft.CodeAnalysis.Common" VersionOverride="$(Microsoft_CodeAnalysis_Version)" />
+    <PackageReference ExcludeAssets="runtime" Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="$(Microsoft_CodeAnalysis_Version)" />
+    <PackageReference ExcludeAssets="runtime" Include="Microsoft.CodeAnalysis.CSharp.Workspaces" VersionOverride="$(Microsoft_CodeAnalysis_Version)" />
   </ItemGroup>
 
   <Target Name="VerifyAnalyzers" BeforeTargets="GenerateNuspec" Label="Analyzers">
@@ -41,17 +43,20 @@
   </Target>
 
   <PropertyGroup Label="Version and release notes">
-    <Version>2.9.0</Version>
+    <Version>2.10.0</Version>
     <ToBeReleased>
       <![CDATA[
 v2.*
--
+- ?
       ]]>
     </ToBeReleased>
     <PackageReleaseNotes>
       <![CDATA[
+v2.10.0
+- QW0021: Crash on constructors with params arguments. (BUG)
+- GetFixAllProvider() disabled for "Seal Class" and "Apply [Obsolete] suggestion" as they might break the code.
 v2.9.0
-- QW0003: Early exit on void and obsolete. (PEFORMANCE)
+- QW0003: Early exit on void and obsolete. (PERFORMANCE)
 - QW0010, QW0019, QW0020: Early exit on name mismatch. (PERFORMANCE)
 - QW0029: Do not report on properties on structs. (FP)
 - QW0031: Do not report on obsolete code. (FP)

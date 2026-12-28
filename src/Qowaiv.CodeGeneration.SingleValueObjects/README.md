@@ -1,16 +1,16 @@
 # Custom Single Value Objects
 
-## Generated ID's
+## Generated IDs
 Primitive Obsession is a common issue when dealing with identifiers. It is quite
 common to provide two or even more identifiers (of different identities) to a
 method, which can lead to nasty bugs.
 
 To overcome this, strongly-typed identifiers can save the day: a specific type
-per identifier per identity. With code generation, creating those ID's becomes
+per identifier per identity. With code generation, creating those IDs becomes
 a trivial task.
 
 ``` C#
-[Id<GuidBehavior, Guid>] // Also StringIdBehavior, Int32Behavior, Int64Behavior and UuidBehavior are available
+[Id<GuidBehavior, Guid>] // Also StringIdBehavior, Int32IdBehavior, Int64IdBehavior and UuidBehavior are available
 public readonly partial struct DocumentId { }
 ```
 
@@ -36,6 +36,8 @@ public readonly partial struct ProjectId
     }
 }
 ```
+
+More info can be found at https://qowaiv.org/StronglyTypedId/.
 
 ## Generated SVOs
 Creating SVOs for the scope of (just) a project, might feel like a burden that

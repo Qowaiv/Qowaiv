@@ -5,5 +5,5 @@ Single Value Objects that are bound to the Netherlands.
 * [BAG-identificatienummer](BagId.md)
 * [Burgerservicenummer](Burgerservicenummer.md)
 * [Kadastrale gemeente](KadastraleGemeente.md)
-* [Kvk-nummer](KvkNummer.md)
+* [KvK-nummer](KvkNummer.md)
 * [RSIN](RSIN.md)

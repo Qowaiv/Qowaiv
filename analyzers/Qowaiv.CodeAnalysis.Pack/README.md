@@ -1,5 +1,5 @@
 # Qowaiv (static code) analyzers
-Contains [Roslyn](https://docs.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/) (static code) [diagnostic analyzers](https://docs.microsoft.com/en-us/dotnet/api/microsoft.codeanalysis.diagnostics.diagnosticanalyzer).
+Contains [Roslyn](https://learn.microsoft.com/dotnet/csharp/roslyn-sdk/) (static code) [diagnostic analyzers](https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.diagnostics.diagnosticanalyzer).
 
 ## Rules
 * [**QW0001** - Use a testable Time Provider](https://qowaiv.org/rules/QW0001)
@@ -40,9 +40,10 @@ Contains [Roslyn](https://docs.microsoft.com/en-us/dotnet/csharp/roslyn-sdk/) (s
 * [**QW0102** - Use compliant validation attributes](https://qowaiv.org/rules/QW0102)
 * [**QW0103** - Decorate validation attributes](https://qowaiv.org/rules/QW0103)
 * [**QW0104** - Use validates attribute on validation attributes only](https://qowaiv.org/rules/QW0104)
+* [**QW0105** - Use [ValidatesAsArray] on beneficial members only](https://qowaiv.org/rules/QW0105)
 
 ## Code fixes
-* Use Qowaiv.Clock ([QW0001](https://qowaiv.org/rules/QW0001), [S6354](https://rules.sonarsource.com/csharp/RSPEC-6354))
+* Use Qowaiv.Clock ([QW0001](https://qowaiv.org/rules/QW0001), Sonar's S6354)
 * Seal class ([QW0005](https://qowaiv.org/rules/QW0005))
 * Change property type to not-nullable ([QW0008](https://qowaiv.org/rules/QW0008), [QW0009](https://qowaiv.org/rules/QW0009))
 * Change type System.DateOnly ([QW0010](https://qowaiv.org/rules/QW0010))
@@ -61,3 +62,4 @@ Some of the rules are not intended for (unit) test code. Unit tests that set
 a project can set `IsTestCode` to `true` instead. It is worth to
 mention that only a subset of the rules is considered irrelevant for test code,
 the rest is always executed.
+

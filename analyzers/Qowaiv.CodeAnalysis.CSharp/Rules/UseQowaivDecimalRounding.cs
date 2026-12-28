@@ -9,7 +9,7 @@ public sealed class UseQowaivDecimalRounding() : CodingRule(Rule.UseQowaivDecima
     private void Report(SyntaxNodeAnalysisContext context)
     {
         if (IsMathRound(context.Node.Name())
-            && context.SemanticModel.GetSymbolInfo(context.Node).Symbol is IMethodSymbol method
+            && context.SemanticModel.GetSymbolInfo(context.Node, context.CancellationToken).Symbol is IMethodSymbol method
             && method.ReceiverType.Is(SystemType.System.Math)
             && method.ReturnType.Is(SystemType.System.Decimal))
         {

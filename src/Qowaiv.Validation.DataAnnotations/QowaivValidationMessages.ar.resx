@@ -60,6 +60,9 @@
   <data name="NotInFuture">
     <value>يجب ألا تكون قيمة الحقل {0} في المستقبل.</value>
   </data>
+  <data name="NotInitialized">
+    <value>لم تتم تهيئة الحقل {0}.</value>
+  </data>
   <data name="NotInPast">
     <value>يجب ألا تكون قيمة الحقل {0} في الماضي.</value>
   </data>

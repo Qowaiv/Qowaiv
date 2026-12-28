@@ -6,10 +6,13 @@
     <IsTestProject>true</IsTestProject>
     <OutputType>exe</OutputType>
     <!--
-      TUnit0001: arguments are converted to the parameter type, see shared/ArgumentConverters.cs.
-      TUnit0005: specs pass null to not-nullable parameters on purpose.
+      AsyncFixer01: using async makes tests easier to read.
+      S2342:        We do not care about convential naming conventions in specs
+      S2344:        ^^
+      TUnit0001:    arguments are converted to the parameter type, see shared/ArgumentConverters.cs.
+      TUnit0005:    specs pass null to not-nullable parameters on purpose.
     -->
-    <NoWarn>$(NoWarn);TUnit0001;TUnit0005</NoWarn>
+    <NoWarn>$(NoWarn);AsyncFixer01;S2342;S2344;TUnit0001;TUnit0005</NoWarn>
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <DefineConstants>CONTRACTS_FULL</DefineConstants>
   </PropertyGroup>

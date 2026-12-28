@@ -5,7 +5,7 @@ in the open scientific literature. It includes all substances described
 from 1957 through the present, plus some substances from as far back as the
 early 1800's.
 
-``` C#
+```csharp
 // Creation
 var fromString = CasRegistryNumber.Parse("7732-18-5");
 var fromInt32 = 7732_18_5.CasNr();

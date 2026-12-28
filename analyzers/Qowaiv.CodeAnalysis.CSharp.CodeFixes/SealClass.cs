@@ -20,6 +20,9 @@ public sealed class SealClass() : CodeFix(Rule.SealClasses.Id)
         }
     }
 
+    /// <summary>It is not guaranteed correct that sealing the class breaks inheritance.</summary>
+    public override FixAllProvider? GetFixAllProvider() => null;
+
     private static Task<Document> Change(TypeDeclarationSyntax declaration, ChangeDocumentContext context)
     {
         var modifiers = declaration.Modifiers.Add(Token(SyntaxKind.SealedKeyword));

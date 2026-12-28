@@ -17,7 +17,6 @@
       NoWarn="Proj0014" />
   </ItemGroup>
 
-
   <ItemGroup Condition="'$(IncludeGuard)' == 'true'">
     <Compile Include="$(MSBuildThisFileDirectory)shared/Guard.cs" Link="Properties/Guard.cs" />
   </ItemGroup>

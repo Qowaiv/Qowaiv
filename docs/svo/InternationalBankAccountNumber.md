@@ -1,7 +1,7 @@
 # International Bank Account Number (IBAN)
 Represents an IBAN as specified in ISO 13616.
 
-``` C#
+```csharp
 var iban = InternationalBankAccountNumber.Parse("nl20ingb0001234567");
 
 iban.Country; // Country.NL
@@ -11,8 +11,15 @@ iban.ToString("H"); // NL20 INGB 0001 2345 67 (with non-breaking spaces).
 iban.ToString("O"); // NL20XXXXXXXXXXX567 (obfuscated).
 ```
 
+## Performance
+
+Qowaiv parses IBANs with a specialized span-based parser (no regex, minimal
+allocations). See the
+[Qowaiv IBAN vs IBAN.NET performance benchmark](../benchmarks/Iban.md) for
+reproducible BenchmarkDotNet results.
+
 ## Supported countries
-An overview of all IBAN's supported. IBAN's for countries not included are
+An overview of all IBANs supported. IBANs for countries not included are
 considered valid if their length is between 12 and 36, and if they satisfy
 [ISO 7064 MOD-97-10](https://en.wikipedia.org/wiki/ISO/IEC_7064).
 
@@ -141,5 +148,6 @@ validator code.
 | Senegal                   |    28 | 2a,22n          |       | SNkk aann nnnn nnnn nnnn nnnn nnnn        | no   | SN05 TI80 0835 4151 5881 3959 8706        |
 | Chad                      |    27 | 23n             |       | TDkk nnnn nnnn nnnn nnnn nnnn nnn         | no   | TD89 6000 2000 0102 7109 1600 153         |
 | Togo                      |    28 | 2a,22n          |       | TGkk aann nnnn nnnn nnnn nnnn nnnn        | no   | TG53 TG00 9060 4310 3465 0040 0070        |
+{: data-flags="Example"}
 
 Source: [Wikipedia](https://en.wikipedia.org/wiki/International_Bank_Account_Number)

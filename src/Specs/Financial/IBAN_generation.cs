@@ -102,7 +102,7 @@ internal class Markdown_file
     public void Reserved_zeros_match(IbanInfo info)
     {
         var fields = Regex.Split(info.Fields, "[^0]").Where(s => s.Length > 0).ToArray();
-        var bban = new Regex(string.Join(".*", fields.Select(f => $"\\[{f}\\]")));
+        var bban = regex(string.Join(".*", fields.Select(f => $"\\[{f}\\]")));
 
         bban.IsMatch(info.Bban).Should().BeTrue(because: $"Zero's of {info.Bban} and {info.Fields} should match");
     }

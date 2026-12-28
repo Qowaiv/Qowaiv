@@ -28,7 +28,7 @@ public sealed class DecoratePureFunctions() : CodingRule(Rule.DecoratePureFuncti
         && type.IsNot(SystemType.System.Threading.ValueTask);
 
     private static bool HasNoRefOutParameter(IEnumerable<IParameterSymbol> parameters)
-        => parameters.All(par => par.RefKind != RefKind.Out && par.RefKind != RefKind.Ref);
+        => parameters.All(par => par.RefKind is not RefKind.Out and not RefKind.Ref);
 
     private static bool NoGuard(IMethodSymbol method)
         => !"GUARD".IsContainedBy(method.Name)

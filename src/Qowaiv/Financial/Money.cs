@@ -348,98 +348,98 @@ public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatabl
     public Money RoundToMultiple(decimal multipleOf, DecimalRounding mode) => m_Value.RoundToMultiple(multipleOf, mode) + Currency;
 
     /// <summary>Increases the money with one (of the current currency).</summary>
-    public static Money operator ++(Money money) => money.Increment();
+    public static Money operator ++(Money value) => value.Increment();
 
     /// <summary>Decreases the money with one (of the current currency).</summary>
-    public static Money operator --(Money money) => money.Decrement();
+    public static Money operator --(Money value) => value.Decrement();
 
     /// <summary>Unitary plusses the money.</summary>
-    public static Money operator +(Money money) => money.Plus();
+    public static Money operator +(Money value) => value.Plus();
 
     /// <summary>Negates the money.</summary>
-    public static Money operator -(Money money) => money.Negate();
+    public static Money operator -(Money value) => value.Negate();
 
     /// <summary>Adds money.</summary>
-    /// <param name="l">The left operand.</param>
-    /// <param name="r">The right operand.</param>
-    public static Money operator +(Money l, Money r) => l.Add(r);
+    /// <param name="left">The left operand.</param>
+    /// <param name="right">The right operand.</param>
+    public static Money operator +(Money left, Money right) => left.Add(right);
 
     /// <summary>Adds the percentage to the money.</summary>
-    public static Money operator +(Money money, Percentage p) => (money.m_Value + p) + money.Currency;
+    public static Money operator +(Money left, Percentage right) => (left.m_Value + right) + left.Currency;
 
     /// <summary>Adds money.</summary>
-    /// <param name="l">The left operand.</param>
-    /// <param name="r">The right operand.</param>
-    public static Money operator -(Money l, Money r) => l.Subtract(r);
+    /// <param name="left">The left operand.</param>
+    /// <param name="right">The right operand.</param>
+    public static Money operator -(Money left, Money right) => left.Subtract(right);
 
     /// <summary>Subtracts the percentage from the money.</summary>
-    public static Money operator -(Money money, Percentage p) => (money.m_Value - p) + money.Currency;
+    public static Money operator -(Money left, Percentage right) => (left.m_Value - right) + left.Currency;
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, Percentage factor) => money.Multiply(factor);
+    public static Money operator *(Money left, Percentage right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, decimal factor) => money.Multiply(factor);
+    public static Money operator *(Money left, decimal right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, double factor) => money.Multiply(factor);
+    public static Money operator *(Money left, double right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
     public static Money operator *(Money money, float factor) => money.Multiply(factor);
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, long factor) => money.Multiply(factor);
+    public static Money operator *(Money left, long right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, int factor) => money.Multiply(factor);
+    public static Money operator *(Money left, int right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, short factor) => money.Multiply(factor);
-
-    /// <summary>Multiplies the money with the factor.</summary>
-    [CLSCompliant(false)]
-    public static Money operator *(Money money, ulong factor) => money.Multiply(factor);
+    public static Money operator *(Money left, short right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
     [CLSCompliant(false)]
-    public static Money operator *(Money money, uint factor) => money.Multiply(factor);
+    public static Money operator *(Money left, ulong right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
     [CLSCompliant(false)]
-    public static Money operator *(Money money, ushort factor) => money.Multiply(factor);
+    public static Money operator *(Money left, uint right) => left.Multiply(right);
+
+    /// <summary>Multiplies the money with the factor.</summary>
+    [CLSCompliant(false)]
+    public static Money operator *(Money left, ushort right) => left.Multiply(right);
 
     /// <summary>Divides the money by the percentage.</summary>
-    public static Money operator /(Money money, Percentage p) => money.Divide(p);
+    public static Money operator /(Money left, Percentage right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
-    public static Money operator /(Money money, decimal factor) => money.Divide(factor);
+    public static Money operator /(Money left, decimal right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
-    public static Money operator /(Money money, double factor) => money.Divide(factor);
+    public static Money operator /(Money left, double right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
     public static Money operator /(Money money, float factor) => money.Divide(factor);
 
     /// <summary>Divides the money by the factor.</summary>
-    public static Money operator /(Money money, long factor) => money.Divide(factor);
+    public static Money operator /(Money left, long right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
-    public static Money operator /(Money money, int factor) => money.Divide(factor);
+    public static Money operator /(Money left, int right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
-    public static Money operator /(Money money, short factor) => money.Divide(factor);
-
-    /// <summary>Divides the money by the factor.</summary>
-    [CLSCompliant(false)]
-    public static Money operator /(Money money, ulong factor) => money.Divide(factor);
+    public static Money operator /(Money left, short right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
     [CLSCompliant(false)]
-    public static Money operator /(Money money, uint factor) => money.Divide(factor);
+    public static Money operator /(Money left, ulong right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
     [CLSCompliant(false)]
-    public static Money operator /(Money money, ushort factor) => money.Divide(factor);
+    public static Money operator /(Money left, uint right) => left.Divide(right);
+
+    /// <summary>Divides the money by the factor.</summary>
+    [CLSCompliant(false)]
+    public static Money operator /(Money left, ushort right) => left.Divide(right);
 
     /// <summary>Divides  money by money to get there ratio.</summary>
     public static decimal operator /(Money numerator, Money denominator) => numerator.Divide(denominator);

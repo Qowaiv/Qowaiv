@@ -14,12 +14,14 @@
   <PropertyGroup>
     <ToBeReleased>
       <![CDATA[
-v6.*
-- Exclude types that are decorated with [JsonConverter].
+v11.*
+- ?
       ]]>
     </ToBeReleased>
     <PackageReleaseNotes>
       <![CDATA[
+v11.2.0
+- Exclude types that are decorated with [JsonConverter].
 v11.0.0
 - Only support netstandard2.0. (BREAKING)
 - Drop support for Id<TBehavior> and Svo<TSvoBehavior>. (BREAKING)

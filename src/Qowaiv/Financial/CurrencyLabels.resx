@@ -67,7 +67,7 @@
     <value>؋</value>
   </data>
   <data name="All">
-    <value>AED;AFN;ALL;AMD;ANG;AOA;ARS;AUD;AWG;AZN;BAM;BBD;BDT;BGN;BHD;BIF;BMD;BND;BOB;BOV;BRL;BSD;BTN;BWP;BYR;BZD;CAD;CDF;CHE;CHF;CHW;CLF;CLP;CNH;CNY;COP;COU;CRC;CUC;CUP;CVE;CZK;DJF;DKK;DOP;DZD;EGP;ERN;ETB;EUR;FJD;FKP;GBP;GEL;GHS;GIP;GMD;GNF;GTQ;GYD;HKD;HNL;HRK;HTG;HUF;IDR;ILS;INR;IQD;IRR;ISK;JMD;JOD;JPY;KES;KGS;KHR;KMF;KPW;KRW;KWD;KYD;KZT;LAK;LBP;LKR;LRD;LSL;LYD;MAD;MDL;MGA;MKD;MMK;MNT;MOP;MRO;MUR;MVR;MWK;MXN;MXV;MYR;MZN;NAD;NGN;NIO;NOK;NPR;NZD;OMR;PAB;PEN;PGK;PHP;PKR;PLN;PYG;QAR;RON;RSD;RUB;RWF;SAR;SBD;SCR;SDG;SEK;SGD;SHP;SLL;SOS;SRD;SSP;STD;SYP;SZL;THB;TJS;TMT;TND;TOP;TRY;TTD;TWD;TZS;UAH;UGX;USD;USN;USS;UYI;UYU;UZS;VEF;VND;VUV;WST;XAF;XAG;XAU;XBA;XBB;XBC;XBD;XCD;XDR;XFU;XOF;XPD;XPF;XPT;XSU;XTS;XUA;XXX;YER;ZAR;ZMW;ADP;ATS;BEF;CSD;CSK;CYP;DDM;DEM;ECS;EEK;ESP;FIM;FRF;GRD;IEP;ITL;LTL;LUF;LVL;MCF;MTL;NLG;PTE;SIT;SKK;SML;SUR;VAL;YOU;YUD;YUG;YUM;YUN;YUR;ZRN;ZRZ;ZWC;ZWD;ZWL;ZWN;ZWR</value>
+    <value>AED;AFN;ALL;AMD;ANG;AOA;ARS;AUD;AWG;AZN;BAM;BBD;BDT;BGN;BHD;BIF;BMD;BND;BOB;BOV;BRL;BSD;BTN;BWP;BYR;BYN;BZD;CAD;CDF;CHE;CHF;CHW;CLF;CLP;CNH;CNY;COP;COU;CRC;CUC;CUP;CVE;CZK;DJF;DKK;DOP;DZD;EGP;ERN;ETB;EUR;FJD;FKP;GBP;GEL;GHS;GIP;GMD;GNF;GTQ;GYD;HKD;HNL;HRK;HTG;HUF;IDR;ILS;INR;IQD;IRR;ISK;JMD;JOD;JPY;KES;KGS;KHR;KMF;KPW;KRW;KWD;KYD;KZT;LAK;LBP;LKR;LRD;LSL;LYD;MAD;MDL;MGA;MKD;MMK;MNT;MOP;MRO;MRU;MUR;MVR;MWK;MXN;MXV;MYR;MZN;NAD;NGN;NIO;NOK;NPR;NZD;OMR;PAB;PEN;PGK;PHP;PKR;PLN;PYG;QAR;RON;RSD;RUB;RWF;SAR;SBD;SCR;SDG;SEK;SGD;SHP;SLL;SLE;SOS;SRD;SSP;STD;STN;SYP;SZL;THB;TJS;TMT;TND;TOP;TRY;TTD;TWD;TZS;UAH;UGX;USD;USN;USS;UYI;UYU;UZS;VEF;VES;VND;VUV;WST;XAF;XAG;XAU;XBA;XBB;XBC;XBD;XCD;XCG;XDR;XFU;XOF;XPD;XPF;XPT;XSU;XTS;XUA;XXX;YER;ZAR;ZMW;ZWG;ADP;ATS;BEF;CSD;CSK;CYP;DDM;DEM;ECS;EEK;ESP;FIM;FRF;GRD;IEP;ITL;LTL;LUF;LVL;MCF;MTL;NLG;PTE;SIT;SKK;SML;SUR;VAL;YOU;YUD;YUG;YUM;YUN;YUR;ZRN;ZRZ;ZWC;ZWD;ZWL;ZWN;ZWR</value>
   </data>
   <data name="ALL_Digits">
     <value>2</value>
@@ -110,6 +110,9 @@
   </data>
   <data name="ANG_DisplayName">
     <value>Netherlands Antillean guilder</value>
+  </data>
+  <data name="ANG_EndDate">
+    <value>2025-03-30</value>
   </data>
   <data name="ANG_ISO">
     <value>ANG</value>
@@ -468,11 +471,29 @@
   <data name="BWP_Symbol">
     <value>P</value>
   </data>
+  <data name="BYN_Digits">
+    <value>2</value>
+  </data>
+  <data name="BYN_DisplayName">
+    <value>Belarusian ruble</value>
+  </data>
+  <data name="BYN_ISO">
+    <value>BYN</value>
+  </data>
+  <data name="BYN_Num">
+    <value>933</value>
+  </data>
+  <data name="BYN_StartDate">
+    <value>2016-07-01</value>
+  </data>
   <data name="BYR_Digits">
     <value>0</value>
   </data>
   <data name="BYR_DisplayName">
     <value>Belarusian ruble</value>
+  </data>
+  <data name="BYR_EndDate">
+    <value>2016-06-30</value>
   </data>
   <data name="BYR_ISO">
     <value>BYR</value>
@@ -922,7 +943,7 @@
     <value>Estonian kroon</value>
   </data>
   <data name="EEK_EndDate">
-    <value>2010-12-13</value>
+    <value>2010-12-31</value>
   </data>
   <data name="EEK_ISO">
     <value>EEK</value>
@@ -1262,6 +1283,9 @@
   </data>
   <data name="HRK_DisplayName">
     <value>Croatian kuna</value>
+  </data>
+  <data name="HRK_EndDate">
+    <value>2022-12-31</value>
   </data>
   <data name="HRK_ISO">
     <value>HRK</value>
@@ -1905,6 +1929,9 @@
   <data name="MRO_DisplayName">
     <value>Mauritanian ouguiya</value>
   </data>
+  <data name="MRO_EndDate">
+    <value>2017-12-31</value>
+  </data>
   <data name="MRO_ISO">
     <value>MRO</value>
   </data>
@@ -1913,6 +1940,21 @@
   </data>
   <data name="MRO_StartDate">
     <value>0001-01-01</value>
+  </data>
+  <data name="MRU_Digits">
+    <value>2</value>
+  </data>
+  <data name="MRU_DisplayName">
+    <value>Mauritanian ouguiya</value>
+  </data>
+  <data name="MRU_ISO">
+    <value>MRU</value>
+  </data>
+  <data name="MRU_Num">
+    <value>929</value>
+  </data>
+  <data name="MRU_StartDate">
+    <value>2018-01-01</value>
   </data>
   <data name="MTL_Digits">
     <value>0</value>
@@ -2520,11 +2562,29 @@
   <data name="SKK_StartDate">
     <value>0001-01-01</value>
   </data>
+  <data name="SLE_Digits">
+    <value>2</value>
+  </data>
+  <data name="SLE_DisplayName">
+    <value>Sierra Leonean leone</value>
+  </data>
+  <data name="SLE_ISO">
+    <value>SLE</value>
+  </data>
+  <data name="SLE_Num">
+    <value>925</value>
+  </data>
+  <data name="SLE_StartDate">
+    <value>2022-07-01</value>
+  </data>
   <data name="SLL_Digits">
     <value>2</value>
   </data>
   <data name="SLL_DisplayName">
     <value>Sierra Leonean leone</value>
+  </data>
+  <data name="SLL_EndDate">
+    <value>2022-06-30</value>
   </data>
   <data name="SLL_ISO">
     <value>SLL</value>
@@ -2604,6 +2664,9 @@
   <data name="STD_DisplayName">
     <value>São Tomé and Príncipe dobra</value>
   </data>
+  <data name="STD_EndDate">
+    <value>2017-12-31</value>
+  </data>
   <data name="STD_ISO">
     <value>STD</value>
   </data>
@@ -2612,6 +2675,21 @@
   </data>
   <data name="STD_StartDate">
     <value>0001-01-01</value>
+  </data>
+  <data name="STN_Digits">
+    <value>2</value>
+  </data>
+  <data name="STN_DisplayName">
+    <value>São Tomé and Príncipe dobra</value>
+  </data>
+  <data name="STN_ISO">
+    <value>STN</value>
+  </data>
+  <data name="STN_Num">
+    <value>930</value>
+  </data>
+  <data name="STN_StartDate">
+    <value>2018-01-01</value>
   </data>
   <data name="SUR_Digits">
     <value>0</value>
@@ -2952,6 +3030,9 @@
   <data name="VEF_DisplayName">
     <value>Venezuelan bolívar</value>
   </data>
+  <data name="VEF_EndDate">
+    <value>2018-08-19</value>
+  </data>
   <data name="VEF_ISO">
     <value>VEF</value>
   </data>
@@ -2960,6 +3041,21 @@
   </data>
   <data name="VEF_StartDate">
     <value>0001-01-01</value>
+  </data>
+  <data name="VES_Digits">
+    <value>2</value>
+  </data>
+  <data name="VES_DisplayName">
+    <value>Venezuelan sovereign bolívar</value>
+  </data>
+  <data name="VES_ISO">
+    <value>VES</value>
+  </data>
+  <data name="VES_Num">
+    <value>928</value>
+  </data>
+  <data name="VES_StartDate">
+    <value>2018-08-20</value>
   </data>
   <data name="VND_Digits">
     <value>0</value>
@@ -3128,6 +3224,21 @@
   </data>
   <data name="XCD_StartDate">
     <value>0001-01-01</value>
+  </data>
+  <data name="XCG_Digits">
+    <value>2</value>
+  </data>
+  <data name="XCG_DisplayName">
+    <value>Caribbean guilder</value>
+  </data>
+  <data name="XCG_ISO">
+    <value>XCG</value>
+  </data>
+  <data name="XCG_Num">
+    <value>532</value>
+  </data>
+  <data name="XCG_StartDate">
+    <value>2025-03-31</value>
   </data>
   <data name="XDR_Digits">
     <value>0</value>
@@ -3504,6 +3615,21 @@
   <data name="ZWD_StartDate">
     <value>1980-04-18</value>
   </data>
+  <data name="ZWG_Digits">
+    <value>2</value>
+  </data>
+  <data name="ZWG_DisplayName">
+    <value>Zimbabwe Gold</value>
+  </data>
+  <data name="ZWG_ISO">
+    <value>ZWG</value>
+  </data>
+  <data name="ZWG_Num">
+    <value>924</value>
+  </data>
+  <data name="ZWG_StartDate">
+    <value>2024-04-08</value>
+  </data>
   <data name="ZWL_Digits">
     <value>2</value>
   </data>
@@ -3511,13 +3637,13 @@
     <value>Zimbabwe dollar</value>
   </data>
   <data name="ZWL_EndDate">
-    <value>2009-04-12</value>
+    <value>2024-04-07</value>
   </data>
   <data name="ZWL_ISO">
     <value>ZWL</value>
   </data>
   <data name="ZWL_Num">
-    <value>933</value>
+    <value>932</value>
   </data>
   <data name="ZWL_StartDate">
     <value>2009-02-03</value>

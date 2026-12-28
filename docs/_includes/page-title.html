@@ -1,0 +1,13 @@
+{%- comment -%}
+  The text of the page's <title>, as jekyll-seo-tag writes it: "Page | Qowaiv", or on the home page
+  "Qowaiv | <description>". The layouts write the <title> element themselves ({% seo title=false %}
+  in head.html), so it is in the page's own HTML.
+{%- endcomment -%}
+{%- assign site_title = site.title | markdownify | strip_html | normalize_whitespace | escape_once -%}
+{%- assign page_title = page.title | markdownify | strip_html | normalize_whitespace | escape_once -%}
+{%- if page_title == "" %}{% assign page_title = site_title %}{% endif -%}
+{%- if page_title != site_title -%}
+  {{ page_title }} | {{ site_title }}
+{%- else -%}
+  {{ site_title }} | {{ site.description | markdownify | strip_html | normalize_whitespace | escape_once }}
+{%- endif -%}

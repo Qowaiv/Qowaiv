@@ -131,6 +131,22 @@ public class Can_be_parsed
     }
 
     [Test]
+    [Arguments("532", "XCG")]
+    [Arguments("932", "ZWL")]
+    [Arguments("933", "BYN")]
+    [Arguments("Belarusian ruble", "BYN")]
+    [Arguments("Mauritanian ouguiya", "MRU")]
+    [Arguments("Sierra Leonean leone", "SLE")]
+    [Arguments("São Tomé and Príncipe dobra", "STN")]
+    public void as_the_active_currency_when_it_shares_its_name_or_number(string input, string isoCode)
+    {
+        using (TestCultures.en_GB.Scoped())
+        {
+            Currency.Parse(input).IsoCode.Should().Be(isoCode);
+        }
+    }
+
+    [Test]
     public void from_valid_input_only_otherwise_throws_on_Parse()
     {
         using (TestCultures.en_GB.Scoped())

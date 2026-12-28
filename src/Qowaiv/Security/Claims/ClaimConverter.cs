@@ -28,7 +28,7 @@ internal sealed class ClaimConverter : IReadOnlyCollection<Type>
         [typeof(CountryClaim)] /*.....*/ = new(CountryClaim.Convert, ClaimTypes.Country, "country"),
         [typeof(DateOfBirthClaim)] /*.*/ = new(DateOfBirthClaim.Convert, ClaimTypes.DateOfBirth, "birthdate"),
         [typeof(EmailClaim)] /*.......*/ = new(EmailClaim.Convert, ClaimTypes.Email, "email"),
-        [typeof(LocalityClaim)] /*....*/ = new(LocalityClaim.Convert, "locale"),
+        [typeof(LocaleClaim)] /*......*/ = new(LocaleClaim.Convert, "locale"),
         [typeof(PostalCodeClaim)] /*..*/ = new(PostalCodeClaim.Convert, ClaimTypes.PostalCode, "postal_code"),
     };
 

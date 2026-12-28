@@ -193,12 +193,12 @@ public class Email_claim
     }
 }
 
-public class Locality_claim
+public class Locale_claim
 {
     public class Can_be_resolved_from
     {
         [Test]
-        public void raw() => new LocalityClaim("en-US")
+        public void raw() => new LocaleClaim("en-US")
             .Should().BeEquivalentTo(new
             {
                 Type = "locale",
@@ -209,7 +209,7 @@ public class Locality_claim
             });
 
         [Test]
-        public void valid_value() => new LocalityClaim(TestCultures.es_EC)
+        public void valid_value() => new LocaleClaim(TestCultures.es_EC)
             .Should().BeEquivalentTo(new
             {
                 Raw = "es-EC",
@@ -219,7 +219,7 @@ public class Locality_claim
 
         [Test]
         public void system_security_claims_claim()
-            => array(new Claim("locale", "en-US")).OfType<LocalityClaim>().Single()
+            => array(new Claim("locale", "en-US")).OfType<LocaleClaim>().Single()
             .Value.Name.Should().Be("en-US");
     }
 
@@ -227,7 +227,7 @@ public class Locality_claim
     {
         [Test]
         public void invalid_raw()
-            => new LocalityClaim("not a culture!").HasValue.Should().BeFalse();
+            => new LocaleClaim("not a culture!").HasValue.Should().BeFalse();
     }
 }
 

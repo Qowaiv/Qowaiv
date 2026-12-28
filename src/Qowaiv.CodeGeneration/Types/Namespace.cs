@@ -17,6 +17,9 @@ public readonly struct Namespace(string name) : IEquatable<Namespace>
             ? new(Name[..index])
             : default;
 
+    /// <summary>Returns true if the namespace is not empty.</summary>
+    public bool HasValue => !IsEmpty();
+
     /// <summary>Returns true if empty.</summary>
     [Pure]
     public bool IsEmpty() => string.IsNullOrEmpty(Name);

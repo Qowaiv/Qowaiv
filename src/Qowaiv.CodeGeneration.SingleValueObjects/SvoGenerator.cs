@@ -21,7 +21,9 @@ internal sealed class SvoGenerator : BaseGenerator<SvoParameters>
         {
             Svo = symbol.Name,
             Behavior = FullName(attr.TypeArguments[0]),
-            Namespace = symbol.ContainingNamespace.ToString(),
+            Namespace = symbol.ContainingNamespace.IsGlobalNamespace
+                ? Namespace.Empty
+                : symbol.ContainingNamespace.ToString(),
         };
     }
 

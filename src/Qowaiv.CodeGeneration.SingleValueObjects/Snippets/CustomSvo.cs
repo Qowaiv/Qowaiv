@@ -1,5 +1,7 @@
+#if Namespace // exec
 namespace @Namespace
 {
+#endif // exec
     [global::System.Diagnostics.DebuggerDisplay("{DebuggerDisplay}")]
     [global::System.ComponentModel.TypeConverter(typeof(SvoTypeConverter))]
 #if NET10_0_OR_GREATER
@@ -338,4 +340,6 @@ namespace @Namespace
         }
 #endif
     }
+#if Namespace // exec
 }
+#endif // exec

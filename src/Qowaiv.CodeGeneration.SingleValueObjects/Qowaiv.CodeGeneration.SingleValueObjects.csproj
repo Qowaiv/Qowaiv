@@ -45,7 +45,7 @@
     <ToBeReleased>
       <![CDATA[
 v1.*
-- 
+- custom SVOs can be defined in the global namespace.
       ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

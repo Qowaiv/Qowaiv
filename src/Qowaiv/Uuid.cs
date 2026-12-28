@@ -16,18 +16,19 @@ namespace Qowaiv;
 /// Qowaiv to be forced to specify the namespace of there GUID of choice
 /// everywhere.
 /// </remarks>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.AllExcludingCulture ^ SingleValueStaticOptions.HasUnknownValue, typeof(Guid))]
-[OpenApiDataType(description: "Universally unique identifier, Base64 encoded.", example: "lmZO_haEOTCwGsCcbIZFFg", type: "string", format: "uuid-base64", nullable: true)]
+[OpenApiDataType(
+    description: "Universally unique identifier, Base64 encoded.",
+    example: "lmZO_haEOTCwGsCcbIZFFg",
+    type: "string",
+    format: "uuid-base64")]
 [TypeConverter(typeof(UuidTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.UuidJsonConverter))]
 #endif
-public readonly partial struct Uuid : IXmlSerializable, IFormattable, IEquatable<Uuid>, IComparable, IComparable<Uuid>
+public readonly partial struct Uuid : IXmlSerializable, IFormattable, IEquatable<Uuid>, IComparable, IComparable<Uuid>, INext<Uuid>
 {
-    private static readonly UuidBehavior behavior = UuidBehavior.Instance;
-
     /// <summary>Gets the size of the <see cref="byte" /> array representation.</summary>
     public static readonly int ArraySize = 16;
 
@@ -35,7 +36,7 @@ public readonly partial struct Uuid : IXmlSerializable, IFormattable, IEquatable
     private const int IndexOfVersion = 7;
 
     /// <summary>Get the version of the UUID.</summary>
-    public UuidVersion Version => m_Value.GetVersion();
+    public UuidVersion Version => m_Value.UuidVersion;
 
     /// <summary>Returns a 16-element byte array that contains the value of this instance.</summary>
     [Pure]
@@ -93,8 +94,17 @@ public readonly partial struct Uuid : IXmlSerializable, IFormattable, IEquatable
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : behavior.ToString(m_Value, format, formatProvider);
+            ? formatted
+            : format.WithDefault("S") switch
+            {
+                _ when !HasValue => string.Empty,
+                "s" or "S" => Base64.ToString(m_Value),
+                "h" => Base32.ToString(ToByteArray(), true),
+                "H" => Base32.ToString(ToByteArray(), false),
+                "N" or "D" or "B" or "P" => m_Value.ToString(format, formatProvider).ToUpperInvariant(),
+                "X" => m_Value.ToString(format, formatProvider).ToUpperInvariant().Replace('X', 'x'),
+                _ => m_Value.ToString(format, formatProvider),
+            };
 
     /// <summary>Gets an XML string representation of the UUID.</summary>
     [Pure]
@@ -106,9 +116,13 @@ public readonly partial struct Uuid : IXmlSerializable, IFormattable, IEquatable
     /// <summary>Casts a System.GUID to a Qowaiv.UUID.</summary>
     public static implicit operator Uuid(Guid val) => new(val);
 
-    /// <summary>Initializes a new instance of a UUID.</summary>
+    /// <summary>Initializes a new (random) instance of a UUID.</summary>
     [Pure]
     public static Uuid NewUuid() => new(Guid.NewGuid());
+
+    /// <summary>Initializes a new (random) instance of a UUID.</summary>
+    [Pure]
+    public static Uuid Next() => new(Guid.NewGuid());
 
     /// <summary>Initializes a new  instance of a UUID that is sequential.</summary>
     /// <remarks>
@@ -212,6 +226,7 @@ public readonly partial struct Uuid : IXmlSerializable, IFormattable, IEquatable
         else return false;
     }
 
+#pragma warning disable S4790 // Use strong hashing algorithms
     /// <summary>Generates an <see cref="Uuid" /> applying a <see cref="MD5" /> hash on the data.</summary>
     [Pure]
     public static Uuid GenerateWithMD5(byte[] data)
@@ -241,6 +256,7 @@ public readonly partial struct Uuid : IXmlSerializable, IFormattable, IEquatable
         SetVersion(hash, UuidVersion.SHA1);
         return new Guid(hash);
     }
+#pragma warning restore S4790
 
     private static void SetVersion(byte[] uuid, UuidVersion version)
     {

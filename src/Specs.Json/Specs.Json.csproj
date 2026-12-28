@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="../../props/specs.props" />
+
+  <PropertyGroup>
+    <RootNamespace>Specs</RootNamespace>
+    <NoWarn>$(NoWarn);QW0020</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup Label="Projects under test">
+    <ProjectReference Include="../../src/Qowaiv.Bson.MongoDB/Qowaiv.Bson.MongoDB.csproj" />
+    <ProjectReference Include="../../src/Qowaiv.Json.Newtonsoft/Qowaiv.Json.Newtonsoft.csproj" />
+    <ProjectReference Include="../../src/Qowaiv.Text.Json.Serialization/Qowaiv.Text.Json.Serialization.csproj" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <ProjectReference Include="../Specs.Shared/Specs.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

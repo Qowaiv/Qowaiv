@@ -1,18 +1,17 @@
 namespace Qowaiv;
 
 /// <summary>Represents a date, so opposed to a date time without time precision.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All ^ SingleValueStaticOptions.HasEmptyValue ^ SingleValueStaticOptions.HasUnknownValue, typeof(DateTime))]
 [OpenApiDataType(description: "Full-date notation as defined by RFC 3339, section 5.6.", example: "2017-06-10", type: "string", format: "date")]
 [TypeConverter(typeof(DateTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.DateJsonConverter))]
 #endif
 public readonly partial struct Date : IXmlSerializable, IFormattable, IEquatable<Date>, IComparable, IComparable<Date>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IIncrementOperators<Date>, IDecrementOperators<Date>
-    , IAdditionOperators<Date, TimeSpan, Date>, ISubtractionOperators<Date, TimeSpan, Date>
+    , IAdditionOperators<Date, TimeSpan, DateTime>, ISubtractionOperators<Date, TimeSpan, DateTime>
     , IAdditionOperators<Date, MonthSpan, Date>, ISubtractionOperators<Date, MonthSpan, Date>
     , ISubtractionOperators<Date, Date, TimeSpan>
     , IMinMaxValue<Date>
@@ -82,6 +81,12 @@ public readonly partial struct Date : IXmlSerializable, IFormattable, IEquatable
     /// <summary>Gets the day of the year represented by this instance.</summary>
     public int DayOfYear => m_Value.DayOfYear;
 
+    /// <summary>
+    /// Gets the number of days since January 1, 0001 in the Proleptic
+    /// Gregorian calendar represented by this instance.
+    /// </summary>
+    public int DayNumber => (int)(Ticks / TimeSpan.TicksPerDay);
+
     /// <summary>The inner value of the date.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private readonly DateTime m_Value;
@@ -118,7 +123,7 @@ public readonly partial struct Date : IXmlSerializable, IFormattable, IEquatable
     /// than <see cref="MaxValue" />.
     /// </exception>
     [Pure]
-    public Date Add(TimeSpan value) => new(Ticks + value.Ticks);
+    public DateTime Add(TimeSpan value) => new(Ticks + value.Ticks, DateTimeKind.Utc);
 
     /// <summary>Returns a new date that adds the value of the specified <see cref="DateSpan" />
     /// to the value of this instance.
@@ -136,30 +141,6 @@ public readonly partial struct Date : IXmlSerializable, IFormattable, IEquatable
     /// </exception>
     [Pure]
     public Date Add(DateSpan value) => Add(value, DateSpanSettings.Default);
-
-    /// <summary>Returns a new date that adds the value of the specified <see cref="DateSpan" />
-    /// to the value of this instance.
-    /// </summary>
-    /// <param name="value">
-    /// A <see cref="DateSpan" /> object that represents a positive or negative time interval.
-    /// </param>
-    /// <param name="daysFirst">
-    /// If true, days are added first, otherwise months are added first.
-    /// </param>
-    /// <returns>
-    /// A new date whose value is the sum of the date represented
-    /// by this instance and the time interval represented by value.
-    /// </returns>
-    /// <exception cref="ArgumentOutOfRangeException">
-    /// The resulting date is less than <see cref="MinValue" /> or greater
-    /// than <see cref="MaxValue" />.
-    /// </exception>
-    [Pure]
-    [Obsolete("Use Add(DateSpan, DateSpanSettings) instead. Will be dropped when the next major version is released.")]
-    public Date Add(DateSpan value, bool daysFirst)
-        => daysFirst
-        ? AddDays(value.Days).AddMonths(value.TotalMonths)
-        : AddMonths(value.TotalMonths).AddDays(value.Days);
 
     /// <summary>Returns a new date that adds the value of the specified <see cref="DateSpan" />
     /// to the value of this instance.
@@ -193,7 +174,7 @@ public readonly partial struct Date : IXmlSerializable, IFormattable, IEquatable
     /// to the value of this instance.
     /// </summary>
     /// <param name="value">
-    /// A <see cref="DateSpan" /> object that represents a positive or negative time interval.
+    /// A <see cref="MonthSpan" /> object that represents a positive or negative time interval.
     /// </param>
     /// <returns>
     /// A new date whose value is the sum of the date represented
@@ -205,6 +186,23 @@ public readonly partial struct Date : IXmlSerializable, IFormattable, IEquatable
     /// </exception>
     [Pure]
     public Date Add(MonthSpan value) => AddMonths(value.TotalMonths);
+
+    /// <summary>Returns a new date that adds the value of the specified <see cref="YearSpan" />
+    /// to the value of this instance.
+    /// </summary>
+    /// <param name="value">
+    /// A <see cref="YearSpan" /> object that represents a positive or negative time interval.
+    /// </param>
+    /// <returns>
+    /// A new date whose value is the sum of the date represented
+    /// by this instance and the time interval represented by value.
+    /// </returns>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// The resulting date is less than <see cref="MinValue" /> or greater
+    /// than <see cref="MaxValue" />.
+    /// </exception>
+    [Pure]
+    public Date Add(YearSpan value) => AddYears((int)value);
 
     /// <summary>Subtracts the specified date from this instance.</summary>
     /// <param name="value">
@@ -232,7 +230,7 @@ public readonly partial struct Date : IXmlSerializable, IFormattable, IEquatable
     /// The result is less than <see cref="MinValue" /> or greater than <see cref="MaxValue" />.
     /// </exception>
     [Pure]
-    public Date Subtract(TimeSpan value) => new(Ticks - value.Ticks);
+    public DateTime Subtract(TimeSpan value) => new(Ticks - value.Ticks, DateTimeKind.Utc);
 
     /// <summary>Subtracts the specified duration from this instance.</summary>
     /// <param name="value">
@@ -397,14 +395,14 @@ public readonly partial struct Date : IXmlSerializable, IFormattable, IEquatable
     /// The <see cref="Qowaiv.Month" /> the date should be in.
     /// </param>
     [Pure]
-    public bool IsIn(Month month) => !month.IsEmptyOrUnknown() && Month == (int)month;
+    public bool IsIn(Month month) => month.IsKnown && Month == (int)month;
 
     /// <summary>Returns true if the date is in the specified year, otherwise false.</summary>
     /// <param name="year">
     /// The <see cref="Qowaiv.Year" /> the date should be in.
     /// </param>
     [Pure]
-    public bool IsIn(Year year) => !year.IsEmptyOrUnknown() && Year == (int)year;
+    public bool IsIn(Year year) => year.IsKnown && Year == (int)year;
 
     /// <summary>Deserializes the date from a JSON number.</summary>
     /// <param name="json">
@@ -461,25 +459,25 @@ public readonly partial struct Date : IXmlSerializable, IFormattable, IEquatable
     public static implicit operator Date(WeekDate val) => val.Date;
 
     /// <summary>Adds the time span to the date.</summary>
-    public static Date operator +(Date d, TimeSpan t) => d.Add(t);
+    public static DateTime operator +(Date left, TimeSpan right) => left.Add(right);
 
     /// <summary>Subtracts the Time Span from the date.</summary>
-    public static Date operator -(Date d, TimeSpan t) => d.Subtract(t);
+    public static DateTime operator -(Date left, TimeSpan right) => left.Subtract(right);
 
     /// <summary>Adds the month span to the date.</summary>
-    public static Date operator +(Date date, MonthSpan span) => date.Add(span);
+    public static Date operator +(Date left, MonthSpan right) => left.Add(right);
 
     /// <summary>Subtracts the month span from the date.</summary>
-    public static Date operator -(Date date, MonthSpan span) => date.Add(-span);
+    public static Date operator -(Date left, MonthSpan right) => left.Add(-right);
 
     /// <summary>Adds one day to the date.</summary>
-    public static Date operator ++(Date d) => d.Increment();
+    public static Date operator ++(Date value) => value.Increment();
 
     /// <summary>Subtracts one day from the date.</summary>
-    public static Date operator --(Date d) => d.Decrement();
+    public static Date operator --(Date value) => value.Decrement();
 
     /// <summary>Subtracts the right Date from the left date.</summary>
-    public static TimeSpan operator -(Date l, Date r) => l.Subtract(r);
+    public static TimeSpan operator -(Date left, Date right) => left.Subtract(right);
 
     /// <summary>Converts the string to a date.
     /// A return value indicates whether the conversion succeeded.

@@ -6,12 +6,15 @@ using Qowaiv.Globalization;
 namespace Qowaiv;
 
 /// <summary>Represents a postal code.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All, typeof(string))]
-[OpenApiDataType(description: "Postal code notation.", example: "2624DP", type: "string", format: "postal-code", nullable: true)]
+[OpenApiDataType(
+    description: "Postal code notation.",
+    example: "2624DP",
+    type: "string",
+    format: "postal-code")]
 [TypeConverter(typeof(PostalCodeTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.PostalCodeJsonConverter))]
 #endif
 public readonly partial struct PostalCode : IXmlSerializable, IFormattable, IEquatable<PostalCode>, IComparable, IComparable<PostalCode>
@@ -61,8 +64,8 @@ public readonly partial struct PostalCode : IXmlSerializable, IFormattable, IEqu
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : ToString(Country.TryParse(format) ?? default);
+            ? formatted
+            : ToString(Country.TryParse(format) ?? default);
 
     /// <summary>Returns a formatted <see cref="string" /> that represents the current postal code.</summary>
     /// <param name="country">
@@ -113,7 +116,7 @@ public readonly partial struct PostalCode : IXmlSerializable, IFormattable, IEqu
             result = Unknown;
             return true;
         }
-        else if (str.Length >= 2 && str.Length <= 10)
+        else if (str.Length is >= 2 and <= 10)
         {
             result = new PostalCode(str);
             return true;

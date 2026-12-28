@@ -3,16 +3,15 @@ using Qowaiv.Conversion.Financial;
 namespace Qowaiv.Financial;
 
 /// <summary>Represents money (amount and currency).</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.Continuous, typeof(decimal))]
 [OpenApiDataType(description: "Combined currency and amount notation as defined by ISO 4217.", example: "EUR12.47", type: "string", format: "money", pattern: @"[A-Z]{3} -?[0-9]+(\.[0-9]+)?")]
 [TypeConverter(typeof(MoneyTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.Financial.MoneyJsonConverter))]
 #endif
 public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatable<Money>, IComparable, IComparable<Money>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IIncrementOperators<Money>, IDecrementOperators<Money>
     , IUnaryPlusOperators<Money, Money>, IUnaryNegationOperators<Money, Money>
     , IAdditionOperators<Money, Money, Money>, ISubtractionOperators<Money, Money, Money>
@@ -27,8 +26,6 @@ public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatabl
     , IMultiplyOperators<Money, uint, Money>, IDivisionOperators<Money, uint, Money>
     , IMultiplyOperators<Money, ushort, Money>, IDivisionOperators<Money, ushort, Money>
     , IMinMaxValue<Money>
-#else
-, ISerializable
 #endif
 {
     /// <summary>Represents an Amount of zero.</summary>
@@ -93,10 +90,21 @@ public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatabl
     /// <summary>Decreases the amount with one.</summary>
     /// <summary>Adds a amount to the current amount.</summary>
     /// <param name="money">
-    /// The money to add.
+    /// The money to subtract.
     /// </param>
     [Pure]
-    public Money Add(Money money) => (m_Value + money.m_Value) + HaveSameCurrency(this, money, "addition");
+    public Money Add(Money money) => Add(money, "addition");
+
+    /// <summary>Decreases the amount with one.</summary>
+    /// <summary>Adds a amount to the current amount.</summary>
+    /// <param name="money">
+    /// The money to add.
+    /// </param>
+    /// <param name="operation">
+    /// The operation involved.
+    /// </param>
+    [Pure]
+    internal Money Add(Money money, string operation) => checked(m_Value + money.m_Value) + HaveSameCurrency(this, money, operation);
 
     /// <summary>Adds the specified percentage to the amount.</summary>
     /// <param name="p">
@@ -140,7 +148,7 @@ public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatabl
     /// The factor to multiply with.
     /// </param>
     [Pure]
-    public Money Multiply(double factor) => Multiply((decimal)factor);
+    public Money Multiply(double factor) => Multiply(factor.ToDecimal());
 
     /// <summary>Multiplies the money with a specified factor.
     /// </summary>
@@ -222,7 +230,7 @@ public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatabl
     /// The factor to multiply with.
     /// </param>
     [Pure]
-    public Money Divide(double factor) => Divide((decimal)factor);
+    public Money Divide(double factor) => Divide(factor.ToDecimal());
 
     /// <summary>Divides the money by a specified factor.
     /// </summary>
@@ -340,131 +348,111 @@ public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatabl
     public Money RoundToMultiple(decimal multipleOf, DecimalRounding mode) => m_Value.RoundToMultiple(multipleOf, mode) + Currency;
 
     /// <summary>Increases the money with one (of the current currency).</summary>
-    public static Money operator ++(Money money) => money.Increment();
+    public static Money operator ++(Money value) => value.Increment();
 
     /// <summary>Decreases the money with one (of the current currency).</summary>
-    public static Money operator --(Money money) => money.Decrement();
+    public static Money operator --(Money value) => value.Decrement();
 
     /// <summary>Unitary plusses the money.</summary>
-    public static Money operator +(Money money) => money.Plus();
+    public static Money operator +(Money value) => value.Plus();
 
     /// <summary>Negates the money.</summary>
-    public static Money operator -(Money money) => money.Negate();
+    public static Money operator -(Money value) => value.Negate();
 
     /// <summary>Adds money.</summary>
-    /// <param name="l">The left operand.</param>
-    /// <param name="r">The right operand.</param>
-    public static Money operator +(Money l, Money r) => l.Add(r);
+    /// <param name="left">The left operand.</param>
+    /// <param name="right">The right operand.</param>
+    public static Money operator +(Money left, Money right) => left.Add(right);
 
     /// <summary>Adds the percentage to the money.</summary>
-    public static Money operator +(Money money, Percentage p) => (money.m_Value + p) + money.Currency;
+    public static Money operator +(Money left, Percentage right) => (left.m_Value + right) + left.Currency;
 
     /// <summary>Adds money.</summary>
-    /// <param name="l">The left operand.</param>
-    /// <param name="r">The right operand.</param>
-    public static Money operator -(Money l, Money r) => l.Subtract(r);
+    /// <param name="left">The left operand.</param>
+    /// <param name="right">The right operand.</param>
+    public static Money operator -(Money left, Money right) => left.Subtract(right);
 
     /// <summary>Subtracts the percentage from the money.</summary>
-    public static Money operator -(Money money, Percentage p) => (money.m_Value - p) + money.Currency;
+    public static Money operator -(Money left, Percentage right) => (left.m_Value - right) + left.Currency;
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, Percentage factor) => money.Multiply(factor);
+    public static Money operator *(Money left, Percentage right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, decimal factor) => money.Multiply(factor);
+    public static Money operator *(Money left, decimal right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, double factor) => money.Multiply(factor);
+    public static Money operator *(Money left, double right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
     public static Money operator *(Money money, float factor) => money.Multiply(factor);
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, long factor) => money.Multiply(factor);
+    public static Money operator *(Money left, long right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, int factor) => money.Multiply(factor);
+    public static Money operator *(Money left, int right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
-    public static Money operator *(Money money, short factor) => money.Multiply(factor);
-
-    /// <summary>Multiplies the money with the factor.</summary>
-    [CLSCompliant(false)]
-    public static Money operator *(Money money, ulong factor) => money.Multiply(factor);
+    public static Money operator *(Money left, short right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
     [CLSCompliant(false)]
-    public static Money operator *(Money money, uint factor) => money.Multiply(factor);
+    public static Money operator *(Money left, ulong right) => left.Multiply(right);
 
     /// <summary>Multiplies the money with the factor.</summary>
     [CLSCompliant(false)]
-    public static Money operator *(Money money, ushort factor) => money.Multiply(factor);
+    public static Money operator *(Money left, uint right) => left.Multiply(right);
+
+    /// <summary>Multiplies the money with the factor.</summary>
+    [CLSCompliant(false)]
+    public static Money operator *(Money left, ushort right) => left.Multiply(right);
 
     /// <summary>Divides the money by the percentage.</summary>
-    public static Money operator /(Money money, Percentage p) => money.Divide(p);
+    public static Money operator /(Money left, Percentage right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
-    public static Money operator /(Money money, decimal factor) => money.Divide(factor);
+    public static Money operator /(Money left, decimal right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
-    public static Money operator /(Money money, double factor) => money.Divide(factor);
+    public static Money operator /(Money left, double right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
     public static Money operator /(Money money, float factor) => money.Divide(factor);
 
     /// <summary>Divides the money by the factor.</summary>
-    public static Money operator /(Money money, long factor) => money.Divide(factor);
+    public static Money operator /(Money left, long right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
-    public static Money operator /(Money money, int factor) => money.Divide(factor);
+    public static Money operator /(Money left, int right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
-    public static Money operator /(Money money, short factor) => money.Divide(factor);
-
-    /// <summary>Divides the money by the factor.</summary>
-    [CLSCompliant(false)]
-    public static Money operator /(Money money, ulong factor) => money.Divide(factor);
+    public static Money operator /(Money left, short right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
     [CLSCompliant(false)]
-    public static Money operator /(Money money, uint factor) => money.Divide(factor);
+    public static Money operator /(Money left, ulong right) => left.Divide(right);
 
     /// <summary>Divides the money by the factor.</summary>
     [CLSCompliant(false)]
-    public static Money operator /(Money money, ushort factor) => money.Divide(factor);
+    public static Money operator /(Money left, uint right) => left.Divide(right);
+
+    /// <summary>Divides the money by the factor.</summary>
+    [CLSCompliant(false)]
+    public static Money operator /(Money left, ushort right) => left.Divide(right);
 
     /// <summary>Divides  money by money to get there ratio.</summary>
     public static decimal operator /(Money numerator, Money denominator) => numerator.Divide(denominator);
 
     [DebuggerStepThrough]
     [Pure]
-    private static Currency HaveSameCurrency(Money l, Money r, string operation)
-        => l.Currency == r.Currency
-        ? l.Currency
-        : throw new CurrencyMismatchException(l.Currency, r.Currency, operation);
-
-#if NET8_0_OR_GREATER
-#else
-    /// <summary>Initializes a new instance of the <see cref="Money" /> struct.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private Money(SerializationInfo info, StreamingContext context)
+    private static Currency HaveSameCurrency(Money l, Money r, string operation) => (l, r) switch
     {
-        Guard.NotNull(info);
-        m_Value = info.GetDecimal("Value");
-        m_Currency = Currency.Parse(info.GetString(nameof(Currency)), CultureInfo.InvariantCulture);
-    }
-
-    /// <summary>Adds the underlying property of Money to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        info.AddValue("Value", m_Value);
-        info.AddValue(nameof(Currency), m_Currency.Name);
-    }
-#endif
+        _ when l.Currency == r.Currency => l.Currency,
+        _ when l == Zero /*..........*/ => r.Currency,
+        _ when r == Zero /*..........*/ => l.Currency,
+        _ => throw new CurrencyMismatchException(l.Currency, r.Currency, operation),
+    };
 
     /// <summary>Deserializes the money from a JSON number.</summary>
     /// <param name="json">
@@ -529,8 +517,8 @@ public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatabl
     [Pure]
     public int CompareTo(Money other)
         => m_Currency.CompareTo(other.m_Currency) is var compare && compare == 0
-        ? m_Value.CompareTo(other.m_Value)
-        : compare;
+            ? m_Value.CompareTo(other.m_Value)
+            : compare;
 
     /// <summary>Casts Money to a decimal.</summary>
     public static explicit operator Amount(Money val) => (Amount)val.m_Value;

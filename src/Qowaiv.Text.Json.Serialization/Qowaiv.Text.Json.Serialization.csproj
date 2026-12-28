@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="../../props/package-json.props" />
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>Qowaiv.Text.Json.Serialization</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <ToBeReleased>
+      <![CDATA[
+v11.*
+- ?
+      ]]>
+    </ToBeReleased>
+    <PackageReleaseNotes>
+      <![CDATA[
+v11.2.0
+- Exclude types that are decorated with [JsonConverter].
+v11.0.0
+- Only support netstandard2.0. (BREAKING)
+- Drop support for Id<TBehavior> and Svo<TSvoBehavior>. (BREAKING)
+- Seal QowaivJsonConverter. (BREAKING)
+v5.0.0
+- Only support net6.0 and net8.0. (BREAKING)
+v4.2.0
+- Multi-targeted to netstandard2.0, .NET 5.0, and .NET 6.0. #12
+]]>
+    </PackageReleaseNotes>
+  </PropertyGroup>
+
+</Project>

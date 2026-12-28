@@ -4,8 +4,8 @@ namespace Qowaiv.Security.Cryptography;
 
 /// <summary>Represents a cryptographic seed.</summary>
 [TypeConverter(typeof(CryptographicSeedTypeConverter))]
-[DebuggerDisplay("{DebuggerDisplay}")]
-#if NET6_0_OR_GREATER
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.Security.Cryptography.CryptographicSeedJsonConverter))]
 #endif
 public readonly struct CryptographicSeed : IEquatable<CryptographicSeed>, IEmpty<CryptographicSeed>
@@ -52,7 +52,7 @@ public readonly struct CryptographicSeed : IEquatable<CryptographicSeed>, IEmpty
     /// Secrets are supposed to be passed around, without knowing its content.
     /// </remarks>
     [Pure]
-    public bool Equals(CryptographicSeed other) => IsEmpty() && other.IsEmpty();
+    public bool Equals(CryptographicSeed other) => !HasValue && !other.HasValue;
 
     /// <inheritdoc />
     [DoesNotReturn]
@@ -85,8 +85,8 @@ public readonly struct CryptographicSeed : IEquatable<CryptographicSeed>, IEmpty
     [Pure]
     public static CryptographicSeed Parse(string? str)
         => TryParse(str, out var seed)
-        ? seed
-        : throw Unparsable.ForValue<CryptographicSeed>(str, QowaivMessages.FormatExceptionCryptographicSeed);
+            ? seed
+            : throw Unparsable.ForValue<CryptographicSeed>(str, QowaivMessages.FormatExceptionCryptographicSeed);
 
     /// <summary>Converts the string to a cryptographic seed.
     /// A return value indicates whether the conversion succeeded.
@@ -119,8 +119,8 @@ public readonly struct CryptographicSeed : IEquatable<CryptographicSeed>, IEmpty
     [Pure]
     public static CryptographicSeed Create(params byte[] val)
         => val == null || val.Length == 0
-        ? Empty
-        : new CryptographicSeed([.. val]);
+            ? Empty
+            : new CryptographicSeed([.. val]);
 
     /// <summary>Creates a cryptographic seed from a JSON string node.</summary>
     [Pure]

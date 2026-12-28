@@ -50,7 +50,7 @@ public partial struct Year : IUnknown<Year>
 }
 
 public partial struct Year : IEquatable<Year>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<Year, Year, bool>
 #endif
 {
@@ -94,7 +94,6 @@ public partial struct Year : IComparable, IComparable<Year>
     public int CompareTo(Year other) => Comparer<short>.Default.Compare(m_Value, other.m_Value);
 #nullable enable
 }
-
 public partial struct Year : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the year.</summary>
@@ -115,28 +114,6 @@ public partial struct Year : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct Year : ISerializable
-{
-    /// <summary>Initializes a new instance of the year based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private Year(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(short)) is short val ? val : default(short);
-    }
-
-    /// <summary>Adds the underlying property of the year to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct Year
 {
     /// <summary>Creates the year from a JSON string.</summary>
@@ -149,7 +126,6 @@ public partial struct Year
     [Pure]
     public static Year FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct Year : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the year.</summary>
@@ -176,9 +152,8 @@ public partial struct Year : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct Year
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<Year>
 #endif
 {

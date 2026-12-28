@@ -93,11 +93,9 @@ public static class StringFormatter
                 sb.Append(ch);
             }
         }
-        if (isEscape)
-        {
-            throw new FormatException(QowaivMessages.FormatException_InvalidFormat);
-        }
-        return sb.ToString();
+        return isEscape
+            ? throw new FormatException(QowaivMessages.FormatException_InvalidFormat)
+            : sb.ToString();
     }
 
     /// <summary>Tries to apply the custom formatter to format the object.</summary>
@@ -154,7 +152,14 @@ public static class StringFormatter
     [Pure]
     [return: NotNullIfNotNull(nameof(str))]
     public static string? ToNonDiacritic(string? str, string ignore)
-     => string.IsNullOrEmpty(str)
-        ? str
-        : str.Buffer().ToNonDiacritic(ignore ?? string.Empty);
+    {
+        if (str is { Length: > 0 })
+        {
+            ReadOnlySpan<char> span = str;
+            Span<char> buffer = stackalloc char[span.BufferSize()];
+            var length = span.ToNonDiacritic(buffer, ignore ?? string.Empty);
+            return buffer[..length].ToString();
+        }
+        else { return str; }
+    }
 }

@@ -12,16 +12,15 @@ namespace Qowaiv.IO;
 /// and the total size of the file system. This value type can not represent
 /// stream sizes bigger than long.MaxValue.
 /// </remarks>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.Continuous, typeof(long))]
 [OpenApiDataType(description: "Stream size notation (in byte).", example: 1024, type: "integer", format: "stream-size")]
 [TypeConverter(typeof(StreamSizeTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.IO.StreamSizeJsonConverter))]
 #endif
 public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEquatable<StreamSize>, IComparable, IComparable<StreamSize>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IIncrementOperators<StreamSize>, IDecrementOperators<StreamSize>
     , IUnaryPlusOperators<StreamSize, StreamSize>, IUnaryNegationOperators<StreamSize, StreamSize>
     , IAdditionOperators<StreamSize, StreamSize, StreamSize>, ISubtractionOperators<StreamSize, StreamSize, StreamSize>
@@ -153,7 +152,7 @@ public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEqu
     /// The factor to multiply with.
     /// </param>
     [Pure]
-    public StreamSize Multiply(double factor) => Multiply((decimal)factor);
+    public StreamSize Multiply(double factor) => Multiply(factor.ToDecimal());
 
     /// <summary>Multiplies the stream size with a specified factor.</summary>
     /// <param name="factor">
@@ -226,7 +225,7 @@ public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEqu
     /// The factor to multiply with.
     /// </param>
     [Pure]
-    public StreamSize Divide(double factor) => Divide((decimal)factor);
+    public StreamSize Divide(double factor) => Divide(factor.ToDecimal());
 
     /// <summary>Divide the stream size by a specified factor.</summary>
     /// <param name="factor">
@@ -288,94 +287,94 @@ public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEqu
     public StreamSize Divide(ushort factor) => Divide((decimal)factor);
 
     /// <summary>Increases the stream size with one byte.</summary>
-    public static StreamSize operator ++(StreamSize streamSize) => streamSize.Increment();
+    public static StreamSize operator ++(StreamSize value) => value.Increment();
 
     /// <summary>Decreases the stream size with one byte.</summary>
-    public static StreamSize operator --(StreamSize streamSize) => streamSize.Decrement();
+    public static StreamSize operator --(StreamSize value) => value.Decrement();
 
     /// <summary>Unitary plusses the stream size.</summary>
-    public static StreamSize operator +(StreamSize streamSize) => streamSize.Plus();
+    public static StreamSize operator +(StreamSize value) => value.Plus();
 
     /// <summary>Negates the stream size.</summary>
-    public static StreamSize operator -(StreamSize streamSize) => streamSize.Negate();
+    public static StreamSize operator -(StreamSize value) => value.Negate();
 
     /// <summary>Adds the left and the right stream size.</summary>
-    public static StreamSize operator +(StreamSize l, StreamSize r) => l.Add(r);
+    public static StreamSize operator +(StreamSize left, StreamSize right) => left.Add(right);
 
     /// <summary>Subtracts the right from the left stream size.</summary>
-    public static StreamSize operator -(StreamSize l, StreamSize r) => l.Subtract(r);
+    public static StreamSize operator -(StreamSize left, StreamSize right) => left.Subtract(right);
 
     /// <summary>Adds the percentage to the stream size.</summary>
-    public static StreamSize operator +(StreamSize streamSize, Percentage p) => streamSize.Add(p);
+    public static StreamSize operator +(StreamSize left, Percentage right) => left.Add(right);
 
     /// <summary>Subtracts the percentage from the stream size.</summary>
-    public static StreamSize operator -(StreamSize streamSize, Percentage p) => streamSize.Subtract(p);
+    public static StreamSize operator -(StreamSize left, Percentage right) => left.Subtract(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, decimal factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, decimal right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, double factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, double right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
     public static StreamSize operator *(StreamSize streamSize, float factor) => streamSize.Multiply(factor);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, Percentage factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, Percentage right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, long factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, long right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, int factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, int right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
-    public static StreamSize operator *(StreamSize streamSize, short factor) => streamSize.Multiply(factor);
-
-    /// <summary>Multiplies the stream size with the factor.</summary>
-    [CLSCompliant(false)]
-    public static StreamSize operator *(StreamSize streamSize, ulong factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, short right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
     [CLSCompliant(false)]
-    public static StreamSize operator *(StreamSize streamSize, uint factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, ulong right) => left.Multiply(right);
 
     /// <summary>Multiplies the stream size with the factor.</summary>
     [CLSCompliant(false)]
-    public static StreamSize operator *(StreamSize streamSize, ushort factor) => streamSize.Multiply(factor);
+    public static StreamSize operator *(StreamSize left, uint right) => left.Multiply(right);
+
+    /// <summary>Multiplies the stream size with the factor.</summary>
+    [CLSCompliant(false)]
+    public static StreamSize operator *(StreamSize left, ushort right) => left.Multiply(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, decimal factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, decimal right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, double factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, double right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
     public static StreamSize operator /(StreamSize streamSize, float factor) => streamSize.Divide(factor);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, Percentage factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, Percentage right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, long factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, long right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, int factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, int right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
-    public static StreamSize operator /(StreamSize streamSize, short factor) => streamSize.Divide(factor);
-
-    /// <summary>Divides the stream size by the factor.</summary>
-    [CLSCompliant(false)]
-    public static StreamSize operator /(StreamSize streamSize, ulong factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, short right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
     [CLSCompliant(false)]
-    public static StreamSize operator /(StreamSize streamSize, uint factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, ulong right) => left.Divide(right);
 
     /// <summary>Divides the stream size by the factor.</summary>
     [CLSCompliant(false)]
-    public static StreamSize operator /(StreamSize streamSize, ushort factor) => streamSize.Divide(factor);
+    public static StreamSize operator /(StreamSize left, uint right) => left.Divide(right);
+
+    /// <summary>Divides the stream size by the factor.</summary>
+    [CLSCompliant(false)]
+    public static StreamSize operator /(StreamSize left, ushort right) => left.Divide(right);
 
     /// <summary>Deserializes the stream size from a JSON number.</summary>
     /// <param name="json">
@@ -449,7 +448,7 @@ public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEqu
     ///
     /// Full notation:
     /// 8900.ToString("0.0 f") => 8900.0 byte
-    /// 238900.ToString("0 f") => 234 kilobyte
+    /// 238900.ToString("0 f") => 239 kilobyte
     /// 1238900.ToString("0.00 F") => 1.24 Megabyte
     ///
     /// Custom:
@@ -475,7 +474,7 @@ public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEqu
             var decimalFormat = GetWithoutStreamSizeMarker(format, streamSizeMarker);
             var mp = GetMultiplier(streamSizeMarker);
 
-            decimal size = (decimal)m_Value / (decimal)mp;
+            decimal size = (decimal)m_Value / mp;
 
             return size.ToString(decimalFormat, formatProvider) + streamSizeMarker;
         }
@@ -544,7 +543,7 @@ public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEqu
     private static readonly string[] FullLabels1024 = ["byte", "kibibyte", "Mebibyte", "Gibibyte", "Tebibyte", "Pebibyte", "Exbibyte"];
     private static readonly Regex FormattedPattern = GetFormattedPattern();
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [GeneratedRegex("^(?<format>.*)(?<streamSizeMarker> ?[sSfF]i?)$", RegOptions.RightToLeft, RegOptions.TimeoutMilliseconds)]
     private static partial Regex GetFormattedPattern();
 #else
@@ -614,7 +613,7 @@ public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEqu
             {
                 sizeDecimal *= factor;
 
-                if (sizeDecimal <= long.MaxValue && sizeDecimal >= long.MinValue)
+                if (sizeDecimal is <= long.MaxValue and >= long.MinValue)
                 {
                     result = new StreamSize((long)sizeDecimal);
                     return true;
@@ -721,14 +720,14 @@ public readonly partial struct StreamSize : IXmlSerializable, IFormattable, IEqu
     [Pure]
     private static string GetWithoutStreamSizeMarker(string? input, string streamSizeMarker)
         => input is { Length: > 0 }
-        ? input[..^streamSizeMarker.Length]
-        : string.Empty;
+            ? input[..^streamSizeMarker.Length]
+            : string.Empty;
 
     [Pure]
     private static long GetMultiplier(string streamSizeMarker)
         => string.IsNullOrEmpty(streamSizeMarker)
-        ? 1
-        : MultiplierLookup[streamSizeMarker.ToUpperInvariant().Trim()];
+            ? 1
+            : MultiplierLookup[streamSizeMarker.ToUpperInvariant().Trim()];
 
     private static readonly Dictionary<string, long> MultiplierLookup = new()
     {

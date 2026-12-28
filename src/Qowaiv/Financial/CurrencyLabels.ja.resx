@@ -1,13 +1,17 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="ZZZ_DisplayName">
-    <value>不明</value>
-    <comment>Unknown (ZZZ)</comment>
-  </data>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
   <data name="AED_DisplayName">
     <value>UAEディルハム</value>
     <comment>United Arab Emirates dirham (AED)</comment>
@@ -103,6 +107,10 @@
   <data name="BWP_DisplayName">
     <value>プラ</value>
     <comment>Botswana pula (BWP)</comment>
+  </data>
+  <data name="BYN_DisplayName">
+    <value>ベラルーシ・ルーブル</value>
+    <comment>Belarusian ruble (BYN)</comment>
   </data>
   <data name="BYR_DisplayName">
     <value>ベラルーシ・ルーブル</value>
@@ -360,6 +368,10 @@
     <value>ロチ</value>
     <comment>Lesotho loti (LSL)</comment>
   </data>
+  <data name="LTL_DisplayName">
+    <value>リタス</value>
+    <comment>Lithuanian litas (LTL)</comment>
+  </data>
   <data name="LYD_DisplayName">
     <value>リビア・ディナール</value>
     <comment>Libyan dinar (LYD)</comment>
@@ -395,6 +407,10 @@
   <data name="MRO_DisplayName">
     <value>ウギア</value>
     <comment>Mauritanian ouguiya (MRO)</comment>
+  </data>
+  <data name="MRU_DisplayName">
+    <value>ウギア</value>
+    <comment>Mauritanian ouguiya (MRU)</comment>
   </data>
   <data name="MUR_DisplayName">
     <value>モーリシャス・ルピー</value>
@@ -528,6 +544,10 @@
     <value>セントヘレナ・ポンド</value>
     <comment>Saint Helena pound (SHP)</comment>
   </data>
+  <data name="SLE_DisplayName">
+    <value>レオン</value>
+    <comment>Sierra Leonean leone (SLE)</comment>
+  </data>
   <data name="SLL_DisplayName">
     <value>レオン</value>
     <comment>Sierra Leonean leone (SLL)</comment>
@@ -547,6 +567,10 @@
   <data name="STD_DisplayName">
     <value>ドブラ</value>
     <comment>São Tomé and Príncipe dobra (STD)</comment>
+  </data>
+  <data name="STN_DisplayName">
+    <value>ドブラ</value>
+    <comment>São Tomé and Príncipe dobra (STN)</comment>
   </data>
   <data name="SYP_DisplayName">
     <value>シリア・ポンド</value>
@@ -627,6 +651,10 @@
   <data name="VEF_DisplayName">
     <value>ボリバル</value>
     <comment>Venezuelan bolívar (VEF)</comment>
+  </data>
+  <data name="VES_DisplayName">
+    <value>ボリバル</value>
+    <comment>Venezuelan sovereign bolívar (VES)</comment>
   </data>
   <data name="VND_DisplayName">
     <value>ドン</value>
@@ -724,10 +752,6 @@
     <value>#N/A!</value>
     <comment>Zambian kwacha (ZMW)</comment>
   </data>
-  <data name="LTL_DisplayName">
-    <value>リタス</value>
-    <comment>Lithuanian litas (LTL)</comment>
-  </data>
   <data name="ZWC_DisplayName">
     <value>ジンバブエ・ドル</value>
     <comment>Zimbabwe dollar (ZWC)</comment>
@@ -747,5 +771,9 @@
   <data name="ZWR_DisplayName">
     <value>ジンバブエ・ドル</value>
     <comment>Zimbabwe dollar (ZWR)</comment>
+  </data>
+  <data name="ZZZ_DisplayName">
+    <value>不明</value>
+    <comment>Unknown (ZZZ)</comment>
   </data>
 </root>

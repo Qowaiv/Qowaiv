@@ -1,16 +1,19 @@
 namespace Qowaiv;
 
 /// <summary>Represents a year.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All, typeof(short))]
-[OpenApiDataType(description: "Year(-only) notation.", example: 1983, type: "integer", format: "year", nullable: true)]
+[OpenApiDataType(
+    description: "Year(-only) notation.",
+    example: 1983,
+    type: "integer",
+    format: "year")]
 [TypeConverter(typeof(YearTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.YearJsonConverter))]
 #endif
 public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable<Year>, IComparable, IComparable<Year>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IMinMaxValue<Year>
 #endif
 {
@@ -54,12 +57,12 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
     /// The serialized JSON node.
     /// </returns>
     [Pure]
-    public object? ToJson()
+    public object? ToJson() => this switch
     {
-        if (IsEmpty()) return null;
-        else if (IsUnknown()) return "?";
-        else return (long)m_Value;
-    }
+        { HasValue: false } => null,
+        { IsKnown: false } => "?",
+        _ => (long)m_Value,
+    };
 
     /// <summary>Returns a <see cref="string" /> that represents the current year for debug purposes.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -73,35 +76,33 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
     /// The format provider.
     /// </param>
     [Pure]
-    public string ToString(string? format, IFormatProvider? formatProvider)
+    public string ToString(string? format, IFormatProvider? formatProvider) => format switch
     {
-        if (StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted))
-        {
-            return formatted;
-        }
-        else if (IsEmpty()) { return string.Empty; }
-        else if (IsUnknown()) { return "?"; }
-        else { return m_Value.ToString(format, formatProvider); }
-    }
+        _ when StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted) => formatted,
+        _ when !HasValue => string.Empty,
+        _ when !IsKnown => "?",
+        _ => m_Value.ToString(format, formatProvider),
+    };
 
     /// <summary>Gets an XML string representation of the year.</summary>
     [Pure]
     private string ToXmlString() => ToString(CultureInfo.InvariantCulture);
 
     /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
-    public static bool operator <(Year l, Year r) => HaveValue(l, r) && l.CompareTo(r) < 0;
+    public static bool operator <(Year l, Year r) => AreKnown(l, r) && l.CompareTo(r) < 0;
 
     /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
-    public static bool operator >(Year l, Year r) => HaveValue(l, r) && l.CompareTo(r) > 0;
+    public static bool operator >(Year l, Year r) => AreKnown(l, r) && l.CompareTo(r) > 0;
 
     /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
-    public static bool operator <=(Year l, Year r) => HaveValue(l, r) && l.CompareTo(r) <= 0;
+    public static bool operator <=(Year l, Year r) => AreKnown(l, r) && l.CompareTo(r) <= 0;
 
     /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
-    public static bool operator >=(Year l, Year r) => HaveValue(l, r) && l.CompareTo(r) >= 0;
+    public static bool operator >=(Year l, Year r) => AreKnown(l, r) && l.CompareTo(r) >= 0;
 
     [Pure]
-    private static bool HaveValue(Year l, Year r) => !l.IsEmptyOrUnknown() && !r.IsEmptyOrUnknown();
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool AreKnown(Year l, Year r) => l.IsKnown && r.IsKnown;
 
     /// <summary>Casts a year to a System.Int32.</summary>
     public static explicit operator int(Year val) => val.m_Value;
@@ -131,16 +132,16 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
         {
             return true;
         }
-        else if (Qowaiv.Unknown.IsUnknown(s, provider as CultureInfo ?? CultureInfo.InvariantCulture))
-        {
-            result = Unknown;
-            return true;
-        }
         else if (short.TryParse(s, NumberStyles.None, provider, out var year)
             && year >= MinValue.m_Value
             && year <= MaxValue.m_Value)
         {
             result = new(year);
+            return true;
+        }
+        else if (s.IsUnknown(provider))
+        {
+            result = Unknown;
             return true;
         }
         else return false;
@@ -156,8 +157,8 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
     [Pure]
     public static Year Create(int? val)
         => TryCreate(val, out Year result)
-        ? result
-        : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionYear);
+            ? result
+            : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionYear);
 
     /// <summary>Creates a year from a Int32.
     /// A return value indicates whether the conversion succeeded.
@@ -171,8 +172,8 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
     [Pure]
     public static Year TryCreate(int? val)
         => TryCreate(val, out Year result)
-        ? result
-        : default;
+            ? result
+            : default;
 
     /// <summary>Creates a year from a Int32.
     /// A return value indicates whether the creation succeeded.

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+{% comment %}
+  The landing page (index.html).
+{% endcomment %}
+{% assign nav_group = nil %}
+<html lang="en">
+<head>
+  {% include head.html %}
+  <title>{% include page-title.html %}</title>
+</head>
+<body class="home-page">
+  {% include header.html menu=true %}
+  <div class="docs">
+    {% include sidebar.html %}
+    <main class="content" id="main">
+      {{ content }}
+    </main>
+  </div>
+  {% include footer.html %}
+</body>
+</html>

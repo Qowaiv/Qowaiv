@@ -6,35 +6,48 @@
     <CentralPackageVersionOverrideEnabled>true</CentralPackageVersionOverrideEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="AsyncFixer" Version="1.6.0" />
-    <PackageVersion Include="BenchmarkDotNet" Version="0.14.0" />
-    <PackageVersion Include="coverlet.collector" Version="6.0.4" />
-    <PackageVersion Include="DotNetProjectFile.Analyzers" Version="1.5.5" />
-    <PackageVersion Include="DotNetProjectFile.Analyzers.Sdk" Version="1.5.5" />
-    <PackageVersion Include="FluentAssertions" Version="6.12.2" />
-    <PackageVersion Include="FluentAssertions.Analyzers" Version="0.34.1" />
+    <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageVersion Include="AwesomeAssertions.Analyzers" Version="9.0.8" />
+    <PackageVersion Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
+    <PackageVersion Include="CodeAnalysis.TestTools" Version="5.1.0" />
+    <PackageVersion Include="FluentValidation" Version="12.2.0" />
+    <PackageVersion Include="IbanNet" Version="6.4.0" />
     <PackageVersion Include="MathNet.Numerics" Version="5.0.0" />
-    <PackageVersion Include="Microsoft.AspNet.Mvc" Version="5.3.0" />
-    <PackageVersion Include="Microsoft.AspNet.Razor" Version="3.3.0" />
-    <PackageVersion Include="Microsoft.AspNet.WebPages" Version="3.3.0" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.Analyzers" Version="9.0.1" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Abstractions" Version="2.3.0" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.10.0" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
-    <PackageVersion Include="Microsoft.Sbom.Targets" Version="3.0.1" />
-    <PackageVersion Include="Microsoft.Web.Infrastructure" Version="2.0.0" />
-    <PackageVersion Include="NUnit" Version="3.14.0" />
-    <PackageVersion Include="NUnit.Analyzers" Version="4.6.0" />
-    <PackageVersion Include="NUnit3TestAdapter" Version="4.6.0" />
-    <PackageVersion Include="PolySharp" Version="1.15.0" />
-    <PackageVersion Include="Qowaiv.Analyzers.CSharp" Version="2.0.4" />
-    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.5.0.109200" />
-    <PackageVersion Include="StyleCop.Analyzers" Version="1.2.0-beta.556" />
-    <PackageVersion Include="System.Data.SqlClient" Version="4.8.6" />
-    <PackageVersion Include="System.Memory" Version="4.5.5" />
-    <PackageVersion Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
-    <PackageVersion Include="System.Text.Encodings.Web" Version="9.0.1" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.VisualBasic.Workspaces" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageVersion Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.IO.Redist" Version="6.1.3" />
+    <PackageVersion Include="Microsoft.Sbom.Targets" Version="4.1.13" />
+    <PackageVersion Include="MiniValidation" Version="0.10.0" />
+    <PackageVersion Include="MongoDB.Analyzer" Version="2.0.0" />
+    <PackageVersion Include="MongoDB.Bson" Version="3.14.2" />
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageVersion Include="NuGet.Packaging" Version="8.0.1" />
+    <PackageVersion Include="NuGet.Protocol" Version="8.0.1" />
+    <PackageVersion Include="StyleCop.Analyzers" Version="1.3.180" />
+    <PackageVersion Include="System.ComponentModel.Annotations" Version="5.0.0" />
+    <PackageVersion Include="System.Memory" Version="4.6.3" />
+    <PackageVersion Include="System.Memory.Data" Version="11.0.1" />
+    <PackageVersion Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+    <PackageVersion Include="System.Security.Cryptography.Xml" Version="11.0.1" />
+    <PackageVersion Include="System.Text.Json" Version="11.0.1" />
+    <PackageVersion Include="TUnit" Version="1.95.10" />
+    <PackageVersion Include="TUnit.Core" Version="1.95.10" />
+  </ItemGroup>
+  <ItemGroup>
+    <GlobalPackageReference Include="AsyncFixer" Version="2.1.0" />
+    <GlobalPackageReference Include="DotNet.ReproducibleBuilds" Version="2.0.5" />
+    <GlobalPackageReference Include="DotNetProjectFile.Analyzers" Version="1.20.0" />
+    <GlobalPackageReference Include="PolySharp" Version="1.17.1" />
+    <GlobalPackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
+  </ItemGroup>
+  <ItemGroup>
+    <ThirdPartyLicense Include="Microsoft.Data.*" Hash="cIjQ_8Sqlg6H63E6ArliXg" />
+    <ThirdPartyLicense Include="SonarAnalyzer.CSharp" Hash="IBM9yngU7omFyJOMSFSy0w" />
   </ItemGroup>
 </Project>

@@ -35,12 +35,15 @@ namespace Qowaiv.Web;
 /// See http://tools.ietf.org/html/rfc2046
 /// See http://tools.ietf.org/html/rfc6838.
 /// </remarks>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.AllExcludingCulture, typeof(string))]
-[OpenApiDataType(description: "Media type notation as defined by RFC 6838.", example: "text/html", type: "string", format: "internet-media-type", nullable: true)]
+[OpenApiDataType(
+    description: "Media type notation as defined by RFC 6838.",
+    example: "text/html",
+    type: "string",
+    format: "internet-media-type")]
 [TypeConverter(typeof(InternetMediaTypeTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.Web.InternetMediaTypeJsonConverter))]
 #endif
 public readonly partial struct InternetMediaType : IXmlSerializable, IFormattable, IEquatable<InternetMediaType>, IComparable, IComparable<InternetMediaType>
@@ -48,7 +51,7 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
     /// <summary>Represents the pattern of a (potential) valid Internet media type.</summary>
     private static readonly Regex Pattern = GetPattern();
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [GeneratedRegex(
         @"^(?<TopLevel>(x\-[a-z]+|application|audio|example|image|message|model|multipart|text|video))/" +
         @"(?<Subtype>[a-z0-9]+([\-\.][a-z0-9]+)*)" +
@@ -73,38 +76,31 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
     /// <summary>Gets the top-level of the Internet media type.</summary>
     public string TopLevel
         => m_Value is null
-        ? string.Empty
-        : Pattern.Match(m_Value).Groups[nameof(TopLevel)].Value;
+            ? string.Empty
+            : Pattern.Match(m_Value).Groups[nameof(TopLevel)].Value;
 
     /// <summary>Gets the top-level type of the Internet media type.</summary>
     /// <remarks>
     /// If the top level start with "x-" unregistered is returned.
     /// </remarks>
-    public InternetMediaTopLevelType TopLevelType
+    public InternetMediaTopLevelType TopLevelType => this switch
     {
-        get
-        {
-            if (!IsEmpty())
-            {
-                return Enum.TryParse(TopLevel, true, out InternetMediaTopLevelType type)
-                ? type
-                : InternetMediaTopLevelType.Unregistered;
-            }
-            else return InternetMediaTopLevelType.None;
-        }
-    }
+        { HasValue: false } => InternetMediaTopLevelType.None,
+        _ when Enum.TryParse(TopLevel, true, out InternetMediaTopLevelType type) => type,
+        _ => InternetMediaTopLevelType.Unregistered,
+    };
 
     /// <summary>Gets the subtype of the Internet media type.</summary>
     public string Subtype
         => m_Value is null
-        ? string.Empty
-        : Pattern.Match(m_Value).Groups[nameof(Subtype)].Value;
+            ? string.Empty
+            : Pattern.Match(m_Value).Groups[nameof(Subtype)].Value;
 
     /// <summary>Gets the suffix of the Internet media type.</summary>
     public InternetMediaSuffixType Suffix
         => m_Value is { } && Enum.TryParse(Pattern.Match(m_Value).Groups[nameof(Suffix)].Value, true, out InternetMediaSuffixType type)
-        ? type
-        : InternetMediaSuffixType.None;
+            ? type
+            : InternetMediaSuffixType.None;
 
     /// <summary>Returns true if Internet media type is a registered type, otherwise false.</summary>
     /// <remarks>
@@ -139,8 +135,8 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : m_Value ?? string.Empty;
+            ? formatted
+            : m_Value ?? string.Empty;
 
     /// <summary>Gets an XML string representation of the Internet media type.</summary>
     [Pure]
@@ -168,14 +164,14 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
         {
             return true;
         }
-        else if (Qowaiv.Unknown.IsUnknown(s, provider as CultureInfo))
-        {
-            result = Unknown;
-            return true;
-        }
         else if (Pattern.IsMatch(s))
         {
             result = new InternetMediaType(s.ToLowerInvariant());
+            return true;
+        }
+        else if (s.IsUnknown(provider))
+        {
+            result = Unknown;
             return true;
         }
         else return false;
@@ -191,8 +187,8 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
     [Pure]
     public static InternetMediaType FromFile(FileInfo? file)
         => file is null
-        ? Empty
-        : FromFile(file.Name);
+            ? Empty
+            : FromFile(file.Name);
 
     /// <summary>Gets the Internet media type base on the filename.</summary>
     /// <param name="filename">

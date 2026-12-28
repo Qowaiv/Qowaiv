@@ -10,12 +10,16 @@ namespace Qowaiv.Chemistry;
 /// from 1957 through the present, plus some substances from as far back as the
 /// early 1800's.
 /// </summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All, typeof(long))]
-[OpenApiDataType(description: "CAS Registry Number", type: "string", format: "cas-nr", example: "7732-18-5", pattern: "[1-9][0-9]+\\-[0-9]{2}\\-[0-9]", nullable: true)]
+[OpenApiDataType(
+    description: "CAS Registry Number",
+    type: "string",
+    format: "cas-nr",
+    example: "7732-18-5",
+    pattern: "[1-9][0-9]+\\-[0-9]{2}\\-[0-9]")]
 [TypeConverter(typeof(Conversion.Chemistry.CasRegistryNumberTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.Chemistry.CasRegistryNumberJsonConverter))]
 #endif
 public readonly partial struct CasRegistryNumber : IXmlSerializable, IFormattable, IEquatable<CasRegistryNumber>, IComparable, IComparable<CasRegistryNumber>
@@ -24,7 +28,7 @@ public readonly partial struct CasRegistryNumber : IXmlSerializable, IFormattabl
     public static CasRegistryNumber Unknown => new(long.MaxValue);
 
     /// <summary>Gets the number of characters of CAS Registry Number.</summary>
-    public int Length => IsEmptyOrUnknown() ? 0 : (int)Math.Ceiling(Math.Log10(m_Value));
+    public int Length => IsKnown ? (int)Math.Ceiling(Math.Log10(m_Value)) : 0;
 
     /// <summary>Returns a <see cref="string" /> that represents the CAS Registry Number for DEBUG purposes.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -32,7 +36,7 @@ public readonly partial struct CasRegistryNumber : IXmlSerializable, IFormattabl
 
     /// <summary>Returns a formatted <see cref="string" /> that represents the CAS Registry Number.</summary>
     /// <param name="format">
-    /// The format that this describes the formatting.
+    /// The string that describes the formatting.
     /// </param>
     /// <param name="formatProvider">
     /// The format provider.
@@ -44,18 +48,14 @@ public readonly partial struct CasRegistryNumber : IXmlSerializable, IFormattabl
     /// other (not empty) formats are applied on the number (long).
     /// </remarks>
     [Pure]
-    public string ToString(string? format, IFormatProvider? formatProvider)
+    public string ToString(string? format, IFormatProvider? formatProvider) => format switch
     {
-        if (StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted))
-        {
-            return formatted;
-        }
-        else if (IsEmpty()) return string.Empty;
-        else if (IsUnknown()) return "?";
-        else return format.WithDefault("f") == "f"
-            ? m_Value.ToString(@"#00\-00\-0", formatProvider)
-            : m_Value.ToString(format, formatProvider);
-    }
+        _ when StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted) => formatted,
+        _ when !HasValue => string.Empty,
+        _ when !IsKnown => "?",
+        _ when format.WithDefault("f") == "f" => m_Value.ToString(@"#00\-00\-0", formatProvider),
+        _ => m_Value.ToString(format, formatProvider),
+    };
 
     /// <summary>Gets an XML string representation of the CAS Registry Number.</summary>
     [Pure]
@@ -108,12 +108,16 @@ public readonly partial struct CasRegistryNumber : IXmlSerializable, IFormattabl
         {
             return true;
         }
-        else if (Qowaiv.Unknown.IsUnknown(str, provider as CultureInfo))
+        else if (long.TryParse(str, out var number))
+        {
+            return TryCreate(number, out result);
+        }
+        else if (str.IsUnknown(provider))
         {
             result = Unknown;
             return true;
         }
-        else return long.TryParse(str, out var number) && TryCreate(number, out result);
+        else return false;
     }
 
     /// <summary>Creates a CAS Registry Number from a long.
@@ -132,7 +136,7 @@ public readonly partial struct CasRegistryNumber : IXmlSerializable, IFormattabl
     {
         result = default;
         if (val == 0) return true;
-        else if (val >= 10_000 && val <= 9_999_999_999)
+        else if (val is >= 10_000 and <= 9_999_999_999)
         {
             var checksum = val % 10;
             var buffer = val / 10;
@@ -166,6 +170,6 @@ public readonly partial struct CasRegistryNumber : IXmlSerializable, IFormattabl
     [Pure]
     public static CasRegistryNumber Create(long val)
         => TryCreate(val, out var result)
-        ? result
-        : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionCasRegistryNumber);
+            ? result
+            : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionCasRegistryNumber);
 }

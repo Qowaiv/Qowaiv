@@ -21,7 +21,7 @@ public partial struct MonthSpan
 }
 
 public partial struct MonthSpan : IEquatable<MonthSpan>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<MonthSpan, MonthSpan, bool>
 #endif
 {
@@ -50,7 +50,7 @@ public partial struct MonthSpan : IEquatable<MonthSpan>
 }
 
 public partial struct MonthSpan : IComparable, IComparable<MonthSpan>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IComparisonOperators<MonthSpan, MonthSpan, bool>
 #endif
 {
@@ -79,7 +79,6 @@ public partial struct MonthSpan : IComparable, IComparable<MonthSpan>
     /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
     public static bool operator >=(MonthSpan l, MonthSpan r) => l.CompareTo(r) >= 0;
 }
-
 public partial struct MonthSpan : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the month span.</summary>
@@ -100,28 +99,6 @@ public partial struct MonthSpan : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct MonthSpan : ISerializable
-{
-    /// <summary>Initializes a new instance of the month span based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private MonthSpan(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(int)) is int val ? val : default(int);
-    }
-
-    /// <summary>Adds the underlying property of the month span to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct MonthSpan
 {
     /// <summary>Creates the month span from a JSON string.</summary>
@@ -134,7 +111,6 @@ public partial struct MonthSpan
     [Pure]
     public static MonthSpan FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct MonthSpan : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the month span.</summary>
@@ -161,9 +137,8 @@ public partial struct MonthSpan : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct MonthSpan
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<MonthSpan>
 #endif
 {

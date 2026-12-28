@@ -1,10 +1,9 @@
 namespace Qowaiv.TestTools.Resx;
 
 /// <summary>Represents data of a resource file.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [XmlType("data")]
-public sealed class XResourceFileData
+public sealed class XResourceFileData : IComparable<XResourceFileData>
 {
     /// <summary>Initializes a new instance of the <see cref="XResourceFileData" /> class.</summary>
     private XResourceFileData()
@@ -22,7 +21,7 @@ public sealed class XResourceFileData
         Name = name;
         Value = val;
         // Do not add empty comments.
-        Comment = string.IsNullOrWhiteSpace(comment) ? null : comment;
+        Comment = comment is { Length: > 0 } ? comment : null;
     }
 
     /// <summary>Gets and set the name.</summary>
@@ -41,4 +40,9 @@ public sealed class XResourceFileData
     private string DebuggerDisplay => Comment is { }
         ? $"Data, Name: {Name}, Value: '{Value}' Comment: '{Comment}'"
         : $"Data, Name: {Name}, Value: '{Value}'";
+
+    public int CompareTo(XResourceFileData? other)
+        => other is null
+        ? +1
+        : Name.CompareTo(other.Name, StringComparison.OrdinalIgnoreCase);
 }

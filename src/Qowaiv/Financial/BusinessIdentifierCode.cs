@@ -19,12 +19,15 @@ namespace Qowaiv.Financial;
 /// messages between banks. The codes can sometimes be found on account
 /// statements.
 /// </remarks>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All, typeof(string))]
-[OpenApiDataType(description: "Business Identifier Code, as defined by ISO 9362.", example: "DEUTDEFF", type: "string", format: "bic", nullable: true)]
+[OpenApiDataType(
+    description: "Business Identifier Code, as defined by ISO 9362.",
+    example: "DEUTDEFF",
+    type: "string",
+    format: "bic")]
 [TypeConverter(typeof(BusinessIdentifierCodeTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.Financial.BusinessIdentifierCodeJsonConverter))]
 #endif
 public readonly partial struct BusinessIdentifierCode : IXmlSerializable, IFormattable, IEquatable<BusinessIdentifierCode>, IComparable, IComparable<BusinessIdentifierCode>
@@ -34,7 +37,7 @@ public readonly partial struct BusinessIdentifierCode : IXmlSerializable, IForma
     /// </remarks>
     private static readonly Regex Pattern = GetPattern();
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [GeneratedRegex(@"^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$", RegOptions.IgnoreCase, RegOptions.TimeoutMilliseconds)]
     private static partial Regex GetPattern();
 #else
@@ -51,20 +54,20 @@ public readonly partial struct BusinessIdentifierCode : IXmlSerializable, IForma
     /// <summary>Gets the institution code or business code.</summary>
     public string Business
         => m_Value is { Length: >= 4 } && !IsUnknown()
-        ? m_Value[..4]
-        : string.Empty;
+            ? m_Value[..4]
+            : string.Empty;
 
     /// <summary>Gets the country info of the country code.</summary>
     public Country Country
         => m_Value is { Length: >= 6 }
-        ? Country.Parse(m_Value[4..6], CultureInfo.InvariantCulture)
-        : Country.Empty;
+            ? Country.Parse(m_Value[4..6], CultureInfo.InvariantCulture)
+            : Country.Empty;
 
     /// <summary>Gets the location code.</summary>
     public string Location
         => m_Value is { Length: >= 8 } && !IsUnknown()
-        ? m_Value[6..8]
-        : string.Empty;
+            ? m_Value[6..8]
+            : string.Empty;
 
     /// <summary>Gets the branch code.</summary>
     /// <remarks>
@@ -91,15 +94,13 @@ public readonly partial struct BusinessIdentifierCode : IXmlSerializable, IForma
     /// The format provider.
     /// </param>
     [Pure]
-    public string ToString(string? format, IFormatProvider? formatProvider)
+    public string ToString(string? format, IFormatProvider? formatProvider) => format switch
     {
-        if (StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted))
-        {
-            return formatted;
-        }
-        else if (IsUnknown()) return "?";
-        else return m_Value ?? string.Empty;
-    }
+        _ when StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted) => formatted,
+        _ when !HasValue => string.Empty,
+        _ when !IsKnown => "?",
+        _ => m_Value!,
+    };
 
     /// <summary>Gets an XML string representation of the BIC.</summary>
     [Pure]
@@ -134,8 +135,7 @@ public readonly partial struct BusinessIdentifierCode : IXmlSerializable, IForma
             return true;
         }
         else if (Pattern.IsMatch(str)
-            && Country.TryParse(str.Substring(4, 2), out var country)
-            && !country.IsEmptyOrUnknown())
+            && Country.TryParse(str.Substring(4, 2)) is { IsKnown: true })
         {
             result = new BusinessIdentifierCode(str);
             return true;

@@ -1,16 +1,15 @@
 namespace Qowaiv;
 
 /// <summary>Represents a local date time.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.Continuous, typeof(DateTime))]
 [OpenApiDataType(description: "Date-time notation as defined by RFC 3339, without time zone information.", example: "2017-06-10 15:00", type: "string", format: "local-date-time")]
 [TypeConverter(typeof(LocalDateTimeTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.LocalDateTimeJsonConverter))]
 #endif
 public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, IEquatable<LocalDateTime>, IComparable, IComparable<LocalDateTime>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IIncrementOperators<LocalDateTime>, IDecrementOperators<LocalDateTime>
     , IAdditionOperators<LocalDateTime, TimeSpan, LocalDateTime>, ISubtractionOperators<LocalDateTime, TimeSpan, LocalDateTime>
     , IAdditionOperators<LocalDateTime, MonthSpan, LocalDateTime>, ISubtractionOperators<LocalDateTime, MonthSpan, LocalDateTime>
@@ -34,9 +33,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// ticks is less than System.DateTime.MinValue or greater than System.DateTime.MaxValue.
     /// </exception>
     public LocalDateTime(long ticks)
-    {
-        m_Value = new DateTime(ticks, DateTimeKind.Local);
-    }
+        => m_Value = new DateTime(ticks, DateTimeKind.Local);
 
     /// <summary>Initializes a new instance of the <see cref="LocalDateTime" /> struct based on a System.DateTime.</summary>
     /// <param name="dt">
@@ -216,10 +213,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// than date.MaxValue.
     /// </exception>
     [Pure]
-    public LocalDateTime Add(TimeSpan value)
-    {
-        return new LocalDateTime(m_Value.Ticks + value.Ticks);
-    }
+    public LocalDateTime Add(TimeSpan value) => new(m_Value.Ticks + value.Ticks);
 
     /// <summary>Returns a new local date time that adds the value of the specified <see cref="DateSpan" />
     /// to the value of this instance.
@@ -261,32 +255,6 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// <param name="value">
     /// A <see cref="DateSpan" /> object that represents a positive or negative time interval.
     /// </param>
-    /// <param name="daysFirst">
-    /// If true, days are added first, otherwise months are added first.
-    /// </param>
-    /// <returns>
-    /// A new date whose value is the sum of the date and time represented
-    /// by this instance and the time interval represented by value.
-    /// </returns>
-    /// <exception cref="ArgumentOutOfRangeException">
-    /// The resulting date is less than <see cref="MinValue" /> or greater
-    /// than <see cref="MaxValue" />.
-    /// </exception>
-    [Obsolete("Use Add(DateSpan, DateSpanSettings) instead. Will be dropped when the next major version is released.")]
-    [Pure]
-    public LocalDateTime Add(DateSpan value, bool daysFirst)
-    {
-        return daysFirst
-            ? AddDays(value.Days).AddMonths(value.TotalMonths)
-            : AddMonths(value.TotalMonths).AddDays(value.Days);
-    }
-
-    /// <summary>Returns a new local date time that adds the value of the specified <see cref="DateSpan" />
-    /// to the value of this instance.
-    /// </summary>
-    /// <param name="value">
-    /// A <see cref="DateSpan" /> object that represents a positive or negative time interval.
-    /// </param>
     /// <param name="settings">
     /// If <see cref="DateSpanSettings.DaysFirst" /> days are added first, if <see cref="DateSpanSettings.Default" /> days are added second.
     /// </param>
@@ -321,10 +289,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// The result is less than date.MinValue or greater than date.MaxValue.
     /// </exception>
     [Pure]
-    public TimeSpan Subtract(LocalDateTime value)
-    {
-        return new TimeSpan(this.Ticks - value.Ticks);
-    }
+    public TimeSpan Subtract(LocalDateTime value) => new(Ticks - value.Ticks);
 
     /// <summary>Subtracts the specified duration from this instance.</summary>
     /// <param name="value">
@@ -338,10 +303,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// The result is less than date.MinValue or greater than date.MaxValue.
     /// </exception>
     [Pure]
-    public LocalDateTime Subtract(TimeSpan value)
-    {
-        return new LocalDateTime(this.Ticks - value.Ticks);
-    }
+    public LocalDateTime Subtract(TimeSpan value) => new(Ticks - value.Ticks);
 
     /// <summary>Returns a new local date time that adds the specified number of years to
     /// the value of this instance.
@@ -359,10 +321,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// or greater than date.MaxValue.
     /// </exception>
     [Pure]
-    public LocalDateTime AddYears(int value)
-    {
-        return new LocalDateTime(m_Value.AddYears(value));
-    }
+    public LocalDateTime AddYears(int value) => new(m_Value.AddYears(value));
 
     /// <summary>Returns a new local date time that adds the specified number of months to
     /// the value of this instance.
@@ -380,10 +339,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// than 120,000.
     /// </exception>
     [Pure]
-    public LocalDateTime AddMonths(int months)
-    {
-        return new LocalDateTime(m_Value.AddMonths(months));
-    }
+    public LocalDateTime AddMonths(int months) => new(m_Value.AddMonths(months));
 
     /// <summary>Returns a new local date time that adds the specified number of days to the
     /// value of this instance.
@@ -401,10 +357,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// than date.MaxValue.
     /// </exception>
     [Pure]
-    public LocalDateTime AddDays(double value)
-    {
-        return new LocalDateTime(m_Value.AddDays(value));
-    }
+    public LocalDateTime AddDays(double value) => new(m_Value.AddDays(value));
 
     /// <summary>Returns a new local date time that adds the specified number of ticks to
     /// the value of this instance.
@@ -422,10 +375,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// than date.MaxValue.
     /// </exception>
     [Pure]
-    public LocalDateTime AddTicks(long value)
-    {
-        return new LocalDateTime(Ticks + value);
-    }
+    public LocalDateTime AddTicks(long value) => new(Ticks + value);
 
     /// <summary>Returns a new local date time that adds the specified number of hours to
     /// the value of this instance.
@@ -443,10 +393,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// than date.MaxValue.
     /// </exception>
     [Pure]
-    public LocalDateTime AddHours(double value)
-    {
-        return new LocalDateTime(m_Value.AddHours(value));
-    }
+    public LocalDateTime AddHours(double value) => new(m_Value.AddHours(value));
 
     /// <summary>Returns a new local date time that adds the specified number of minutes to
     /// the value of this instance.
@@ -464,10 +411,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// than date.MaxValue.
     /// </exception>
     [Pure]
-    public LocalDateTime AddMinutes(double value)
-    {
-        return new LocalDateTime(m_Value.AddMinutes(value));
-    }
+    public LocalDateTime AddMinutes(double value) => new(m_Value.AddMinutes(value));
 
     /// <summary>Returns a new local date time that adds the specified number of seconds to
     /// the value of this instance.
@@ -485,10 +429,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// than date.MaxValue.
     /// </exception>
     [Pure]
-    public LocalDateTime AddSeconds(double value)
-    {
-        return new LocalDateTime(m_Value.AddSeconds(value));
-    }
+    public LocalDateTime AddSeconds(double value) => new(m_Value.AddSeconds(value));
 
     /// <summary>Returns a new local date time that adds the specified number of milliseconds
     /// to the value of this instance.
@@ -506,24 +447,21 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// than date.MaxValue.
     /// </exception>
     [Pure]
-    public LocalDateTime AddMilliseconds(double value)
-    {
-        return new LocalDateTime(m_Value.AddMilliseconds(value));
-    }
+    public LocalDateTime AddMilliseconds(double value) => new(m_Value.AddMilliseconds(value));
 
     /// <summary>Returns true if the local date time is in the specified month, otherwise false.</summary>
     /// <param name="month">
     /// The <see cref="Qowaiv.Month" /> the date should be in.
     /// </param>
     [Pure]
-    public bool IsIn(Month month) => !month.IsEmptyOrUnknown() && Month == (int)month;
+    public bool IsIn(Month month) => month.IsKnown && Month == (int)month;
 
     /// <summary>Returns true if the local date time is in the specified year, otherwise false.</summary>
     /// <param name="year">
     /// The <see cref="Qowaiv.Year" /> the date should be in.
     /// </param>
     [Pure]
-    public bool IsIn(Year year) => !year.IsEmptyOrUnknown() && Year == (int)year;
+    public bool IsIn(Year year) => year.IsKnown && Year == (int)year;
 
     /// <summary>Deserializes the local date time from a JSON number.</summary>
     /// <param name="json">
@@ -556,8 +494,8 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : m_Value.ToString(format, formatProvider);
+            ? formatted
+            : m_Value.ToString(format, formatProvider);
 
     /// <summary>Gets an XML string representation of the local date time.</summary>
     [Pure]
@@ -576,25 +514,25 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     public static implicit operator LocalDateTime(WeekDate val) => (LocalDateTime)val.Date;
 
     /// <summary>Adds the time span to the local date time.</summary>
-    public static LocalDateTime operator +(LocalDateTime d, TimeSpan t) => d.Add(t);
+    public static LocalDateTime operator +(LocalDateTime left, TimeSpan right) => left.Add(right);
 
     /// <summary>Subtracts the Time Span from the local date time.</summary>
-    public static LocalDateTime operator -(LocalDateTime d, TimeSpan t) => d.Subtract(t);
+    public static LocalDateTime operator -(LocalDateTime left, TimeSpan right) => left.Subtract(right);
 
     /// <summary>Adds the month span to the date.</summary>
-    public static LocalDateTime operator +(LocalDateTime date, MonthSpan span) => date.Add(span);
+    public static LocalDateTime operator +(LocalDateTime left, MonthSpan right) => left.Add(right);
 
     /// <summary>Subtracts the month span from the date.</summary>
-    public static LocalDateTime operator -(LocalDateTime date, MonthSpan span) => date.Add(-span);
+    public static LocalDateTime operator -(LocalDateTime left, MonthSpan right) => left.Add(-right);
 
     /// <summary>Adds one day to the local date time.</summary>
-    public static LocalDateTime operator ++(LocalDateTime d) => d.Increment();
+    public static LocalDateTime operator ++(LocalDateTime value) => value.Increment();
 
     /// <summary>Subtracts one day from the local date time.</summary>
-    public static LocalDateTime operator --(LocalDateTime d) => d.Decrement();
+    public static LocalDateTime operator --(LocalDateTime value) => value.Decrement();
 
     /// <summary>Subtracts the right local date time from the left date.</summary>
-    public static TimeSpan operator -(LocalDateTime l, LocalDateTime r) => l.Subtract(r);
+    public static TimeSpan operator -(LocalDateTime left, LocalDateTime right) => left.Subtract(right);
 
     /// <summary>Converts the string to a local date time.
     /// A return value indicates whether the conversion succeeded.
@@ -612,9 +550,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// True if the string was converted successfully, otherwise false.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out LocalDateTime result)
-    {
-        return TryParse(s, provider, DateTimeStyles.None, out result);
-    }
+        => TryParse(s, provider, DateTimeStyles.None, out result);
 
     /// <summary>Converts the string to a local date time.
     /// A return value indicates whether the conversion succeeded.

@@ -4,20 +4,15 @@ using System.Runtime.InteropServices;
 namespace Qowaiv.Mathematics;
 
 /// <summary>Represents a fraction.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.Continuous, typeof(Tuple<long, long>))]
-[OpenApiDataType(description: "Faction", type: "string", format: "faction", pattern: "-?[0-9]+(/[0-9]+)?", example: "13/42")]
+[OpenApiDataType(description: "Fraction", type: "string", format: "fraction", pattern: "-?[0-9]+(/[0-9]+)?", example: "13/42")]
 [TypeConverter(typeof(FractionTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.Mathematics.FractionJsonConverter))]
 #endif
 [StructLayout(LayoutKind.Sequential)]
 public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquatable<Fraction>, IComparable, IComparable<Fraction>
-#if NET8_0_OR_GREATER
-#else
-, ISerializable
-#endif
 {
     /// <summary>Represents the zero (0) <see cref="Fraction" /> value.</summary>
     /// <remarks>
@@ -54,7 +49,7 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
         /// <remarks>
         /// name           | c | code
         /// ---------------|---|------
-        /// slash          | / |   5C
+        /// slash          | / |   2F
         /// colon          | : |   3A
         /// division sign  | ÷ |   F7
         /// fraction slash | ⁄ | 2044
@@ -75,7 +70,7 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
 
         public static readonly Regex Pattern = GetPattern();
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [GeneratedRegex(@"^(\[(?<Whole>.+)\] ?)?(?<Numerator>.+?)(?<FractionBars>[/:÷⁄∕̷̸])(?<Denominator>.+)$", RegOptions.Default, RegOptions.TimeoutMilliseconds)]
         private static partial Regex GetPattern();
 #else
@@ -125,10 +120,10 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     public long Numerator => numerator;
 
     /// <summary>Gets the denominator of the fraction.</summary>
-    public long Denominator => IsZero() ? 1 : denominator;
+    public long Denominator => IsZero ? 1 : denominator;
 
     /// <summary>Get whole of the fraction.</summary>
-    public long Whole => IsZero() ? 0 : numerator / denominator;
+    public long Whole => IsZero ? 0 : numerator / denominator;
 
     /// <summary>Deconstructs the fraction in a numerator and denominator.</summary>
     [EditorBrowsable(EditorBrowsableState.Never)]
@@ -142,14 +137,13 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     /// <remarks>
     /// The remainder is expressed as an absolute value.
     /// </remarks>
-    public long Remainder => IsZero() ? 0 : (numerator % denominator).Abs();
+    public long Remainder => IsZero ? 0 : (numerator % denominator).Abs();
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private string DebuggerDisplay => this.DebuggerDisplay("{0:super⁄sub} = {0:0.########}");
 
-    /// <summary>Returns true if the faction is zero.</summary>
-    [Pure]
-    public bool IsZero() => numerator == 0;
+    /// <summary>True if the fraction is zero.</summary>
+    public bool IsZero => numerator == 0;
 
     /// <summary>Gets the sign of the fraction.</summary>
     [Pure]
@@ -159,42 +153,38 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public Fraction Abs() => New(numerator.Abs(), denominator);
 
-    /// <summary>Gets the inverse of a faction.</summary>
+    /// <summary>Gets the inverse of a fraction.</summary>
     /// <exception cref="DivideByZeroException">
     /// When the fraction is <see cref="Zero" />.
     /// </exception>
     [Pure]
     public Fraction Inverse()
-        => IsZero()
-        ? throw new DivideByZeroException()
-        : New(Sign() * denominator, numerator.Abs());
+        => IsZero
+            ? throw new DivideByZeroException()
+            : New(Sign() * denominator, numerator.Abs());
 
     /// <summary>Returns a formatted <see cref = "string " /> that represents the fraction.</summary>
     /// <param name = "format">
-    /// The format that this describes the formatting.
+    /// The string that describes the formatting.
     /// </param>
     /// <param name = "formatProvider">
     /// The format provider.
     /// </param>
     [Pure]
-    public string ToString(string? format, IFormatProvider? formatProvider)
+    public string ToString(string? format, IFormatProvider? formatProvider) => format switch
     {
-        if (StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted))
-        {
-            return formatted;
-        }
-        else if (Formatting.Pattern.Match(format.WithDefault("0/0")) is { Success: true } match)
-        {
-            return ToString(formatProvider, match);
-        }
+        _ when StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
+            => formatted,
+
+        _ when Formatting.Pattern.Match(format.WithDefault("0/0")) is { Success: true } match
+            => ToString(formatProvider, match),
 
         // if no fraction bar character has been provided, format as a decimal.
-        else if (!format.WithDefault().Any(Formatting.IsFractionBar))
-        {
-            return ToDecimal().ToString(format, formatProvider);
-        }
-        else throw new FormatException(QowaivMessages.FormatException_InvalidFormat);
-    }
+        _ when !format.WithDefault().Any(Formatting.IsFractionBar)
+            => ToDecimal().ToString(format, formatProvider),
+
+        _ => throw new FormatException(QowaivMessages.FormatException_InvalidFormat),
+    };
 
     [Pure]
     private string ToString(IFormatProvider? formatProvider, Match match)
@@ -234,7 +224,7 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
             }
 
             // use invariant as we want to convert to superscript.
-            var super = remainder.Abs().ToString(CultureInfo.InvariantCulture).Select(ch => Formatting.SuperScript[ASCII.Number(ch)]).ToArray();
+            var super = remainder.Abs().ToString(CultureInfo.InvariantCulture).Select(ch => Formatting.SuperScript[ch.Digit]).ToArray();
             sb.Append(super);
         }
         else
@@ -252,7 +242,7 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
         if (format == "sub")
         {
             // use invariant as we want to convert to superscript.
-            var super = Denominator.ToString(CultureInfo.InvariantCulture).Select(ch => Formatting.SubScript[ASCII.Number(ch)]).ToArray();
+            var super = Denominator.ToString(CultureInfo.InvariantCulture).Select(ch => Formatting.SubScript[ch.Digit]).ToArray();
             sb.Append(super);
         }
         else
@@ -264,25 +254,21 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     /// <inheritdoc/>
     [Pure]
     public bool Equals(Fraction other)
-    {
-        // to deal with zero (default should be zero).
-        if (IsZero() && other.IsZero())
-        {
-            return true;
-        }
-        return denominator == other.denominator
-            && numerator == other.numerator;
-    }
+        => (IsZero && other.IsZero)
+        || (denominator == other.denominator && numerator == other.numerator);
 
     /// <inheritdoc/>
     [Pure]
-    public override int GetHashCode() => Hash.Code(denominator).And(numerator);
+    public override int GetHashCode()
+        => IsZero
+            ? Hash.Code(0)
+            : Hash.Code(denominator).And(numerator);
 
     /// <inheritdoc/>
     [Pure]
     public int CompareTo(Fraction other)
     {
-        if (denominator == other.denominator || IsZero() || other.IsZero())
+        if (denominator == other.denominator || IsZero || other.IsZero)
         {
             return numerator.CompareTo(other.numerator);
         }
@@ -293,37 +279,6 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
 
         return self.CompareTo(othr);
     }
-
-#if NET8_0_OR_GREATER
-#else
-    /// <summary>Initializes a new instance of the <see cref="Fraction" /> struct.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private Fraction(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-
-        var n = info.GetInt64(nameof(numerator));
-        var d = info.GetInt64(nameof(denominator));
-
-        if (n != default || d != default)
-        {
-            var data = new Data(n, d).Guard().Simplify();
-            numerator = data.numerator;
-            denominator = data.denominator;
-        }
-    }
-
-    /// <summary>Adds the underlying property of the fraction to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        info.AddValue(nameof(numerator), numerator);
-        info.AddValue(nameof(denominator), denominator);
-    }
-#endif
 
     /// <summary>Gets an XML string representation of the fraction.</summary>
     [Pure]
@@ -365,25 +320,25 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
 
     /// <summary>Casts the fraction to a <see cref="decimal" />.</summary>
     [Pure]
-    private decimal ToDecimal() => IsZero() ? decimal.Zero : numerator / (decimal)denominator;
+    private decimal ToDecimal() => IsZero ? decimal.Zero : numerator / (decimal)denominator;
 
     /// <summary>Casts the fraction to a <see cref="double" />.</summary>
     [Pure]
-    private double ToDouble() => IsZero() ? 0d : numerator / (double)denominator;
+    private double ToDouble() => IsZero ? 0d : numerator / (double)denominator;
 
     /// <summary>Casts a <see cref="decimal" /> to a fraction.</summary>
     [Pure]
     private static Fraction Cast(decimal number)
         => number < MinValue.numerator || number > MaxValue.numerator
-        ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
-        : Create(number, MinimumError);
+            ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
+            : Create(number, MinimumError);
 
     /// <summary>Casts a <see cref="double" /> to a fraction.</summary>
     [Pure]
     private static Fraction Cast(double number)
         => number < MinValue.numerator || number > MaxValue.numerator
-        ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
-        : Create((decimal)number, MinimumError);
+            ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
+            : Create(number.ToDecimal(), MinimumError);
 
     /// <summary>Casts a <see cref="decimal" /> to a <see cref="Fraction" />.</summary>
     public static explicit operator Fraction(decimal number) => Cast(number);
@@ -445,22 +400,25 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public static Fraction Create(decimal number) => Create(number, MinimumError);
 
-    /// <summary>Creates a fraction based on a <see cref="double" />.</summary>
-    /// <param name="number">
-    /// The double value to represent as a fraction.
-    /// </param>
-    [Pure]
-    public static Fraction Create(double number)
-        => number < (double)decimal.MinValue || number > (double)decimal.MaxValue
-        ? throw new ArgumentOutOfRangeException(nameof(number), QowaivMessages.OverflowException_Fraction)
-        : Create((decimal)number, MinimumError);
-
     /// <summary>Creates a fraction based on a <see cref="long" />.</summary>
     /// <param name="number">
     /// The long value to represent as a fraction.
     /// </param>
     [Pure]
     public static Fraction Create(long number) => number == 0 ? Zero : New(number, 1);
+
+    /// <summary>Creates a fraction based on a <see cref="double" />.</summary>
+    /// <param name="number">
+    /// The double value to represent as a fraction.
+    /// </param>
+    [Pure]
+    public static Fraction Create(double number)
+        => number is < Decimal_MinValue or > Decimal_MaxValue
+            ? throw new ArgumentOutOfRangeException(nameof(number), QowaivMessages.OverflowException_Fraction)
+            : Create(number.ToDecimal(), MinimumError);
+
+    private const double Decimal_MinValue = (double)decimal.MinValue;
+    private const double Decimal_MaxValue = (double)decimal.MaxValue;
 
     /// <summary>Initializes a new instance of the <see cref="Fraction" /> class.</summary>
     /// <exception cref="OverflowException">
@@ -473,8 +431,8 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     [Pure]
     private static Fraction New(long n, long d)
         => n == long.MinValue
-        ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
-        : new(new Data(numerator: n, denominator: d));
+            ? throw new OverflowException(QowaivMessages.OverflowException_Fraction)
+            : new(new Data(numerator: n, denominator: d));
 
     /// <summary>Reduce the numbers based on the greatest common divisor.</summary>
     private static void Reduce(ref long a, ref long b)
@@ -523,7 +481,7 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
             {
                 throw new ArgumentOutOfRangeException(nameof(numerator), QowaivMessages.OverflowException_Fraction);
             }
-            if (denominator == 0 || denominator == long.MinValue)
+            if (denominator is 0 or long.MinValue)
             {
                 throw new ArgumentOutOfRangeException(nameof(denominator), QowaivMessages.OverflowException_Fraction);
             }
@@ -535,7 +493,7 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
         [FluentSyntax]
         public Data Simplify()
         {
-            var negative = numerator < 0 ^ denominator < 0;
+            var negative = (numerator < 0) ^ (denominator < 0);
             numerator = Math.Abs(numerator);
             denominator = Math.Abs(denominator);
 

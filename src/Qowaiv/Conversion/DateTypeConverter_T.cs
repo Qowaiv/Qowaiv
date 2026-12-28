@@ -10,7 +10,13 @@ public abstract class DateTypeConverter<T> : TypeConverter where T : struct, IFo
     public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType)
         => IsConvertable(sourceType) || base.CanConvertFrom(context, sourceType);
 
+#pragma warning disable S1541
+
     /// <inheritdoc />
+    /// <remarks>
+    /// the switch is considered too complex, but I see no way to write it down
+    /// simpler than it is, and will stick to it.
+    /// </remarks>
     [Pure]
     public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object? value) => value switch
     {
@@ -18,7 +24,7 @@ public abstract class DateTypeConverter<T> : TypeConverter where T : struct, IFo
         T self => self,
         string str => FromString(str, culture),
         DateTime /*.......*/ date => FromDateTime(date),
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
         DateOnly /*.......*/ date => FromDate((Date)date),
 #endif
         DateTimeOffset /*.*/ date => FromDateTimeOffset(date),
@@ -28,11 +34,12 @@ public abstract class DateTypeConverter<T> : TypeConverter where T : struct, IFo
         YearMonth /*......*/ date => FromYearMonth(date),
         _ => base.ConvertFrom(context, culture, value),
     };
+#pragma warning restore S1541
 
     /// <inheritdoc />
     [Pure]
     public override bool CanConvertTo(ITypeDescriptorContext? context, Type? destinationType)
-        => (destinationType != typeof(T) && QowaivType.IsDate(destinationType))
+        => (destinationType != typeof(T) && destinationType is { IsDate: true })
         || base.CanConvertTo(context, destinationType);
 
     /// <inheritdoc />
@@ -47,9 +54,9 @@ public abstract class DateTypeConverter<T> : TypeConverter where T : struct, IFo
 
     [Pure]
     private static object? ConverToDefault(Type destinationType)
-        => QowaivType.IsNullable(destinationType)
-        ? null
-        : Activator.CreateInstance(destinationType);
+        => destinationType.IsNullable
+            ? null
+            : Activator.CreateInstance(destinationType);
 
     [Pure]
     private object ConvertToConvertable(object? value, Type destinationType)
@@ -114,12 +121,12 @@ public abstract class DateTypeConverter<T> : TypeConverter where T : struct, IFo
     [Pure]
     private static bool IsConvertable(Type type)
         => type != typeof(T)
-        && (type == typeof(string) || QowaivType.IsDate(type));
+        && (type == typeof(string) || type is { IsDate: true });
 
     private static readonly Dictionary<Type, Func<DateTypeConverter<T>, T, object>> ConvertTos = new()
     {
         [typeof(DateTime)] /*.......*/ = (c, d) => c.ToDateTime(d),
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [typeof(DateOnly)] /*.......*/ = (c, d) => (DateOnly)c.ToDate(d),
 #endif
         [typeof(DateTimeOffset)] /*.*/ = (c, d) => c.ToDateTimeOffset(d),

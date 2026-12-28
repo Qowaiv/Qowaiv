@@ -3,91 +3,91 @@ namespace Qowaiv;
 public readonly partial struct Percentage
 {
     /// <summary>Increases the percentage with one percent.</summary>
-    public static Percentage operator ++(Percentage p) => p + One;
+    public static Percentage operator ++(Percentage value) => value + One;
 
     /// <summary>Decreases the percentage with one percent.</summary>
-    public static Percentage operator --(Percentage p) => p - One;
+    public static Percentage operator --(Percentage value) => value - One;
 
     /// <summary>Unitary plusses the percentage.</summary>
-    public static Percentage operator +(Percentage p) => p;
+    public static Percentage operator +(Percentage value) => value;
 
     /// <summary>Negates the percentage.</summary>
-    public static Percentage operator -(Percentage p) => new(-p.m_Value);
+    public static Percentage operator -(Percentage value) => new(-value.m_Value);
 
     /// <summary>Multiplies the left and the right percentage.</summary>
-    public static Percentage operator *(Percentage l, Percentage r) => Create(l.m_Value * r.m_Value);
+    public static Percentage operator *(Percentage left, Percentage right) => Create(left.m_Value * right.m_Value);
 
     /// <summary>Divides the left by the right percentage.</summary>
-    public static Percentage operator /(Percentage l, Percentage r) => Create(l.m_Value / r.m_Value);
+    public static Percentage operator /(Percentage left, Percentage right) => Create(left.m_Value / right.m_Value);
 
     /// <summary>Gets the remainder of the percentage.</summary>
     public static Percentage operator %(Percentage left, Percentage right) => new(left.m_Value % right.m_Value);
 
     /// <summary>Adds the left and the right percentage.</summary>
-    public static Percentage operator +(Percentage l, Percentage r) => Create(l.m_Value + r.m_Value);
+    public static Percentage operator +(Percentage left, Percentage right) => Create(left.m_Value + right.m_Value);
 
     /// <summary>Subtracts the right from the left percentage.</summary>
-    public static Percentage operator -(Percentage l, Percentage r) => Create(l.m_Value - r.m_Value);
+    public static Percentage operator -(Percentage left, Percentage right) => Create(left.m_Value - right.m_Value);
 
     /// <summary>Multiplies the percentage with the factor.</summary>
-    public static Percentage operator *(Percentage p, decimal factor) => Create(p.m_Value * factor);
+    public static Percentage operator *(Percentage left, decimal right) => Create(left.m_Value * right);
 
     /// <summary>Multiplies the percentage with the factor.</summary>
-    public static Percentage operator *(Percentage p, double factor) => Create(p.m_Value * (decimal)factor);
+    public static Percentage operator *(Percentage left, double right) => Create(left.m_Value * right.ToDecimal());
 
     /// <summary>Multiplies the percentage with the factor.</summary>
     public static Percentage operator *(Percentage p, float factor) => Create(p.m_Value * (decimal)factor);
 
     /// <summary>Multiplies the percentage with the factor.</summary>
-    public static Percentage operator *(Percentage p, long factor) => Create(p.m_Value * factor);
+    public static Percentage operator *(Percentage left, long right) => Create(left.m_Value * right);
 
     /// <summary>Multiplies the percentage with the factor.</summary>
-    public static Percentage operator *(Percentage p, int factor) => Create(p.m_Value * factor);
+    public static Percentage operator *(Percentage left, int right) => Create(left.m_Value * right);
 
     /// <summary>Multiplies the percentage with the factor.</summary>
-    public static Percentage operator *(Percentage p, short factor) => Create(p.m_Value * factor);
-
-    /// <summary>Multiplies the percentage with the factor.</summary>
-    [CLSCompliant(false)]
-    public static Percentage operator *(Percentage p, ulong factor) => Create(p.m_Value * factor);
+    public static Percentage operator *(Percentage left, short right) => Create(left.m_Value * right);
 
     /// <summary>Multiplies the percentage with the factor.</summary>
     [CLSCompliant(false)]
-    public static Percentage operator *(Percentage p, uint factor) => Create(p.m_Value * factor);
+    public static Percentage operator *(Percentage left, ulong right) => Create(left.m_Value * right);
 
     /// <summary>Multiplies the percentage with the factor.</summary>
     [CLSCompliant(false)]
-    public static Percentage operator *(Percentage p, ushort factor) => Create(p.m_Value * factor);
+    public static Percentage operator *(Percentage left, uint right) => Create(left.m_Value * right);
+
+    /// <summary>Multiplies the percentage with the factor.</summary>
+    [CLSCompliant(false)]
+    public static Percentage operator *(Percentage left, ushort right) => Create(left.m_Value * right);
 
     /// <summary>Divides the percentage by the factor.</summary>
-    public static Percentage operator /(Percentage p, decimal factor) => Create(p.m_Value / factor);
+    public static Percentage operator /(Percentage left, decimal right) => Create(left.m_Value / right);
 
     /// <summary>Divides the percentage by the factor.</summary>
-    public static Percentage operator /(Percentage p, double factor) => Create(p.m_Value / (decimal)factor);
+    public static Percentage operator /(Percentage left, double right) => Create(left.m_Value / right.ToDecimal());
 
     /// <summary>Divides the percentage by the factor.</summary>
     public static Percentage operator /(Percentage p, float factor) => Create(p.m_Value / (decimal)factor);
 
     /// <summary>Divides the percentage by the factor.</summary>
-    public static Percentage operator /(Percentage p, long factor) => Create(p.m_Value / factor);
+    public static Percentage operator /(Percentage left, long right) => Create(left.m_Value / right);
 
     /// <summary>Divides the percentage by the factor.</summary>
-    public static Percentage operator /(Percentage p, int factor) => new(p.m_Value / factor);
+    public static Percentage operator /(Percentage left, int right) => new(left.m_Value / right);
 
     /// <summary>Divides the percentage by the factor.</summary>
-    public static Percentage operator /(Percentage p, short factor) => new(p.m_Value / factor);
-
-    /// <summary>Divides the percentage by the factor.</summary>
-    [CLSCompliant(false)]
-    public static Percentage operator /(Percentage p, ulong factor) => new(p.m_Value / factor);
+    public static Percentage operator /(Percentage left, short right) => new(left.m_Value / right);
 
     /// <summary>Divides the percentage by the factor.</summary>
     [CLSCompliant(false)]
-    public static Percentage operator /(Percentage p, uint factor) => new(p.m_Value / factor);
+    public static Percentage operator /(Percentage left, ulong right) => new(left.m_Value / right);
 
     /// <summary>Divides the percentage by the factor.</summary>
     [CLSCompliant(false)]
-    public static Percentage operator /(Percentage p, ushort factor) => new(p.m_Value / factor);
+    public static Percentage operator /(Percentage left, uint right) => new(left.m_Value / right);
+
+    /// <summary>Divides the percentage by the factor.</summary>
+    [CLSCompliant(false)]
+    public static Percentage operator /(Percentage left, ushort right) => new(left.m_Value / right);
 
     /// <summary>Gets the percentage of the Decimal.</summary>
     public static decimal operator *(decimal d, Percentage p) => d * p.m_Value;
@@ -179,38 +179,38 @@ public readonly partial struct Percentage
     [CLSCompliant(false)]
     public static ushort operator +(ushort d, Percentage p) => (ushort)(d + (d * p));
 
-    /// <summary>Subtracts the percentage to the Decimal.</summary>
+    /// <summary>Subtracts the percentage from the Decimal.</summary>
     public static decimal operator -(decimal d, Percentage p) => d - (d * p);
 
-    /// <summary>Subtracts the percentage to the Double.</summary>
+    /// <summary>Subtracts the percentage from the Double.</summary>
     public static double operator -(double d, Percentage p) => d - (d * p);
 
-    /// <summary>Subtracts the percentage to the Single.</summary>
+    /// <summary>Subtracts the percentage from the Single.</summary>
     public static float operator -(float d, Percentage p) => d - (d * p);
 
-    /// <summary>Subtracts the percentage to the Int64.</summary>
+    /// <summary>Subtracts the percentage from the Int64.</summary>
     public static long operator -(long d, Percentage p) => d - (d * p);
 
-    /// <summary>Subtracts the percentage to the Int32.</summary>
+    /// <summary>Subtracts the percentage from the Int32.</summary>
     public static int operator -(int d, Percentage p) => d - (d * p);
 
-    /// <summary>Subtracts the percentage to the Int16.</summary>
+    /// <summary>Subtracts the percentage from the Int16.</summary>
     public static short operator -(short d, Percentage p) => (short)(d - (d * p));
 
-    /// <summary>Subtracts the percentage to the UInt64.</summary>
+    /// <summary>Subtracts the percentage from the UInt64.</summary>
     [CLSCompliant(false)]
     public static ulong operator -(ulong d, Percentage p) => d - (d * p);
 
-    /// <summary>Subtracts the percentage to the UInt32.</summary>
+    /// <summary>Subtracts the percentage from the UInt32.</summary>
     [CLSCompliant(false)]
     public static uint operator -(uint d, Percentage p) => d - (d * p);
 
-    /// <summary>Subtracts the percentage to the UInt16.</summary>
+    /// <summary>Subtracts the percentage from the UInt16.</summary>
     [CLSCompliant(false)]
     public static ushort operator -(ushort d, Percentage p) => (ushort)(d - (d * p));
 }
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 public readonly partial struct Percentage : INumber<Percentage>
     , IMultiplyOperators<Percentage, decimal, Percentage>, IDivisionOperators<Percentage, decimal, Percentage>
     , IMultiplyOperators<Percentage, double, Percentage>, IDivisionOperators<Percentage, double, Percentage>

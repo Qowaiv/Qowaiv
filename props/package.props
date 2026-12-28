@@ -1,23 +1,32 @@
 <Project>
 
-  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  <PropertyGroup Condition="'$(_IsPacking)' == 'true'">
     <GenerateSBOM>true</GenerateSBOM>
   </PropertyGroup>
 
   <PropertyGroup Label="Package info">
     <IsPackable>true</IsPackable>
-    <!-- disable for now -->
-    <EnablePackageValidation>false</EnablePackageValidation>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <EnableStrictModeForCompatibleFrameworksInPackage>true</EnableStrictModeForCompatibleFrameworksInPackage>
+    <EnableStrictModeForBaselineValidation>true</EnableStrictModeForBaselineValidation>
+    <ApiCompatGenerateSuppressionFile>true</ApiCompatGenerateSuppressionFile>
+    <ApiCompatEnableRuleAttributesMustMatch>true</ApiCompatEnableRuleAttributesMustMatch>
+    <ApiCompatEnableRuleCannotChangeParameterName>true</ApiCompatEnableRuleCannotChangeParameterName>
     <PackageIcon>package-icon.png</PackageIcon>
-    <PackageIconUrl>https://github.com/Qowaiv/Qowaiv/blob/master/design/package-icon.png</PackageIconUrl>
+    <PackageIconUrl>https://github.com/Qowaiv/Qowaiv/blob/master/design/$(PackageIcon)</PackageIconUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>http://www.github.com/Qowaiv/Qowaiv</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/Qowaiv/Qowaiv</RepositoryUrl>
     <DefineConstants>CONTRACTS_FULL</DefineConstants>
-    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Version">
+    <VersionMajor Condition="'$(VersionMajor)' == ''">11</VersionMajor>
+    <Version>$(VersionMajor).2.1</Version>
   </PropertyGroup>
 
   <PropertyGroup Label="Debug Symbols">
@@ -29,26 +38,21 @@
   </PropertyGroup>
 
   <ItemGroup Label="Package files">
-    <None Include="$(MSBuildThisFileDirectory)../design/package-icon.png" Pack="true" PackagePath="" />
-    <None Include="README.md" Pack="true" PackagePath="" />
+    <None Pack="true" PackagePath="/" Include="$(MSBuildThisFileDirectory)../design/$(PackageIcon)" />
+    <None Pack="true" PackagePath="/" Include="README.md" />
   </ItemGroup>
 
   <ItemGroup Label="Analyzers">
-    <PackageReference Include="Qowaiv.Analyzers.CSharp" PrivateAssets="all" />
-    <PackageReference Include="StyleCop.Analyzers" PrivateAssets="all" />
-  </ItemGroup>
-
-  <ItemGroup Label="Build extensions" Condition="'$(Configuration)' == 'Release'">
-    <PackageReference Include="Microsoft.Sbom.Targets" PrivateAssets="all" />
-  </ItemGroup>
-
-  <ItemGroup Label="Additional files">
-    <AdditionalFiles Include="../../props/package.props" Link="Properties/package.props" />
+    <PackageReference PrivateAssets="all" Include="Microsoft.Sbom.Targets" />
+    <PackageReference PrivateAssets="all" Include="StyleCop.Analyzers" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Shared assembly tags. -->
     <Compile Include="$(MSBuildThisFileDirectory)../shared/ProductInfo.cs" Link="Properties/ProductInfo.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="$(MSBuildThisFileFullPath)" Link="Properties/$(MSBuildThisFile)" />
   </ItemGroup>
 
 </Project>

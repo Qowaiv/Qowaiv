@@ -1,0 +1,15 @@
+<Project>
+
+  <Import Project="../props/package.props" />
+
+  <PropertyGroup Label="Package info">
+    <ProductName>Qowaiv Validation</ProductName>
+    <Description>Qowaiv Validation supports a generic interface for (domain) model validation.</Description>
+    <PackageIcon>package-icon-validation.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="$(MSBuildThisFileFullPath)" Link="Properties/$(MSBuildThisFile)" />
+  </ItemGroup>
+  
+</Project>

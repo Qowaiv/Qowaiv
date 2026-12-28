@@ -85,8 +85,20 @@ public sealed class XResourceFile
     /// </param>
     public void Save(Stream stream)
     {
-        var writer = new StreamWriter(stream, Encoding.UTF8);
+        var writer = new StreamWriter(stream, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
         serializer.Serialize(writer, this);
+    }
+
+    /// <summary>Saves the resource file to a stream.</summary>
+    /// <param name="writer">
+    /// The writer to save with.
+    /// </param>
+    public void Save(XmlWriter writer)
+    {
+        serializer.Serialize(writer, this);
+
+        // XmlWriter does not write a final newline.
+        writer.WriteWhitespace(writer.Settings?.NewLineChars ?? Environment.NewLine);
     }
 
     /// <summary>Loads a resource file from a stream.</summary>

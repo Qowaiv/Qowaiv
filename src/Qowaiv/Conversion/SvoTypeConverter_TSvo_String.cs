@@ -19,9 +19,9 @@ public abstract class SvoTypeConverter<TSvo> : TypeConverter
     /// <inheritdoc />
     [Pure]
     public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object? value)
-        => value is null || value is string
-        ? FromString(value as string, culture)
-        : base.ConvertFrom(context, culture, value);
+        => value is null or string
+            ? FromString(value as string, culture)
+            : base.ConvertFrom(context, culture, value);
 
     /// <summary>Converts from <see cref="string" />.</summary>
     [Pure]

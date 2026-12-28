@@ -35,7 +35,7 @@ public partial struct Uuid : IEmpty<Uuid>
 }
 
 public partial struct Uuid : IEquatable<Uuid>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<Uuid, Uuid, bool>
 #endif
 {
@@ -79,7 +79,6 @@ public partial struct Uuid : IComparable, IComparable<Uuid>
     public int CompareTo(Uuid other) => Comparer<Guid>.Default.Compare(m_Value, other.m_Value);
 #nullable enable
 }
-
 public partial struct Uuid : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the UUID.</summary>
@@ -100,28 +99,6 @@ public partial struct Uuid : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct Uuid : ISerializable
-{
-    /// <summary>Initializes a new instance of the UUID based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private Uuid(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(Guid)) is Guid val ? val : default(Guid);
-    }
-
-    /// <summary>Adds the underlying property of the UUID to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct Uuid
 {
     /// <summary>Creates the UUID from a JSON string.</summary>
@@ -134,7 +111,6 @@ public partial struct Uuid
     [Pure]
     public static Uuid FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct Uuid : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the UUID.</summary>
@@ -161,9 +137,8 @@ public partial struct Uuid : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct Uuid
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<Uuid>
 #endif
 {

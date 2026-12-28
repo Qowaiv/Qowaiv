@@ -21,7 +21,7 @@ public partial struct Percentage
 }
 
 public partial struct Percentage : IEquatable<Percentage>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<Percentage, Percentage, bool>
 #endif
 {
@@ -50,7 +50,7 @@ public partial struct Percentage : IEquatable<Percentage>
 }
 
 public partial struct Percentage : IComparable, IComparable<Percentage>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IComparisonOperators<Percentage, Percentage, bool>
 #endif
 {
@@ -79,7 +79,6 @@ public partial struct Percentage : IComparable, IComparable<Percentage>
     /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
     public static bool operator >=(Percentage l, Percentage r) => l.CompareTo(r) >= 0;
 }
-
 public partial struct Percentage : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the percentage.</summary>
@@ -100,28 +99,6 @@ public partial struct Percentage : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct Percentage : ISerializable
-{
-    /// <summary>Initializes a new instance of the percentage based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private Percentage(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(decimal)) is decimal val ? val : default(decimal);
-    }
-
-    /// <summary>Adds the underlying property of the percentage to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct Percentage
 {
     /// <summary>Creates the percentage from a JSON string.</summary>
@@ -134,7 +111,6 @@ public partial struct Percentage
     [Pure]
     public static Percentage FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct Percentage : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the percentage.</summary>
@@ -161,9 +137,8 @@ public partial struct Percentage : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct Percentage
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<Percentage>
 #endif
 {

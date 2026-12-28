@@ -21,7 +21,7 @@ public partial struct DateSpan
 }
 
 public partial struct DateSpan : IEquatable<DateSpan>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<DateSpan, DateSpan, bool>
 #endif
 {
@@ -41,7 +41,7 @@ public partial struct DateSpan : IEquatable<DateSpan>
 }
 
 public partial struct DateSpan : IComparable, IComparable<DateSpan>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IComparisonOperators<DateSpan, DateSpan, bool>
 #endif
 {
@@ -65,7 +65,6 @@ public partial struct DateSpan : IComparable, IComparable<DateSpan>
     /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
     public static bool operator >=(DateSpan l, DateSpan r) => l.CompareTo(r) >= 0;
 }
-
 public partial struct DateSpan : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the date span.</summary>
@@ -86,28 +85,6 @@ public partial struct DateSpan : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct DateSpan : ISerializable
-{
-    /// <summary>Initializes a new instance of the date span based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private DateSpan(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(ulong)) is ulong val ? val : default(ulong);
-    }
-
-    /// <summary>Adds the underlying property of the date span to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct DateSpan
 {
     /// <summary>Creates the date span from a JSON string.</summary>
@@ -120,7 +97,6 @@ public partial struct DateSpan
     [Pure]
     public static DateSpan FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct DateSpan : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the date span.</summary>
@@ -147,9 +123,8 @@ public partial struct DateSpan : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct DateSpan
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<DateSpan>
 #endif
 {

@@ -1,13 +1,17 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="ZZZ_DisplayName">
-    <value>Não sabe</value>
-    <comment>Unknown (ZZZ)</comment>
-  </data>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
   <data name="AED_DisplayName">
     <value>Dirham dos Emirados</value>
     <comment>United Arab Emirates dirham (AED)</comment>
@@ -99,6 +103,10 @@
   <data name="BWP_DisplayName">
     <value>Pula</value>
     <comment>Botswana pula (BWP)</comment>
+  </data>
+  <data name="BYN_DisplayName">
+    <value>Rublo bielorrusso</value>
+    <comment>Belarusian ruble (BYN)</comment>
   </data>
   <data name="BYR_DisplayName">
     <value>Rublo bielorrusso</value>
@@ -348,6 +356,10 @@
     <value>Loti</value>
     <comment>Lesotho loti (LSL)</comment>
   </data>
+  <data name="LTL_DisplayName">
+    <value>Litas</value>
+    <comment>Lithuanian litas (LTL)</comment>
+  </data>
   <data name="LYD_DisplayName">
     <value>Dinar da Líbia</value>
     <comment>Libyan dinar (LYD)</comment>
@@ -383,6 +395,10 @@
   <data name="MRO_DisplayName">
     <value>Ouguiya</value>
     <comment>Mauritanian ouguiya (MRO)</comment>
+  </data>
+  <data name="MRU_DisplayName">
+    <value>Ouguiya</value>
+    <comment>Mauritanian ouguiya (MRU)</comment>
   </data>
   <data name="MUR_DisplayName">
     <value>Rupia da Maurícia</value>
@@ -516,6 +532,10 @@
     <value>Libra de Santa Helena</value>
     <comment>Saint Helena pound (SHP)</comment>
   </data>
+  <data name="SLE_DisplayName">
+    <value>Leone</value>
+    <comment>Sierra Leonean leone (SLE)</comment>
+  </data>
   <data name="SLL_DisplayName">
     <value>Leone</value>
     <comment>Sierra Leonean leone (SLL)</comment>
@@ -535,6 +555,10 @@
   <data name="STD_DisplayName">
     <value>Dobra</value>
     <comment>São Tomé and Príncipe dobra (STD)</comment>
+  </data>
+  <data name="STN_DisplayName">
+    <value>Dobra</value>
+    <comment>São Tomé and Príncipe dobra (STN)</comment>
   </data>
   <data name="SYP_DisplayName">
     <value>Libra da Síria</value>
@@ -692,8 +716,8 @@
     <value>Kwacha</value>
     <comment>Zambian kwacha (ZMW)</comment>
   </data>
-  <data name="LTL_DisplayName">
-    <value>Litas</value>
-    <comment>Lithuanian litas (LTL)</comment>
+  <data name="ZZZ_DisplayName">
+    <value>Não sabe</value>
+    <comment>Unknown (ZZZ)</comment>
   </data>
 </root>

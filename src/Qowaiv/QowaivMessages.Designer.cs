@@ -19,7 +19,7 @@ namespace Qowaiv {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class QowaivMessages {
@@ -349,6 +349,15 @@ namespace Qowaiv {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Not a valid identifier.
+        /// </summary>
+        public static string FormatExceptionIdentifier {
+            get {
+                return ResourceManager.GetString("FormatExceptionIdentifier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Not a valid IBAN.
         /// </summary>
         public static string FormatExceptionInternationalBankAccountNumber {
@@ -367,7 +376,7 @@ namespace Qowaiv {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Not valid date.
+        ///   Looks up a localized string similar to Not a valid date.
         /// </summary>
         public static string FormatExceptionLocalDateTime {
             get {
@@ -466,6 +475,15 @@ namespace Qowaiv {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Not a valid unknown.
+        /// </summary>
+        public static string FormatExceptionUnknown {
+            get {
+                return ResourceManager.GetString("FormatExceptionUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Not a valid GUID.
         /// </summary>
         public static string FormatExceptionUuid {
@@ -498,6 +516,15 @@ namespace Qowaiv {
         public static string FormatExceptionYearMonth {
             get {
                 return ResourceManager.GetString("FormatExceptionYearMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not a valid year span.
+        /// </summary>
+        public static string FormatExceptionYearSpan {
+            get {
+                return ResourceManager.GetString("FormatExceptionYearSpan", resourceCulture);
             }
         }
         

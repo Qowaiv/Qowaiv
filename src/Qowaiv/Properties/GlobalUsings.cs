@@ -1,13 +1,17 @@
 global using Qowaiv.Conversion;
 global using Qowaiv.Diagnostics;
 global using Qowaiv.Diagnostics.Contracts;
+global using Qowaiv.Extensions;
 global using Qowaiv.Formatting;
 global using Qowaiv.Hashing;
+global using Qowaiv.Humanizer;
+global using Qowaiv.Mathematics;
 global using Qowaiv.OpenApi;
 global using Qowaiv.Security;
 global using Qowaiv.Text;
 global using System;
 global using System.Collections;
+global using System.Collections.Frozen;
 global using System.Collections.Generic;
 global using System.ComponentModel;
 global using System.Diagnostics;
@@ -15,10 +19,11 @@ global using System.Diagnostics.CodeAnalysis;
 global using System.Diagnostics.Contracts;
 global using System.Globalization;
 global using System.Linq;
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 global using System.Numerics;
 #endif
 global using System.Resources;
+global using System.Runtime.CompilerServices;
 global using System.Runtime.Serialization;
 global using System.Text;
 global using System.Text.RegularExpressions;
@@ -26,3 +31,4 @@ global using System.Threading;
 global using System.Xml;
 global using System.Xml.Schema;
 global using System.Xml.Serialization;
+global using static Qowaiv.Statics;

@@ -1,0 +1,16 @@
+<Project>
+
+  <Import Project="../props/package.props" />
+
+  <PropertyGroup>
+    <ProductName>Qowaiv (static) code analyzers</ProductName>
+    <Description>Qowaiv (static) code analysis rules built on Roslyn.</Description>
+    <PackageIcon>package-icon-analyzers.png</PackageIcon>
+    <PackageTags>Qowaiv;Code Analysis</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="$(MSBuildThisFileFullPath)" Link="Properties/$(MSBuildThisFile)" />
+  </ItemGroup>
+  
+</Project>

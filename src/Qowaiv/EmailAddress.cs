@@ -6,12 +6,15 @@ using System.Net;
 namespace Qowaiv;
 
 /// <summary>Represents an email address.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All, typeof(string))]
-[OpenApiDataType(description: "Email notation as defined by RFC 5322.", example: "svo@qowaiv.org", type: "string", format: "email", nullable: true)]
+[OpenApiDataType(
+    description: "Email notation as defined by RFC 5322.",
+    example: "svo@qowaiv.org",
+    type: "string",
+    format: "email")]
 [TypeConverter(typeof(EmailAddressTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.EmailAddressJsonConverter))]
 #endif
 public readonly partial struct EmailAddress : IXmlSerializable, IFormattable, IEquatable<EmailAddress>, IComparable, IComparable<EmailAddress>
@@ -29,34 +32,55 @@ public readonly partial struct EmailAddress : IXmlSerializable, IFormattable, IE
     public int Length => m_Value is { Length: > 1 } ? m_Value.Length : 0;
 
     /// <summary>Gets the local part of the Email Address.</summary>
-    public string Local => m_Value is { Length: > 1 } ? m_Value[..m_Value.IndexOf('@')] : string.Empty;
+    public string Local => m_Value is { Length: > 1 } ? m_Value[..m_Value.LastIndexOf('@')] : string.Empty;
 
     /// <summary>Gets the domain part of the Email Address.</summary>
-    public string Domain => m_Value is { Length: > 1 } ? m_Value[(m_Value.IndexOf('@') + 1)..] : string.Empty;
+    public string Domain => GetDomain().ToString();
+
+    /// <summary>Indicates if the domain is a single-label domain (SLD).</summary>
+    /// <remarks>
+    /// Single-label (dotless) domains are syntactically valid, but are
+    /// rejected by most SMTP servers (e.g. info@localhost). IP-based
+    /// Email Addresses are not considered to be single-label.
+    /// </remarks>
+    public bool HasSingleLabelDomain
+        => GetDomain() is { Length: > 0 } domain
+        && !domain.Contains('.')
+        && domain[^1] is not ']';
 
     /// <summary>True if the domain part of the Email Address is an IP-address.</summary>
     /// <remarks>
-    /// As IP-Addresses are normalized by the <see cref="EmailParser" /> it
+    /// As IP-Addresses are normalized by the <see cref="Email.Parser" /> it
     /// can simply be checked by checking the last character of the string
     /// value.
     /// </remarks>
-    public bool IsIPBased => m_Value is { Length: > 1 } && m_Value[^1] == ']';
+    public bool IsIPBased => GetDomain() is [.., ']'];
 
     /// <summary>Gets the IP-Address if the Email Address is IP-based, otherwise <see cref="IPAddress.None" />.</summary>
     public IPAddress IPDomain
     {
         get
         {
-            if (IsIPBased)
+            if (GetDomain() is [.., ']'] domain)
             {
-                var ip = Domain.StartsWith("[IPv6:", StringComparison.InvariantCulture)
-                    ? Domain[6..^1]
-                    : Domain[1..^1];
+                var ip = domain.StartsWith("[IPv6:", StringComparison.Ordinal)
+                    ? domain[6..^1]
+                    : domain[1..^1];
+#if NETSTANDARD2_0
+                return IPAddress.Parse(ip.ToString());
+#else
                 return IPAddress.Parse(ip);
+#endif
             }
             else return IPAddress.None;
         }
     }
+
+    [Pure]
+    private ReadOnlySpan<char> GetDomain()
+        => m_Value is { Length: > 1 }
+            ? m_Value.AsSpan(m_Value.LastIndexOf('@') + 1)
+            : string.Empty;
 
     /// <summary>Gets the email address with a (prefix) display name.</summary>
     /// <param name="displayName">
@@ -69,18 +93,12 @@ public readonly partial struct EmailAddress : IXmlSerializable, IFormattable, IE
     /// When the email address is empty or unknown.
     /// </exception>
     [Pure]
-    public string WithDisplayName(string displayName)
+    public string WithDisplayName(string displayName) => this switch
     {
-        if (IsEmptyOrUnknown())
-        {
-            throw new InvalidOperationException(QowaivMessages.InvalidOperationException_WithDisplayName);
-        }
-        if (string.IsNullOrWhiteSpace(displayName))
-        {
-            return ToString(CultureInfo.InvariantCulture);
-        }
-        return string.Format(CultureInfo.CurrentCulture, "{0} <{1}>", displayName.Trim(), this);
-    }
+        { IsKnown: false } => throw new InvalidOperationException(QowaivMessages.InvalidOperationException_WithDisplayName),
+        _ when string.IsNullOrWhiteSpace(displayName) => ToString(CultureInfo.InvariantCulture),
+        _ => string.Format(CultureInfo.CurrentCulture, "{0} <{1}>", displayName.Trim(), this),
+    };
 
     /// <summary>Serializes the email address to a JSON node.</summary>
     /// <returns>
@@ -113,8 +131,8 @@ public readonly partial struct EmailAddress : IXmlSerializable, IFormattable, IE
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
 
     /// <summary>Gets an XML string representation of the email address.</summary>
     [Pure]
@@ -149,18 +167,21 @@ public readonly partial struct EmailAddress : IXmlSerializable, IFormattable, IE
     public static bool TryParse(string? s, IFormatProvider? provider, out EmailAddress result)
     {
         result = default;
-        if (s is not { Length: > 0 })
+
+        var span = (s ?? string.Empty).AsSpan().Trim();
+
+        if (span.Length == 0)
         {
             return true;
         }
-        else if (Qowaiv.Unknown.IsUnknown(s, provider as CultureInfo))
-        {
-            result = Unknown;
-            return true;
-        }
-        else if (EmailParser.Parse(s) is string email)
+        else if (Email.Parse(span) is string email)
         {
             result = new EmailAddress(email);
+            return true;
+        }
+        else if (s.IsUnknown(provider))
+        {
+            result = Unknown;
             return true;
         }
         else return false;

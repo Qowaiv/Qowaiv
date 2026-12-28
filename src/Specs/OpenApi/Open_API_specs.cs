@@ -1,0 +1,109 @@
+using Specs_Generated;
+
+namespace Open_API_specs;
+
+public class Open_API_data_types
+{
+    [Test]
+    public void can_be_resolved_from_assemblies()
+        => OpenApiDataTypes.FromAssemblies(typeof(Date).Assembly)
+            .Should().NotBeEmpty();
+
+    [Test]
+    public void can_be_resolved_from_types()
+       => OpenApiDataTypes.FromTypes(typeof(Date).Assembly.GetTypes())
+           .Should().BeEquivalentTo(OpenApiDataTypes.FromAssemblies(typeof(Date).Assembly));
+}
+
+public class Open_API_data_type
+{
+    [Test]
+    public void is_a_record()
+    {
+        var type = OpenApiDataTypes.FromTypes(typeof(Date)).Single();
+        var copy = type with { };
+        type.Should().Be(copy);
+    }
+
+    [Test]
+    [Arguments((object?)null)]
+    [Arguments("")]
+    [Arguments("42")]
+    [Arguments("Hello, world!")]
+    [Arguments("Qowaiv")]
+    public void Match_null_regex_is_always_true(string? value)
+        => new OpenApiDataType(typeof(int), "descrption", "type", null, pattern: Nil.String).Matches(value).Should().BeTrue();
+
+    [Test]
+    public void DebuggerDisplay_shows_minimum() => new OpenApiDataType(typeof(int), "descrption", "type", null)
+        .Should().HaveDebuggerDisplay("""{ type: type, desc: descrption, example:  }""");
+
+    [Test]
+    public void DebuggerDisplay_shows_maximum() => new OpenApiDataType(typeof(int), "descrption", "type", "example", "format", "pattern")
+        .Should().HaveDebuggerDisplay("""{ type: type, desc: descrption, example: example, format: format, pattern: pattern }""");
+
+    [Test]
+    public void has_custom_debug_display()
+            => new OpenApiDataType(
+            dataType: typeof(Date),
+            description: "Custom description",
+            type: "string",
+            example: "custom example",
+            format: "custom-uuid",
+            pattern: "[0-9]{4}-[0-9]{2}-[0-9]{2}")
+        .Should().HaveDebuggerDisplay("{ type: string, desc: Custom description, example: custom example, format: custom-uuid, pattern: [0-9]{4}-[0-9]{2}-[0-9]{2} }");
+}
+
+#if NET10_0_OR_GREATER
+
+public class Enumerated
+{
+    [Test]
+    public void Resolves_defined_values()
+         => OpenApiDataType.FromType(typeof(AbcEnum))!
+            .Enum.Should().BeEquivalentTo("A", "B", "C", "?");
+}
+
+[Explicit]
+public class README_md
+{
+    [Test]
+    public void Describes()
+    {
+        var all = OpenApiDataTypes.FromAssemblies(typeof(Date).Assembly)
+            .OrderBy(attr => attr.DataType.Namespace)
+            .ThenBy(attr => attr.DataType.Name)
+            .ToDictionary(
+                info => $"{info.DataType.Namespace}.{info.DataType.Name}".Replace("Qowaiv.", "", StringComparison.InvariantCulture),
+                info => new OpenApiDataTypeInfo
+                {
+                    description = info.Description,
+                    example = info.Example,
+                    type = info.Type,
+                    format = info.Format,
+                    pattern = info.Pattern,
+                    @enum = info.Enum?.ToArray(),
+                });
+
+        Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(all, Options));
+        all.Should().NotBeEmpty();
+    }
+
+    private sealed record OpenApiDataTypeInfo
+    {
+        public string? description { get; init; }
+        public object? example { get; init; }
+        public string? type { get; init; }
+        public string? format { get; init; }
+        public string? pattern { get; init; }
+        public string[]? @enum { get; init; } = [];
+    }
+
+    private static readonly System.Text.Json.JsonSerializerOptions Options = new()
+    {
+        WriteIndented = true,
+        DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
+    };
+}
+
+#endif

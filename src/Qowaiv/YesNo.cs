@@ -8,19 +8,29 @@ namespace Qowaiv;
 /// <summary>Represents a yes-no.</summary>
 /// <remarks>
 /// A yes-no is a (bi-)polar that obviously has the values "yes" and "no". It also
-/// has an "empty"(unset) and "unknown" value.It maps easily with a <see cref="bool" />, but
-/// Supports all kind of formatting(and both empty and unknown) that can not be
+/// has an "empty" (unset) and "unknown" value. It maps easily with a <see cref="bool" />, but
+/// Supports all kind of formatting (and both empty and unknown) that can not be
 /// achieved when modeling a property as <see cref="bool" /> instead of an <see cref="YesNo" />.
 /// </remarks>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All, typeof(byte))]
-[OpenApiDataType(description: "Yes-No notation.", example: "yes", type: "string", format: "yes-no", nullable: true, @enum: "yes,no,?")]
+[OpenApiDataType(
+    description: "Yes-No notation.",
+    example: "yes",
+    type: "string",
+    format: "yes-no",
+    @enum: "yes,no,?")]
 [TypeConverter(typeof(YesNoTypeConverter))]
-#if NET6_0_OR_GREATER
+#if !NETSTANDARD2_0
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.YesNoJsonConverter))]
 #endif
-public readonly partial struct YesNo : IXmlSerializable, IFormattable, IEquatable<YesNo>, IComparable, IComparable<YesNo>
+public readonly partial struct YesNo :
+    IXmlSerializable,
+    IFormattable,
+    IEquatable<YesNo>,
+    IComparable,
+    IComparable<YesNo>,
+    IEnumerated<YesNo>
 {
     /// <summary>Represents an unknown (but set) yes-no.</summary>
     public static YesNo No => new(1);
@@ -31,8 +41,11 @@ public readonly partial struct YesNo : IXmlSerializable, IFormattable, IEquatabl
     /// <summary>Represents an unknown (but set) yes-no.</summary>
     public static YesNo Unknown => new(3);
 
-    /// <summary>Contains yes and no.</summary>
+    /// <inheritdoc cref="DefinedValues" />
     public static readonly IReadOnlyCollection<YesNo> YesAndNo = [Yes, No];
+
+    /// <summary>Contains yes and no.</summary>
+    public static IReadOnlyCollection<YesNo> DefinedValues => YesAndNo;
 
     /// <summary>Returns true if the yes-no value represents no, otherwise false.</summary>
     [Pure]
@@ -77,8 +90,7 @@ public readonly partial struct YesNo : IXmlSerializable, IFormattable, IEquatabl
     public static YesNo FromJson(bool json) => json ? Yes : No;
 
     [Pure]
-    private static YesNo FromJson<TFrom>(long val)
-    => val switch
+    private static YesNo FromJson<TFrom>(long val) => val switch
     {
         0 => No,
         1 => Yes,
@@ -93,8 +105,26 @@ public readonly partial struct YesNo : IXmlSerializable, IFormattable, IEquatabl
     /// <returns>
     /// The serialized JSON string.
     /// </returns>
+    /// <remarks>
+    /// Available for the convention based contract only.
+    /// </remarks>
     [Pure]
-    public string? ToJson() => SerializationValues[m_Value];
+    public string? ToJson() => m_Value switch
+    {
+        0 => null,
+        1 => "no",
+        2 => "yes",
+        _ => "?",
+    };
+
+    [Pure]
+    internal ReadOnlySpan<byte> ToUtf8Json() => m_Value switch
+    {
+        0 => "null"u8,
+        1 => "\"no\""u8,
+        2 => "\"yes\""u8,
+        _ => "\"?\""u8,
+    };
 
     /// <summary>Returns a <see cref="string" /> that represents the current yes-no for debug purposes.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -118,8 +148,8 @@ public readonly partial struct YesNo : IXmlSerializable, IFormattable, IEquatabl
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
 
     /// <summary>The format token instructions.</summary>
     private static readonly Dictionary<char, Func<YesNo, IFormatProvider, string>> FormatTokens = new()
@@ -144,14 +174,12 @@ public readonly partial struct YesNo : IXmlSerializable, IFormattable, IEquatabl
     public static implicit operator bool(YesNo val) => val.IsYes();
 
     /// <summary>Casts a nullable <see cref="bool" /> to a yes-no.</summary>
-    public static explicit operator YesNo(bool? val)
+    public static explicit operator YesNo(bool? val) => val switch
     {
-        if (val.HasValue)
-        {
-            return val.Value ? Yes : No;
-        }
-        else return Empty;
-    }
+        null => Empty,
+        true => Yes,
+        _ => No,
+    };
 
     /// <summary>Casts a <see cref="bool" /> to a yes-no.</summary>
     public static explicit operator YesNo(bool val) => val ? Yes : No;
@@ -176,20 +204,18 @@ public readonly partial struct YesNo : IXmlSerializable, IFormattable, IEquatabl
     public static bool TryParse(string? s, IFormatProvider? provider, out YesNo result)
     {
         result = Empty;
-        var str = s.Unify();
-
-        if (str.IsEmpty())
+        if (s.Unify() is not { Length: > 0 } str)
         {
-            return true;
-        }
-        else if (str.IsUnknown(provider))
-        {
-            result = Unknown;
             return true;
         }
         else if (ParseValues.TryGetValue(provider, str, out var val))
         {
             result = new YesNo(val);
+            return true;
+        }
+        else if (str.IsUnknown(provider))
+        {
+            result = Unknown;
             return true;
         }
         else return false;
@@ -202,36 +228,34 @@ public readonly partial struct YesNo : IXmlSerializable, IFormattable, IEquatabl
     /// Used for both serialization and resource lookups.
     /// </remarks>
     private static readonly string?[] LookupSuffix = [null, "No", "Yes", "Unknown"];
-    private static readonly string?[] SerializationValues = [null, "no", "yes", "?"];
 
     private sealed class YesNoValues : LocalizedValues<byte>
     {
-        public YesNoValues() : base(new()
+        [Pure]
+        protected override Dictionary<string, byte> Init() => new()
         {
             [string.Empty] = 0,
-            ["0"] = 1,
-            ["N"] = 1,
-            ["NO"] = 1,
-            ["FALSE"] = 1,
-            ["1"] = 2,
-            ["Y"] = 2,
-            ["YES"] = 2,
-            ["TRUE"] = 2,
-        })
-        { }
+            ["0"] = 1, ["N"] = 1, ["NO"] = 1, ["FALSE"] = 1,
+            ["1"] = 2, ["Y"] = 2, ["YES"] = 2, ["TRUE"] = 2,
+        };
 
-        protected override void AddCulture(CultureInfo culture)
+        [Pure]
+        protected override Dictionary<string, byte> AddCulture(CultureInfo culture)
         {
+            var local = new Dictionary<string, byte>();
+
+            if (!ResourceManager.Contains(culture)) return local;
             foreach (var value in YesAndNo)
             {
                 var label = value.ToString(string.Empty, culture).Unify();
                 var @char = value.ToString("c", culture).Unify();
                 var @bool = value.ToString("b", culture).Unify();
 
-                this[culture][label] = value.m_Value;
-                this[culture][@char] = value.m_Value;
-                this[culture][@bool] = value.m_Value;
+                local[label] = value.m_Value;
+                local[@char] = value.m_Value;
+                local[@bool] = value.m_Value;
             }
+            return local;
         }
     }
 
@@ -246,5 +270,5 @@ public readonly partial struct YesNo : IXmlSerializable, IFormattable, IEquatabl
     /// </param>
     [Pure]
     private string GetResourceString(string prefix, IFormatProvider formatProvider)
-        => ResourceManager.Localized(formatProvider, prefix, LookupSuffix[m_Value]);
+        => ResourceManager.Localized(formatProvider, prefix + LookupSuffix[m_Value]);
 }

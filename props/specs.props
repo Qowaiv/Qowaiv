@@ -1,0 +1,66 @@
+<Project>
+
+  <Import Project="nopackage.props" />
+
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>exe</OutputType>
+    <!--
+      AsyncFixer01: using async makes tests easier to read.
+      S2342:        We do not care about convential naming conventions in specs
+      S2344:        ^^
+      TUnit0001:    arguments are converted to the parameter type, see shared/ArgumentConverters.cs.
+      TUnit0005:    specs pass null to not-nullable parameters on purpose.
+    -->
+    <NoWarn>$(NoWarn);AsyncFixer01;S2342;S2344;TUnit0001;TUnit0005</NoWarn>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <DefineConstants>CONTRACTS_FULL</DefineConstants>
+  </PropertyGroup>
+
+  <!--
+    By default, net48 is added on Windows only. It is not added when restoring with
+    'force evaluate' (used to refresh the committed packages.lock.json files), so
+    those files only contain the target frameworks we ship, on every OS.
+    A project can opt out by setting RunNetfx to false before importing this file.
+  -->
+  <PropertyGroup Condition="'$(RunNetfx)' == ''">
+    <RunNetfx Condition="'$(RestoreForceEvaluate)' != 'true'">$([MSBuild]::IsOSPlatform('Windows'))</RunNetfx>
+    <RunNetfx Condition="'$(RunNetfx)' == ''">false</RunNetfx>
+  </PropertyGroup>
+
+  <!--
+    .NET Framework 4.8 target for test projects, to run the netstandard2.0
+    code paths of the libraries. It requires Windows.
+  -->
+  <PropertyGroup Condition="'$(RunNetfx)' == 'true'">
+    <TargetFrameworks>$(TargetFrameworks);net48</TargetFrameworks>
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)/obj/packages.net48.lock.json</NuGetLockFilePath>
+    <RestoreLockedMode>false</RestoreLockedMode>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(RunNetfx)' == 'true'">
+    <AppConfig>$(MSBuildThisFileDirectory)specs.netfx.config</AppConfig>
+  </PropertyGroup>
+
+  <ItemGroup Label="NUnit registry">
+    <Compile Include="../../shared/ConventionBasedConverters.cs" Link="Properties/ConventionBasedConverters.cs" />
+  </ItemGroup>
+
+  <ItemGroup Label="Test Tools">
+    <PackageReference Include="AwesomeAssertions" />
+    <PackageReference Include="TUnit" />
+  </ItemGroup>
+
+  <ItemGroup Label="Analyzers">
+    <PackageReference PrivateAssets="all" Include="AwesomeAssertions.Analyzers" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Specs.Shared/Specs.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="$(MSBuildThisFileFullPath)" Link="Properties/$(MSBuildThisFile)" />
+  </ItemGroup>
+
+</Project>

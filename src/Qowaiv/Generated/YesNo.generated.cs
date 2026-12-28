@@ -50,7 +50,7 @@ public partial struct YesNo : IUnknown<YesNo>
 }
 
 public partial struct YesNo : IEquatable<YesNo>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<YesNo, YesNo, bool>
 #endif
 {
@@ -94,7 +94,6 @@ public partial struct YesNo : IComparable, IComparable<YesNo>
     public int CompareTo(YesNo other) => Comparer<byte>.Default.Compare(m_Value, other.m_Value);
 #nullable enable
 }
-
 public partial struct YesNo : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the yes-no.</summary>
@@ -115,28 +114,6 @@ public partial struct YesNo : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct YesNo : ISerializable
-{
-    /// <summary>Initializes a new instance of the yes-no based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private YesNo(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(byte)) is byte val ? val : default(byte);
-    }
-
-    /// <summary>Adds the underlying property of the yes-no to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct YesNo
 {
     /// <summary>Creates the yes-no from a JSON string.</summary>
@@ -149,7 +126,6 @@ public partial struct YesNo
     [Pure]
     public static YesNo FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct YesNo : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the yes-no.</summary>
@@ -176,9 +152,8 @@ public partial struct YesNo : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct YesNo
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<YesNo>
 #endif
 {

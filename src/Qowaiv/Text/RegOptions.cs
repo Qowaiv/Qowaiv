@@ -4,20 +4,20 @@ namespace Qowaiv.Text;
 internal static class RegOptions
 {
 #if DEBUG
-    public const int TimeoutMilliseconds = 50;
+    public const int TimeoutMilliseconds = 250;
 #else
-    public const int TimeoutMilliseconds = 100;
+    public const int TimeoutMilliseconds = 500;
 #endif
 
     /// <summary>
     /// To prevent DoS attacks exploiting regular expressions on user input,
-    /// the match time-out is set 50 ms.
+    /// the match time-out is limited.
     /// </summary>
     public static readonly TimeSpan Timeout = TimeSpan.FromMilliseconds(TimeoutMilliseconds);
 
     public static readonly TimeSpan Replacement = TimeSpan.FromMilliseconds(100);
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     public const RegexOptions Default = RegexOptions.Compiled | RegexOptions.NonBacktracking;
 #else
     public const RegexOptions Default = RegexOptions.Compiled | RegexOptions.CultureInvariant;

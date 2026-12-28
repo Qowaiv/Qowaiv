@@ -1,16 +1,15 @@
 namespace Qowaiv.Sql;
 
 /// <summary>Represents a timestamp.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.Continuous, typeof(ulong))]
 [OpenApiDataType(description: "SQL Server timestamp notation.", example: "0x00000000000007D9", type: "string", format: "timestamp")]
 [TypeConverter(typeof(Conversion.Sql.TimestampTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.TimestampJsonConverter))]
 #endif
 public readonly partial struct Timestamp : IXmlSerializable, IFormattable, IEquatable<Timestamp>, IComparable, IComparable<Timestamp>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IMinMaxValue<Timestamp>
 #endif
 {
@@ -63,18 +62,12 @@ public readonly partial struct Timestamp : IXmlSerializable, IFormattable, IEqua
     /// The format provider.
     /// </param>
     [Pure]
-    public string ToString(string? format, IFormatProvider? formatProvider)
+    public string ToString(string? format, IFormatProvider? formatProvider) => format switch
     {
-        if (StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted))
-        {
-            return formatted;
-        }
-        else if (string.IsNullOrEmpty(format))
-        {
-            return string.Format(formatProvider, "0x{0:X16}", m_Value);
-        }
-        else return m_Value.ToString(format, formatProvider);
-    }
+        _ when StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted) => formatted,
+        null or "" => $"0x{m_Value:X16}",
+        _ => m_Value.ToString(format, formatProvider),
+    };
 
     /// <summary>Gets an XML string representation of the timestamp.</summary>
     [Pure]
@@ -154,9 +147,7 @@ public readonly partial struct Timestamp : IXmlSerializable, IFormattable, IEqua
     /// </param>
     [Pure]
     public static Timestamp Create(byte[] bytes)
-    {
-        Guard.HasAny(bytes);
-        if (bytes.Length == 8) return Create(BitConverter.ToUInt64(bytes, 0));
-        else throw new ArgumentException(QowaivMessages.ArgumentException_TimestampArrayShouldHaveSize8, nameof(bytes));
-    }
+        => Guard.HasAny(bytes).Length == 8
+            ? Create(BitConverter.ToUInt64(bytes, 0))
+            : throw new ArgumentException(QowaivMessages.ArgumentException_TimestampArrayShouldHaveSize8, nameof(bytes));
 }

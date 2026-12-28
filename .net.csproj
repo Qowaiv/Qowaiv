@@ -1,12 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
+    <IncludeDiagnostics>false</IncludeDiagnostics>
+    <IncludeGuard>false</IncludeGuard>
+    <IncludeLock>false</IncludeLock>
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
   </PropertyGroup>
   
   <ItemGroup>
+    <None Include="*.cmd" />
+    <None Include="*.ps1" />
+    <None Include="*.rsp" />
+    <None Include="benchmarks/Directory.*" />
     <None Include="build/**" />
     <None Include="design/**" />
+    <None Include="docs/**" />
     <None Include="shared/**" />
   </ItemGroup>
 
@@ -14,9 +23,5 @@
     <AdditionalFiles Include="props/**" />
     <AdditionalFiles Include="dictionary.dic" />
   </ItemGroup>
-  
-  <ItemGroup>
-    <PackageReference Include="DotNetProjectFile.Analyzers.Sdk" PrivateAssets="all" />
-  </ItemGroup>
-
+ 
 </Project>

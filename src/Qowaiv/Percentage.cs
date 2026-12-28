@@ -1,18 +1,15 @@
-using Qowaiv.Mathematics;
-
 namespace Qowaiv;
 
 /// <summary>Represents a Percentage.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All ^ SingleValueStaticOptions.HasEmptyValue ^ SingleValueStaticOptions.HasUnknownValue, typeof(decimal))]
 [OpenApiDataType(description: "Ratio expressed as a fraction of 100 denoted using the percent sign '%'.", example: "13.76%", type: "string", format: "percentage", pattern: @"-?[0-9]+(\.[0-9]+)?%")]
 [TypeConverter(typeof(PercentageTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.PercentageJsonConverter))]
 #endif
 public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEquatable<Percentage>, IComparable, IComparable<Percentage>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IMinMaxValue<Percentage>
 #endif
 {
@@ -27,6 +24,12 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
 
     private const string DefaultFormat = "0.############################";
 
+    /// <summary>The minimum decimal value is <see cref="decimal.MinValue"/> divided by 10,000.</summary>
+    private const decimal MinDecimal = -7_922_816_251_426_433_759_354_395.0335m;
+
+    /// <summary>The maximum decimal value is <see cref="decimal.MaxValue"/> divided by 10,000.</summary>
+    private const decimal MaxDecimal = +7_922_816_251_426_433_759_354_395.0335m;
+
     /// <summary>Represents 0 percent.</summary>
     public static Percentage Zero => default;
 
@@ -37,10 +40,10 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
     public static Percentage Hundred => new(1);
 
     /// <summary>Gets the minimum value of a percentage.</summary>
-    public static Percentage MinValue => new(-7_922_816_251_426_433_759_354_395.0335m);
+    public static Percentage MinValue => new(MinDecimal);
 
     /// <summary>Gets the maximum value of a percentage.</summary>
-    public static Percentage MaxValue => new(+7_922_816_251_426_433_759_354_395.0335m);
+    public static Percentage MaxValue => new(MaxDecimal);
 
     /// <summary>Gets the sign of the percentage.</summary>
     [Pure]
@@ -50,12 +53,16 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
     [Pure]
     public Percentage Abs() => new(Math.Abs(m_Value));
 
+    /// <summary>Gets the complement (100% - current) of the percentage.</summary>
+    [Pure]
+    public Percentage Complement() => new(1 - m_Value);
+
     /// <summary>Returns the larger of two percentages.</summary>
     /// <param name="val1">
-    /// The second of the two percentages to compare.
+    /// The first of the two percentages to compare.
     /// </param>
     /// <param name="val2">
-    /// The first of the two percentages to compare.
+    /// The second of the two percentages to compare.
     /// </param>
     /// <returns>
     /// Parameter val1 or val2, whichever is larger.
@@ -75,10 +82,10 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
 
     /// <summary>Returns the smaller of two percentages.</summary>
     /// <param name="val1">
-    /// The second of the two percentages to compare.
+    /// The first of the two percentages to compare.
     /// </param>
     /// <param name="val2">
-    /// The first of the two percentages to compare.
+    /// The second of the two percentages to compare.
     /// </param>
     /// <returns>
     /// Parameter val1 or val2, whichever is smaller.
@@ -170,9 +177,9 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
     /// </exception>
     [Pure]
     public Percentage Round(int decimals, DecimalRounding mode)
-        => decimals >= -26 && decimals <= 26
-        ? new(m_Value.Round(decimals + 2, mode))
-        : throw new ArgumentOutOfRangeException(nameof(decimals), QowaivMessages.ArgumentOutOfRange_PercentageRound);
+        => decimals is >= -26 and <= 26
+            ? new(m_Value.Round(decimals + 2, mode))
+            : throw new ArgumentOutOfRangeException(nameof(decimals), QowaivMessages.ArgumentOutOfRange_PercentageRound);
 
     /// <summary>Rounds the percentage to a specified multiple of the specified percentage.</summary>
     /// <param name="multipleOf">
@@ -206,6 +213,16 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
     [Pure]
     public static Percentage FromJson(double json) => new(Cast.ToDecimal<Percentage>(json));
 
+    /// <summary>Deserializes the percentage from a JSON number.</summary>
+    /// <param name="json">
+    /// The JSON number to deserialize.
+    /// </param>
+    /// <returns>
+    /// The deserialized percentage.
+    /// </returns>
+    [Pure]
+    public static Percentage FromJson(decimal json) => new(json);
+
     /// <summary>Serializes the percentage to a JSON node.</summary>
     /// <returns>
     /// The serialized JSON string.
@@ -215,7 +232,7 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
 
     /// <summary>Returns a <see cref="string" /> that represents the current Percentage for debug purposes.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    private string DebuggerDisplay => ToString("0.00##########################%", CultureInfo.InvariantCulture);
+    private string DebuggerDisplay => this.DebuggerDisplay("{0:0.00##########################%}");
 
     /// <summary>Returns a formatted <see cref="string" /> that represents the current Percentage.</summary>
     /// <param name="format">
@@ -225,18 +242,12 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
     /// The format provider.
     /// </param>
     [Pure]
-    public string ToString(string? format, IFormatProvider? formatProvider)
+    public string ToString(string? format, IFormatProvider? formatProvider) => format switch
     {
-        if (StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted))
-        {
-            return formatted;
-        }
-        else if (FormatInfo.TryParse(format, formatProvider, out var info))
-        {
-            return info.ToString(m_Value);
-        }
-        else throw new FormatException(QowaivMessages.FormatException_InvalidFormat);
-    }
+        _ when StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted) => formatted,
+        _ when FormatInfo.TryParse(format, formatProvider, out var info) => info.ToString(m_Value),
+        _ => throw new FormatException(QowaivMessages.FormatException_InvalidFormat),
+    };
 
     /// <summary>Gets an XML string representation of the percentage.</summary>
     [Pure]
@@ -324,7 +335,7 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
         if (s is { Length: > 0 }
             && FormatInfo.TryParse(s, provider, out var info)
             && TryDecimal(info, style, out var dec)
-            && dec.IsInRange(MinValue.m_Value, MaxValue.m_Value))
+            && dec is >= MinDecimal and <= MaxDecimal)
         {
             result = new(dec);
             return true;
@@ -365,9 +376,9 @@ public readonly partial struct Percentage : IXmlSerializable, IFormattable, IEqu
     /// </param >
     [Pure]
     public static Percentage Create(decimal val)
-    => val.IsInRange(MinValue.m_Value, MaxValue.m_Value)
-        ? new(val)
-        : throw new ArgumentOutOfRangeException(QowaivMessages.ArgumentOutOfRange_Percentage, (Exception?)null);
+        => val is >= MinDecimal and <= MaxDecimal
+            ? new(val)
+            : throw new ArgumentOutOfRangeException(QowaivMessages.ArgumentOutOfRange_Percentage, (Exception?)null);
 
     /// <summary>Creates a Percentage from a Double.
     /// <example>E.g:

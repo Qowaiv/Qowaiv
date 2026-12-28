@@ -15,20 +15,30 @@ namespace Qowaiv.Sustainability;
 /// In an attempt to keep up with advances in energy efficiency, A+, A++, A+++,
 /// and A++++ grades were later introduced for various product.
 /// </remarks>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All, typeof(int))]
-[OpenApiDataType(description: "EU energy label", type: "string", format: "energy-label", example: "A++", pattern: @"[A-H]|A\+{1,4}", nullable: true)]
+[OpenApiDataType(
+    description: "EU energy label",
+    type: "string",
+    format: "energy-label",
+    example: "A++",
+    pattern: @"A\+{0,4}|[B-G]",
+    @enum: "G,F,E,D,C,B,A,A+,A++,A+++,A++++")]
 [TypeConverter(typeof(Conversion.Sustainability.EnergyLabelTypeConverter))]
-#if NET6_0_OR_GREATER
+#if !NETSTANDARD2_0
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.Sustainability.EnergyLabelJsonConverter))]
 #endif
-public readonly partial struct EnergyLabel : IXmlSerializable, IEquatable<EnergyLabel>, IComparable, IComparable<EnergyLabel>
-#if NET6_0_OR_GREATER
-    , ISpanFormattable
+public readonly partial struct EnergyLabel :
+    IXmlSerializable,
+#if !NETSTANDARD2_0
+    ISpanFormattable,
 #else
-    , IFormattable
+    IFormattable,
 #endif
+    IEquatable<EnergyLabel>,
+    IComparable,
+    IComparable<EnergyLabel>,
+    IEnumerated<EnergyLabel>
 {
     private const int MaxPlusses = 4;
 
@@ -37,7 +47,7 @@ public readonly partial struct EnergyLabel : IXmlSerializable, IEquatable<Energy
     /// The total of '+'s [0, 4].
     /// </param>
     [Pure]
-    public static EnergyLabel A(int plusses = 0) => plusses < 0 || plusses > MaxPlusses
+    public static EnergyLabel A(int plusses = 0) => plusses is < 0 or > MaxPlusses
         ? throw new ArgumentOutOfRangeException(nameof(plusses), QowaivMessages.FormatExceptionEnergyLabel)
         : new(7 + plusses);
 
@@ -62,13 +72,16 @@ public readonly partial struct EnergyLabel : IXmlSerializable, IEquatable<Energy
     /// <summary>Represents an unknown (but set) EU energy label.</summary>
     public static EnergyLabel Unknown => new(int.MinValue);
 
+    /// <summary>Represents all allowed labels (G, F, E, D, C, B, A, A+, A++, A+++, A++++).</summary>
+    public static IReadOnlyCollection<EnergyLabel> DefinedValues { get; } = frozen(G, F, E, D, C, B, A(), A(1), A(2), A(3), A(4));
+
     /// <summary>Returns a <see cref="string" /> that represents the EU energy label for DEBUG purposes.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private string DebuggerDisplay => this.DebuggerDisplay("{0:U}");
 
     /// <summary>Returns a formatted <see cref="string" /> that represents the EU energy label.</summary>
     /// <param name="format">
-    /// The format that this describes the formatting.
+    /// The string that describes the formatting.
     /// </param>
     /// <param name="formatProvider">
     /// The format provider.
@@ -102,7 +115,7 @@ public readonly partial struct EnergyLabel : IXmlSerializable, IEquatable<Energy
         }
     }
 
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
     /// <inheritdoc />
     public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
     {
@@ -195,12 +208,12 @@ public readonly partial struct EnergyLabel : IXmlSerializable, IEquatable<Energy
         {
             return true;
         }
-        else if (Qowaiv.Unknown.IsUnknown(str, provider as CultureInfo))
+        else if (str.IsUnknown(provider))
         {
             result = Unknown;
             return true;
         }
-        else if (str[0] >= 'A' && str[0] <= 'G')
+        else if (str[0] is >= 'A' and <= 'G')
         {
             var value = 'H' - str[0];
 

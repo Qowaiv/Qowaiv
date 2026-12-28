@@ -1,0 +1,35 @@
+using Qowaiv.Customization;
+
+namespace Customization.CustomBehavior_specs;
+
+public class ToString
+{
+    [Test]
+    public void supports_none_formattable_raw_types()
+    {
+        var behavior = new NoneFormattableBehavior();
+        behavior.ToString(new(42), "", CultureInfo.InvariantCulture).Should().Be("[42]");
+    }
+
+    internal sealed class NoneFormattableBehavior : CustomBehavior<NoneFormattable>
+    {
+        public override bool TryTransform(string? str, IFormatProvider? formatProvider, [NotNullWhen(true)] out NoneFormattable transformed)
+        {
+            transformed = new(42);
+            return true;
+        }
+
+        public override bool TryTransform(NoneFormattable value, out NoneFormattable transformed)
+        {
+            transformed = value;
+            return true;
+        }
+    }
+
+    internal readonly record struct NoneFormattable(int Value)
+    {
+        public override string ToString() => $"[{Value}]";
+    }
+}
+
+

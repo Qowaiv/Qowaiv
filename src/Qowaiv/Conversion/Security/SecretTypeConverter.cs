@@ -20,6 +20,6 @@ public sealed class SecretTypeConverter : TypeConverter
     [Pure]
     public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object? value)
         => value is string str
-        ? Secret.Parse(str)
-        : Secret.Empty;
+            ? Secret.Parse(str)
+            : Secret.Empty;
 }

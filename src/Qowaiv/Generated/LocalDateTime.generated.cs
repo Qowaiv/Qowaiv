@@ -12,7 +12,7 @@
 namespace Qowaiv;
 
 public partial struct LocalDateTime : IEquatable<LocalDateTime>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<LocalDateTime, LocalDateTime, bool>
 #endif
 {
@@ -41,7 +41,7 @@ public partial struct LocalDateTime : IEquatable<LocalDateTime>
 }
 
 public partial struct LocalDateTime : IComparable, IComparable<LocalDateTime>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IComparisonOperators<LocalDateTime, LocalDateTime, bool>
 #endif
 {
@@ -70,7 +70,6 @@ public partial struct LocalDateTime : IComparable, IComparable<LocalDateTime>
     /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
     public static bool operator >=(LocalDateTime l, LocalDateTime r) => l.CompareTo(r) >= 0;
 }
-
 public partial struct LocalDateTime : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the local date time.</summary>
@@ -91,28 +90,6 @@ public partial struct LocalDateTime : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct LocalDateTime : ISerializable
-{
-    /// <summary>Initializes a new instance of the local date time based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private LocalDateTime(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(DateTime)) is DateTime val ? val : default(DateTime);
-    }
-
-    /// <summary>Adds the underlying property of the local date time to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct LocalDateTime
 {
     /// <summary>Creates the local date time from a JSON string.</summary>
@@ -125,7 +102,6 @@ public partial struct LocalDateTime
     [Pure]
     public static LocalDateTime FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct LocalDateTime : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the local date time.</summary>
@@ -152,9 +128,8 @@ public partial struct LocalDateTime : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct LocalDateTime
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<LocalDateTime>
 #endif
 {

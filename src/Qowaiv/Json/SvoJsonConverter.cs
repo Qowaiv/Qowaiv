@@ -1,18 +1,18 @@
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Qowaiv.Json;
 
-/// <summary>A custom <see cref="JsonConverter{T}" /> for SVO's.</summary>
+/// <summary>A custom <see cref="JsonConverter{T}" /> for SVOs.</summary>
 /// <typeparam name="TSvo">
 /// The type of SVO.
 /// </typeparam>
 public abstract class SvoJsonConverter<TSvo> : JsonConverter<TSvo> where TSvo : struct
 {
     /// <inheritdoc />
-    public sealed override TSvo Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override TSvo Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         try
         {
@@ -23,21 +23,18 @@ public abstract class SvoJsonConverter<TSvo> : JsonConverter<TSvo> where TSvo : 
                 JsonTokenType.False => FromJson(false),
                 JsonTokenType.Number => ReadNumber(ref reader),
                 JsonTokenType.Null => default,
-                _ => throw new JsonException($"Unexpected token parsing {typeToConvert?.FullName}. {reader.TokenType} is not supported."),
+                _ => reader.UnexpectedToken<TSvo>(),
             };
         }
-        catch (Exception x)
+        catch (Exception x) when (x is not JsonException)
         {
-            if (x is JsonException) throw;
-            else throw new JsonException(x.Message, x);
+            throw new JsonException(x.Message, x);
         }
     }
 
     /// <inheritdoc />
-    public sealed override void Write(Utf8JsonWriter writer, TSvo value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, TSvo value, JsonSerializerOptions options)
     {
-        Guard.NotNull(writer);
-
         var obj = ToJson(value);
 
         if (obj is null)
@@ -82,8 +79,6 @@ public abstract class SvoJsonConverter<TSvo> : JsonConverter<TSvo> where TSvo : 
         }
     }
 
-#if NET6_0_OR_GREATER
-
     /// <inheritdoc />
     public override TSvo ReadAsPropertyName(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         => FromJson(reader.GetString());
@@ -91,9 +86,8 @@ public abstract class SvoJsonConverter<TSvo> : JsonConverter<TSvo> where TSvo : 
     /// <inheritdoc />
     public override void WriteAsPropertyName(Utf8JsonWriter writer, TSvo value, JsonSerializerOptions options)
         => writer.WritePropertyName(ToJson(value)?.ToString() ?? string.Empty);
-#endif
 
-    /// <summary>Represent the SVO as a JSON node.</summary>
+    /// <summary>Represents the SVO as a JSON node.</summary>
     [Pure]
     protected abstract object? ToJson(TSvo svo);
 
@@ -121,21 +115,12 @@ public abstract class SvoJsonConverter<TSvo> : JsonConverter<TSvo> where TSvo : 
     [Pure]
     protected virtual TSvo FromJson(bool json) => FromJson(json ? "true" : "false");
 
-    private TSvo ReadNumber(ref Utf8JsonReader reader)
+    private TSvo ReadNumber(ref Utf8JsonReader reader) => reader switch
     {
-        if (reader.TryGetInt64(out long num))
-        {
-            return FromJson(num);
-        }
-        else if (reader.TryGetDecimal(out decimal dec))
-        {
-            return FromJson(dec);
-        }
-        else if (reader.TryGetDouble(out double dbl))
-        {
-            return FromJson(dbl);
-        }
-        else throw new JsonException($"QowaivJsonConverter does not support writing from {reader.GetString()}.");
-    }
+        _ when reader.TryGetInt64(out long num) => FromJson(num),
+        _ when reader.TryGetDecimal(out decimal dec) => FromJson(dec),
+        _ when reader.TryGetDouble(out double dbl) => FromJson(dbl),
+        _ => throw new JsonException($"QowaivJsonConverter does not support reading from {reader.GetString()}."),
+    };
 }
 #endif

@@ -21,15 +21,25 @@ namespace Qowaiv;
 /// The standard specifies that its use may be referred to by the
 /// designator "SEX".
 /// </remarks>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All, typeof(byte))]
-[OpenApiDataType(description: "Sex as specified by ISO/IEC 5218.", example: "female", type: "string", format: "sex", nullable: true, @enum: "NotKnown,Male,Female,NotApplicable")]
+[OpenApiDataType(
+    description: "Sex as specified by ISO/IEC 5218.",
+    example: "female",
+    type: "string",
+    format: "sex",
+    @enum: "NotKnown,Male,Female,NotApplicable")]
 [TypeConverter(typeof(SexTypeConverter))]
-#if NET6_0_OR_GREATER
+#if !NETSTANDARD2_0
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.SexJsonConverter))]
 #endif
-public readonly partial struct Sex : IXmlSerializable, IFormattable, IEquatable<Sex>, IComparable, IComparable<Sex>
+public readonly partial struct Sex :
+    IXmlSerializable,
+    IFormattable,
+    IEquatable<Sex>,
+    IComparable,
+    IComparable<Sex>,
+    IEnumerated<Sex>
 {
     /// <summary>Represents a not known/unknown sex.</summary>
     public static Sex Unknown => new(1);
@@ -49,8 +59,11 @@ public readonly partial struct Sex : IXmlSerializable, IFormattable, IEquatable<
     /// <summary>Contains male and female.</summary>
     public static IReadOnlyCollection<Sex> MaleAndFemale { get; } = [Male, Female];
 
-    /// <summary>Contains male, female, not applicable.</summary>
+    /// <inheritdoc cref="DefinedValues" />
     public static IReadOnlyCollection<Sex> MaleFemaleAndNotApplicable { get; } = [Male, Female, NotApplicable];
+
+    /// <summary>Contains male, female, and not applicable.</summary>
+    public static IReadOnlyCollection<Sex> DefinedValues => MaleFemaleAndNotApplicable;
 
     /// <summary>Gets the display name.</summary>
     public string DisplayName => GetDisplayName(null);
@@ -126,8 +139,8 @@ public readonly partial struct Sex : IXmlSerializable, IFormattable, IEquatable<
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
 
     /// <summary>The format token instructions.</summary>
     private static readonly Dictionary<char, Func<Sex, IFormatProvider, string>> FormatTokens = new()
@@ -194,8 +207,8 @@ public readonly partial struct Sex : IXmlSerializable, IFormattable, IEquatable<
     [Pure]
     public static Sex Create(int? val)
         => TryCreate(val, out Sex result)
-        ? result
-        : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionSex);
+            ? result
+            : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionSex);
 
     /// <summary>Creates a Sex from a int.
     /// A return value indicates whether the conversion succeeded.
@@ -245,7 +258,7 @@ public readonly partial struct Sex : IXmlSerializable, IFormattable, IEquatable<
     /// </param>
     [Pure]
     private string GetResourceString(string prefix, IFormatProvider? formatProvider)
-        => ResourceManager.Localized(formatProvider, prefix, SexLabels[m_Value]);
+        => ResourceManager.Localized(formatProvider, prefix + SexLabels[m_Value]);
 
     /// <summary>Gets the valid values.</summary>
     private static readonly Dictionary<int, byte> FromInt32s = new()
@@ -282,26 +295,31 @@ public readonly partial struct Sex : IXmlSerializable, IFormattable, IEquatable<
 
     private sealed class SexValues : LocalizedValues<byte>
     {
-        public SexValues()
-            : base(new()
-            {
-                { string.Empty, 0 },
-                { "0", 1 },  { "?", 1 },  { "NOTKNOWN", 1 }, { "UNKNOWN", 1 },
-                { "1", 2 },  { "M", 2 },  { "♂", 2 }, { "MALE", 2 },
-                { "2", 4 },  { "F", 4 },  { "♀", 4 }, { "FEMALE", 4 },
-                { "9", 18 }, { "X", 18 }, { "NOTAPPLICABLE", 18 },
-            })
-        { }
-
-        protected override void AddCulture(CultureInfo culture)
+        [Pure]
+        protected override Dictionary<string, byte> Init() => new()
         {
+            [string.Empty] = 0,
+            ["0"] = 01, ["?"] = 01, ["NOTKNOWN"] = 1, ["UNKNOWN"] = 1,
+            ["1"] = 02, ["M"] = 02, ["♂"] = 2, ["MALE"] = 2,
+            ["2"] = 04, ["F"] = 04, ["♀"] = 4, ["FEMALE"] = 4,
+            ["9"] = 18, ["X"] = 18, ["NOTAPPLICABLE"] = 18,
+        };
+
+        [Pure]
+        protected override Dictionary<string, byte> AddCulture(CultureInfo culture)
+        {
+            var local = new Dictionary<string, byte>();
+
+            if (!ResourceManager.Contains(culture)) return local;
+
             foreach (var sex in All)
             {
                 var full = sex.ToString(string.Empty, culture).Unify();
                 var shrt = sex.ToString("c", culture).Unify();
-                this[culture][full] = sex.m_Value;
-                this[culture][shrt] = sex.m_Value;
+                local[full] = sex.m_Value;
+                local[shrt] = sex.m_Value;
             }
+            return local;
         }
     }
 }

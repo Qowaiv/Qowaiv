@@ -3,22 +3,44 @@
   <Import Project="../../props/package.props" />
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;net6.0;net8.0;net9.0</TargetFrameworks>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Version>7.2.0</Version>
+    <TargetFrameworks>netstandard2.0;net10.0;net11.0</TargetFrameworks>
     <PackageId>Qowaiv.TestTools</PackageId>
     <ProductName>Qowaiv Test Tools</ProductName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Qowaiv/Qowaiv.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <PackageValidationBaselineVersion>8.0.0</PackageValidationBaselineVersion>
+    <ToBeReleased>
+      <![CDATA[
+v11.*
+-
+]]>
+    </ToBeReleased>
     <PackageReleaseNotes>
       <![CDATA[
+v11.0.0
+- Add support for .NET 11.0.
+- Drop support for .NET 9.0 and 8.0. (BREAKING)
+- Drop binary serialization support. (BREAKING)
+- Hide Guard methods from stacktrace.
+- Introduction of Converting.From(Type).To<To>() to check CanConvertTo.
+- Introduction of Nil helper to allow explict nil test values to be used.
+- Introduction of ConventionBasedConverter (to support TUnit).
+v8.0.0
+- Drop FluentAssertion dependency. (BREAKING)
 v7.2.0
 - Added .NET 9.0 version to the package.
 - Introduction FileInfo.Lock() to lock files during a test.
 v7.0.1
 - Update Qowaiv.Diagnostics.Contracts to 2.0.0. #418
 v7.0.0
-- Drop support for .NET 5 and .NET 7 STS's. #359 (breaking)
-- TestCultures properties lowercased. (breaking)
-- No Serializer.Binary for .NET 8. (breaking)
+- Drop support for .NET 5 and .NET 7 STS's. #359 (BREAKING)
+- TestCultures properties lowercased. (BREAKING)
+- No Serializer.Binary for .NET 8. (BREAKING)
 - Introduction of the EmptyTestClass attribute.
 v6.4.0
 - Support .NET 7.0. #261
@@ -27,28 +49,26 @@ v6.3.0
 v6.0.0
 - Added .NET 6.0 version to the package. #216
 - Added Serialize, SerializeDeserialize, and Converting helpers. #218
-- Added FluentAssertions extensions. #218
+- Added AwesomeAssertions extensions. #218
 - Decorate nullable types. #228
-- Assert* classes dropped. #218 (breaking)
+- Assert* classes dropped. #218 (BREAKING)
+v3.1.0
+- Introduction of `TypeAssert` (#148)
+v3.0.0
+- JSON serialization is convention based. (#115) breaking
+v2.0.0
+- Removed Qowaiv.TestTools.Validation.* (107) breaking
+- DebuggerDisplayAssert supports nested classes. (#110) fix
+v1.0.3
+- Extend TestTools.SerializationTest with XmlSerialize() and XmlDeserialize() (#93)
+v1.0.2
+- Updated references
+v1.0.1
+- Fix in TestTools Assert (internal)
+v1.0.0
+* Introduction of Qowaiv.TestTools
 ]]>
     </PackageReleaseNotes>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Compile Include="../../shared/Guard.cs" Link="Guard.cs" />
-  </ItemGroup>
-  
-  <ItemGroup>
-    <PackageReference Include="FluentAssertions" />
-  </ItemGroup>
-
-  <ItemGroup Label="Analyzers">
-    <PackageReference Include="FluentAssertions.Analyzers" PrivateAssets="all" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="../../src/Qowaiv/Qowaiv.csproj" />
-    <ProjectReference Include="../../src/Qowaiv.Diagnostics.Contracts/Qowaiv.Diagnostics.Contracts.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
-  </ItemGroup>
 
 </Project>

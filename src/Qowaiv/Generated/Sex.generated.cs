@@ -50,7 +50,7 @@ public partial struct Sex : IUnknown<Sex>
 }
 
 public partial struct Sex : IEquatable<Sex>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<Sex, Sex, bool>
 #endif
 {
@@ -94,7 +94,6 @@ public partial struct Sex : IComparable, IComparable<Sex>
     public int CompareTo(Sex other) => Comparer<byte>.Default.Compare(m_Value, other.m_Value);
 #nullable enable
 }
-
 public partial struct Sex : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the sex.</summary>
@@ -115,28 +114,6 @@ public partial struct Sex : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct Sex : ISerializable
-{
-    /// <summary>Initializes a new instance of the sex based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private Sex(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(byte)) is byte val ? val : default(byte);
-    }
-
-    /// <summary>Adds the underlying property of the sex to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct Sex
 {
     /// <summary>Creates the sex from a JSON string.</summary>
@@ -149,7 +126,6 @@ public partial struct Sex
     [Pure]
     public static Sex FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct Sex : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the sex.</summary>
@@ -176,9 +152,8 @@ public partial struct Sex : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct Sex
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<Sex>
 #endif
 {

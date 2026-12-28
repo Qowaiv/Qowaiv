@@ -50,7 +50,7 @@ public partial struct InternationalBankAccountNumber : IUnknown<InternationalBan
 }
 
 public partial struct InternationalBankAccountNumber : IEquatable<InternationalBankAccountNumber>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<InternationalBankAccountNumber, InternationalBankAccountNumber, bool>
 #endif
 {
@@ -94,7 +94,6 @@ public partial struct InternationalBankAccountNumber : IComparable, IComparable<
     public int CompareTo(InternationalBankAccountNumber other) => Comparer<string>.Default.Compare(m_Value, other.m_Value);
 #nullable enable
 }
-
 public partial struct InternationalBankAccountNumber : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the IBAN.</summary>
@@ -115,28 +114,6 @@ public partial struct InternationalBankAccountNumber : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct InternationalBankAccountNumber : ISerializable
-{
-    /// <summary>Initializes a new instance of the IBAN based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private InternationalBankAccountNumber(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(string)) is string val ? val : default(string);
-    }
-
-    /// <summary>Adds the underlying property of the IBAN to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct InternationalBankAccountNumber
 {
     /// <summary>Creates the IBAN from a JSON string.</summary>
@@ -149,7 +126,6 @@ public partial struct InternationalBankAccountNumber
     [Pure]
     public static InternationalBankAccountNumber FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct InternationalBankAccountNumber : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the IBAN.</summary>
@@ -176,9 +152,8 @@ public partial struct InternationalBankAccountNumber : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct InternationalBankAccountNumber
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<InternationalBankAccountNumber>
 #endif
 {

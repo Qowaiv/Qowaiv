@@ -1,16 +1,15 @@
 namespace Qowaiv;
 
 /// <summary>Represents a date span.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.Continuous, typeof(ulong))]
 [OpenApiDataType(description: "Date span, specified in years, months and days.", example: "1Y+10M+16D", type: "string", format: "date-span", pattern: @"[+-]?[0-9]+Y[+-][0-9]+M[+-][0-9]+D")]
 [TypeConverter(typeof(DateSpanTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.DateSpanJsonConverter))]
 #endif
 public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquatable<DateSpan>, IComparable, IComparable<DateSpan>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IUnaryPlusOperators<DateSpan, DateSpan>, IUnaryNegationOperators<DateSpan, DateSpan>
     , IAdditionOperators<DateSpan, DateSpan, DateSpan>, ISubtractionOperators<DateSpan, DateSpan, DateSpan>
     , IMinMaxValue<DateSpan>
@@ -19,7 +18,7 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     /// <summary>Represents the pattern of a (potential) valid year.</summary>
     private static readonly Regex Pattern = GetPattern();
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [GeneratedRegex(@"^(?<Years>([+-]?[0-9]{1,4}))Y(?<Months>([+-][0-9]{1,6}))M((?<Days>([+-][0-9]{1,7}))D)?$", RegOptions.IgnoreCase, RegOptions.TimeoutMilliseconds)]
     private static partial Regex GetPattern();
 #else
@@ -181,11 +180,9 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     {
         var totalDays = (months * DaysPerMonth) + days;
 
-        if (IsOutOfRange(months, days, totalDays))
-        {
-            throw new OverflowException(QowaivMessages.OverflowException_DateSpan);
-        }
-        return new DateSpan(AsUInt64(months, days));
+        return IsOutOfRange(months, days, totalDays)
+            ? throw new OverflowException(QowaivMessages.OverflowException_DateSpan)
+            : new DateSpan(AsUInt64(months, days));
     }
 
     /// <summary>Deserializes the date span from a JSON number.</summary>
@@ -219,8 +216,8 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : string.Format(formatProvider, "{0}Y{1:+0;-0;+0}M{2:+0;-0;+0}D", Years, Months, Days);
+            ? formatted
+            : string.Format(formatProvider, "{0}Y{1:+0;-0;+0}M{2:+0;-0;+0}D", Years, Months, Days);
 
     /// <summary>Gets an XML string representation of the date span.</summary>
     [Pure]
@@ -239,16 +236,30 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     public override int GetHashCode() => m_Value.GetHashCode();
 
     /// <summary>Unary plus the date span.</summary>
-    public static DateSpan operator +(DateSpan span) => span.Plus();
+    public static DateSpan operator +(DateSpan value) => value.Plus();
 
     /// <summary>Negates the date span.</summary>
-    public static DateSpan operator -(DateSpan span) => span.Negate();
+    public static DateSpan operator -(DateSpan value) => value.Negate();
 
     /// <summary>Adds two date spans.</summary>
-    public static DateSpan operator +(DateSpan l, DateSpan r) => l.Add(r);
+    public static DateSpan operator +(DateSpan left, DateSpan right) => left.Add(right);
 
     /// <summary>Subtracts two date spans.</summary>
-    public static DateSpan operator -(DateSpan l, DateSpan r) => l.Subtract(r);
+    public static DateSpan operator -(DateSpan left, DateSpan right) => left.Subtract(right);
+
+    /// <summary>Adds a date span to the date time.</summary>
+    public static DateTime operator +(DateTime dt, DateSpan span) => dt.Add(span);
+
+    /// <summary>Subtracts a date span from the date time.</summary>
+    public static DateTime operator -(DateTime dt, DateSpan span) => dt.Add(-span);
+
+#if NET10_0_OR_GREATER
+    /// <summary>Adds a date span to the date only.</summary>
+    public static DateOnly operator +(DateOnly dt, DateSpan span) => dt.Add(span);
+
+    /// <summary>Subtracts a date span from the date only.</summary>
+    public static DateOnly operator -(DateOnly dt, DateSpan span) => dt.Add(-span);
+#endif
 
     /// <summary>Creates a date span from days only.</summary>
     [Pure]
@@ -312,16 +323,12 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     /// Returns a date span describing the duration between <paramref name="d1" /> and <paramref name="d2" />.
     /// </returns>
     [Pure]
-    public static DateSpan Subtract(Date d1, Date d2, DateSpanSettings settings)
+    public static DateSpan Subtract(Date d1, Date d2, DateSpanSettings settings) => settings switch
     {
-        if (settings.HasFlag(DateSpanSettings.DaysOnly))
-        {
-            return FromDays((int)(d1 - d2).TotalDays);
-        }
-        else return d1 < d2
-            ? Subtraction(d2, d1, settings).Negate()
-            : Subtraction(d1, d2, settings);
-    }
+        _ when settings.HasFlag(DateSpanSettings.DaysOnly) => FromDays((int)(d1 - d2).TotalDays),
+        _ when d1 < d2 => Subtraction(d2, d1, settings).Negate(),
+        _ => Subtraction(d1, d2, settings),
+    };
 
     [Pure]
     private static DateSpan Subtraction(Date max, Date min, DateSpanSettings settings)
@@ -418,13 +425,13 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     [Pure]
     private static ulong Create(int months, int days)
         => IsOutOfRange(months, days, days + (months * DaysPerMonth))
-        ? throw new ArgumentOutOfRangeException(QowaivMessages.ArgumentOutOfRangeException_DateSpan, (Exception?)null)
-        : AsUInt64(months, days);
+            ? throw new ArgumentOutOfRangeException(QowaivMessages.ArgumentOutOfRangeException_DateSpan, (Exception?)null)
+            : AsUInt64(months, days);
 
     /// <summary>Returns true if the combination of months and days can not be processed.</summary>
     [Pure]
     private static bool IsOutOfRange(long months, long days, double totalDays)
-        => !months.IsInRange(MinValue.TotalMonths, MaxValue.TotalMonths)
-        || !days.IsInRange(-MaxDays, +MaxDays)
+        => days is < -MaxDays or > +MaxDays
+        || !months.IsInRange(MinValue.TotalMonths, MaxValue.TotalMonths)
         || !totalDays.IsInRange(MinValue.TotalDays, MaxValue.TotalDays);
 }

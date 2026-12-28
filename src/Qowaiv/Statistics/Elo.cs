@@ -13,16 +13,15 @@ namespace Qowaiv.Statistics;
 /// of video games, association football, gridiron football, basketball, Major
 /// League Baseball, competitive programming, and other games.
 /// </remarks>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.Continuous, typeof(double))]
 [OpenApiDataType(description: "Elo rating system notation.", example: 1600d, type: "number", format: "elo")]
 [TypeConverter(typeof(EloTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.Statistics.EloJsonConverter))]
 #endif
 public readonly partial struct Elo : IXmlSerializable, IFormattable, IEquatable<Elo>, IComparable, IComparable<Elo>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IIncrementOperators<Elo>, IDecrementOperators<Elo>
     , IUnaryPlusOperators<Elo, Elo>, IUnaryNegationOperators<Elo, Elo>
     , IAdditionOperators<Elo, Elo, Elo>, ISubtractionOperators<Elo, Elo, Elo>
@@ -102,28 +101,28 @@ public readonly partial struct Elo : IXmlSerializable, IFormattable, IEquatable<
     public Elo Subtract(Elo p) => m_Value - p.m_Value;
 
     /// <summary>Increases the Elo with one.</summary>
-    public static Elo operator ++(Elo elo) => elo.Increment();
+    public static Elo operator ++(Elo value) => value.Increment();
 
     /// <summary>Decreases the Elo with one.</summary>
-    public static Elo operator --(Elo elo) => elo.Decrement();
+    public static Elo operator --(Elo value) => value.Decrement();
 
     /// <summary>Unitary plusses the Elo.</summary>
-    public static Elo operator +(Elo elo) => elo.Plus();
+    public static Elo operator +(Elo value) => value.Plus();
 
     /// <summary>Negates the Elo.</summary>
-    public static Elo operator -(Elo elo) => elo.Negate();
+    public static Elo operator -(Elo value) => value.Negate();
 
     /// <summary>Multiplies the Elo with the factor.</summary>
-    public static Elo operator *(Elo elo, double factor) => elo.Multiply(factor);
+    public static Elo operator *(Elo left, double right) => left.Multiply(right);
 
     /// <summary>Divides the Elo by the factor.</summary>
-    public static Elo operator /(Elo elo, double factor) => elo.Divide(factor);
+    public static Elo operator /(Elo left, double right) => left.Divide(right);
 
     /// <summary>Adds the left and the right Elo.</summary>
-    public static Elo operator +(Elo l, Elo r) => l.Add(r);
+    public static Elo operator +(Elo left, Elo right) => left.Add(right);
 
     /// <summary>Subtracts the right from the left Elo.</summary>
-    public static Elo operator -(Elo l, Elo r) => l.Subtract(r);
+    public static Elo operator -(Elo left, Elo right) => left.Subtract(right);
 
     /// <summary>Deserializes the Elo from a JSON number.</summary>
     /// <param name="json">
@@ -166,8 +165,8 @@ public readonly partial struct Elo : IXmlSerializable, IFormattable, IEquatable<
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : m_Value.ToString(format, formatProvider);
+            ? formatted
+            : m_Value.ToString(format, formatProvider);
 
     /// <summary>Gets an XML string representation of the Elo.</summary>
     [Pure]
@@ -183,7 +182,7 @@ public readonly partial struct Elo : IXmlSerializable, IFormattable, IEquatable<
     public static implicit operator Elo(int val) => new(val);
 
     /// <summary>Casts an Elo to a decimal.</summary>
-    public static explicit operator decimal(Elo val) => (decimal)val.m_Value;
+    public static explicit operator decimal(Elo val) => val.m_Value.ToDecimal();
 
     /// <summary>Casts an Elo to a double.</summary>
     public static explicit operator double(Elo val) => val.m_Value;
@@ -232,6 +231,6 @@ public readonly partial struct Elo : IXmlSerializable, IFormattable, IEquatable<
     [Pure]
     public static Elo Create(double val)
         => double.IsNaN(val) || double.IsInfinity(val)
-        ? throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.ArgumentOutOfRange_Elo)
-        : new Elo(val);
+            ? throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.ArgumentOutOfRange_Elo)
+            : new Elo(val);
 }

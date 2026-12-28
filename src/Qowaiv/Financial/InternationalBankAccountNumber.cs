@@ -16,16 +16,26 @@ namespace Qowaiv.Financial;
 /// <remarks>
 /// The official IBAN registrar under ISO 13616-2:2007 is SWIFT.
 /// </remarks>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All, typeof(string))]
-[OpenApiDataType(description: "International Bank Account Number notation as defined by ISO 13616:2007.", example: "BE71096123456769", type: "string", format: "iban", nullable: true, pattern: "[A-Z]{2}[0-9]{2}[A-Z0-9]{8,32}")]
+[OpenApiDataType(
+    description: "International Bank Account Number notation as defined by ISO 13616:2007.",
+    example: "BE71096123456769",
+    type: "string",
+    format: "iban",
+    pattern: "[A-Z]{2}[0-9]{2}[A-Z0-9]{8,32}")]
 [TypeConverter(typeof(InternationalBankAccountNumberTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.Financial.InternationalBankAccountNumberJsonConverter))]
 #endif
 public readonly partial struct InternationalBankAccountNumber : IXmlSerializable, IFormattable, IEquatable<InternationalBankAccountNumber>, IComparable, IComparable<InternationalBankAccountNumber>
 {
+    /// <summary>An International Bank Account Number must not exceed 34 characters.</summary>
+    /// <remarks>
+    /// https://en.wikipedia.org/wiki/International_Bank_Account_Number.
+    /// </remarks>
+    public const int MaxLength = 34;
+
     private const char Nbsp = (char)160;
 
     /// <summary>Represents an unknown (but set) IBAN.</summary>
@@ -38,9 +48,12 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
     public Country Country => m_Value switch
     {
         null => Country.Empty,
-        var v when v == Unknown.m_Value => Country.Unknown,
-        _ => Country.Parse(m_Value[..2], CultureInfo.InvariantCulture),
+        "ZZ" => Country.Unknown,
+        _ => CountryData.All[CountryId.Iso(m_Value)].Country,
     };
+
+    /// <summary>Gets the BBAN part of the IBAN.</summary>
+    public string? Bban => m_Value is { Length: > 4 } ? m_Value[4..] : null;
 
     /// <summary>Serializes the IBAN to a JSON node.</summary>
     /// <returns>
@@ -58,7 +71,7 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
     public string MachineReadable() => m_Value switch
     {
         null => string.Empty,
-        var v when v == Unknown.m_Value => "?",
+        "ZZ" => "?",
         _ => m_Value,
     };
 
@@ -79,24 +92,23 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
     [Pure]
     public string HumanReadable(char space)
     {
-        if (m_Value == default)
+        return m_Value switch
         {
-            return string.Empty;
-        }
-        else if (m_Value == Unknown.m_Value)
-        {
-            return "?";
-        }
-        else
+            null => string.Empty,
+            "ZZ" => "?",
+            _ => Format(m_Value, space),
+        };
+
+        static string Format(string val, char space)
         {
             var index = 0;
             var pointer = 0;
-            var spacing = (m_Value.Length - 1) / 4;
-            var buffer = new char[m_Value.Length + spacing];
+            var spacing = (val.Length - 1) / 4;
+            var buffer = new char[val.Length + spacing];
 
-            while (index < m_Value.Length)
+            while (index < val.Length)
             {
-                buffer[pointer++] = m_Value[index++];
+                buffer[pointer++] = val[index++];
                 if ((index % 4) == 0 && pointer < buffer.Length)
                 {
                     buffer[pointer++] = space;
@@ -105,6 +117,16 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
             return new(buffer);
         }
     }
+
+    /// <summary>
+    /// Masks sensitive parts of an IBAN to protect user privacy (eg: NL20XXXXXXXXXXX567).</summary>
+    [Pure]
+    public string Obfuscated() => m_Value switch
+    {
+        null => string.Empty,
+        "ZZ" => "?",
+        _ => m_Value[..4] + new string('X', m_Value.Length - 7) + m_Value[^3..],
+    };
 
     /// <summary>Returns a formatted <see cref="string" /> that represents the current IBAN.</summary>
     /// <param name="format">
@@ -123,12 +145,14 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
     /// H: as human readable (with non-breaking spaces).
     /// f: as formatted lowercase.
     /// F: as formatted uppercase.
+    /// o: as obfuscated lowercase.
+    /// O: as obfuscated uppercase.
     /// </remarks>
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("M"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("M"), formatProvider, FormatTokens);
 
     /// <summary>The format token instructions.</summary>
     private static readonly Dictionary<char, Func<InternationalBankAccountNumber, IFormatProvider, string>> FormatTokens = new()
@@ -141,6 +165,8 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
         ['H'] = (svo, _) => svo.HumanReadable(Nbsp),
         ['f'] = (svo, _) => svo.HumanReadable(' ').ToLowerInvariant(),
         ['F'] = (svo, _) => svo.HumanReadable(' '),
+        ['o'] = (svo, _) => svo.Obfuscated().ToLowerInvariant(),
+        ['O'] = (svo, _) => svo.Obfuscated(),
     };
 
     /// <summary>Gets an XML string representation of the IBAN.</summary>
@@ -166,7 +192,7 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
     {
         result = default;
 
-        if (s is { Length: >= 12 } && IbanParser.Parse(s.CharSpan()) is { } iban)
+        if (s is { } && IbanParser.Parse(s) is { } iban)
         {
             result = new(iban);
             return true;
@@ -178,7 +204,7 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
             {
                 return true;
             }
-            if (str.IsUnknown(provider))
+            else if (str.IsUnknown(provider))
             {
                 result = Unknown;
                 return true;
@@ -192,9 +218,9 @@ public readonly partial struct InternationalBankAccountNumber : IXmlSerializable
 
     /// <summary>A list with countries supporting IBAN.</summary>
     public static readonly IReadOnlyCollection<Country> Supported = new ReadOnlyCollection<Country>(
-        IbanParser.Parsers
-            .OfType<BbanParser>()
-            .Select(p => p.Country)
-            .Where(c => c.IsKnown)
-            .ToList());
+    [
+        .. Bbans.All
+        .Where(d => d is { IsGeneric: false, Pattern: not null })
+        .Select(d => CountryData.All[d.Id].Country),
+    ]);
 }

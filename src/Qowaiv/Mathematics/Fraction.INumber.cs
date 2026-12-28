@@ -3,10 +3,10 @@ namespace Qowaiv.Mathematics;
 public readonly partial struct Fraction
 {
     /// <summary>Pluses the fraction.</summary>
-    public static Fraction operator +(Fraction fraction) => fraction;
+    public static Fraction operator +(Fraction value) => value;
 
     /// <summary>Negates the fraction.</summary>
-    public static Fraction operator -(Fraction fraction) => New(-fraction.numerator, fraction.denominator);
+    public static Fraction operator -(Fraction value) => New(-value.numerator, value.denominator);
 
     /// <summary>Increases the fraction with one.</summary>
     public static Fraction operator ++(Fraction value) => value + One;
@@ -30,13 +30,13 @@ public readonly partial struct Fraction
     public static Fraction operator *(int left, Fraction right) => Create(left) * right;
 
     /// <summary>Divide the fraction by a specified factor.</summary>
-    public static Fraction operator /(Fraction fraction, Fraction factor) => fraction * factor.Inverse();
+    public static Fraction operator /(Fraction left, Fraction right) => left * right.Inverse();
 
     /// <summary>Divide the fraction by a specified factor.</summary>
-    public static Fraction operator /(Fraction fraction, long factor) => fraction * New(1, factor);
+    public static Fraction operator /(Fraction left, long right) => left * New(1, right);
 
     /// <summary>Divide the fraction by a specified factor.</summary>
-    public static Fraction operator /(Fraction fraction, int factor) => fraction * New(1, factor);
+    public static Fraction operator /(Fraction left, int right) => left * New(1, right);
 
     /// <summary>Divide the fraction by a specified factor.</summary>
     public static Fraction operator /(long number, Fraction factor) => Create(number) * factor.Inverse();
@@ -75,13 +75,13 @@ public readonly partial struct Fraction
     public static Fraction operator -(int left, Fraction right) => Create(left) - right;
 
     /// <summary>Gets the remainder of the fraction.</summary>
-    public static Fraction operator %(Fraction fraction, Fraction divider) => fraction.Modulo(divider);
+    public static Fraction operator %(Fraction left, Fraction right) => left.Modulo(right);
 
     /// <summary>Gets the remainder of the fraction.</summary>
-    public static Fraction operator %(Fraction fraction, int divider) => fraction % Create(divider);
+    public static Fraction operator %(Fraction left, int right) => left % Create(right);
 
     /// <summary>Gets the remainder of the fraction.</summary>
-    public static Fraction operator %(Fraction fraction, long divider) => fraction % Create(divider);
+    public static Fraction operator %(Fraction left, long right) => left % Create(right);
 
     /// <summary>Gets the remainder of the fraction.</summary>
     public static Fraction operator %(int number, Fraction divider) => Create(number) % divider;
@@ -93,7 +93,7 @@ public readonly partial struct Fraction
     [Pure]
     private Fraction Multiply(Fraction factor)
     {
-        if (IsZero() || factor.IsZero()) return Zero;
+        if (IsZero || factor.IsZero) return Zero;
         else
         {
             var sign = Sign() * factor.Sign();
@@ -113,8 +113,8 @@ public readonly partial struct Fraction
     [Pure]
     private Fraction Add(Fraction other)
     {
-        if (IsZero()) return other;
-        else if (other.IsZero()) return this;
+        if (IsZero) return other;
+        else if (other.IsZero) return this;
         else
         {
             long d0 = denominator;
@@ -137,9 +137,9 @@ public readonly partial struct Fraction
     [Pure]
     private Fraction Modulo(Fraction divider)
     {
-        if (divider.IsZero()) throw new DivideByZeroException();
+        if (divider.IsZero) throw new DivideByZeroException();
 
-        if (IsZero()) return Zero;
+        if (IsZero) return Zero;
         else
         {
             long d0 = denominator;
@@ -159,7 +159,7 @@ public readonly partial struct Fraction
     }
 }
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 
 public readonly partial struct Fraction : INumber<Fraction>
     , IAdditionOperators<Fraction, long, Fraction>, ISubtractionOperators<Fraction, long, Fraction>
@@ -264,15 +264,12 @@ public readonly partial struct Fraction : INumber<Fraction>
     static Fraction INumberBase<Fraction>.MaxMagnitudeNumber(Fraction x, Fraction y) => MaxMagnitude(x, y);
 
     [Pure]
-    private static Fraction MaxMagnitude(Fraction x, Fraction y)
+    private static Fraction MaxMagnitude(Fraction x, Fraction y) => (x.Abs(), y.Abs()) switch
     {
-        var ax = x.Abs();
-        var ay = y.Abs();
-
-        if (ax > ay) return x;
-        else if (ax == ay) return x < Zero ? y : x;
-        else return y;
-    }
+        var (ax, ay) when ax > ay => x,
+        var (ax, ay) when ax == ay => x < Zero ? y : x,
+        _ => y,
+    };
 
     /// <inheritdoc />
     [Pure]
@@ -283,15 +280,12 @@ public readonly partial struct Fraction : INumber<Fraction>
     static Fraction INumberBase<Fraction>.MinMagnitudeNumber(Fraction x, Fraction y) => MinMagnitude(x, y);
 
     [Pure]
-    private static Fraction MinMagnitude(Fraction x, Fraction y)
+    private static Fraction MinMagnitude(Fraction x, Fraction y) => (x.Abs(), y.Abs()) switch
     {
-        var ax = x.Abs();
-        var ay = y.Abs();
-
-        if (ax < ay) return x;
-        else if (ax == ay) return x < Zero ? x : y;
-        else return y;
-    }
+        var (ax, ay) when ax < ay => x,
+        var (ax, ay) when ax == ay => x < Zero ? x : y,
+        _ => y,
+    };
 
     /// <inheritdoc />
     bool ISpanFormattable.TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)

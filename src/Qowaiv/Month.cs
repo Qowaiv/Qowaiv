@@ -3,15 +3,25 @@ using Qowaiv.Globalization;
 namespace Qowaiv;
 
 /// <summary>Represents a month.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All, typeof(byte))]
-[OpenApiDataType(description: "Month(-only) notation.", example: "Jun", type: "string", format: "month", nullable: true, @enum: "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec,?")]
+[OpenApiDataType(
+    description: "Month(-only) notation.",
+    example: "Jun",
+    type: "string",
+    format: "month",
+    @enum: "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec,?")]
 [TypeConverter(typeof(MonthTypeConverter))]
-#if NET6_0_OR_GREATER
+#if !NETSTANDARD2_0
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.MonthJsonConverter))]
 #endif
-public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatable<Month>, IComparable, IComparable<Month>
+public readonly partial struct Month :
+    IXmlSerializable,
+    IFormattable,
+    IEquatable<Month>,
+    IComparable,
+    IComparable<Month>,
+    IEnumerated<Month>
 {
     /// <summary>Represents an unknown (but set) month.</summary>
     public static Month Unknown => new(byte.MaxValue);
@@ -52,9 +62,8 @@ public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatabl
     /// <summary>Represents December (12).</summary>
     public static Month December /*..*/ => new(12);
 
-    /// <summary>Represents all months (January till December).</summary>
-    public static IReadOnlyList<Month> All { get; } =
-    [
+    /// <inheritdoc cref="DefinedValues" />
+    public static IReadOnlyCollection<Month> All { get; } = frozen(
         January,
         February,
         March,
@@ -66,8 +75,10 @@ public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatabl
         September,
         October,
         November,
-        December,
-    ];
+        December);
+
+    /// <summary>Represents all months (January till December).</summary>
+    public static IReadOnlyCollection<Month> DefinedValues => All;
 
     /// <summary>Gets the full name of the month.</summary>
     public string FullName => GetFullName(formatProvider: null);
@@ -79,15 +90,15 @@ public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatabl
     [Pure]
     public string GetFullName(IFormatProvider? formatProvider)
         => IsEmptyOrUnknown()
-        ? ToDefaultString()
-        : (formatProvider as CultureInfo ?? CultureInfo.CurrentCulture).DateTimeFormat.GetMonthName(m_Value);
+            ? ToDefaultString()
+            : (formatProvider as CultureInfo ?? CultureInfo.CurrentCulture).DateTimeFormat.GetMonthName(m_Value);
 
     /// <summary>Gets the short name of the month.</summary>
     [Pure]
     public string GetShortName(IFormatProvider? formatProvider)
         => IsEmptyOrUnknown()
-        ? ToDefaultString()
-        : (formatProvider as CultureInfo ?? CultureInfo.CurrentCulture).DateTimeFormat.GetAbbreviatedMonthName(m_Value);
+            ? ToDefaultString()
+            : (formatProvider as CultureInfo ?? CultureInfo.CurrentCulture).DateTimeFormat.GetAbbreviatedMonthName(m_Value);
 
     /// <summary>Returns the number of days for the month.</summary>
     /// <param name="year">
@@ -98,9 +109,9 @@ public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatabl
     /// </remarks>
     [Pure]
     public int Days(Year year)
-        => year.IsEmptyOrUnknown() || IsEmptyOrUnknown()
-        ? -1
-        : DateTime.DaysInMonth((int)year, m_Value);
+        => IsKnown && year.IsKnown
+            ? DateTime.DaysInMonth((int)year, m_Value)
+            : -1;
 
     /// <summary>Deserializes the month from a JSON number.</summary>
     /// <param name="json">
@@ -151,8 +162,8 @@ public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatabl
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault("f"), formatProvider, FormatTokens);
 
     /// <summary>Gets an XML string representation of the month.</summary>
     [Pure]
@@ -166,8 +177,8 @@ public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatabl
     {
         { 'f', (svo, provider) => svo.GetFullName(provider) },
         { 's', (svo, provider) => svo.GetShortName(provider) },
-        { 'M', (svo, provider) => svo.IsEmptyOrUnknown() ? svo.ToDefaultString() : svo.m_Value.ToString("0", provider) },
-        { 'm', (svo, provider) => svo.IsEmptyOrUnknown() ? svo.ToDefaultString() : svo.m_Value.ToString("00", provider) },
+        { 'M', (svo, provider) => svo.IsKnown ? svo.m_Value.ToString("0", provider) : svo.ToDefaultString() },
+        { 'm', (svo, provider) => svo.IsKnown ? svo.m_Value.ToString("00", provider) : svo.ToDefaultString() },
     };
 
     /// <summary>Casts a month to a System.Int32.</summary>
@@ -177,19 +188,20 @@ public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatabl
     public static explicit operator Month(int val) => Cast.Primitive<int, Month>(TryCreate, val);
 
     /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
-    public static bool operator <(Month l, Month r) => HaveValue(l, r) && l.CompareTo(r) < 0;
+    public static bool operator <(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) < 0;
 
     /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
-    public static bool operator >(Month l, Month r) => HaveValue(l, r) && l.CompareTo(r) > 0;
+    public static bool operator >(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) > 0;
 
     /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
-    public static bool operator <=(Month l, Month r) => HaveValue(l, r) && l.CompareTo(r) <= 0;
+    public static bool operator <=(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) <= 0;
 
     /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
-    public static bool operator >=(Month l, Month r) => HaveValue(l, r) && l.CompareTo(r) >= 0;
+    public static bool operator >=(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) >= 0;
 
     [Pure]
-    private static bool HaveValue(Month l, Month r) => !l.IsEmptyOrUnknown() && !r.IsEmptyOrUnknown();
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool AreKnown(Month l, Month r) => l.IsKnown && r.IsKnown;
 
     /// <summary>Converts the string to a month.
     /// A return value indicates whether the conversion succeeded.
@@ -242,8 +254,8 @@ public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatabl
     [Pure]
     public static Month Create(int? val)
         => TryCreate(val, out Month result)
-        ? result
-        : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionMonth);
+            ? result
+            : throw new ArgumentOutOfRangeException(nameof(val), QowaivMessages.FormatExceptionMonth);
 
     /// <summary>Creates a month from a Byte.
     /// A return value indicates whether the conversion succeeded.
@@ -257,8 +269,8 @@ public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatabl
     [Pure]
     public static Month TryCreate(int? val)
         => TryCreate(val, out Month result)
-        ? result
-        : default;
+            ? result
+            : default;
 
     /// <summary>Creates a month from a Byte.
     /// A return value indicates whether the creation succeeded.
@@ -296,33 +308,36 @@ public readonly partial struct Month : IXmlSerializable, IFormattable, IEquatabl
 
     private sealed class MonthValues : LocalizedValues<byte>
     {
-        public MonthValues() : base(new()
+        [Pure]
+        protected override Dictionary<string, byte> Init() => new()
         {
-            { "JAN", 01 }, { "JANUARY", 1 },
-            { "FEB", 02 }, { "FEBRUARY", 2 },
-            { "MAR", 03 }, { "MARCH", 3 },
-            { "APR", 04 }, { "APRIL", 4 },
-            { "MAY", 05 },
-            { "JUN", 06 }, { "JUNE", 6 },
-            { "JUL", 07 }, { "JULY", 7 },
-            { "AUG", 08 }, { "AUGUST", 8 },
-            { "SEP", 09 }, { "SEPTEMBER", 9 },
-            { "OCT", 10 }, { "OCTOBER", 10 },
-            { "NOV", 11 }, { "NOVEMBER", 11 },
-            { "DEC", 12 }, { "DECEMBER", 12 },
-        })
-        { }
+            ["JAN"] = 01, ["JANUARY"] = 1,
+            ["FEB"] = 02, ["FEBRUARY"] = 2,
+            ["MAR"] = 03, ["MARCH"] = 3,
+            ["APR"] = 04, ["APRIL"] = 4,
+            ["MAY"] = 05,
+            ["JUN"] = 06, ["JUNE"] = 6,
+            ["JUL"] = 07, ["JULY"] = 7,
+            ["AUG"] = 08, ["AUGUST"] = 8,
+            ["SEP"] = 09, ["SEPTEMBER"] = 9,
+            ["OCT"] = 10, ["OCTOBER"] = 10,
+            ["NOV"] = 11, ["NOVEMBER"] = 11,
+            ["DEC"] = 12, ["DECEMBER"] = 12,
+        };
 
-        protected override void AddCulture(CultureInfo culture)
+        [Pure]
+        protected override Dictionary<string, byte> AddCulture(CultureInfo culture)
         {
+            var local = new Dictionary<string, byte>();
             foreach (var month in All)
             {
-                var m = (byte)month;
+                var m = (byte)(int)month;
                 var full = culture.DateTimeFormat.GetAbbreviatedMonthName(m).Unify();
                 var shrt = culture.DateTimeFormat.GetMonthName(m).Unify();
-                this[culture][full] = m;
-                this[culture][shrt] = m;
+                local[full] = m;
+                local[shrt] = m;
             }
+            return local;
         }
     }
 }

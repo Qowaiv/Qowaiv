@@ -1,44 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <Import Project="../../props/nopackage.props" />
+  <Import Project="../../props/specs.props" />
 
-  <PropertyGroup>
-    <Nullable>enable</Nullable>
-    <IsTestProject>true</IsTestProject>
-    <TargetFrameworks>net5.0;net6.0;net8.0;net9.0</TargetFrameworks>
-    <DefineConstants>CONTRACTS_FULL</DefineConstants>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <Compile Include="../../src/Qowaiv/Text/ASCII.cs" Link="Qowaiv.Internal/Text/ASCII.cs" />
-    <Compile Include="../../src/Qowaiv/Text/CharBuffer.cs" Link="Qowaiv.Internal/Text/CharBuffer.cs" />
-    <Compile Include="../../src/Qowaiv/Text/CharBuffer.String.cs" Link="Qowaiv.Internal/Text/CharBuffer.String.cs" />
-    <Compile Include="../../src/Qowaiv/Text/CharBuffer.ToNonDiacritic.cs" Link="Qowaiv.Internal/Text/CharBuffer.ToNonDiacritic.cs" />
-    <Compile Include="../../src/Qowaiv/Text/CharBuffer.Transform.cs" Link="Qowaiv.Internal/Text/CharBuffer.Transform.cs" />
-    <Compile Include="../../src/Qowaiv/Text/CharrBufferExtensions.cs" Link="Qowaiv.Internal/Text/CharrBufferExtensions.cs" />
-  </ItemGroup>
-
-  <ItemGroup Label="Test Tools">
-    <PackageReference Include="FluentAssertions" />
-    <PackageReference Include="NUnit" />
-  </ItemGroup>
-
-  <ItemGroup Label="Build Tools">
-    <PackageReference Include="coverlet.collector" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" PrivateAssets="all" />
-    <PackageReference Include="NUnit3TestAdapter" PrivateAssets="all" />
-  </ItemGroup>
-
-  <!-- We do not want to report on this during a PR/Release build. -->
-  <ItemGroup Label="Analyzers" Condition="'$(Configuration)' == 'DEBUG'">
-    <PackageReference Include="FluentAssertions.Analyzers" PrivateAssets="all" />
-    <PackageReference Include="NUnit.Analyzers" PrivateAssets="all" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="../../src/Qowaiv/Qowaiv.csproj" />
-    <ProjectReference Include="../../src/Qowaiv.Data.SqlClient/Qowaiv.Data.SqlClient.csproj" />
-    <ProjectReference Include="../../src/Qowaiv.Diagnostics.Contracts/Qowaiv.Diagnostics.Contracts.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  <ItemGroup Label="Projects under test">
+    <ProjectReference Include="../../src/Qowaiv.CodeGeneration.SingleValueObjects/Qowaiv.CodeGeneration.SingleValueObjects.csproj" />
     <ProjectReference Include="../../src/Qowaiv.TestTools/Qowaiv.TestTools.csproj" />
   </ItemGroup>
 

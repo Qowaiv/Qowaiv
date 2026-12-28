@@ -50,7 +50,7 @@ public partial struct InternetMediaType : IUnknown<InternetMediaType>
 }
 
 public partial struct InternetMediaType : IEquatable<InternetMediaType>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<InternetMediaType, InternetMediaType, bool>
 #endif
 {
@@ -79,7 +79,7 @@ public partial struct InternetMediaType : IEquatable<InternetMediaType>
 }
 
 public partial struct InternetMediaType : IComparable, IComparable<InternetMediaType>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IComparisonOperators<InternetMediaType, InternetMediaType, bool>
 #endif
 {
@@ -108,7 +108,6 @@ public partial struct InternetMediaType : IComparable, IComparable<InternetMedia
     /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
     public static bool operator >=(InternetMediaType l, InternetMediaType r) => l.CompareTo(r) >= 0;
 }
-
 public partial struct InternetMediaType : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the Internet media type.</summary>
@@ -129,28 +128,6 @@ public partial struct InternetMediaType : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct InternetMediaType : ISerializable
-{
-    /// <summary>Initializes a new instance of the Internet media type based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private InternetMediaType(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(string)) is string val ? val : default(string);
-    }
-
-    /// <summary>Adds the underlying property of the Internet media type to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct InternetMediaType
 {
     /// <summary>Creates the Internet media type from a JSON string.</summary>
@@ -163,7 +140,6 @@ public partial struct InternetMediaType
     [Pure]
     public static InternetMediaType FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct InternetMediaType : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the Internet media type.</summary>
@@ -190,9 +166,8 @@ public partial struct InternetMediaType : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct InternetMediaType
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<InternetMediaType>
 #endif
 {

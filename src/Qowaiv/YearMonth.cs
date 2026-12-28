@@ -1,12 +1,11 @@
 namespace Qowaiv;
 
 /// <summary>Represents a year-month.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All ^ SingleValueStaticOptions.HasEmptyValue ^ SingleValueStaticOptions.HasUnknownValue, typeof(int))]
 [OpenApiDataType(description: "Date notation with month precision.", example: "2017-06", type: "string", format: "year-month", pattern: "[0-9]{4}-(0?[1-9]|1[0-2])")]
 [TypeConverter(typeof(YearMonthTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.YearMonthJsonConverter))]
 #endif
 public readonly partial struct YearMonth : IXmlSerializable, IFormattable, IEquatable<YearMonth>, IComparable, IComparable<YearMonth>
@@ -150,7 +149,7 @@ public readonly partial struct YearMonth : IXmlSerializable, IFormattable, IEqua
 
     /// <summary>Returns a formatted <see cref="string" /> that represents the year-month.</summary>
     /// <param name="format">
-    /// The format that this describes the formatting.
+    /// The string that describes the formatting.
     /// </param>
     /// <param name="formatProvider">
     /// The format provider.
@@ -179,10 +178,10 @@ public readonly partial struct YearMonth : IXmlSerializable, IFormattable, IEqua
     /// <summary>Adds a number of months to the year-month.</summary>
     public static YearMonth operator +(YearMonth date, MonthSpan months) => date.Add(months);
 
-    /// <summary>Subtracts a number of months to the year-month.</summary>
+    /// <summary>Subtracts a number of months from the year-month.</summary>
     public static YearMonth operator -(YearMonth date, MonthSpan months) => date.Add(-months);
 
-    /// <summary>Determines the duretion between the left and the right year-month.</summary>
+    /// <summary>Determines the duration between the left and the right year-month.</summary>
     public static MonthSpan operator -(YearMonth l, YearMonth r) => MonthSpan.FromMonths(l.m_Value - r.m_Value);
 
     /// <summary>Casts a year-month to a date.</summary>
@@ -206,7 +205,7 @@ public readonly partial struct YearMonth : IXmlSerializable, IFormattable, IEqua
     /// <summary>Adds one month to the year-month.</summary>
     public static YearMonth operator ++(YearMonth date) => date.AddMonths(+1);
 
-    /// <summary>Subtracts one month to the year-month.</summary>
+    /// <summary>Subtracts one month from the year-month.</summary>
     public static YearMonth operator --(YearMonth date) => date.AddMonths(-1);
 
     /// <summary>Converts the string to a year-month.
@@ -262,16 +261,10 @@ public readonly partial struct YearMonth : IXmlSerializable, IFormattable, IEqua
     }
 
     [Pure]
-    private static int Create(int year, int month)
+    private static int Create(int year, int month) => (year, month) switch
     {
-        if (year < 1 || year > 9999)
-        {
-            throw new ArgumentOutOfRangeException(nameof(year), QowaivMessages.ArgumentOutOfRange_YearMonth);
-        }
-        if (month < 1 || month > 12)
-        {
-            throw new ArgumentOutOfRangeException(nameof(month), QowaivMessages.ArgumentOutOfRange_YearMonth);
-        }
-        return ((year - 1) * MonthsPerYear) + month - 1;
-    }
+        (< 1 or > 9999, _) => throw new ArgumentOutOfRangeException(nameof(year), QowaivMessages.ArgumentOutOfRange_YearMonth),
+        (_, < 1 or > 12) => throw new ArgumentOutOfRangeException(nameof(month), QowaivMessages.ArgumentOutOfRange_YearMonth),
+        _ => ((year - 1) * MonthsPerYear) + month - 1,
+    };
 }

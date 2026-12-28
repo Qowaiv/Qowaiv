@@ -1,7 +1,7 @@
 namespace Qowaiv.Globalization;
 
 /// <summary>Represents country specific postal code information.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 public sealed partial class PostalCodeCountryInfo
 {
     /// <summary>Initializes a new instance of the <see cref="PostalCodeCountryInfo" /> class.</summary>
@@ -50,9 +50,9 @@ public sealed partial class PostalCodeCountryInfo
     [Pure]
     public bool IsValid(string? postalcode)
         => HasPostalCode
-        ? !string.IsNullOrEmpty(postalcode)
-            && postalcode.Unify().Matches(ValidationPattern!)
-        : string.IsNullOrEmpty(postalcode);
+            ? !string.IsNullOrEmpty(postalcode)
+                && postalcode.Unify().Matches(ValidationPattern!)
+            : string.IsNullOrEmpty(postalcode);
 
     /// <summary>Formats the postal code.</summary>
     /// <param name="postalcode">
@@ -66,25 +66,23 @@ public sealed partial class PostalCodeCountryInfo
     /// for the country.
     /// </remarks>
     [Pure]
-    public string Format(string postalcode)
+    public string Format(string postalcode) => FormattingSearchPattern switch
     {
-        if (FormattingSearchPattern is { } && IsValid(postalcode))
-        {
-            return FormattingSearchPattern.Replace(postalcode, FormattingReplacePattern ?? string.Empty);
-        }
-        else if (Unknown.IsUnknown(postalcode, CultureInfo.InvariantCulture))
-        {
-            return "?";
-        }
-        else return postalcode ?? string.Empty;
-    }
+        { } when IsValid(postalcode)
+            => FormattingSearchPattern.Replace(postalcode, FormattingReplacePattern ?? string.Empty),
+
+        _ when Unknown.TryParse(postalcode, CultureInfo.InvariantCulture, out _)
+            => "?",
+
+        _ => postalcode ?? string.Empty,
+    };
 
     /// <summary>Gets the single value if supported, otherwise string.Empty.</summary>
     [Pure]
     public string GetSingleValue()
         => IsSingleValue && FormattingReplacePattern is { }
-        ? FormattingReplacePattern
-        : string.Empty;
+            ? FormattingReplacePattern
+            : string.Empty;
 
     /// <summary>Returns a <see cref="string" /> that represents the current postal code country info for debug purposes.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -137,19 +135,35 @@ public sealed partial class PostalCodeCountryInfo
     [Pure]
     public static PostalCodeCountryInfo GetInstance(Country country)
         => Instances.TryGetValue(country, out var instance)
-        ? instance
-        : new(country, null, null, null, false);
+            ? instance
+            : new(country, null, null, null, false);
 
     /// <summary>Creates a new instance.</summary>
     /// <remarks>
     /// Used for initializing the Instances dictionary.
     /// </remarks>
     [Pure]
-    private static PostalCodeCountryInfo New(Country country, string validation, string? search = null, string? replace = null, bool isSingle = false)
+    private static PostalCodeCountryInfo New(
+        Country country,
+        [StringSyntax(StringSyntaxAttribute.Regex)] string validation,
+        [StringSyntax(StringSyntaxAttribute.Regex)] string? search = null,
+        [StringSyntax(StringSyntaxAttribute.Regex)] string? replace = null,
+        bool isSingle = false)
         => new(
             country: country,
             validationPattern: new(validation, RegOptions.WithBackTracking, RegOptions.Timeout),
             formattingSearchPattern: string.IsNullOrEmpty(search) ? null : new(search, RegOptions.Default, RegOptions.Replacement),
             formattingReplacePattern: replace,
             isSingleValue: isSingle);
+
+    [Pure]
+    private static CountryLookup<PostalCodeCountryInfo> Init(params IEnumerable<PostalCodeCountryInfo> infos)
+    {
+        var lookup = new PostalCodeCountryInfo[CountryId.MaxSize];
+
+        foreach (var info in infos)
+            lookup[(int)CountryId.New(info.Country)] = info;
+
+        return new(lookup);
+    }
 }

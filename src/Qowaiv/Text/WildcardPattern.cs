@@ -1,9 +1,8 @@
 namespace Qowaiv.Text;
 
 /// <summary>Represents a wildcard pattern.</summary>
-[Serializable]
-[DebuggerDisplay("{DebuggerDisplay}")]
-public class WildcardPattern : ISerializable
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
+public class WildcardPattern
 {
     /// <summary>Initializes a new instance of the <see cref="WildcardPattern" /> class.</summary>
     /// <remarks>
@@ -59,23 +58,6 @@ public class WildcardPattern : ISerializable
         }
     }
 
-    /// <summary>Initializes a new instance of the <see cref="WildcardPattern" /> class.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    protected WildcardPattern(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        Options = (WildcardPatternOptions)info.GetInt32("Options");
-        Pattern = GuardPattern(info.GetString("Pattern"), Options);
-        ComparisonType = (StringComparison)info.GetInt32("ComparisonType");
-
-        if (Options.HasFlag(WildcardPatternOptions.SqlWildcards))
-        {
-            SingleChar = '_';
-            MultipleChars = '%';
-        }
-    }
-
     private static string GuardPattern(string? pattern, WildcardPatternOptions options)
     {
         pattern = Guard.NotNullOrEmpty(pattern);
@@ -92,26 +74,6 @@ public class WildcardPattern : ISerializable
             throw new ArgumentException(QowaivMessages.ArgumentException_InvalidWildcardPattern, nameof(pattern));
         }
         return pattern;
-    }
-
-    /// <summary>Adds the underlying property of a wild card pattern to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context) { GetObjectData(info, context); }
-
-    /// <summary>Adds the underlying property of a wild card pattern to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    /// <remarks>
-    /// this is used by ISerializable.GetObjectData() so that it can be
-    /// changed by derived classes.
-    /// </remarks>
-    protected virtual void GetObjectData(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        info.AddValue("Pattern", Pattern);
-        info.AddValue("Options", (int)Options);
-        info.AddValue("ComparisonType", (int)ComparisonType);
     }
 
     /// <summary>The wildcard pattern options.</summary>
@@ -140,9 +102,9 @@ public class WildcardPattern : ISerializable
 
     /// <summary>Returns true if the case should be ignored, otherwise false.</summary>
     protected bool IgnoreCase
-        => ComparisonType == StringComparison.CurrentCultureIgnoreCase
-        || ComparisonType == StringComparison.InvariantCultureIgnoreCase
-        || ComparisonType == StringComparison.OrdinalIgnoreCase;
+        => ComparisonType is StringComparison.CurrentCultureIgnoreCase
+        or StringComparison.InvariantCultureIgnoreCase
+        or StringComparison.OrdinalIgnoreCase;
 
     /// <summary>Indicates whether the wildcard pattern finds a match in the specified input string.</summary>
     /// <param name="input">
@@ -221,11 +183,8 @@ public class WildcardPattern : ISerializable
             }
             return true;
         }
-        else if (pattern.IsEnd())
-        {
-            return false;
-        }
-        else return MatchChar(pattern, input);
+        else return !pattern.IsEnd()
+            && MatchChar(pattern, input);
 
         bool IsTrailing(char ch)
             => ch == MultipleChars
@@ -233,27 +192,22 @@ public class WildcardPattern : ISerializable
     }
 
     [Pure]
-    private bool MatchChar(Substring pattern, Substring input)
+    private bool MatchChar(Substring pattern, Substring input) => pattern.Ch switch
     {
         // If there is *, then there are two possibilities:
         // - We consider current character of second string.
-        // - We ignore current character of second string.
-        if (pattern.Ch == MultipleChars)
-        {
-            return Match(pattern.Next(), input) || Match(pattern, input.Next());
-        }
+        // - We ignore current character of second string./
+        var c when c == MultipleChars => Match(pattern.Next(), input) || Match(pattern, input.Next()),
 
         // If the first string contains '?'.
-        else if (pattern.Ch == SingleChar)
-        {
-            return Options.HasFlag(WildcardPatternOptions.SingleOrTrailing)
-                ? Match(pattern.Next(), input) || Match(pattern.Next(), input.Next())
-                : Match(pattern.Next(), input.Next());
-        }
+        var c when c == SingleChar && Options.HasFlag(WildcardPatternOptions.SingleOrTrailing)
+            => Match(pattern.Next(), input) || Match(pattern.Next(), input.Next()),
+
+        var c when c == SingleChar => Match(pattern.Next(), input.Next()),
 
         // If the current characters of both strings match.
-        else return Equals(pattern.Ch, input.Ch) && Match(pattern.Next(), input.Next());
-    }
+        _ => Equals(pattern.Ch, input.Ch) && Match(pattern.Next(), input.Next()),
+    };
 
     [Pure]
     private bool Equals(char l, char r)

@@ -1,6 +1,6 @@
 using System.Reflection;
 
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 using System.Text.Json;
 #endif
 
@@ -9,12 +9,12 @@ namespace Qowaiv.TestTools;
 /// <summary>Helper class for testing JSON conversion.</summary>
 public static class JsonTester
 {
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
     /// <summary>Reads the JSON using System.Text.Json.</summary>
     [Pure]
-    public static T? Read_System_Text_JSON<T>(object? val)
+    public static T? Read_System_Text_JSON<T>(object? val, JsonSerializerOptions? options = null)
     {
-        return JsonSerializer.Deserialize<T>(ToString(val));
+        return JsonSerializer.Deserialize<T>(ToString(val), options);
 
         static string ToString(object? val)
             => val switch
@@ -33,24 +33,22 @@ public static class JsonTester
     /// <see cref="JsonSerializer.SerializeToElement(object?, Type, JsonSerializerOptions?)" /> is only available in .NET 6.0.
     /// </remarks>
     [Pure]
-    public static object? Write_System_Text_JSON(object? svo)
-    {
-        var json = JsonSerializer.SerializeToElement(svo);
-
-        if (json.ValueKind == JsonValueKind.String) return json.GetString();
-        else if (json.ValueKind == JsonValueKind.Number)
+    public static object? Write_System_Text_JSON(object? svo, JsonSerializerOptions? options = null)
+        => JsonSerializer.SerializeToElement(svo, options) switch
         {
-            if (json.TryGetInt32(out var int32)) return int32;
-            else if (json.TryGetInt64(out var int64)) return int64;
-            else if (json.TryGetDouble(out var number)) return number;
-            else return null;
-        }
-        else return null;
-    }
-
+            { ValueKind: JsonValueKind.String } json => json.GetString(),
+            { ValueKind: JsonValueKind.Number } json => json switch
+            {
+                _ when json.TryGetInt32(out var num) => num,
+                _ when json.TryGetInt64(out var num) => num,
+                _ when json.TryGetDouble(out var num) => num,
+                _ => null,
+            },
+            _ => null,
+        };
 #endif
 
-    /// <summary>Applies multiple FromJson scenario's.</summary>
+    /// <summary>Applies multiple FromJson scenarios.</summary>
     [Pure]
     public static T? Read<T>(object? val)
     {
@@ -93,5 +91,5 @@ public static class JsonTester
     private static bool ToJson(MethodInfo method)
         => method.Name == nameof(ToJson)
         && method.GetParameters().Length == 0
-        && method.ReturnType != null;
+        && method.ReturnType != typeof(void);
 }

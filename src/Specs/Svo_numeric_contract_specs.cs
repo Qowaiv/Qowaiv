@@ -1,0 +1,352 @@
+using System.Linq;
+
+namespace Qowaiv.UnitTestsSVO_numeric_contract_specs;
+
+public class Numeric_SVOs_Define
+{
+    internal const BindingFlags NonPublicInstance = BindingFlags.NonPublic | BindingFlags.Instance;
+    internal const BindingFlags PublicInstance = BindingFlags.Public | BindingFlags.Instance;
+    internal const BindingFlags PublicStatic = BindingFlags.Public | BindingFlags.Static;
+
+    [Test]
+    [Arguments(typeof(Amount))]
+    [Arguments(typeof(Money))]
+    [Arguments(typeof(Percentage))]
+    [Arguments(typeof(StreamSize))]
+    public void Abs(Type svo)
+    {
+        //Math.Abs
+        var methods = svo?
+            .GetMethods(PublicInstance)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Abs))
+            .SelectParameters()
+            .Where(pars => pars.Length == 0)
+            .ToArray();
+
+        methods.Should().ContainSingle();
+    }
+
+    [Test]
+    [Arguments(typeof(Money))]
+    [Arguments(typeof(StreamSize))]
+    public void Plus(Type svo)
+    {
+        var methods = svo
+            .GetMethods(NonPublicInstance)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Plus))
+            .SelectParameters()
+            .Where(pars => pars.Length == 0)
+            .ToArray();
+
+        var operators = svo
+            .GetMethods(PublicStatic)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .IsOperator("UnaryPlus")
+            .SelectParameters()
+            .Where(pars => pars.Length == 1 && pars[0] == svo)
+            .ToArray();
+
+        methods.Should().ContainSingle();
+        operators.Should().ContainSingle();
+    }
+
+    [Test]
+    [Arguments(typeof(Money))]
+    [Arguments(typeof(StreamSize))]
+    public void Negate(Type svo)
+    {
+        var methods = svo
+            .GetMethods(NonPublicInstance)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Negate))
+            .SelectParameters()
+            .Where(pars => pars.Length == 0)
+            .ToArray();
+
+        var operators = svo
+            .GetMethods(PublicStatic)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .IsOperator("UnaryNegation")
+            .SelectParameters()
+            .Where(pars => pars.Length == 1 && pars[0] == svo)
+            .ToArray();
+
+        methods.Should().ContainSingle();
+        operators.Should().ContainSingle();
+    }
+
+    [Test]
+    [Arguments(typeof(Money))]
+    [Arguments(typeof(StreamSize))]
+    public void Increment(Type svo)
+    {
+        var methods = svo
+            .GetMethods(NonPublicInstance)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Increment))
+            .SelectParameters()
+            .Where(pars => pars.Length == 0)
+            .ToArray();
+
+        var operators = svo
+            .GetMethods(PublicStatic)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .IsOperator(nameof(Increment))
+            .SelectParameters()
+            .Where(pars => pars.Length == 1 && pars[0] == svo)
+            .ToArray();
+
+        methods.Should().ContainSingle();
+        operators.Should().ContainSingle();
+    }
+
+    [Test]
+    [Arguments(typeof(Money))]
+    [Arguments(typeof(StreamSize))]
+    public void Decrement(Type svo)
+    {
+        var methods = svo
+            .GetMethods(NonPublicInstance)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Decrement))
+            .SelectParameters()
+            .Where(pars => pars.Length == 0)
+            .ToArray();
+
+        var operators = svo
+            .GetMethods(PublicStatic)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .IsOperator(nameof(Decrement))
+            .SelectParameters()
+            .Where(pars => pars.Length == 1 && pars[0] == svo)
+            .ToArray();
+
+        methods.Should().ContainSingle();
+        operators.Should().ContainSingle();
+    }
+
+    [Test]
+    [Arguments(typeof(Money), typeof(Money), typeof(Percentage))]
+    [Arguments(typeof(StreamSize), typeof(StreamSize), typeof(Percentage))]
+    public void Add(Type svo, params Type[] expected)
+    {
+        var methods = svo
+            .GetMethods(PublicInstance)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Add))
+            .SelectParameters()
+            .Where(pars => pars.Length == 1)
+            .Select(pars => pars[0])
+            .ToArray();
+
+        var operators = svo
+            .GetMethods(PublicStatic)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .IsOperator("Addition")
+            .SelectParameters()
+            .Where(pars => pars.Length == 2 && pars[0] == svo)
+            .Select(pars => pars[1])
+            .ToArray();
+
+        methods.Should().BeEquivalentTo(expected);
+        operators.Should().BeEquivalentTo(expected);
+    }
+
+    [Test]
+    [Arguments(typeof(Money), typeof(Money), typeof(Percentage))]
+    [Arguments(typeof(StreamSize), typeof(StreamSize), typeof(Percentage))]
+    public void Subtract(Type svo, params Type[] expected)
+    {
+        var methods = svo
+            .GetMethods(PublicInstance)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Subtract))
+            .SelectParameters()
+            .Where(pars => pars.Length == 1)
+            .Select(pars => pars[0])
+            .ToArray();
+
+        var operators = svo
+            .GetMethods(PublicStatic)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .IsOperator("Subtraction")
+            .SelectParameters()
+            .Where(pars => pars.Length == 2 && pars[0] == svo)
+            .Select(pars => pars[1])
+            .ToArray();
+
+        methods.Should().BeEquivalentTo(expected);
+        operators.Should().BeEquivalentTo(expected);
+    }
+
+    [Test]
+    [Arguments(typeof(Money), typeof(short), typeof(int), typeof(long), typeof(ushort), typeof(uint), typeof(ulong), typeof(float), typeof(double), typeof(decimal), typeof(Percentage))]
+    [Arguments(typeof(StreamSize), typeof(short), typeof(int), typeof(long), typeof(ushort), typeof(uint), typeof(ulong), typeof(float), typeof(double), typeof(decimal), typeof(Percentage))]
+    public void Multiply(Type svo, params Type[] expected)
+    {
+        var methods = svo
+            .GetMethods(PublicInstance)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Multiply))
+            .SelectParameters()
+            .Where(pars => pars.Length == 1)
+            .Select(pars => pars[0])
+            .ToArray();
+
+        var operators = svo
+            .GetMethods(PublicStatic)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .IsOperator(nameof(Multiply))
+            .SelectParameters()
+            .Where(pars => pars.Length == 2 && pars[0] == svo)
+            .Select(pars => pars[1])
+            .ToArray();
+
+        methods.Should().BeEquivalentTo(expected);
+        operators.Should().BeEquivalentTo(expected);
+    }
+
+    [Test]
+    [Arguments(typeof(Money), typeof(short), typeof(int), typeof(long), typeof(ushort), typeof(uint), typeof(ulong), typeof(float), typeof(double), typeof(decimal), typeof(Percentage))]
+    [Arguments(typeof(StreamSize), typeof(short), typeof(int), typeof(long), typeof(ushort), typeof(uint), typeof(ulong), typeof(float), typeof(double), typeof(decimal), typeof(Percentage))]
+    public void Divide(Type svo, params Type[] expected)
+    {
+        var methods = svo
+            .GetMethods(PublicInstance)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Divide))
+            .SelectParameters()
+            .Where(pars => pars.Length == 1)
+            .Select(pars => pars[0])
+            .ToArray();
+
+        var operators = svo
+            .GetMethods(PublicStatic)
+            .ExcludeObsolete()
+            .Returns(svo)
+            .IsOperator("Division")
+            .SelectParameters()
+            .Where(pars => pars.Length == 2 && pars[0] == svo)
+            .Select(pars => pars[1])
+            .ToArray();
+
+        methods.Should().BeEquivalentTo(expected);
+        operators.Should().BeEquivalentTo(expected);
+    }
+
+    [Test]
+    [Arguments(typeof(Money))]
+    [Arguments(typeof(Percentage))]
+    public void Round(Type svo)
+    {
+        var methods = svo?
+            .GetMethods(PublicInstance)
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Round))
+            .SelectParameters()
+            .Where(pars => pars.Length == 0)
+            .ToArray();
+
+        methods.Should().ContainSingle();
+    }
+
+    [Test]
+    [Arguments(typeof(Money))]
+    [Arguments(typeof(Percentage))]
+    public void Round_Decimals(Type svo)
+    {
+        var methods = svo?
+            .GetMethods(PublicInstance)
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Round))
+            .SelectParameters()
+            .Where(pars => pars.Length == 1 && pars[0] == typeof(int))
+            .ToArray();
+
+        methods.Should().ContainSingle();
+    }
+
+    [Test]
+    [Arguments(typeof(Money))]
+    [Arguments(typeof(Percentage))]
+    public void Round_Decimals_DecimalRounding(Type svo)
+    {
+        var methods = svo?
+            .GetMethods(PublicInstance)
+            .Returns(svo)
+            .Where(m => m.Name == nameof(Round))
+            .SelectParameters()
+            .Where(pars => pars.Length == 2 && pars[0] == typeof(int) && pars[1] == typeof(DecimalRounding))
+            .ToArray();
+
+        methods.Should().ContainSingle();
+    }
+
+    [Test]
+    [Arguments(typeof(Amount), typeof(decimal))]
+    [Arguments(typeof(Money), typeof(decimal))]
+    [Arguments(typeof(Percentage), typeof(Percentage))]
+    public void RoundToMultiple(Type svo, Type multiplier)
+    {
+        var methods = svo?
+            .GetMethods(PublicInstance)
+            .Returns(svo)
+            .Where(m => m.Name == nameof(RoundToMultiple))
+            .SelectParameters()
+            .Where(pars => pars.Length == 1 && pars[0] == multiplier)
+            .ToArray();
+
+        methods.Should().ContainSingle();
+    }
+
+    [Test]
+    [Arguments(typeof(Amount), typeof(decimal))]
+    [Arguments(typeof(Money), typeof(decimal))]
+    [Arguments(typeof(Percentage), typeof(Percentage))]
+    public void RoundToMultiple_DecimalRounding(Type svo, Type multiplier)
+    {
+        var methods = svo?
+            .GetMethods(PublicInstance)
+            .Returns(svo)
+            .Where(m => m.Name == nameof(RoundToMultiple))
+            .SelectParameters()
+            .Where(pars => pars.Length == 2 && pars[0] == multiplier && pars[1] == typeof(DecimalRounding))
+            .ToArray();
+
+        methods.Should().ContainSingle();
+    }
+
+}
+
+internal static class NumericSvoTestExtensions
+{
+    public static IEnumerable<MethodInfo> ExcludeObsolete(this IEnumerable<MethodInfo> infos)
+        => infos.Where(info => info.GetCustomAttribute<ObsoleteAttribute>() is null);
+
+    internal static IEnumerable<MethodInfo> Returns(this IEnumerable<MethodInfo> infos, Type returnType)
+        => infos.Where(info => info.ReturnType == returnType);
+
+    internal static IEnumerable<MethodInfo> IsOperator(this IEnumerable<MethodInfo> infos, string nameSuffix)
+        => infos.Where(info => info.IsSpecialName && info.Name == "op_" + nameSuffix);
+
+    internal static IEnumerable<Type[]> SelectParameters(this IEnumerable<MethodInfo> infos)
+        => infos.Select(info => info.GetParameters().Select(par => par.ParameterType).ToArray());
+}

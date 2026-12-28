@@ -1,0 +1,9 @@
+# Benchmarks are throwaway: no analyzers or code-style enforcement.
+/v:minimal
+/nologo
+/p:RunAnalyzers=false
+/p:EnableNETAnalyzers=false
+/p:EnforceCodeStyleInBuild=false
+/p:AnalysisMode=None
+/p:GenerateDocumentationFile=false
+/p:RestoreUseStaticGraphEvaluation=false

@@ -1,0 +1,12 @@
+# System.DateOnly
+The [`DateOnly`](https://learn.microsoft.com/dotnet/api/system.dateonly) type
+was introduced with .NET 6.0. For previous versions we still
+recommend [`Qowaiv.Date`](../Date.md). Interaction with Qowaiv SVO's is provided:
+
+```csharp
+var more = new DateOnly(2017, 06, 11) + 3.Months();
+var less = new DateOnly(2017, 06, 11) - 3.Months();
+
+var later = new DateOnly(2017, 06, 11) + DateSpan.FromDays(3);
+var earlier = new DateOnly(2017, 06, 11) - DateSpan.FromDays(3);
+```

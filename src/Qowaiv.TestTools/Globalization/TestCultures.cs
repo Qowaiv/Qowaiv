@@ -9,8 +9,8 @@ public static class TestCultures
     [Pure]
     public static CultureInfo Select(string name)
         => typeof(TestCultures).GetProperties(BindingFlags.Public | BindingFlags.Static)
-        .Select(prop => (CultureInfo)prop.GetValue(null)!)
-        .FirstOrDefault(culture => culture.Name == name) ?? new CultureInfo(name);
+        .Select(prop => (CultureInfo?)prop.GetValue(null))
+        .FirstOrDefault(culture => culture?.Name == name) ?? new(name);
 
     /// <summary>Gets the Arabic (ar) <see cref="CultureInfo" />.</summary>
     public static CultureInfo ar => new("ar");
@@ -45,6 +45,12 @@ public static class TestCultures
     /// <summary>Gets the Chinese (zh) <see cref="CultureInfo" />.</summary>
     public static CultureInfo zh => new("zh");
 
+    /// <summary>Gets the Hong-Kong Chinese (zh-HK) <see cref="CultureInfo" />.</summary>
+    public static CultureInfo zh_HK => new("zh-HK");
+
+    /// <summary>Gets the Taiwanese (zh-TW) <see cref="CultureInfo" />.</summary>
+    public static CultureInfo zh_TW => new("zh-TW");
+
     /// <summary>Gets the German (de-DE) <see cref="CultureInfo" />.</summary>
     public static CultureInfo de_DE => new("de-DE");
 
@@ -58,16 +64,11 @@ public static class TestCultures
     public static CultureInfo es_EC => new("es-EC");
 
     /// <summary>Gets the Iranian (fa-IR) <see cref="CultureInfo" />.</summary>
-    public static CultureInfo fa_IR
+    public static CultureInfo fa_IR => New("fa-IR", c =>
     {
-        get
-        {
-            var culture = new CultureInfo("fa-IR");
-            culture.NumberFormat.PercentSymbol = "٪";
-            culture.NumberFormat.PercentDecimalSeparator = ",";
-            return culture;
-        }
-    }
+        c.NumberFormat.PercentSymbol = "٪";
+        c.NumberFormat.PercentDecimalSeparator = ",";
+    });
 
     /// <summary>Gets the French (fr-BE) <see cref="CultureInfo" />.</summary>
     public static CultureInfo fr_BE => new("fr-BE");
@@ -76,7 +77,10 @@ public static class TestCultures
     public static CultureInfo fr_FR => new("fr-FR");
 
     /// <summary>Gets the Dutch (nl-NL) <see cref="CultureInfo" />.</summary>
-    public static CultureInfo nl_NL => new("nl-NL");
+    public static CultureInfo nl_NL => New("nl-NL", c =>
+    {
+        c.DateTimeFormat.ShortDatePattern = "dd-MM-yyyy";
+    });
 
     /// <summary>Gets the Flemish (nl-BE) <see cref="CultureInfo" />.</summary>
     public static CultureInfo nl_BE
@@ -112,11 +116,19 @@ public static class TestCultures
     public static CultureInfo WithPercentageSymbols(this CultureInfo? culture, string percentSymbol, string perMilleSymbol)
     {
         culture ??= CultureInfo.CurrentCulture;
-        var info = (NumberFormatInfo)culture.NumberFormat.Clone()!;
+        var info = (NumberFormatInfo)culture.NumberFormat.Clone();
         var custom = new CultureInfo(culture.Name);
         info.PercentSymbol = percentSymbol;
         info.PerMilleSymbol = perMilleSymbol;
         custom.NumberFormat = info;
         return custom;
+    }
+
+    [Pure]
+    private static CultureInfo New(string name, Action<CultureInfo> update)
+    {
+        var culture = new CultureInfo(name);
+        update(culture);
+        return culture;
     }
 }

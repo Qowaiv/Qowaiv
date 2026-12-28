@@ -1,16 +1,15 @@
 namespace Qowaiv;
 
 /// <summary>Represents a month span.</summary>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.Continuous, underlyingType: typeof(int))]
 [OpenApiDataType(description: "Month span, specified in years and months.", example: "1Y+10M", type: "string", format: "month-span", pattern: @"[+-]?[0-9]+Y[+-][0-9]+M")]
 [TypeConverter(typeof(MonthSpanTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.MonthSpanJsonConverter))]
 #endif
 public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEquatable<MonthSpan>, IComparable, IComparable<MonthSpan>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IIncrementOperators<MonthSpan>, IDecrementOperators<MonthSpan>
     , IUnaryPlusOperators<MonthSpan, MonthSpan>, IUnaryNegationOperators<MonthSpan, MonthSpan>
     , IAdditionOperators<MonthSpan, MonthSpan, MonthSpan>, ISubtractionOperators<MonthSpan, MonthSpan, MonthSpan>
@@ -70,6 +69,24 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     /// <summary>Decreases the month span with one month.</summary>
     [Pure]
     private MonthSpan Decrement() => new(m_Value - 1);
+
+    /// <summary>Returns the absolute value of the month span.</summary>
+    [Pure]
+    public MonthSpan Abs() => new(Math.Abs(m_Value));
+
+    /// <summary>
+    /// Returns an integer that indicates the sign of the month span.
+    /// </summary>
+    /// <returns>
+    /// A number that indicates the sign of value, as shown in the following table.
+    ///
+    /// Return value – Meaning
+    /// -1 –value is less than zero.
+    /// 0 –value is equal to zero.
+    /// 1 –value is greater than zero.
+    /// </returns>
+    [Pure]
+    public int Sign() => Math.Sign(m_Value);
 
     /// <summary>Returns a new month span whose value is the sum of the specified month span and this instance.</summary>
     /// <param name="other">
@@ -152,46 +169,58 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     public MonthSpan Divide(double factor) => Divide(Cast.ToDecimal<MonthSpan>(factor));
 
     /// <summary>Unary plus the month span.</summary>
-    public static MonthSpan operator +(MonthSpan span) => span.Plus();
+    public static MonthSpan operator +(MonthSpan value) => value.Plus();
 
     /// <summary>Negates the month span.</summary>
-    public static MonthSpan operator -(MonthSpan span) => span.Negate();
+    public static MonthSpan operator -(MonthSpan value) => value.Negate();
 
     /// <summary>Increases the month span with one month.</summary>
-    public static MonthSpan operator ++(MonthSpan span) => span.Increment();
+    public static MonthSpan operator ++(MonthSpan value) => value.Increment();
 
-    /// <summary>Decreases the monthspan with one month.</summary>
-    public static MonthSpan operator --(MonthSpan span) => span.Decrement();
+    /// <summary>Decreases the month span with one month.</summary>
+    public static MonthSpan operator --(MonthSpan value) => value.Decrement();
 
     /// <summary>Adds two month spans.</summary>
-    public static MonthSpan operator +(MonthSpan l, MonthSpan r) => l.Add(r);
+    public static MonthSpan operator +(MonthSpan left, MonthSpan right) => left.Add(right);
+
+    /// <summary>Adds a year span to a month span.</summary>
+    public static MonthSpan operator +(MonthSpan months, YearSpan years) => new(months.m_Value + ((int)years * 12));
+
+    /// <summary>Adds a month span to a year span.</summary>
+    public static MonthSpan operator +(YearSpan years, MonthSpan months) => new(months.m_Value + ((int)years * 12));
 
     /// <summary>Subtracts two month spans.</summary>
-    public static MonthSpan operator -(MonthSpan l, MonthSpan r) => l.Subtract(r);
+    public static MonthSpan operator -(MonthSpan left, MonthSpan right) => left.Subtract(right);
+
+    /// <summary>Subtracts a year span from a month span.</summary>
+    public static MonthSpan operator -(MonthSpan months, YearSpan years) => new(months.m_Value - ((int)years * 12));
+
+    /// <summary>Subtracts a month span from a year span.</summary>
+    public static MonthSpan operator -(YearSpan years, MonthSpan months) => new(((int)years * 12) - months.m_Value);
 
     /// <summary>Multiplies the month span with a factor.</summary>
-    public static MonthSpan operator *(MonthSpan span, int factor) => span.Multiply(factor);
+    public static MonthSpan operator *(MonthSpan left, int right) => left.Multiply(right);
 
     /// <summary>Multiplies the month span with a factor.</summary>
-    public static MonthSpan operator *(MonthSpan span, short factor) => span.Multiply(factor);
+    public static MonthSpan operator *(MonthSpan left, short right) => left.Multiply(right);
 
     /// <summary>Multiplies the month span with a factor.</summary>
-    public static MonthSpan operator *(MonthSpan span, decimal factor) => span.Multiply(factor);
+    public static MonthSpan operator *(MonthSpan left, decimal right) => left.Multiply(right);
 
     /// <summary>Multiplies the month span with a factor.</summary>
-    public static MonthSpan operator *(MonthSpan span, double factor) => span.Multiply(factor);
+    public static MonthSpan operator *(MonthSpan left, double right) => left.Multiply(right);
 
     /// <summary>Divides the month span by a factor.</summary>
-    public static MonthSpan operator /(MonthSpan span, int factor) => span.Divide(factor);
+    public static MonthSpan operator /(MonthSpan left, int right) => left.Divide(right);
 
     /// <summary>Divides the month span by a factor.</summary>
-    public static MonthSpan operator /(MonthSpan span, short factor) => span.Divide(factor);
+    public static MonthSpan operator /(MonthSpan left, short right) => left.Divide(right);
 
     /// <summary>Divides the month span by a factor.</summary>
-    public static MonthSpan operator /(MonthSpan span, decimal factor) => span.Divide(factor);
+    public static MonthSpan operator /(MonthSpan left, decimal right) => left.Divide(right);
 
     /// <summary>Divides the month span by a factor.</summary>
-    public static MonthSpan operator /(MonthSpan span, double factor) => span.Divide(factor);
+    public static MonthSpan operator /(MonthSpan left, double right) => left.Divide(right);
 
     /// <summary>Adds a month span to the date time.</summary>
     public static DateTime operator +(DateTime dt, MonthSpan span) => dt.Add(span);
@@ -199,13 +228,24 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     /// <summary>Subtracts a month span from the date time.</summary>
     public static DateTime operator -(DateTime dt, MonthSpan span) => dt.Add(-span);
 
+    /// <summary>Casts a years span to a month span.</summary>
+    public static implicit operator MonthSpan(YearSpan years) => FromYears((int)years);
+
+#if NET10_0_OR_GREATER
+    /// <summary>Adds a month span to the date only.</summary>
+    public static DateOnly operator +(DateOnly dt, MonthSpan span) => dt.Add(span);
+
+    /// <summary>Subtracts a month span from the date only.</summary>
+    public static DateOnly operator -(DateOnly dt, MonthSpan span) => dt.Add(-span);
+#endif
+
     /// <summary>Returns a <see cref = "string " /> that represents the month span for DEBUG purposes.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private string DebuggerDisplay => this.DebuggerDisplay("{0:F}");
 
     /// <summary>Returns a formatted <see cref = "string " /> that represents the month span.</summary>
     /// <param name = "format">
-    /// The format that this describes the formatting.
+    /// The string that describes the formatting.
     /// </param>
     /// <param name = "formatProvider">
     /// The format provider.
@@ -217,18 +257,12 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     /// All others format the total months.
     /// </remarks>
     [Pure]
-    public string ToString(string? format, IFormatProvider? formatProvider)
+    public string ToString(string? format, IFormatProvider? formatProvider) => format switch
     {
-        if (StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted))
-        {
-            return formatted;
-        }
-        else if (string.IsNullOrEmpty(format) || format == "F")
-        {
-            return string.Format(formatProvider, "{0}Y{1:+0;-0;+0}M", Years, Months);
-        }
-        else return m_Value.ToString(format, formatProvider);
-    }
+        _ when StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted) => formatted,
+        null or "" or "F" => $"{Years}Y{Months:+0;-0;+0}M",
+        _ => m_Value.ToString(format, formatProvider),
+    };
 
     /// <summary>Gets an XML string representation of the month span.</summary>
     [Pure]
@@ -301,26 +335,18 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     /// <summary>Creates a date span from years.</summary>
     [Pure]
     public static MonthSpan FromYears(int years)
-    {
-        if (TryCreate(years * DateSpan.MonthsPerYear, out var monthSpan))
-        {
-            return monthSpan;
-        }
-        throw new ArgumentOutOfRangeException(nameof(years), QowaivMessages.FormatExceptionMonthSpan);
-    }
+        => TryCreate(years * DateSpan.MonthsPerYear, out var monthSpan)
+            ? monthSpan
+            : throw new ArgumentOutOfRangeException(nameof(years), QowaivMessages.FormatExceptionMonthSpan);
 
     /// <summary>Creates a date span from months.</summary>
     [Pure]
     public static MonthSpan FromMonths(int months)
-    {
-        if (TryCreate(months, out var monthSpan))
-        {
-            return monthSpan;
-        }
-        throw new ArgumentOutOfRangeException(nameof(months), QowaivMessages.FormatExceptionMonthSpan);
-    }
+        => TryCreate(months, out var monthSpan)
+            ? monthSpan
+            : throw new ArgumentOutOfRangeException(nameof(months), QowaivMessages.FormatExceptionMonthSpan);
 
-    /// <summary>Creates a month span by subtracting <paramref name="d1" /> from <paramref name="d2" />.</summary>
+    /// <summary>Creates a month span by subtracting <paramref name="d2" /> from <paramref name="d1" />.</summary>
     /// <param name="d1">
     /// The date to subtract from.
     /// </param>
@@ -376,6 +402,6 @@ public readonly partial struct MonthSpan : IXmlSerializable, IFormattable, IEqua
     [Pure]
     private static int Create(int years, int months)
         => TryCreate((years * DateSpan.MonthsPerYear) + months, out var span)
-        ? span.TotalMonths
-        : throw new ArgumentOutOfRangeException(QowaivMessages.FormatExceptionMonthSpan);
+            ? span.TotalMonths
+            : throw new ArgumentOutOfRangeException(QowaivMessages.FormatExceptionMonthSpan);
 }

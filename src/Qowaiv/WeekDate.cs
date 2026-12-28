@@ -27,25 +27,23 @@ namespace Qowaiv;
 /// corresponds to the Sunday of the 52nd week of 2006, and is written
 /// 2006-W52-7 (extended form) or 2006W527 (compact form).
 /// </remarks>
-[DebuggerDisplay("{DebuggerDisplay}")]
-[Serializable]
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [SingleValueObject(SingleValueStaticOptions.All ^ SingleValueStaticOptions.HasEmptyValue ^ SingleValueStaticOptions.HasUnknownValue, typeof(Date))]
 [OpenApiDataType(description: "Full-date notation as defined by ISO 8601.", example: "1997-W14-6", type: "string", format: "date-weekbased")]
 [TypeConverter(typeof(WeekDateTypeConverter))]
-#if NET6_0_OR_GREATER
+#if NET10_0_OR_GREATER
 [System.Text.Json.Serialization.JsonConverter(typeof(Json.WeekDateJsonConverter))]
 #endif
 public readonly partial struct WeekDate : IXmlSerializable, IFormattable, IEquatable<WeekDate>, IComparable, IComparable<WeekDate>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
+    , IIncrementOperators<WeekDate>, IDecrementOperators<WeekDate>
     , IMinMaxValue<WeekDate>
-#else
-    , ISerializable
 #endif
 {
     /// <summary>Represents the pattern of a (potential) valid week date.</summary>
     private static readonly Regex Pattern = GetPattern();
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     [GeneratedRegex(@"^(?<year>[0-9]{1,4})[ -]?W?(?<week>(0?[1-9]|[1-4][0-9]|5[0-3]))[ -]?(?<day>[1-7])$", RegOptions.IgnoreCase, RegOptions.TimeoutMilliseconds)]
     private static partial Regex GetPattern();
 #else
@@ -161,27 +159,6 @@ public readonly partial struct WeekDate : IXmlSerializable, IFormattable, IEquat
         return start.AddDays(-adddays);
     }
 
-#if NET8_0_OR_GREATER
-#else
-    /// <summary>Initializes a new instance of the <see cref="WeekDate" /> struct.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private WeekDate(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = (Date)info.GetDateTime("Value");
-    }
-
-    /// <summary>Adds the underlying property of week date to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        info.AddValue("Value", m_Value);
-    }
-#endif
-
     /// <summary>Serializes the week date to a JSON node.</summary>
     /// <returns>
     /// The serialized JSON string.
@@ -211,8 +188,8 @@ public readonly partial struct WeekDate : IXmlSerializable, IFormattable, IEquat
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
         => StringFormatter.TryApplyCustomFormatter(format, this, formatProvider, out string formatted)
-        ? formatted
-        : StringFormatter.Apply(this, format.WithDefault(@"y-\Ww-d"), formatProvider, FormatTokens);
+            ? formatted
+            : StringFormatter.Apply(this, format.WithDefault(@"y-\Ww-d"), formatProvider, FormatTokens);
 
     /// <summary>The format token instructions.</summary>
     private static readonly Dictionary<char, Func<WeekDate, IFormatProvider, string>> FormatTokens = new()
@@ -238,6 +215,12 @@ public readonly partial struct WeekDate : IXmlSerializable, IFormattable, IEquat
 
     /// <summary>Casts a local date time to a week date.</summary>
     public static explicit operator WeekDate(LocalDateTime val) => Create(val.Date);
+
+    /// <summary>Adds one day to the week date.</summary>
+    public static WeekDate operator ++(WeekDate value) => Create(value.m_Value.Increment());
+
+    /// <summary>Subtracts one day from the week date.</summary>
+    public static WeekDate operator --(WeekDate value) => Create(value.m_Value.Decrement());
 
     /// <summary>Converts the string to a week date.
     /// A return value indicates whether the conversion succeeded.
@@ -310,22 +293,12 @@ public readonly partial struct WeekDate : IXmlSerializable, IFormattable, IEquat
     }
 
     [Pure]
-    private static Date Create(int year, int week, int day)
+    private static Date Create(int year, int week, int day) => (year, week, day) switch
     {
-        if (year < 1 || year > 9999)
-        {
-            throw new ArgumentOutOfRangeException(nameof(year), "Year should be in range [1,9999].");
-        }
-        if (week < 1 || week > 53)
-        {
-            throw new ArgumentOutOfRangeException(nameof(week), "Week should be in range [1,53].");
-        }
-        if (day < 1 || day > DaysPerWeek)
-        {
-            throw new ArgumentOutOfRangeException(nameof(day), "Day should be in range [1,7].");
-        }
-        return TryCreate(year, week, day, out Date dt)
-            ? dt
-            : throw new ArgumentOutOfRangeException("Year, Week, and Day parameters describe an un-representable Date.", (Exception?)null);
-    }
+        (< 1 or > 9999, _, _) => throw new ArgumentOutOfRangeException(nameof(year), "Year should be in range [1,9999]."),
+        (_, < 1 or > 53, _) => throw new ArgumentOutOfRangeException(nameof(week), "Week should be in range [1,53]."),
+        (_, _, < 1 or > DaysPerWeek) => throw new ArgumentOutOfRangeException(nameof(day), "Day should be in range [1,7]."),
+        _ when TryCreate(year, week, day, out Date dt) => dt,
+        _ => throw new ArgumentOutOfRangeException("Year, Week, and Day parameters describe an un-representable Date.", (Exception?)null),
+    };
 }

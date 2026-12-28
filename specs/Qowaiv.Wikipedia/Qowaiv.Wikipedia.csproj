@@ -3,19 +3,14 @@
   <Import Project="../../props/nopackage.props" />
 
   <PropertyGroup>
-    <Nullable>enable</Nullable>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <DefineConstants>CONTRACTS_FULL</DefineConstants>
+    <IsTestProject>false</IsTestProject>
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="../Qowaiv.Specs/Qowaiv.Specs.csproj" />
   </ItemGroup>
 
-  <!-- We do not want to report on this during a PR/Release build. -->
-  <ItemGroup Label="Analyzers" Condition="'$(Configuration)'=='DEBUG'">
-    <PackageReference Include="FluentAssertions.Analyzers" PrivateAssets="all" />
-    <PackageReference Include="NUnit.Analyzers" PrivateAssets="all" />
-  </ItemGroup>
-  
 </Project>

@@ -50,7 +50,7 @@ public partial struct HouseNumber : IUnknown<HouseNumber>
 }
 
 public partial struct HouseNumber : IEquatable<HouseNumber>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IEqualityOperators<HouseNumber, HouseNumber, bool>
 #endif
 {
@@ -79,7 +79,7 @@ public partial struct HouseNumber : IEquatable<HouseNumber>
 }
 
 public partial struct HouseNumber : IComparable, IComparable<HouseNumber>
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     , IComparisonOperators<HouseNumber, HouseNumber, bool>
 #endif
 {
@@ -108,7 +108,6 @@ public partial struct HouseNumber : IComparable, IComparable<HouseNumber>
     /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
     public static bool operator >=(HouseNumber l, HouseNumber r) => l.CompareTo(r) >= 0;
 }
-
 public partial struct HouseNumber : IFormattable
 {
     /// <summary>Returns a <see cref="string" /> that represents the house number.</summary>
@@ -129,28 +128,6 @@ public partial struct HouseNumber : IFormattable
     [Pure]
     public string ToString(IFormatProvider? provider) => ToString(format: null, provider);
 }
-
-#if NET8_0_OR_GREATER
-#else
-public partial struct HouseNumber : ISerializable
-{
-    /// <summary>Initializes a new instance of the house number based on the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    private HouseNumber(SerializationInfo info, StreamingContext context)
-    {
-        Guard.NotNull(info);
-        m_Value = info.GetValue("Value", typeof(int)) is int val ? val : default(int);
-    }
-
-    /// <summary>Adds the underlying property of the house number to the serialization info.</summary>
-    /// <param name="info">The serialization info.</param>
-    /// <param name="context">The streaming context.</param>
-    void ISerializable.GetObjectData(SerializationInfo info, StreamingContext context)
-        => Guard.NotNull(info).AddValue("Value", m_Value);
-}
-#endif
-
 public partial struct HouseNumber
 {
     /// <summary>Creates the house number from a JSON string.</summary>
@@ -163,7 +140,6 @@ public partial struct HouseNumber
     [Pure]
     public static HouseNumber FromJson(string? json) => Parse(json, CultureInfo.InvariantCulture);
 }
-
 public partial struct HouseNumber : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the house number.</summary>
@@ -190,9 +166,8 @@ public partial struct HouseNumber : IXmlSerializable
     void IXmlSerializable.WriteXml(XmlWriter writer)
         => Guard.NotNull(writer).WriteString(ToXmlString());
 }
-
 public partial struct HouseNumber
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
     : IParsable<HouseNumber>
 #endif
 {

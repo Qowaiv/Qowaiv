@@ -15,7 +15,7 @@ namespace Qowaiv;
 /// [Test]
 /// public void TestSomething()
 /// {
-///     using(Clock.SetTimeForCurrentContext(() => new DateTimeOffset(2017, 06, 11, 00, 00, 000, TimeSpan.FromHours(+1))
+///     using(Clock.SetTimeForCurrentContext(() => new DateTime(2017, 06, 11, 00, 00, 000))
 ///     {
 ///         // test code.
 ///     }
@@ -43,7 +43,12 @@ public static class Clock
     }
 
     /// <summary>Gets the time zone of the <see cref="Clock" />.</summary>
-    public static TimeZoneInfo TimeZone => localContextTimeZone.Value ?? globalTimeZone;
+    public static TimeZoneInfo TimeZone
+    {
+        get => localContextTimeZone.Value ?? field;
+        private set;
+    }
+    = TimeZoneInfo.Local;
 
     /// <summary>Gets the current <see cref="DateTimeOffset" />.</summary>
     [Pure]
@@ -62,16 +67,9 @@ public static class Clock
         return new DateTimeOffset(now.Ticks, now - utcNow);
     }
 
-    /// <summary>Gets the yesterday for the local <see cref="DateTime" />.</summary>
+    /// <summary>Gets the today for the <see cref="TimeZoneInfo.Utc" /> timezone.</summary>
     [Pure]
-    public static Date Yesterday() => Yesterday(TimeZone);
-
-    /// <summary>Gets the yesterday for the specified time zone.</summary>
-    /// <param name="timeZone">
-    /// The specified time zone.
-    /// </param>
-    [Pure]
-    public static Date Yesterday(TimeZoneInfo timeZone) => Today(timeZone).AddDays(-1);
+    public static Date UtcToday() => Today(TimeZoneInfo.Utc);
 
     /// <summary>Gets the today for the local <see cref="DateTime" />.</summary>
     [Pure]
@@ -88,17 +86,6 @@ public static class Clock
         return (Date)TimeZoneInfo.ConvertTimeFromUtc(UtcNow(), timeZone);
     }
 
-    /// <summary>Gets the tomorrow for the local <see cref="DateTime" />.</summary>
-    [Pure]
-    public static Date Tomorrow() => Tomorrow(TimeZone);
-
-    /// <summary>Gets the tomorrow for the specified time zone.</summary>
-    /// <param name="timeZone">
-    /// The specified time zone.
-    /// </param>
-    [Pure]
-    public static Date Tomorrow(TimeZoneInfo timeZone) => Today(timeZone).AddDays(+1);
-
     /// <summary>Sets the <see cref="DateTime" /> function globally (for the full Application Domain).</summary>
     /// <remarks>
     /// For test purposes use <see cref="SetLocalContextUtcNow(Func{DateTime})" />.
@@ -109,11 +96,19 @@ public static class Clock
     /// <remarks>
     /// For test purposes use <see cref="SetTimeZoneForCurrentContext(TimeZoneInfo)" />.
     /// </remarks>
-    public static void SetTimeZone(TimeZoneInfo timeZone) => globalTimeZone = Guard.NotNull(timeZone);
+    public static void SetTimeZone(TimeZoneInfo timeZone) => TimeZone = Guard.NotNull(timeZone);
 
     /// <summary>Sets the <see cref="DateTime" /> function for current (execution) context only.</summary>
     [Impure]
+    [OverloadResolutionPriority(2)]
     public static IDisposable SetTimeForCurrentContext(Func<DateTime> time) => new TimeScope(time);
+
+#if NET10_0_OR_GREATER
+    /// <summary>Sets the <see cref="DateTime" /> function for current (execution) context only.</summary>
+    [Impure]
+    [OverloadResolutionPriority(1)]
+    public static IDisposable SetTimeForCurrentContext(Func<DateOnly> time) => new TimeScope(time.ToDateTime());
+#endif
 
     /// <summary>Sets the <see cref="TimeZoneInfo" /> for current (execution) context only.</summary>
     [Impure]
@@ -121,7 +116,15 @@ public static class Clock
 
     /// <summary>Sets the <see cref="DateTime" /> function and <see cref="TimeZoneInfo" /> for current (execution) context only.</summary>
     [Impure]
+    [OverloadResolutionPriority(2)]
     public static IDisposable SetTimeAndTimeZoneForCurrentContext(Func<DateTime> time, TimeZoneInfo timeZone) => new ClockScope(time, timeZone);
+
+#if NET10_0_OR_GREATER
+    /// <summary>Sets the <see cref="DateTime" /> function and <see cref="TimeZoneInfo" /> for current (execution) context only.</summary>
+    [Impure]
+    [OverloadResolutionPriority(1)]
+    public static IDisposable SetTimeAndTimeZoneForCurrentContext(Func<DateOnly> time, TimeZoneInfo timeZone) => new ClockScope(time.ToDateTime(), timeZone);
+#endif
 
     private static void SetLocalContextUtcNow(Func<DateTime>? time) => localContextUtcNow.Value = time;
 
@@ -131,7 +134,6 @@ public static class Clock
     // This is the testable time provider.
     private static Func<DateTime> globalUtcNow = () => DateTime.UtcNow;
 #pragma warning restore S6354 // Use a testable (date) time provider instead
-    private static TimeZoneInfo globalTimeZone = TimeZoneInfo.Local;
 
     private static readonly AsyncLocal<Func<DateTime>?> localContextUtcNow = new();
 
@@ -187,7 +189,10 @@ public static class Clock
         }
     }
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
+    /// <summary>Converts a date provider to a time provider.</summary>
+    [Pure]
+    private static Func<DateTime> ToDateTime(this Func<DateOnly> time) => () => time().ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
 
     /// <summary>
     /// Returns a <see cref="System.TimeProvider" /> implementation depending on

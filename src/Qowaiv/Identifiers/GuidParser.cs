@@ -1,5 +1,3 @@
-using System.Runtime.InteropServices;
-
 namespace Qowaiv.Identifiers;
 
 /// <summary><see cref="Guid" /> parser for Base64 and Base32 strings.</summary>
@@ -14,16 +12,16 @@ internal static class GuidParser
         guid = Guid.Empty;
 
         // Wrong length.
-        if (s.Length < 22 || s.Length > 24) return false;
+        if (s.Length is < 22 or > 24) return false;
 
         // Invalid suffix.
         for (var i = 22; i < s.Length; i++) { if (s[i] != '=') return false; }
 
         var success = true;
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
         GuidLayout layout = default;
-        Span<byte> bytes = MemoryMarshal.AsBytes(new Span<GuidLayout>(ref layout));
+        Span<byte> bytes = System.Runtime.InteropServices.MemoryMarshal.AsBytes(new Span<GuidLayout>(ref layout));
 #else
         var bytes = new byte[16];
 #endif
@@ -50,7 +48,7 @@ internal static class GuidParser
         success &= Write0(s[20], bytes, 15);
         success &= WriteLast(s[21], bytes);
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
         guid = layout.ToGuid();
 #else
         guid = new Guid(bytes);

@@ -6,7 +6,8 @@ namespace Qowaiv.Customization;
 /// <summary>Handles the behavior of a custom Single Value Object.</summary>
 public abstract class SvoBehavior : TypeConverter, IComparer<string>
 {
-    internal static readonly string unknown = $"{char.MaxValue}";
+    /// <summary>The string to store the unknown state internally.</summary>
+    private const string Unknown = "\uFFFF";
 
     /// <summary>Defines the minimum length the string representation of the Single Value Object may be.</summary>
     /// <remarks>
@@ -31,7 +32,7 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     /// The optional format provider.
     /// </param>
     [Pure]
-    public virtual bool IsUnknown(string str, IFormatProvider? formatProvider) => Unknown.IsUnknown(str, formatProvider as CultureInfo);
+    public virtual bool IsUnknown(string str, IFormatProvider? formatProvider) => Qowaiv.Unknown.TryParse(str, formatProvider, out _);
 
     /// <summary>Validates if the input <see cref="string" /> is valid given its format provider.</summary>
     /// <param name="str">
@@ -73,7 +74,7 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     /// unknown state of the Single Value Object.
     /// </summary>
     /// <param name="format">
-    /// The format that this describes the formatting.
+    /// The string that describes the formatting.
     /// </param>
     /// <param name="formatProvider">
     /// The format provider.
@@ -86,7 +87,7 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     /// The string representing the Single Value Object.
     /// </param>
     /// <param name="format">
-    /// The format that this describes the formatting.
+    /// The string that describes the formatting.
     /// </param>
     /// <param name="formatProvider">
     /// The format provider.
@@ -102,24 +103,24 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     /// The string representing the Single Value Object.
     /// </param>
     [Pure]
-    public virtual string? ToJson(string? str)
+    public virtual string? ToJson(string? str) => str switch
     {
-        if (str is null) return null;
-        else if (str == unknown) return FormatUnknown(default, CultureInfo.InvariantCulture);
-        else return str;
-    }
+        null => null,
+        Unknown => FormatUnknown(default, CultureInfo.InvariantCulture),
+        _ => str,
+    };
 
     /// <summary>Serializes the Single Value Object to an XML string.</summary>
     /// <param name="str">
     /// The string representing the Single Value Object.
     /// </param>
     [Pure]
-    public virtual string? ToXml(string? str)
+    public virtual string? ToXml(string? str) => str switch
     {
-        if (str is null) return null;
-        else if (str == unknown) return FormatUnknown(default, CultureInfo.InvariantCulture);
-        else return str;
-    }
+        null => null,
+        Unknown => FormatUnknown(default, CultureInfo.InvariantCulture),
+        _ => str,
+    };
 
     /// <summary>Creates a <see cref="FormatException" /> using the <see cref="InvalidFormatMessage(string?, IFormatProvider?)" />.</summary>
     [Pure]
@@ -131,10 +132,12 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     /// A 'For'-prefix will be stripped from the name in the message.
     /// </remarks>
     [Pure]
-    public virtual string InvalidFormatMessage(string? str, IFormatProvider? formatProvider)
-        => GetType().Name.StartsWith("For")
-        ? $"Not a valid {GetType().Name[3..]}"
-        : $"Not a valid {GetType().Name}";
+    public virtual string InvalidFormatMessage(string? str, IFormatProvider? formatProvider) => GetType() switch
+    {
+        var t when t.DeclaringType is { } declaring => $"Not a valid {declaring.Name}",
+        var t when t.Name.StartsWith("For") /*...*/ => $"Not a valid {t.Name[3..]}",
+        var t /*.................................*/ => $"Not a valid {t.Name}",
+    };
 
     /// <inheritdoc />
     [Pure]
@@ -150,8 +153,8 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     [Pure]
     public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
         => TryParse(value?.ToString(), culture, out var parsed)
-        ? parsed
-        : throw InvalidFormat(value?.ToString(), culture);
+            ? parsed
+            : throw InvalidFormat(value?.ToString(), culture);
 
     /// <inheritdoc />
     [Pure]
@@ -174,7 +177,7 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     /// True if the string was converted successfully, otherwise false.
     /// </returns>
     [Pure]
-    internal bool TryParse(string? str, IFormatProvider? formatProvider, out string? validated)
+    public bool TryParse(string? str, IFormatProvider? formatProvider, out string? validated)
     {
         var normalized = NormalizeInput(str, formatProvider);
         if (string.IsNullOrWhiteSpace(normalized))
@@ -184,7 +187,7 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
         }
         else if (IsUnknown(normalized, formatProvider))
         {
-            validated = unknown;
+            validated = Unknown;
             return true;
         }
         else if (WithinSize(normalized)
@@ -213,26 +216,17 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     /// The string representing the Single Value Object.
     /// </param>
     /// <param name="format">
-    /// The format that this describes the formatting.
+    /// The string that describes the formatting.
     /// </param>
     /// <param name="formatProvider">
     /// The format provider.
     /// </param>
     [Pure]
-    internal string ToString(string? str, string? format, IFormatProvider? formatProvider)
+    public string ToString(string? str, string? format, IFormatProvider? formatProvider) => str switch
     {
-        if (StringFormatter.TryApplyCustomFormatter(format, str!, formatProvider, out string formatted))
-        {
-            return formatted;
-        }
-        else if (str is null)
-        {
-            return string.Empty;
-        }
-        else if (str == unknown)
-        {
-            return FormatUnknown(format, formatProvider);
-        }
-        else return Format(str, format, formatProvider);
-    }
+        _ when StringFormatter.TryApplyCustomFormatter(format, str!, formatProvider, out string formatted) => formatted,
+        null => string.Empty,
+        Unknown => FormatUnknown(format, formatProvider),
+        _ => Format(str, format, formatProvider),
+    };
 }

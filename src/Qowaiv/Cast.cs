@@ -23,53 +23,61 @@ internal static class Cast
     public static TSvo Primitive<TPrimitive, TSvo>(TryCreate<TPrimitive, TSvo> tryCreate, TPrimitive? value)
         where TPrimitive : struct
         => tryCreate(value, out TSvo result)
-        ? result
-        : throw Exceptions.InvalidCast<TPrimitive, TSvo>();
+            ? result
+            : throw Exceptions.InvalidCast<TPrimitive, TSvo>();
 
     /// <summary>Casts from a <see cref="string" /> to a SVO.</summary>
     [Pure]
     public static TSvo String<TSvo>(TryParse<TSvo> tryParse, string str)
         => tryParse(str, CultureInfo.CurrentCulture, out TSvo result)
-        ? result
-        : throw Exceptions.InvalidCast<string, TSvo>();
+            ? result
+            : throw Exceptions.InvalidCast<string, TSvo>();
 
     /// <summary>Casts from a <see cref="string" /> that is not culture dependent to a SVO.</summary>
     [Pure]
     public static TSvo InvariantString<TSvo>(TryParseInvariant<TSvo> tryParse, string str)
         => tryParse(str, out TSvo result)
-        ? result
-        : throw Exceptions.InvalidCast<string, TSvo>();
+            ? result
+            : throw Exceptions.InvalidCast<string, TSvo>();
 
     /// <summary>Casts a <see cref="double" /> to <see cref="decimal" /> for the SVO.</summary>
     [Pure]
     public static decimal ToDecimal<TSvo>(double value)
         => double.IsNaN(value)
         || double.IsInfinity(value)
-        || !value.IsInRange(Dbl.DecimalMin, Dbl.DecimalMax)
-        ? throw Exceptions.InvalidCast<double, TSvo>()
-        : ToDecimal(value);
+        || value is < Dbl.DecimalMin or > Dbl.DecimalMax
+            ? throw Exceptions.InvalidCast<double, TSvo>()
+            : ToDecimal(value);
 
     [Pure]
-    private static decimal ToDecimal(double value)
+    private static decimal ToDecimal(double value) => value switch
     {
-        if (value >= Dbl.DecimalMax) return decimal.MaxValue;
-        if (value <= Dbl.DecimalMin) return decimal.MinValue;
-        return (decimal)value;
-    }
+        >= Dbl.DecimalMax => decimal.MaxValue,
+        <= Dbl.DecimalMin => decimal.MinValue,
+        _ => value.ToDecimal(),
+    };
 
     /// <summary>Casts a <see cref="double" /> to <see cref="int" /> for the SVO.</summary>
     [Pure]
     public static int ToInt<TSvo>(double value)
-        => value < int.MinValue
-        || value > int.MaxValue
-        ? throw Exceptions.InvalidCast<long, TSvo>()
-        : (int)value;
+        => value is < int.MinValue
+        or > int.MaxValue
+            ? throw Exceptions.InvalidCast<long, TSvo>()
+            : (int)value;
+
+    /// <summary>Casts a <see cref="decimal" /> to <see cref="int" /> for the SVO.</summary>
+    [Pure]
+    public static int ToInt<TSvo>(decimal value)
+        => value is < int.MinValue
+        or > int.MaxValue
+            ? throw Exceptions.InvalidCast<long, TSvo>()
+            : (int)value;
 
     /// <summary>Casts a <see cref="long" /> to <see cref="int" /> for the SVO.</summary>
     [Pure]
     public static int ToInt<TSvo>(long value)
-        => value < int.MinValue
-        || value > int.MaxValue
-        ? throw Exceptions.InvalidCast<long, TSvo>()
-        : (int)value;
+        => value is < int.MinValue
+        or > int.MaxValue
+            ? throw Exceptions.InvalidCast<long, TSvo>()
+            : (int)value;
 }

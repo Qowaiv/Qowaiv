@@ -1,0 +1,8 @@
+using WikiScraper.Generators;
+
+namespace WikiScraper;
+
+internal static class Program
+{
+    public static Task Main() => Iban.Generate();
+}

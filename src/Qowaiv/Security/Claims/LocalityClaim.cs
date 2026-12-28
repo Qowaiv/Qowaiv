@@ -22,7 +22,7 @@ public sealed class LocalityClaim : Claim<CultureInfo>
         try
         {
             value = new(Raw);
-            return true;
+            return value.Name is { Length: > 0 };
         }
         catch
         {

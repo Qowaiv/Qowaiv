@@ -18,7 +18,7 @@ internal sealed class SvoTemplate(SvoParameters parameters) : Code
                 .Replace("@Svo", Parameters.Svo)
                 .Replace("@Behavior", Parameters.Behavior)
                 .Replace("@Namespace", Parameters.Namespace.ToString()))
-            .Transform([new(Parameters.Namespace.IsEmpty() ? "GlobalNamespace" : "Namespace")]))
+            .Transform([new(Parameters.Namespace.HasValue ? "Namespace" : "GlobalNamespace")]))
         ;
 
     /// <inheritdoc />

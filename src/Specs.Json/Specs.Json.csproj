@@ -12,9 +12,5 @@
     <ProjectReference Include="../../src/Qowaiv.Json.Newtonsoft/Qowaiv.Json.Newtonsoft.csproj" />
     <ProjectReference Include="../../src/Qowaiv.Text.Json.Serialization/Qowaiv.Text.Json.Serialization.csproj" />
   </ItemGroup>
-  
-  <ItemGroup>
-    <ProjectReference Include="../Specs.Shared/Specs.Shared.csproj" />
-  </ItemGroup>
 
 </Project>

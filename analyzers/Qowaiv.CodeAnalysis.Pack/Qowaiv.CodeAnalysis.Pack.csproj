@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <Import Project="../../props/package-analyzers.props" />
   
@@ -44,6 +44,7 @@
 
   <PropertyGroup Label="Version and release notes">
     <Version>2.10.0</Version>
+    <PackageValidationBaselineVersion>2.0.0</PackageValidationBaselineVersion>
     <ToBeReleased>
       <![CDATA[
 v2.*

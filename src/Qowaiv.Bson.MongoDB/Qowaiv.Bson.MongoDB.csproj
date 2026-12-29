@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <VersionMajor>6</VersionMajor>
+    <PackageValidationBaselineVersion>6.0.0</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <Import Project="../../props/package-json.props" />

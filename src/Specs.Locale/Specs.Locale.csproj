@@ -6,8 +6,4 @@
     <ProjectReference Include="../Qowaiv.Locale.NL/Qowaiv.Locale.NL.csproj" />
   </ItemGroup>
 
-  <ItemGroup Label="Test tools">
-    <ProjectReference Include="../Specs.Shared/Specs.Shared.csproj" />
-  </ItemGroup>
-
 </Project>

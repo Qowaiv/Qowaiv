@@ -44,12 +44,6 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     /// <summary>12 months per year.</summary>
     internal const int MonthsPerYear = 12;
 
-    /// <summary>365 days per year.</summary>
-    internal const int DaysPerYear = 365;
-
-    /// <summary>366 days per leap year.</summary>
-    internal const int DaysPerLeapYear = 366;
-
     /// <summary>The shift position of the total months in the value.</summary>
     internal const int MonthShift = 32;
 
@@ -333,43 +327,29 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     [Pure]
     private static DateSpan Subtraction(Date max, Date min, DateSpanSettings settings)
     {
-        var noMixedSings = (settings & DateSpanSettings.MixedSigns) == default;
-        var daysFirst = (settings & DateSpanSettings.DaysFirst) != default;
-
-        return (settings & DateSpanSettings.WithoutMonths) == default
-            ? SubtractWithMonths(max, min, noMixedSings, daysFirst)
-            : SubtractWithoutMonths(max, min, noMixedSings, daysFirst);
-    }
-
-    [Pure]
-    private static DateSpan SubtractWithMonths(Date max, Date min, bool noMixedSings, bool daysFirst)
-    {
-        var months = max.Month - min.Month;
-        var days = max.Day - min.Day;
-
-        if (days < 0 && noMixedSings)
+        var withoutMonths = settings.HasFlag(DateSpanSettings.WithoutMonths);
+        var daysFirst = settings.HasFlag(DateSpanSettings.DaysFirst);
+        var months = (max.Year - min.Year) * MonthsPerYear;
+        if (!withoutMonths)
         {
-            months--;
-            var sub = daysFirst ? min : max.AddMonths(-1);
-            days += DateTime.DaysInMonth(sub.Year, sub.Month);
+            months += max.Month - min.Month;
         }
-        return new DateSpan(max.Year - min.Year, months, days);
-    }
 
-    [Pure]
-    private static DateSpan SubtractWithoutMonths(Date max, Date min, bool noMixedSings, bool daysFirst)
-    {
-        var years = max.Year - min.Year;
-        var days = max.DayOfYear - min.DayOfYear;
-
-        if (days < 0 && noMixedSings)
+        var days = RemainingDays(max, min, months, daysFirst);
+        if (days < 0 && !settings.HasFlag(DateSpanSettings.MixedSigns))
         {
-            years--;
-            var sub = daysFirst ? min : max.AddYears(-1);
-            days += DateTime.IsLeapYear(sub.Year) ? DaysPerLeapYear : DaysPerYear;
+            months -= withoutMonths ? MonthsPerYear : 1;
+            days = RemainingDays(max, min, months, daysFirst);
         }
-        return new DateSpan(years, 0, days);
+        return new DateSpan(months, days);
     }
+
+    // Count from the actual calendar date, including any end-of-month adjustment.
+    [Pure]
+    private static int RemainingDays(Date max, Date min, int months, bool daysFirst)
+        => daysFirst
+            ? max.AddMonths(-months).DayNumber - min.DayNumber
+            : max.DayNumber - min.AddMonths(months).DayNumber;
 
     /// <summary>Converts the string to a date span.
     /// A return value indicates whether the conversion succeeded.

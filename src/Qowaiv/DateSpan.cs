@@ -44,12 +44,6 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     /// <summary>12 months per year.</summary>
     internal const int MonthsPerYear = 12;
 
-    /// <summary>365 days per year.</summary>
-    internal const int DaysPerYear = 365;
-
-    /// <summary>366 days per leap year.</summary>
-    internal const int DaysPerLeapYear = 366;
-
     /// <summary>The shift position of the total months in the value.</summary>
     internal const int MonthShift = 32;
 
@@ -333,42 +327,69 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     [Pure]
     private static DateSpan Subtraction(Date max, Date min, DateSpanSettings settings)
     {
-        var noMixedSings = (settings & DateSpanSettings.MixedSigns) == default;
+        var noMixedSigns = (settings & DateSpanSettings.MixedSigns) == default;
         var daysFirst = (settings & DateSpanSettings.DaysFirst) != default;
 
         return (settings & DateSpanSettings.WithoutMonths) == default
-            ? SubtractWithMonths(max, min, noMixedSings, daysFirst)
-            : SubtractWithoutMonths(max, min, noMixedSings, daysFirst);
+            ? SubtractWithMonths(max, min, noMixedSigns, daysFirst)
+            : SubtractWithoutMonths(max, min, noMixedSigns, daysFirst);
     }
 
     [Pure]
-    private static DateSpan SubtractWithMonths(Date max, Date min, bool noMixedSings, bool daysFirst)
+    private static DateSpan SubtractWithMonths(Date max, Date min, bool noMixedSigns, bool daysFirst)
     {
+        var years = max.Year - min.Year;
         var months = max.Month - min.Month;
         var days = max.Day - min.Day;
 
-        if (days < 0 && noMixedSings)
+        if (days < 0 && noMixedSigns)
         {
-            months--;
-            var sub = daysFirst ? min : max.AddMonths(-1);
-            days += DateTime.DaysInMonth(sub.Year, sub.Month);
+            if (daysFirst)
+            {
+                months--;
+                days += DateTime.DaysInMonth(min.Year, min.Month);
+            }
+            else
+            {
+                var totalMonths = (years * MonthsPerYear) + months - 1;
+                var anchor = min.AddMonths(totalMonths);
+                years = totalMonths / MonthsPerYear;
+                months = totalMonths % MonthsPerYear;
+                days = (max - anchor).Days;
+            }
         }
-        return new DateSpan(max.Year - min.Year, months, days);
+        return new DateSpan(years, months, days);
     }
 
     [Pure]
-    private static DateSpan SubtractWithoutMonths(Date max, Date min, bool noMixedSings, bool daysFirst)
+    private static DateSpan SubtractWithoutMonths(Date max, Date min, bool noMixedSigns, bool daysFirst)
     {
         var years = max.Year - min.Year;
-        var days = max.DayOfYear - min.DayOfYear;
 
-        if (days < 0 && noMixedSings)
+        if (!noMixedSigns)
         {
-            years--;
-            var sub = daysFirst ? min : max.AddYears(-1);
-            days += DateTime.IsLeapYear(sub.Year) ? DaysPerLeapYear : DaysPerYear;
+            return new DateSpan(years, 0, max.DayOfYear - min.DayOfYear);
         }
-        return new DateSpan(years, 0, days);
+        if (daysFirst)
+        {
+            var anchor = max.AddYears(-years);
+            if (anchor < min)
+            {
+                years--;
+                anchor = max.AddYears(-years);
+            }
+            return new DateSpan(years, 0, (anchor - min).Days);
+        }
+        else
+        {
+            var anchor = min.AddYears(years);
+            if (anchor > max)
+            {
+                years--;
+                anchor = min.AddYears(years);
+            }
+            return new DateSpan(years, 0, (max - anchor).Days);
+        }
     }
 
     /// <summary>Converts the string to a date span.

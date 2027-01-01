@@ -37,6 +37,8 @@ v11.*
 - The currencies of Yugoslavia (YUCS) and Zimbabwe (ZW) start on their own start dates, instead of 1462 days earlier. (BUG)
 - EEK ends on 2010-12-31, instead of 2010-12-13. (BUG)
 - ZWL ends on 2024-04-07, instead of 2009-04-12, and has 932 as numeric code, instead of 933. (BUG)
+- DateSpan.Age and DateSpan.Subtract with DateSpanSettings.WithoutMonths calculate years and days around leap years correctly. (BUG)
+- DateSpan.Subtract with DateSpanSettings.Default no longer produces mixed signs. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

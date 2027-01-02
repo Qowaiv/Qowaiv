@@ -6,14 +6,14 @@ namespace Qowaiv.Validation.DataAnnotations;
 public sealed class DefinedEnumValuesOnlyAttribute()
     : ValidationAttribute(() => QowaivValidationMessages.AllowedValuesAttribute_ValidationError)
 {
-    /// <summary>If true, only explicitly defined values of flag enums are allowed; combinations of defined values that are not defined themselves are rejected.</summary>
+    /// <summary>If <see langword="true" />, only explicitly defined values of flag enums are allowed; combinations of defined values that are not defined themselves are rejected.</summary>
     /// <remarks>
     /// When enabled, the logic falls back on <see cref="Enum.IsDefined(Type, object)"/>, as
     /// that is stricter than, our implementation.
     /// </remarks>
     public bool OnlyAllowDefinedFlagsCombinations { get; set; }
 
-    /// <summary>Returns true if the value is defined for the enum, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the value is defined for the enum, otherwise <see langword="false" />.</summary>
     /// <exception cref="ArgumentException">
     /// If the type of the value is not an enum.
     /// </exception>

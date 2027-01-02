@@ -72,10 +72,10 @@ public readonly struct EventBuffer<TId> : IReadOnlyCollection<object>, ICollecti
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private int CommittedOffset() => checked((int)(CommittedVersion - Offset));
 
-    /// <summary>Returns true if the event buffer contains at least one uncommitted event.</summary>
+    /// <summary>Returns <see langword="true" /> if the event buffer contains at least one uncommitted event.</summary>
     public bool HasUncommitted => Version != CommittedVersion;
 
-    /// <summary>Returns true if the buffer contains no events.</summary>
+    /// <summary>Returns <see langword="true" /> if the buffer contains no events.</summary>
     public bool IsEmpty => Buffer.Count == 0;
 
     /// <summary>Adds an event/events to the event buffer.</summary>

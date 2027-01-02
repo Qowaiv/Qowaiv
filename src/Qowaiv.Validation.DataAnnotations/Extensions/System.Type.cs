@@ -45,11 +45,11 @@ internal static class TypeExtensions
             _ => null,
         };
 
-        /// <summary>True if the type implements <see cref="IValidatableObject"/>.</summary>
+        /// <summary><see langword="true" /> if the type implements <see cref="IValidatableObject"/>.</summary>
         [Pure]
         public bool ImplementsIValidatableObject => typeof(IValidatableObject).IsAssignableFrom(type);
 
-        /// <summary>Returns true for all value types except <see cref="Nullable{T}" />.</summary>
+        /// <summary>Returns <see langword="true" /> for all value types except <see cref="Nullable{T}" />.</summary>
         [Pure]
         public bool IsNonNullableValueType()
             => type.IsValueType

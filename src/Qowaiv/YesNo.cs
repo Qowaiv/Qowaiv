@@ -47,15 +47,15 @@ public readonly partial struct YesNo :
     /// <summary>Contains yes and no.</summary>
     public static IReadOnlyCollection<YesNo> DefinedValues => YesAndNo;
 
-    /// <summary>Returns true if the yes-no value represents no, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the yes-no value represents no, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsNo() => m_Value == No.m_Value;
 
-    /// <summary>Returns true if the yes-no value represents yes, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the yes-no value represents yes, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsYes() => m_Value == Yes.m_Value;
 
-    /// <summary>Returns true if the yes-no value represents yes or no.</summary>
+    /// <summary>Returns <see langword="true" /> if the yes-no value represents yes or no.</summary>
     [Pure]
     public bool IsYesOrNo() => IsYes() || IsNo();
 
@@ -143,7 +143,7 @@ public readonly partial struct YesNo :
     /// i: as integer (note, unknown is a question mark sign).
     /// c/C: as single character (y/n/?) (Upper cased).
     /// f/F: as formatted string (Title cased).
-    /// b/B: as boolean (true/false) (Title cased).
+    /// b/B: as boolean (<see langword="true" />/<see langword="false" />) (Title cased).
     /// </remarks>
     [Pure]
     public string ToString(string? format, IFormatProvider? formatProvider)
@@ -199,7 +199,7 @@ public readonly partial struct YesNo :
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out YesNo result)
     {

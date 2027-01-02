@@ -25,12 +25,12 @@ public readonly partial struct PostalCode : IXmlSerializable, IFormattable, IEqu
     /// <summary>Gets the number of characters of postal code.</summary>
     public int Length => m_Value is null || IsUnknown() ? 0 : m_Value.Length;
 
-    /// <summary>Returns true if the postal code is valid for the specified country, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the postal code is valid for the specified country, otherwise <see langword="false" />.</summary>
     /// <param name="country">
     /// The country to validate for.
     /// </param>
     /// <remarks>
-    /// Returns false if the country does not have postal codes, unless the postal code is empty.
+    /// Returns <see langword="false" /> if the country does not have postal codes, unless the postal code is empty.
     /// </remarks>
     [Pure]
     public bool IsValid(Country country) => IsValid(m_Value, country);
@@ -101,7 +101,7 @@ public readonly partial struct PostalCode : IXmlSerializable, IFormattable, IEqu
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out PostalCode result)
     {
@@ -124,7 +124,7 @@ public readonly partial struct PostalCode : IXmlSerializable, IFormattable, IEqu
         else return false;
     }
 
-    /// <summary>Returns true if the postal code is valid for the specified country, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the postal code is valid for the specified country, otherwise <see langword="false" />.</summary>
     /// <param name="postalcode">
     /// The postal code to test.
     /// </param>
@@ -132,7 +132,7 @@ public readonly partial struct PostalCode : IXmlSerializable, IFormattable, IEqu
     /// The country to valid for.
     /// </param>
     /// <remarks>
-    /// Returns false if the country does not have postal codes, unless the postal code is empty.
+    /// Returns <see langword="false" /> if the country does not have postal codes, unless the postal code is empty.
     /// </remarks>
     [Pure]
     public static bool IsValid(string? postalcode, Country country)

@@ -80,7 +80,7 @@ public readonly partial struct Currency : IXmlSerializable, IFormattable, IForma
     [Pure]
     public string GetDisplayName(CultureInfo culture) => GetResourceString("_DisplayName", culture);
 
-    /// <summary>Returns true if the currency exists at the given date, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the currency exists at the given date, otherwise <see langword="false" />.</summary>
     /// <param name="measurement">
     /// The date of existence.
     /// </param>
@@ -197,7 +197,7 @@ public readonly partial struct Currency : IXmlSerializable, IFormattable, IForma
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out Currency result)
     {

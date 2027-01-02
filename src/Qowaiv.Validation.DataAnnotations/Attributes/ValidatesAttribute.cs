@@ -22,7 +22,7 @@ public class ValidatesAttribute : Attribute
     public Type Type { get; }
 
     /// <summary>
-    /// If true, the type should be equal to the generic to the generic
+    /// If <see langword="true" />, the type should be equal to the generic to the generic
     /// argument of the <see cref="ValidationAttribute"/>.
     /// </summary>
     public bool GenericArgument { get; init; }

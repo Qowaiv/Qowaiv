@@ -25,26 +25,26 @@ public partial struct HouseNumber : IEmpty<HouseNumber>
     /// <summary>Represents an empty/not set house number.</summary>
     public static HouseNumber Empty => default;
 
-    /// <summary>False if the house number is empty, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the house number is empty, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool HasValue => m_Value != default;
 
-    /// <summary>Returns true if the house number is empty, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the house number is empty, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmpty() => !HasValue;
 }
 
 public partial struct HouseNumber : IUnknown<HouseNumber>
 {
-    /// <summary>False if the house number is empty or unknown, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the house number is empty or unknown, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool IsKnown => m_Value != default && m_Value != Unknown.m_Value;
 
-    /// <summary>Returns true if the house number is unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the house number is unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsUnknown() => m_Value == Unknown.m_Value;
 
-    /// <summary>Returns true if the house number is empty or unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the house number is empty or unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmptyOrUnknown() => IsEmpty() || IsUnknown();
 }
@@ -58,7 +58,7 @@ public partial struct HouseNumber : IEquatable<HouseNumber>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is HouseNumber other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other house number are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other house number are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="HouseNumber" /> to compare with.</param>
     [Pure]
     public bool Equals(HouseNumber other) => m_Value == other.m_Value;
@@ -67,12 +67,12 @@ public partial struct HouseNumber : IEquatable<HouseNumber>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(HouseNumber left, HouseNumber right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(HouseNumber left, HouseNumber right) => !(left == right);
@@ -96,16 +96,16 @@ public partial struct HouseNumber : IComparable, IComparable<HouseNumber>
 #nullable disable
     public int CompareTo(HouseNumber other) => Comparer<int>.Default.Compare(m_Value, other.m_Value);
 #nullable enable
-    /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <(HouseNumber l, HouseNumber r) => l.CompareTo(r) < 0;
 
-    /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >(HouseNumber l, HouseNumber r) => l.CompareTo(r) > 0;
 
-    /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <=(HouseNumber l, HouseNumber r) => l.CompareTo(r) <= 0;
 
-    /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >=(HouseNumber l, HouseNumber r) => l.CompareTo(r) >= 0;
 }
 public partial struct HouseNumber : IFormattable
@@ -245,7 +245,7 @@ public partial struct HouseNumber
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out HouseNumber result) => TryParse(s, null, out result);

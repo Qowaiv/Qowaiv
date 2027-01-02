@@ -59,7 +59,7 @@ public abstract class NumericTypeConverter<TSvo, TRaw> : SvoTypeConverter<TSvo, 
         else return base.ConvertTo(context, culture, value, destinationType);
     }
 
-    /// <summary>Returns true if the conversion is supported.</summary>
+    /// <summary>Returns <see langword="true" /> if the conversion is supported.</summary>
     [Pure]
     protected virtual bool IsConvertible(Type? type)
         => type is not null

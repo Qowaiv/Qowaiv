@@ -70,7 +70,7 @@ public sealed record OpenApiDataType
         }
     }
 
-    /// <summary>Returns true if the pattern matches the input, or the is no pattern restriction.</summary>
+    /// <summary>Returns <see langword="true" /> if the pattern matches the input, or the is no pattern restriction.</summary>
     [Pure]
     public bool Matches(string? str)
         => Pattern is null

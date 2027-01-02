@@ -20,11 +20,11 @@ public readonly struct Secret : IEquatable<Secret>, IEmpty<Secret>
 
     private Secret(string value) => m_Value = value;
 
-    /// <summary>Returns true if the secret is set.</summary>
+    /// <summary>Returns <see langword="true" /> if the secret is set.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool HasValue => m_Value is { };
 
-    /// <summary>Returns true if the secret is empty/not set.</summary>
+    /// <summary>Returns <see langword="true" /> if the secret is empty/not set.</summary>
     [Pure]
     public bool IsEmpty() => m_Value is null;
 
@@ -44,7 +44,7 @@ public readonly struct Secret : IEquatable<Secret>, IEmpty<Secret>
     [Pure]
     public override bool Equals(object? obj) => obj is Secret other && Equals(other);
 
-    /// <summary>Returns true if both are empty, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if both are empty, otherwise <see langword="false" />.</summary>
     /// <remarks>
     /// Secrets are supposed to be passed around, without knowing its content.
     /// </remarks>

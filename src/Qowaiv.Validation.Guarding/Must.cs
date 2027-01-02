@@ -12,7 +12,7 @@ public sealed class Must<TSubject> where TSubject : class
     /// <summary>Gets the subject to guard.</summary>
     public TSubject Subject { get; }
 
-    /// <summary>Guards the condition to be true; returns a
+    /// <summary>Guards the condition to be <see langword="true" />; returns a
     /// <see cref="Result{TSubject}"/> with the specified message(s)
     /// otherwise.
     /// </summary>
@@ -26,7 +26,7 @@ public sealed class Must<TSubject> where TSubject : class
     public Result<TSubject> Be(bool condition, params IValidationMessage[] messages)
         => condition ? Subject : Result.For(Subject, messages);
 
-    /// <summary>Guards the condition to be true; returns the
+    /// <summary>Guards the condition to be <see langword="true" />; returns the
     /// error message otherwise.
     /// </summary>
     /// <param name="condition">
@@ -42,7 +42,7 @@ public sealed class Must<TSubject> where TSubject : class
     public Result<TSubject> Be(bool condition, string message, params object[] args)
         => Be(condition, ValidationMessage.Error(string.Format(message, args)));
 
-    /// <summary>Guards the condition to be false; returns the
+    /// <summary>Guards the condition to be <see langword="false" />; returns the
     /// error message otherwise.
     /// </summary>
     /// <param name="condition">

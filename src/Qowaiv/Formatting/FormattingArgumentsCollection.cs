@@ -435,7 +435,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
         dict[type] = arguments;
     }
 
-    /// <summary>Returns true if the collection contains the type, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the collection contains the type, otherwise <see langword="false" />.</summary>
     /// <param name="type">
     /// The type to test for.
     /// </param>
@@ -447,7 +447,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// The type to remove from the collection.
     /// </param>
     /// <returns>
-    /// True if type was removed, otherwise false.
+    /// <see langword="true" /> if type was removed, otherwise <see langword="false" />.
     /// </returns>
     [CollectionMutation]
     public bool Remove(Type type) => dict.Remove(type);

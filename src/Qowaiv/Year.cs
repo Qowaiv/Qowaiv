@@ -28,7 +28,7 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
 
     /// <summary>Returns an indication whether the specified year is a leap year.</summary>
     /// <returns>
-    /// true if year is a leap year; otherwise, false.
+    /// <see langword="true" /> if year is a leap year; otherwise, <see langword="false" />.
     /// </returns>
     public bool IsLeapYear => !IsEmptyOrUnknown() && DateTime.IsLeapYear(m_Value);
 
@@ -88,16 +88,16 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
     [Pure]
     private string ToXmlString() => ToString(CultureInfo.InvariantCulture);
 
-    /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <(Year l, Year r) => AreKnown(l, r) && l.CompareTo(r) < 0;
 
-    /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >(Year l, Year r) => AreKnown(l, r) && l.CompareTo(r) > 0;
 
-    /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <=(Year l, Year r) => AreKnown(l, r) && l.CompareTo(r) <= 0;
 
-    /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >=(Year l, Year r) => AreKnown(l, r) && l.CompareTo(r) >= 0;
 
     [Pure]
@@ -123,7 +123,7 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out Year result)
     {
@@ -185,7 +185,7 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
     /// The result of the creation.
     /// </param >
     /// <returns >
-    /// True if a year was created successfully, otherwise false.
+    /// <see langword="true" /> if a year was created successfully, otherwise <see langword="false" />.
     /// </returns >
     public static bool TryCreate(int? val, out Year result)
     {
@@ -203,7 +203,7 @@ public readonly partial struct Year : IXmlSerializable, IFormattable, IEquatable
         else return false;
     }
 
-    /// <summary>Returns true if the val represents a valid year, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the val represents a valid year, otherwise <see langword="false" />.</summary>
     [Pure]
     private static bool IsValid(int? val)
         => val.HasValue

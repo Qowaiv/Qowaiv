@@ -14,8 +14,8 @@ public class AnyAttribute : RequiredAttribute
         ErrorMessageResourceName = nameof(QowaivValidationMessages.MandatoryAttribute_ValidationError);
     }
 
-    /// <summary>Returns true if the value is not <see langword="null" /> and the collection
-    /// has any item, otherwise false.
+    /// <summary>Returns <see langword="true" /> if the value is not <see langword="null" /> and the collection
+    /// has any item, otherwise <see langword="false" />.
     /// </summary>
     [Pure]
     public override bool IsValid(object? value) => this.PostValidate(value switch

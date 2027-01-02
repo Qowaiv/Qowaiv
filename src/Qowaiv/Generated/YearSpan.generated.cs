@@ -29,7 +29,7 @@ public partial struct YearSpan : IEquatable<YearSpan>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is YearSpan other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other year span are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other year span are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="YearSpan" /> to compare with.</param>
     [Pure]
     public bool Equals(YearSpan other) => m_Value == other.m_Value;
@@ -38,12 +38,12 @@ public partial struct YearSpan : IEquatable<YearSpan>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(YearSpan left, YearSpan right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(YearSpan left, YearSpan right) => !(left == right);
@@ -66,16 +66,16 @@ public partial struct YearSpan : IComparable, IComparable<YearSpan>
 #nullable disable
     public int CompareTo(YearSpan other) => Comparer<int>.Default.Compare(m_Value, other.m_Value);
 #nullable enable
-    /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <(YearSpan l, YearSpan r) => l.CompareTo(r) < 0;
 
-    /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >(YearSpan l, YearSpan r) => l.CompareTo(r) > 0;
 
-    /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <=(YearSpan l, YearSpan r) => l.CompareTo(r) <= 0;
 
-    /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >=(YearSpan l, YearSpan r) => l.CompareTo(r) >= 0;
 }
 public partial struct YearSpan : IFormattable
@@ -216,7 +216,7 @@ public partial struct YearSpan
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out YearSpan result) => TryParse(s, null, out result);

@@ -187,16 +187,16 @@ public readonly partial struct Month :
     /// <summary>Casts an System.Int32 to a month.</summary>
     public static explicit operator Month(int val) => Cast.Primitive<int, Month>(TryCreate, val);
 
-    /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) < 0;
 
-    /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) > 0;
 
-    /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <=(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) <= 0;
 
-    /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >=(Month l, Month r) => AreKnown(l, r) && l.CompareTo(r) >= 0;
 
     [Pure]
@@ -216,7 +216,7 @@ public readonly partial struct Month :
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out Month result)
     {
@@ -282,7 +282,7 @@ public readonly partial struct Month :
     /// The result of the creation.
     /// </param >
     /// <returns >
-    /// True if a month was created successfully, otherwise false.
+    /// <see langword="true" /> if a month was created successfully, otherwise <see langword="false" />.
     /// </returns >
     public static bool TryCreate(int? val, out Month result)
     {
@@ -297,7 +297,7 @@ public readonly partial struct Month :
         else { return false; }
     }
 
-    /// <summary>Returns true if the val represents a valid month, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the val represents a valid month, otherwise <see langword="false" />.</summary>
     [Pure]
     private static bool IsValid(int? val)
         => val.HasValue

@@ -99,13 +99,13 @@ public readonly struct FormattingArguments : IEquatable<FormattingArguments>
     [Pure]
     public override int GetHashCode() => Hash.Code(Format).And(FormatProvider);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand.</param>
     [Pure]
     public static bool operator ==(FormattingArguments left, FormattingArguments right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand.</param>
     public static bool operator !=(FormattingArguments left, FormattingArguments right) => !(left == right);

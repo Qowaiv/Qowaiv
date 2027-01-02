@@ -25,26 +25,26 @@ public partial struct EmailAddress : IEmpty<EmailAddress>
     /// <summary>Represents an empty/not set email address.</summary>
     public static EmailAddress Empty => default;
 
-    /// <summary>False if the email address is empty, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the email address is empty, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool HasValue => m_Value != default;
 
-    /// <summary>Returns true if the email address is empty, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the email address is empty, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmpty() => !HasValue;
 }
 
 public partial struct EmailAddress : IUnknown<EmailAddress>
 {
-    /// <summary>False if the email address is empty or unknown, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the email address is empty or unknown, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool IsKnown => m_Value != default && m_Value != Unknown.m_Value;
 
-    /// <summary>Returns true if the email address is unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the email address is unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsUnknown() => m_Value == Unknown.m_Value;
 
-    /// <summary>Returns true if the email address is empty or unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the email address is empty or unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmptyOrUnknown() => IsEmpty() || IsUnknown();
 }
@@ -58,7 +58,7 @@ public partial struct EmailAddress : IEquatable<EmailAddress>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is EmailAddress other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other email address are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other email address are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="EmailAddress" /> to compare with.</param>
     [Pure]
     public bool Equals(EmailAddress other) => m_Value == other.m_Value;
@@ -67,12 +67,12 @@ public partial struct EmailAddress : IEquatable<EmailAddress>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(EmailAddress left, EmailAddress right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(EmailAddress left, EmailAddress right) => !(left == right);
@@ -231,7 +231,7 @@ public partial struct EmailAddress
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out EmailAddress result) => TryParse(s, null, out result);

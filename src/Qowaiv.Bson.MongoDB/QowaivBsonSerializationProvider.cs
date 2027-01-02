@@ -50,7 +50,7 @@ public sealed class QowaivBsonSerializationProvider : IBsonSerializationProvider
         return (IBsonSerializer)Activator.CreateInstance(nullable, serializer)!;
     }
 
-    /// <summary>Returns true if a name based convention is supported.</summary>
+    /// <summary>Returns <see langword="true" /> if a name based convention is supported.</summary>
     [Pure]
     private static bool IsSupported(IBsonSerializer converter)
         => converter

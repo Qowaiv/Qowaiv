@@ -9,7 +9,7 @@ public static class ModifyTypeInfo
 {
     /// <summary>
     /// Updates all properties that implement <see cref="IEmpty" /> not
-    /// to serialize when <see cref="IEmpty.HasValue"/> is false.
+    /// to serialize when <see cref="IEmpty.HasValue"/> is <see langword="false" />.
     /// </summary>
     public static void IgnoreEmptySvos(JsonTypeInfo info)
     {

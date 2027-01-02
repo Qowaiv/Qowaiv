@@ -504,7 +504,7 @@ public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatabl
     [Pure]
     private string ToXmlString() => Currency.Name + m_Value.ToString(string.Empty, CultureInfo.InvariantCulture);
 
-    /// <summary>Returns true if this instance and the other <see cref="Money" /> are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other <see cref="Money" /> are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="Money" /> to compare with.</param>
     [Pure]
     public bool Equals(Money other) => m_Value == other.m_Value && m_Currency == other.m_Currency;
@@ -542,7 +542,7 @@ public readonly partial struct Money : IXmlSerializable, IFormattable, IEquatabl
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out Money result)
     {

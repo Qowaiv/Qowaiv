@@ -22,6 +22,6 @@ public class QowaivBsonSerializer<TSvo> : SerializerBase<TSvo>
     [Pure]
     public override string ToString() => $"{GetType().Namespace}.{nameof(QowaivBsonSerializer<>)}<{typeof(TSvo)}>";
 
-    /// <summary>Returns true if <typeparamref name="TSvo"/> is supported.</summary>
+    /// <summary>Returns <see langword="true" /> if <typeparamref name="TSvo"/> is supported.</summary>
     internal bool TypeIsSupported => serializer.TypeIsSupported;
 }

@@ -103,7 +103,7 @@ public readonly partial struct Burgerservicenummer : IXmlSerializable, IFormatta
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Pure]
     public static bool TryParse(string? s, IFormatProvider? provider, out Burgerservicenummer result)
@@ -160,7 +160,7 @@ public readonly partial struct Burgerservicenummer : ISpanParsable<Burgerservice
     /// destination.
     /// </param>
     /// <returns>
-    /// true if the formatting was successful; otherwise, false.
+    /// <see langword="true" /> if the formatting was successful; otherwise, <see langword="false" />.
     /// </returns>
     public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
         => Elfproef.TryFormat(m_Value, destination, out charsWritten, format, provider);
@@ -177,7 +177,7 @@ public readonly partial struct Burgerservicenummer : ISpanParsable<Burgerservice
     /// undefined value on failure.
     /// </param>
     /// <returs>
-    /// true if s was successfully parsed; otherwise, false.
+    /// <see langword="true" /> if s was successfully parsed; otherwise, <see langword="false" />.
     /// </returs>
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out Burgerservicenummer result)
     {

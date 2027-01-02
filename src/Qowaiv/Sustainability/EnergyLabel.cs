@@ -168,16 +168,16 @@ public readonly partial struct EnergyLabel :
     /// <summary>Casts a <see cref="string" /> to a EU energy label.</summary>
     public static explicit operator EnergyLabel(string str) => Parse(str, CultureInfo.CurrentCulture);
 
-    /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <(EnergyLabel l, EnergyLabel r) => AreKnown(l, r) && l.CompareTo(r) < 0;
 
-    /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >(EnergyLabel l, EnergyLabel r) => AreKnown(l, r) && l.CompareTo(r) > 0;
 
-    /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <=(EnergyLabel l, EnergyLabel r) => AreKnown(l, r) && l.CompareTo(r) <= 0;
 
-    /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >=(EnergyLabel l, EnergyLabel r) => AreKnown(l, r) && l.CompareTo(r) >= 0;
 
     [Pure]
@@ -196,7 +196,7 @@ public readonly partial struct EnergyLabel :
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Pure]
     public static bool TryParse(string? s, IFormatProvider? provider, out EnergyLabel result)

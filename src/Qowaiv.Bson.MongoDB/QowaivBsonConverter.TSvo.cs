@@ -19,6 +19,6 @@ public class QowaivBsonConverter<TSvo> : SerializerBase<TSvo>
     public override void Serialize(BsonSerializationContext context, BsonSerializationArgs args, TSvo value)
         => serializer.Serialize(context, args, value);
 
-    /// <summary>Returns true if <typeparamref name="TSvo"/> is supported.</summary>
+    /// <summary>Returns <see langword="true" /> if <typeparamref name="TSvo"/> is supported.</summary>
     internal bool TypeIsSupported => serializer.TypeIsSupported;
 }

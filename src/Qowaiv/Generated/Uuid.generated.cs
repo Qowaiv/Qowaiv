@@ -25,11 +25,11 @@ public partial struct Uuid : IEmpty<Uuid>
     /// <summary>Represents an empty/not set UUID.</summary>
     public static Uuid Empty => default;
 
-    /// <summary>False if the UUID is empty, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the UUID is empty, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool HasValue => m_Value != default;
 
-    /// <summary>Returns true if the UUID is empty, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the UUID is empty, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmpty() => !HasValue;
 }
@@ -43,7 +43,7 @@ public partial struct Uuid : IEquatable<Uuid>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is Uuid other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other UUID are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other UUID are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="Uuid" /> to compare with.</param>
     [Pure]
     public bool Equals(Uuid other) => m_Value == other.m_Value;
@@ -52,12 +52,12 @@ public partial struct Uuid : IEquatable<Uuid>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(Uuid left, Uuid right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(Uuid left, Uuid right) => !(left == right);
@@ -216,7 +216,7 @@ public partial struct Uuid
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out Uuid result) => TryParse(s, null, out result);

@@ -22,7 +22,7 @@ public abstract class SetOfAttribute<TValue>(params object[] values)
     /// <summary>Gets the values.</summary>
     public IReadOnlyCollection<TValue> Values => Set;
 
-    /// <summary>Returns true if the value is allowed.</summary>
+    /// <summary>Returns <see langword="true" /> if the value is allowed.</summary>
     [Pure]
     public sealed override bool IsValid(object? value)
         => value is null

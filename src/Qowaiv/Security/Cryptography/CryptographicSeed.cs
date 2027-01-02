@@ -18,11 +18,11 @@ public readonly struct CryptographicSeed : IEquatable<CryptographicSeed>, IEmpty
 
     private CryptographicSeed(byte[] value) => m_Value = value;
 
-    /// <summary>Returns true if the cryptographic seed is set.</summary>
+    /// <summary>Returns <see langword="true" /> if the cryptographic seed is set.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool HasValue => m_Value is { };
 
-    /// <summary>Returns true if the cryptographic seed is empty/not set.</summary>
+    /// <summary>Returns <see langword="true" /> if the cryptographic seed is empty/not set.</summary>
     [Pure]
     public bool IsEmpty() => m_Value is null;
 
@@ -47,7 +47,7 @@ public readonly struct CryptographicSeed : IEquatable<CryptographicSeed>, IEmpty
     [Pure]
     public override bool Equals(object? obj) => obj is CryptographicSeed other && Equals(other);
 
-    /// <summary>Returns true if both are empty, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if both are empty, otherwise <see langword="false" />.</summary>
     /// <remarks>
     /// Secrets are supposed to be passed around, without knowing its content.
     /// </remarks>
@@ -98,7 +98,7 @@ public readonly struct CryptographicSeed : IEquatable<CryptographicSeed>, IEmpty
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, out CryptographicSeed result)
     {

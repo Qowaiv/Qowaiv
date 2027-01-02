@@ -25,26 +25,26 @@ public partial struct Year : IEmpty<Year>
     /// <summary>Represents an empty/not set year.</summary>
     public static Year Empty => default;
 
-    /// <summary>False if the year is empty, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the year is empty, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool HasValue => m_Value != default;
 
-    /// <summary>Returns true if the year is empty, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the year is empty, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmpty() => !HasValue;
 }
 
 public partial struct Year : IUnknown<Year>
 {
-    /// <summary>False if the year is empty or unknown, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the year is empty or unknown, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool IsKnown => m_Value != default && m_Value != Unknown.m_Value;
 
-    /// <summary>Returns true if the year is unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the year is unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsUnknown() => m_Value == Unknown.m_Value;
 
-    /// <summary>Returns true if the year is empty or unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the year is empty or unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmptyOrUnknown() => IsEmpty() || IsUnknown();
 }
@@ -58,7 +58,7 @@ public partial struct Year : IEquatable<Year>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is Year other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other year are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other year are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="Year" /> to compare with.</param>
     [Pure]
     public bool Equals(Year other) => m_Value == other.m_Value;
@@ -67,12 +67,12 @@ public partial struct Year : IEquatable<Year>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(Year left, Year right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(Year left, Year right) => !(left == right);
@@ -231,7 +231,7 @@ public partial struct Year
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out Year result) => TryParse(s, null, out result);

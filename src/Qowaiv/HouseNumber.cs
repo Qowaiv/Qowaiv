@@ -26,13 +26,13 @@ public readonly partial struct HouseNumber : IXmlSerializable, IFormattable, IEq
     /// <summary>Represents the largest possible House number 999999999.</summary>
     public static HouseNumber MaxValue => new(999_999_999);
 
-    /// <summary>Returns true if the house number is odd, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the house number is odd, otherwise <see langword="false" />.</summary>
     /// <remarks>
     /// The empty and unknown value are not odd.
     /// </remarks>
     public bool IsOdd => !IsEmptyOrUnknown() && m_Value.Mod(2) == 1;
 
-    /// <summary>Returns true if the House number is even, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the House number is even, otherwise <see langword="false" />.</summary>
     /// <remarks>
     /// The empty and unknown value are not even.
     /// </remarks>
@@ -134,7 +134,7 @@ public readonly partial struct HouseNumber : IXmlSerializable, IFormattable, IEq
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out HouseNumber result)
     {
@@ -192,7 +192,7 @@ public readonly partial struct HouseNumber : IXmlSerializable, IFormattable, IEq
     /// The result of the creation.
     /// </param>
     /// <returns>
-    /// True if a house number was created successfully, otherwise false.
+    /// <see langword="true" /> if a house number was created successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryCreate(int? val, out HouseNumber result)
     {
@@ -210,7 +210,7 @@ public readonly partial struct HouseNumber : IXmlSerializable, IFormattable, IEq
         else return false;
     }
 
-    /// <summary>Returns true if the val represents a valid house number, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the val represents a valid house number, otherwise <see langword="false" />.</summary>
     [Pure]
     private static bool IsValid(int? val)
         => val.HasValue

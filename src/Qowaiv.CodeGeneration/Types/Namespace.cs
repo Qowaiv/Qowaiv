@@ -17,10 +17,10 @@ public readonly struct Namespace(string name) : IEquatable<Namespace>
             ? new(Name[..index])
             : default;
 
-    /// <summary>Returns true if the namespace is not empty.</summary>
+    /// <summary>Returns <see langword="true" /> if the namespace is not empty.</summary>
     public bool HasValue => !IsEmpty();
 
-    /// <summary>Returns true if empty.</summary>
+    /// <summary>Returns <see langword="true" /> if empty.</summary>
     [Pure]
     public bool IsEmpty() => string.IsNullOrEmpty(Name);
 
@@ -47,10 +47,10 @@ public readonly struct Namespace(string name) : IEquatable<Namespace>
     [Pure]
     public override int GetHashCode() => Name is null ? 0 : Name.GetHashCode();
 
-    /// <summary>Returns true if both namespaces are the same.</summary>
+    /// <summary>Returns <see langword="true" /> if both namespaces are the same.</summary>
     public static bool operator ==(Namespace left, Namespace right) => left.Equals(right);
 
-    /// <summary>Returns false if both namespaces are the same.</summary>
+    /// <summary>Returns <see langword="false" /> if both namespaces are the same.</summary>
     public static bool operator !=(Namespace left, Namespace right) => !(left == right);
 
     /// <summary>Implicitly casts a string to a namespace.</summary>

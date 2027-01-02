@@ -9,7 +9,7 @@ namespace Qowaiv;
 /// </remarks>
 public interface IUnknown : IEmpty
 {
-    /// <summary>False if the SVO is empty or unknown, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the SVO is empty or unknown, otherwise <see langword="true" />.</summary>
     bool IsKnown { get; }
 }
 

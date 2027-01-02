@@ -25,26 +25,26 @@ public partial struct InternetMediaType : IEmpty<InternetMediaType>
     /// <summary>Represents an empty/not set Internet media type.</summary>
     public static InternetMediaType Empty => default;
 
-    /// <summary>False if the Internet media type is empty, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the Internet media type is empty, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool HasValue => m_Value != default;
 
-    /// <summary>Returns true if the Internet media type is empty, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the Internet media type is empty, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmpty() => !HasValue;
 }
 
 public partial struct InternetMediaType : IUnknown<InternetMediaType>
 {
-    /// <summary>False if the Internet media type is empty or unknown, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the Internet media type is empty or unknown, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool IsKnown => m_Value != default && m_Value != Unknown.m_Value;
 
-    /// <summary>Returns true if the Internet media type is unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the Internet media type is unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsUnknown() => m_Value == Unknown.m_Value;
 
-    /// <summary>Returns true if the Internet media type is empty or unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the Internet media type is empty or unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmptyOrUnknown() => IsEmpty() || IsUnknown();
 }
@@ -58,7 +58,7 @@ public partial struct InternetMediaType : IEquatable<InternetMediaType>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is InternetMediaType other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other Internet media type are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other Internet media type are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="InternetMediaType" /> to compare with.</param>
     [Pure]
     public bool Equals(InternetMediaType other) => m_Value == other.m_Value;
@@ -67,12 +67,12 @@ public partial struct InternetMediaType : IEquatable<InternetMediaType>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(InternetMediaType left, InternetMediaType right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(InternetMediaType left, InternetMediaType right) => !(left == right);
@@ -96,16 +96,16 @@ public partial struct InternetMediaType : IComparable, IComparable<InternetMedia
 #nullable disable
     public int CompareTo(InternetMediaType other) => Comparer<string>.Default.Compare(m_Value, other.m_Value);
 #nullable enable
-    /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <(InternetMediaType l, InternetMediaType r) => l.CompareTo(r) < 0;
 
-    /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >(InternetMediaType l, InternetMediaType r) => l.CompareTo(r) > 0;
 
-    /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <=(InternetMediaType l, InternetMediaType r) => l.CompareTo(r) <= 0;
 
-    /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >=(InternetMediaType l, InternetMediaType r) => l.CompareTo(r) >= 0;
 }
 public partial struct InternetMediaType : IFormattable
@@ -245,7 +245,7 @@ public partial struct InternetMediaType
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out InternetMediaType result) => TryParse(s, null, out result);

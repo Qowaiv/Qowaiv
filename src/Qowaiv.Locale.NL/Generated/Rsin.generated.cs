@@ -25,26 +25,26 @@ public partial struct Rsin : IEmpty<Rsin>
     /// <summary>Represents an empty/not set RSIN.</summary>
     public static Rsin Empty => default;
 
-    /// <summary>False if the RSIN is empty, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the RSIN is empty, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool HasValue => m_Value != default;
 
-    /// <summary>Returns true if the RSIN is empty, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the RSIN is empty, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmpty() => !HasValue;
 }
 
 public partial struct Rsin : IUnknown<Rsin>
 {
-    /// <summary>False if the RSIN is empty or unknown, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the RSIN is empty or unknown, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool IsKnown => m_Value != default && m_Value != Unknown.m_Value;
 
-    /// <summary>Returns true if the RSIN is unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the RSIN is unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsUnknown() => m_Value == Unknown.m_Value;
 
-    /// <summary>Returns true if the RSIN is empty or unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the RSIN is empty or unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmptyOrUnknown() => IsEmpty() || IsUnknown();
 }
@@ -58,7 +58,7 @@ public partial struct Rsin : IEquatable<Rsin>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is Rsin other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other RSIN are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other RSIN are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="Rsin" /> to compare with.</param>
     [Pure]
     public bool Equals(Rsin other) => m_Value == other.m_Value;
@@ -67,12 +67,12 @@ public partial struct Rsin : IEquatable<Rsin>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(Rsin left, Rsin right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(Rsin left, Rsin right) => !(left == right);
@@ -231,7 +231,7 @@ public partial struct Rsin
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out Rsin result) => TryParse(s, null, out result);

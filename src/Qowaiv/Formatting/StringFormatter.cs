@@ -112,7 +112,7 @@ public static class StringFormatter
     /// The formatted result.
     /// </param>
     /// <returns>
-    /// True, if the format provider supports custom formatting, otherwise false.
+    /// <see langword="true" />, if the format provider supports custom formatting, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryApplyCustomFormatter(string? format, object obj, IFormatProvider? formatProvider, out string formatted)
     {

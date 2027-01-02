@@ -10,8 +10,8 @@ public static class AsynchronousTask
         /// The action to invoke.
         /// </param>
         /// <param name="continueOnCapturedContext">
-        /// true to attempt to marshal the continuation back to the original context captured;
-        /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+        /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+        /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
         /// </param>
         /// <typeparam name="TOut">
         /// The type of the new result value.
@@ -42,8 +42,8 @@ public static class AsynchronousTask
         /// The action to invoke.
         /// </param>
         /// <param name="continueOnCapturedContext">
-        /// true to attempt to marshal the continuation back to the original context captured;
-        /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+        /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+        /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
         /// </param>
         /// <typeparam name="TOut">
         /// The type of the new result value.
@@ -71,8 +71,8 @@ public static class AsynchronousTask
         /// The action to invoke.
         /// </param>
         /// <param name="continueOnCapturedContext">
-        /// true to attempt to marshal the continuation back to the original context captured;
-        /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+        /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+        /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
         /// </param>
         /// <typeparam name="TOut">
         /// The type of the new result value.
@@ -100,8 +100,8 @@ public static class AsynchronousTask
         /// The action to invoke.
         /// </param>
         /// <param name="continueOnCapturedContext">
-        /// true to attempt to marshal the continuation back to the original context captured;
-        /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+        /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+        /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
         /// </param>
         /// <returns>
         /// A result with the merged messages.
@@ -126,8 +126,8 @@ public static class AsynchronousTask
         /// The action to invoke.
         /// </param>
         /// <param name="continueOnCapturedContext">
-        /// true to attempt to marshal the continuation back to the original context captured;
-        /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+        /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+        /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
         /// </param>
         /// <returns>
         /// A result with the merged messages.
@@ -155,8 +155,8 @@ public static class AsynchronousTask
         /// The update to apply on a successfully invoked action.
         /// </param>
         /// <param name="continueOnCapturedContext">
-        /// true to attempt to marshal the continuation back to the original context captured;
-        /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+        /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+        /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
         /// </param>
         /// <typeparam name="TOut">
         /// The type of the new result value.
@@ -189,8 +189,8 @@ public static class AsynchronousTask
         /// The update to apply on a successfully invoked action.
         /// </param>
         /// <param name="continueOnCapturedContext">
-        /// true to attempt to marshal the continuation back to the original context captured;
-        /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+        /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+        /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
         /// </param>
         /// <typeparam name="TOut">
         /// The type of the new result value.
@@ -223,8 +223,8 @@ public static class AsynchronousTask
         /// The update to apply on a successfully invoked action.
         /// </param>
         /// <param name="continueOnCapturedContext">
-        /// true to attempt to marshal the continuation back to the original context captured;
-        /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+        /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+        /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
         /// </param>
         /// <typeparam name="TOut">
         /// The type of the new result value.
@@ -257,8 +257,8 @@ public static class AsynchronousTask
         /// The update to apply on a successfully invoked action.
         /// </param>
         /// <param name="continueOnCapturedContext">
-        /// true to attempt to marshal the continuation back to the original context captured;
-        /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+        /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+        /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
         /// </param>
         /// <typeparam name="TOut">
         /// The type of the new result value.

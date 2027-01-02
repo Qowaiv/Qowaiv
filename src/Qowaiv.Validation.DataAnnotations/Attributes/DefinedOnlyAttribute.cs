@@ -10,14 +10,14 @@ public sealed class DefinedOnlyAttribute<TEnum>()
     : ValidationAttribute(() => QowaivValidationMessages.AllowedValuesAttribute_ValidationError)
     where TEnum : struct, Enum
 {
-    /// <summary>If false, combinations of defined single values, that are not defined explicitly themselves, are allowed for flag enums.</summary>
+    /// <summary>If <see langword="false" />, combinations of defined single values, that are not defined explicitly themselves, are allowed for flag enums.</summary>
     /// <remarks>
     /// When enabled, the logic falls back on <see cref="Enum.IsDefined(Type, object)"/>,
     /// because that is stricter than our implementation.
     /// </remarks>
     public bool OnlyAllowDefinedFlagsCombinations { get; init; }
 
-    /// <summary>Returns true if the value is <see langword="null" /> or is defined for the enum, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the value is <see langword="null" /> or is defined for the enum, otherwise <see langword="false" />.</summary>
     /// <exception cref="InvalidCastException">
     /// If the type of the value is not an enum.
     /// </exception>

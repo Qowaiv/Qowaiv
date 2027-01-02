@@ -102,7 +102,7 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
             ? type
             : InternetMediaSuffixType.None;
 
-    /// <summary>Returns true if Internet media type is a registered type, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if Internet media type is a registered type, otherwise <see langword="false" />.</summary>
     /// <remarks>
     /// This is based on a naming convention, not on actual registration.
     /// </remarks>
@@ -155,7 +155,7 @@ public readonly partial struct InternetMediaType : IXmlSerializable, IFormattabl
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out InternetMediaType result)
     {

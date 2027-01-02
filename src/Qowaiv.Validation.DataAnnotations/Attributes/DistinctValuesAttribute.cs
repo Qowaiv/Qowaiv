@@ -12,7 +12,7 @@ public sealed class DistinctValuesAttribute(Type? comparer)
     /// <summary>Gets and set a custom <see cref="IEqualityComparer"/>.</summary>
     public IEqualityComparer<object> EqualityComparer { get; } = CreateComparer(comparer);
 
-    /// <summary>True if all items in the collection are distinct, otherwise false.</summary>
+    /// <summary><see langword="true" /> if all items in the collection are distinct, otherwise <see langword="false" />.</summary>
     [Pure]
     public override bool IsValid(object? value)
     {

@@ -15,7 +15,7 @@ internal static class QowaivInt64
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public int Sign() => Math.Sign(number);
 
-        /// <summary>Returns true if the number is in the specified range.</summary>
+        /// <summary>Returns <see langword="true" /> if the number is in the specified range.</summary>
         [Pure]
         public bool IsInRange(long low, long max) => number >= low && number <= max;
     }

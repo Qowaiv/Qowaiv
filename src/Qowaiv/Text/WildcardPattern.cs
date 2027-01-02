@@ -91,7 +91,7 @@ public class WildcardPattern
     /// <summary>The wildcard multiple chars.</summary>
     protected char MultipleChars { get; init; }
 
-    /// <summary>Returns true if matching is culture independent, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if matching is culture independent, otherwise <see langword="false" />.</summary>
     /// <remarks>
     /// The second test is never hit (yet) because we only need this when ignore case.
     /// </remarks>
@@ -100,7 +100,7 @@ public class WildcardPattern
 
     // || ComparisonType == StringComparison.InvariantCulture
 
-    /// <summary>Returns true if the case should be ignored, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the case should be ignored, otherwise <see langword="false" />.</summary>
     protected bool IgnoreCase
         => ComparisonType is StringComparison.CurrentCultureIgnoreCase
         or StringComparison.InvariantCultureIgnoreCase
@@ -111,7 +111,7 @@ public class WildcardPattern
     /// The string to search for a match.
     /// </param>
     /// <returns>
-    /// true if the wildcard pattern finds a match; otherwise, false.
+    /// <see langword="true" /> if the wildcard pattern finds a match; otherwise, <see langword="false" />.
     /// </returns>
     /// <exception cref="ArgumentNullException">
     /// input is <see langword="null" />.
@@ -131,7 +131,7 @@ public class WildcardPattern
     /// The string to search for a match.
     /// </param>
     /// <returns>
-    /// true if the wildcard pattern finds a match; otherwise, false.
+    /// <see langword="true" /> if the wildcard pattern finds a match; otherwise, <see langword="false" />.
     /// </returns>
     /// <exception cref="ArgumentNullException">
     /// input is <see langword="null" />.
@@ -154,7 +154,7 @@ public class WildcardPattern
     /// The type of comparison.
     /// </param>
     /// <returns>
-    /// true if the wildcard pattern finds a match; otherwise, false.
+    /// <see langword="true" /> if the wildcard pattern finds a match; otherwise, <see langword="false" />.
     /// </returns>
     /// <exception cref="ArgumentNullException">
     /// input is <see langword="null" />.

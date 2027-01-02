@@ -6,7 +6,7 @@ namespace Qowaiv.Validation.DataAnnotations;
 [Validates(typeof(object))]
 public sealed class ForbiddenValuesAttribute(params string[] values) : SetOfValuesAttribute(values)
 {
-    /// <summary>Return false if the value of <see cref="SetOfValuesAttribute.IsValid(object)"/>
+    /// <summary>Return <see langword="false" /> if the value of <see cref="SetOfValuesAttribute.IsValid(object)"/>
     /// equals one of the values of the <see cref="ForbiddenValuesAttribute"/>.
     /// </summary>
     protected override bool OnEqual => false;

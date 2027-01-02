@@ -22,10 +22,10 @@ public readonly struct Constant(string name) : IEquatable<Constant>
     [Pure]
     public override int GetHashCode() => Name is null ? 0 : Name.GetHashCode();
 
-    /// <summary>Returns true if both namespaces are the same.</summary>
+    /// <summary>Returns <see langword="true" /> if both namespaces are the same.</summary>
     public static bool operator ==(Constant left, Constant right) => left.Equals(right);
 
-    /// <summary>Returns false if both namespaces are the same.</summary>
+    /// <summary>Returns <see langword="false" /> if both namespaces are the same.</summary>
     public static bool operator !=(Constant left, Constant right) => !(left == right);
 
     /// <summary>Implicitly casts a string to a namespace.</summary>

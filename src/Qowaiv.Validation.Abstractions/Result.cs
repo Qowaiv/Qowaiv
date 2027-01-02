@@ -17,7 +17,7 @@ public partial class Result
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
     public ValidationMessages Messages { get; }
 
-    /// <summary>Return true if there are no error messages, otherwise false.</summary>
+    /// <summary>Return <see langword="true" /> if there are no error messages, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsValid => !Messages.HasErrors;
 

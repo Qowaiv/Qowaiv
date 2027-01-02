@@ -50,7 +50,7 @@ public static class SvoParameter
         }
     }
 
-    /// <summary>Returns true if the value should be represented by a <see cref="DBNull.Value" />, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the value should be represented by a <see cref="DBNull.Value" />, otherwise <see langword="false" />.</summary>
     [Pure]
     private static bool IsDbNullValue(object value, Type sourceType, SingleValueObjectAttribute attr)
     {

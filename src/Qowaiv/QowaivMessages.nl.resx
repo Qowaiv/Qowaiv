@@ -84,6 +84,9 @@
   <data name="FormatExceptionQGuid">
     <value>Geen geldig GUID</value>
   </data>
+  <data name="FormatExceptionRegion">
+    <value>Geen geldige regio</value>
+  </data>
   <data name="FormatExceptionSex">
     <value>Geen geldig geslacht</value>
   </data>

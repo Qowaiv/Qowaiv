@@ -222,4 +222,16 @@
   <data name="Unparsable">
     <value>Could not parse '{0}' for {1}.</value>
   </data>
+  <data name="ArgumentOutOfRange_NumberStyleNotSupported">
+    <value>The number style '{0}' is not supported.</value>
+  </data>
+  <data name="ArgumentOutOfRange_Percentage">
+    <value>Value is either too large or too small for a percentage.</value>
+  </data>
+  <data name="ArgumentOutOfRange_YearMonth">
+    <value>Year, and Month parameters describe an un-representable year-month.</value>
+  </data>
+  <data name="FormatExceptionRegion">
+    <value>Not a valid region</value>
+  </data>
 </root>

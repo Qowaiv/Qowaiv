@@ -203,7 +203,7 @@ public readonly partial struct Elo : IXmlSerializable, IFormattable, IEquatable<
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out Elo result)
     {

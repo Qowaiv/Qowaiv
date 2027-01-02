@@ -18,7 +18,7 @@ public static class RequiredValidation
 
         /// <summary>The property is required.</summary>
         /// <param name="allowUnknown">
-        /// If true, unknown values are seen.
+        /// If <see langword="true" />, unknown values are seen.
         /// </param>
         [FluentSyntax]
         public IRuleBuilderOptions<TModel, TProperty> Required(bool allowUnknown)

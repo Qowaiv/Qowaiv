@@ -20,7 +20,7 @@ public partial struct WeekDate : IEquatable<WeekDate>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is WeekDate other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other week date are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other week date are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="WeekDate" /> to compare with.</param>
     [Pure]
     public bool Equals(WeekDate other) => m_Value == other.m_Value;
@@ -29,12 +29,12 @@ public partial struct WeekDate : IEquatable<WeekDate>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(WeekDate left, WeekDate right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(WeekDate left, WeekDate right) => !(left == right);
@@ -58,16 +58,16 @@ public partial struct WeekDate : IComparable, IComparable<WeekDate>
 #nullable disable
     public int CompareTo(WeekDate other) => Comparer<Date>.Default.Compare(m_Value, other.m_Value);
 #nullable enable
-    /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <(WeekDate l, WeekDate r) => l.CompareTo(r) < 0;
 
-    /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >(WeekDate l, WeekDate r) => l.CompareTo(r) > 0;
 
-    /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <=(WeekDate l, WeekDate r) => l.CompareTo(r) <= 0;
 
-    /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >=(WeekDate l, WeekDate r) => l.CompareTo(r) >= 0;
 }
 public partial struct WeekDate : IFormattable
@@ -106,7 +106,7 @@ public partial struct WeekDate : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the week date.</summary>
     /// <remarks>
-    /// Returns null as no schema is required.
+    /// Returns <see langword="null" /> as no schema is required.
     /// </remarks>
     [Pure]
     XmlSchema? IXmlSerializable.GetSchema() => (XmlSchema?)null;
@@ -207,7 +207,7 @@ public partial struct WeekDate
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out WeekDate result) => TryParse(s, null, out result);

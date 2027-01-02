@@ -20,12 +20,12 @@ public partial struct Fraction : IEquatable<Fraction>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is Fraction other && Equals(other);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(Fraction left, Fraction right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(Fraction left, Fraction right) => !(left == right);
@@ -44,16 +44,16 @@ public partial struct Fraction : IComparable, IComparable<Fraction>
         else if (obj is Fraction other) { return CompareTo(other); }
         else { throw new ArgumentException($"Argument must be {GetType().Name}.", nameof(obj)); }
     }
-    /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <(Fraction l, Fraction r) => l.CompareTo(r) < 0;
 
-    /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >(Fraction l, Fraction r) => l.CompareTo(r) > 0;
 
-    /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <=(Fraction l, Fraction r) => l.CompareTo(r) <= 0;
 
-    /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >=(Fraction l, Fraction r) => l.CompareTo(r) >= 0;
 }
 public partial struct Fraction : IFormattable
@@ -92,7 +92,7 @@ public partial struct Fraction : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the fraction.</summary>
     /// <remarks>
-    /// Returns null as no schema is required.
+    /// Returns <see langword="null" /> as no schema is required.
     /// </remarks>
     [Pure]
     XmlSchema? IXmlSerializable.GetSchema() => (XmlSchema?)null;
@@ -193,7 +193,7 @@ public partial struct Fraction
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out Fraction result) => TryParse(s, null, out result);

@@ -34,7 +34,7 @@ internal sealed class ValidateContext(IServiceProvider? serviceProvider, IDictio
 
     /// <summary>Adds a message.</summary>
     /// <returns>
-    /// True if the message had a severity.
+    /// <see langword="true" /> if the message had a severity.
     /// </returns>
     /// <remarks>
     /// Null and <see cref="ValidationMessage.None"/> Messages are not added.
@@ -69,7 +69,7 @@ internal sealed class ValidateContext(IServiceProvider? serviceProvider, IDictio
 
     /// <summary>Gets a <see cref="ValidationContext"/> to validate the nested instance with.</summary>
     /// <remarks>
-    /// A context is only created when <see cref="TypeAnnotations.NeedsContext"/> is true.
+    /// A context is only created when <see cref="TypeAnnotations.NeedsContext"/> is <see langword="true" />.
     /// Otherwise a single shared (per validation) context is returned, as the
     /// <see cref="ValidationContext.MemberName"/> and <see cref="ValidationContext.DisplayName"/>
     /// are the only mutable members used by attributes that do not require the context.

@@ -10,7 +10,7 @@ public static class QowaivINumberBase
     /// </typeparam>
     extension<TSelf>(TSelf? number) where TSelf : struct, INumberBase<TSelf>
     {
-        /// <summary>Returns zero is the <paramref name="number" /> is null.</summary>
+        /// <summary>Returns zero is the <paramref name="number" /> is <see langword="null" />.</summary>
         [Pure]
         public TSelf ZeroIfNull()
             => number is TSelf value

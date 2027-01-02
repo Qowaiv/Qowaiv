@@ -5,7 +5,7 @@ public static class QowaivDouble
 {
     extension(double value)
     {
-        /// <summary>Returns true if the number is in the specified range.</summary>
+        /// <summary>Returns <see langword="true" /> if the number is in the specified range.</summary>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal bool IsInRange(double low, double max) => value >= low && value <= max;

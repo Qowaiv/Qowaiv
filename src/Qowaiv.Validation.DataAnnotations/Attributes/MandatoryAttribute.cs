@@ -27,8 +27,8 @@ public sealed class MandatoryAttribute : RequiredAttribute
             ? null
             : ValidationMessage.Error(FormatErrorMessage(validationContext.DisplayName), validationContext.MemberNames());
 
-    /// <summary>Returns true if the value is not null and value types are
-    /// not equal to their default value, otherwise false.
+    /// <summary>Returns <see langword="true" /> if the value is not <see langword="null" /> and value types are
+    /// not equal to their default value, otherwise <see langword="false" />.
     /// </summary>
     /// <remarks>
     /// The unknown value is expected to be static field or property of the type with the name "Unknown".

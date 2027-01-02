@@ -88,7 +88,7 @@ public readonly partial struct Rsin : IXmlSerializable, IFormattable, IEquatable
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Pure]
     public static bool TryParse(string? s, IFormatProvider? provider, out Rsin result)
@@ -111,7 +111,7 @@ public readonly partial struct Rsin : IXmlSerializable, IFormattable, IEquatable
     /// The number describing an RSIN.
     /// </param>
     /// <returns>
-    /// An RSIN when valid, otherwise null.
+    /// An RSIN when valid, otherwise <see langword="null" />.
     /// </returns>
     [Pure]
     public static Rsin? TryCreate(long value)
@@ -145,7 +145,7 @@ public readonly partial struct Rsin : ISpanParsable<Rsin>, ISpanFormattable
     /// destination.
     /// </param>
     /// <returns>
-    /// true if the formatting was successful; otherwise, false.
+    /// <see langword="true" /> if the formatting was successful; otherwise, <see langword="false" />.
     /// </returns>
     public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
         => Elfproef.TryFormat(m_Value, destination, out charsWritten, format, provider);
@@ -162,7 +162,7 @@ public readonly partial struct Rsin : ISpanParsable<Rsin>, ISpanFormattable
     /// undefined value on failure.
     /// </param>
     /// <returns>
-    /// true if s was successfully parsed; otherwise, false.
+    /// <see langword="true" /> if s was successfully parsed; otherwise, <see langword="false" />.
     /// </returns>
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out Rsin result)
     {

@@ -81,7 +81,7 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
             RegOptions.Timeout);
 #endif
 
-        /// <summary>Returns true if the <see cref="char" /> is a supported fraction bar.</summary>
+        /// <summary>Returns <see langword="true" /> if the <see cref="char" /> is a supported fraction bar.</summary>
         [Pure]
         public static bool IsFractionBar(char ch) => FractionBars.Contains(ch);
     }
@@ -142,7 +142,7 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     private string DebuggerDisplay => this.DebuggerDisplay("{0:super⁄sub} = {0:0.########}");
 
-    /// <summary>True if the fraction is zero.</summary>
+    /// <summary><see langword="true" /> if the fraction is zero.</summary>
     public bool IsZero => numerator == 0;
 
     /// <summary>Gets the sign of the fraction.</summary>
@@ -377,7 +377,7 @@ public readonly partial struct Fraction : IXmlSerializable, IFormattable, IEquat
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out Fraction result)
     {

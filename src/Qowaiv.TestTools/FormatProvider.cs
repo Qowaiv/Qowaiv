@@ -5,20 +5,20 @@ public static class FormatProvider
 {
     /// <summary>Gets an empty <see cref="IFormatProvider" />.</summary>
     /// <remarks>
-    /// <see cref="IFormatProvider.GetFormat(Type)" /> always returns null.
+    /// <see cref="IFormatProvider.GetFormat(Type)" /> always returns <see langword="null" />.
     /// </remarks>
     public static readonly IFormatProvider CustomFormatter = new CustomFormatProvider();
 
     /// <summary>Gets an empty <see cref="IFormatProvider" />.</summary>
     /// <remarks>
-    /// <see cref="IFormatProvider.GetFormat(Type)" /> always returns null.
+    /// <see cref="IFormatProvider.GetFormat(Type)" /> always returns <see langword="null" />.
     /// </remarks>
     public static readonly IFormatProvider Empty = new EmptyFormatProvider();
 
     /// <summary>Represents a format provider, that contains no format types.</summary>
     private sealed class EmptyFormatProvider : IFormatProvider
     {
-        /// <summary>Always returns null.</summary>
+        /// <summary>Always returns <see langword="null" />.</summary>
         [Pure]
         public object? GetFormat(Type? formatType) => null;
     }

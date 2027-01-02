@@ -10,7 +10,7 @@ internal abstract class DefinedEnums
         .GetMethod(nameof(DefinedEnums<>.New))!
         .Invoke(null, [onlyAllowDefinedFlags])!;
 
-    /// <summary>Returns true if the value is defined.</summary>
+    /// <summary>Returns <see langword="true" /> if the value is defined.</summary>
     /// <remarks>The value is expected to be of the enum type.</remarks>
     [Pure]
     public abstract bool Contains(object value);

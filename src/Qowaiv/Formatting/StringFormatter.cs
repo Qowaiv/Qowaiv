@@ -40,7 +40,7 @@ public static class StringFormatter
     /// The format string.
     /// </param>
     /// <param name="formatProvider">
-    /// The format provider, if null <see cref="CultureInfo.CurrentCulture" /> is used.
+    /// The format provider, if <see langword="null" /> <see cref="CultureInfo.CurrentCulture" /> is used.
     /// </param>
     /// <param name="tokens">
     /// An dictionary with character based tokens.
@@ -112,7 +112,7 @@ public static class StringFormatter
     /// The formatted result.
     /// </param>
     /// <returns>
-    /// True, if the format provider supports custom formatting, otherwise false.
+    /// <see langword="true" />, if the format provider supports custom formatting, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryApplyCustomFormatter(string? format, object obj, IFormatProvider? formatProvider, out string formatted)
     {

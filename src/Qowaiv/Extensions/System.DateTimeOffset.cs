@@ -67,14 +67,14 @@ public static class QowaivDateTimeOffset
         [Pure]
         public DateTimeOffset Add(MonthSpan value) => d.AddMonths(value.TotalMonths);
 
-        /// <summary>Returns true if the date is in the specified month, otherwise false.</summary>
+        /// <summary>Returns <see langword="true" /> if the date is in the specified month, otherwise <see langword="false" />.</summary>
         /// <param name="month">
         /// The <see cref="Month" /> the date should be in.
         /// </param>
         [Pure]
         public bool IsIn(Month month) => !month.IsEmptyOrUnknown() && d.Month == (int)month;
 
-        /// <summary>Returns true if the date is in the specified year, otherwise false.</summary>
+        /// <summary>Returns <see langword="true" /> if the date is in the specified year, otherwise <see langword="false" />.</summary>
         /// <param name="year">
         /// The <see cref="Year" /> the date should be in.
         /// </param>

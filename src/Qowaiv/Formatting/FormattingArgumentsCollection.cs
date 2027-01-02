@@ -80,7 +80,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// representation of the corresponding objects in args.
     /// </returns>
     /// <exception cref="ArgumentNullException">
-    /// format or args is null.
+    /// format or args is <see langword="null" />.
     /// </exception>
     /// <exception cref="FormatException">
     /// format is invalid.-or- The index of a format item is less than zero, or greater
@@ -297,7 +297,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// The format.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// The type is null.
+    /// The type is <see langword="null" />.
     /// </exception>
     /// <exception cref="NotSupportedException">
     /// The type represents a type not implementing System.IFormattable.
@@ -315,7 +315,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// The format provider.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// The type is null.
+    /// The type is <see langword="null" />.
     /// </exception>
     /// <exception cref="NotSupportedException">
     /// The type represents a type not implementing System.IFormattable.
@@ -336,7 +336,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// The format provider.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// The type is null.
+    /// The type is <see langword="null" />.
     /// </exception>
     /// <exception cref="NotSupportedException">
     /// The type represents a type not implementing System.IFormattable.
@@ -354,7 +354,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// The formatting arguments.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// The type is null.
+    /// The type is <see langword="null" />.
     /// </exception>
     /// <exception cref="NotSupportedException">
     /// The type represents a type not implementing System.IFormattable.
@@ -376,7 +376,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// The format.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// The type is null.
+    /// The type is <see langword="null" />.
     /// </exception>
     /// <exception cref="NotSupportedException">
     /// The type represents a type not implementing System.IFormattable.
@@ -391,7 +391,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// The format provider.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// The type is null.
+    /// The type is <see langword="null" />.
     /// </exception>
     /// <exception cref="NotSupportedException">
     /// The type represents a type not implementing System.IFormattable.
@@ -409,7 +409,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// The format provider.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// The type is null.
+    /// The type is <see langword="null" />.
     /// </exception>
     /// <exception cref="NotSupportedException">
     /// The type represents a type not implementing System.IFormattable.
@@ -424,7 +424,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// The formatting arguments.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// The type is null.
+    /// The type is <see langword="null" />.
     /// </exception>
     /// <exception cref="NotSupportedException">
     /// The type represents a type not implementing System.IFormattable.
@@ -435,7 +435,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
         dict[type] = arguments;
     }
 
-    /// <summary>Returns true if the collection contains the type, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the collection contains the type, otherwise <see langword="false" />.</summary>
     /// <param name="type">
     /// The type to test for.
     /// </param>
@@ -447,7 +447,7 @@ public class FormattingArgumentsCollection : IEnumerable<KeyValuePair<Type, Form
     /// The type to remove from the collection.
     /// </param>
     /// <returns>
-    /// True if type was removed, otherwise false.
+    /// <see langword="true" /> if type was removed, otherwise <see langword="false" />.
     /// </returns>
     [CollectionMutation]
     public bool Remove(Type type) => dict.Remove(type);

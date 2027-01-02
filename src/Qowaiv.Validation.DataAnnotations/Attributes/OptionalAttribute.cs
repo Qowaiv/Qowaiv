@@ -9,7 +9,7 @@ namespace Qowaiv.Validation.DataAnnotations;
 [Validates(typeof(object))]
 public sealed class OptionalAttribute : RequiredAttribute
 {
-    /// <summary>Returns true as an <see cref="OptionalAttribute"/> is always valid.</summary>
+    /// <summary>Returns <see langword="true" /> as an <see cref="OptionalAttribute"/> is always valid.</summary>
     [Pure]
     public override bool IsValid(object? value) => true;
 }

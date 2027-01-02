@@ -60,7 +60,7 @@ public static class QowaivBsonConverter
     private static IBsonSerializer GuardType(IBsonSerializer converter)
         => TypeIsSupported(converter) ? converter : throw new NotSupportedException();
 
-    /// <summary>Returns true if a name based convention is supported.</summary>
+    /// <summary>Returns <see langword="true" /> if a name based convention is supported.</summary>
     [Pure]
     private static bool TypeIsSupported(IBsonSerializer converter)
         => (bool)converter

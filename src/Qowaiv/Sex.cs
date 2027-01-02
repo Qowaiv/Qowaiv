@@ -68,7 +68,7 @@ public readonly partial struct Sex :
     /// <summary>Gets the display name.</summary>
     public string DisplayName => GetDisplayName(null);
 
-    /// <summary>Returns true if the Sex is male or female, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the Sex is male or female, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsMaleOrFemale() => Equals(Male) || Equals(Female);
 
@@ -184,7 +184,7 @@ public readonly partial struct Sex :
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out Sex result)
     {
@@ -233,7 +233,7 @@ public readonly partial struct Sex :
     /// The result of the creation.
     /// </param>
     /// <returns>
-    /// True if a Sex was created successfully, otherwise false.
+    /// <see langword="true" /> if a Sex was created successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryCreate(int? val, out Sex result)
     {

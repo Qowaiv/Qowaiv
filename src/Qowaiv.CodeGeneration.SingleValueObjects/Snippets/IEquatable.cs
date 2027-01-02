@@ -15,12 +15,12 @@ partial struct @Svo : global::System.IEquatable<@Svo>
     [global::System.Diagnostics.Contracts.Pure]
     public override int GetHashCode() => global::Qowaiv.Hashing.Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(@Svo left, @Svo right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(@Svo left, @Svo right) => !(left == right);

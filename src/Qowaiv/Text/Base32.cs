@@ -100,7 +100,7 @@ public static class Base32
     /// The bytes represented by the Base32 string.
     /// </param>
     /// <returns>
-    /// True if the string is a Base32 string, otherwise false.
+    /// <see langword="true" /> if the string is a Base32 string, otherwise <see langword="false" />.
     /// </returns>
     [Pure]
     public static bool TryGetBytes(string? s, out byte[] bytes)

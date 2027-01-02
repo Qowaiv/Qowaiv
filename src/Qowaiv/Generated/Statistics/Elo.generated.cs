@@ -29,7 +29,7 @@ public partial struct Elo : IEquatable<Elo>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is Elo other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other elo are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other elo are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="Elo" /> to compare with.</param>
     [Pure]
     public bool Equals(Elo other) => m_Value == other.m_Value;
@@ -38,12 +38,12 @@ public partial struct Elo : IEquatable<Elo>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(Elo left, Elo right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(Elo left, Elo right) => !(left == right);
@@ -67,16 +67,16 @@ public partial struct Elo : IComparable, IComparable<Elo>
 #nullable disable
     public int CompareTo(Elo other) => Comparer<double>.Default.Compare(m_Value, other.m_Value);
 #nullable enable
-    /// <summary>Returns true if the left operator is less then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <(Elo l, Elo r) => l.CompareTo(r) < 0;
 
-    /// <summary>Returns true if the left operator is greater then the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >(Elo l, Elo r) => l.CompareTo(r) > 0;
 
-    /// <summary>Returns true if the left operator is less then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is less then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator <=(Elo l, Elo r) => l.CompareTo(r) <= 0;
 
-    /// <summary>Returns true if the left operator is greater then or equal the right operator, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left operator is greater then or equal the right operator, otherwise <see langword="false" />.</summary>
     public static bool operator >=(Elo l, Elo r) => l.CompareTo(r) >= 0;
 }
 public partial struct Elo : IFormattable
@@ -115,7 +115,7 @@ public partial struct Elo : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the elo.</summary>
     /// <remarks>
-    /// Returns null as no schema is required.
+    /// Returns <see langword="null" /> as no schema is required.
     /// </remarks>
     [Pure]
     XmlSchema? IXmlSerializable.GetSchema() => (XmlSchema?)null;
@@ -216,7 +216,7 @@ public partial struct Elo
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out Elo result) => TryParse(s, null, out result);

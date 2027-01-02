@@ -22,10 +22,10 @@ public static class Base64
     /// The bytes represented by the Base64 string.
     /// </param>
     /// <returns>
-    /// True if the string is a Base64 string, otherwise false.
+    /// <see langword="true" /> if the string is a Base64 string, otherwise <see langword="false" />.
     /// </returns>
     /// <remarks>
-    /// If the conversion fails,  bytes is an empty byte array, not null.
+    /// If the conversion fails,  bytes is an empty byte array, not <see langword="null" />.
     /// </remarks>
     public static bool TryGetBytes(string? s, out byte[] bytes)
     {

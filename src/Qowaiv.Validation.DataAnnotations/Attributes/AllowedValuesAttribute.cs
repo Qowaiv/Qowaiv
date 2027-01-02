@@ -6,7 +6,7 @@ namespace Qowaiv.Validation.DataAnnotations;
 [Validates(typeof(object))]
 public sealed class AllowedValuesAttribute(params string[] values) : SetOfValuesAttribute(values)
 {
-    /// <summary>Return true the value of <see cref="SetOfValuesAttribute.IsValid(object)"/>
+    /// <summary>Return <see langword="true" /> the value of <see cref="SetOfValuesAttribute.IsValid(object)"/>
     /// equals one of the values of the <see cref="AllowedValuesAttribute"/>.
     /// </summary>
     protected override bool OnEqual => true;

@@ -3,7 +3,7 @@ namespace Qowaiv;
 internal static partial class Guard
 {
     /// <summary>Guards the parameter implements <see cref="IFormattable" />,
-    /// otherwise throws an argument (null) exception.
+    /// otherwise throws an argument (<see langword="null" />) exception.
     /// </summary>
     /// <param name="parameter">
     /// The parameter to guard.

@@ -88,7 +88,7 @@ public static class QowaivDateTime
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public DateTime Add(YearSpan value) => date.AddYears((int)value);
 
-        /// <summary>Returns true if the date is in the specified month, otherwise false.</summary>
+        /// <summary>Returns <see langword="true" /> if the date is in the specified month, otherwise <see langword="false" />.</summary>
         /// <param name="month">
         /// The <see cref="Month" /> the date should be in.
         /// </param>
@@ -96,7 +96,7 @@ public static class QowaivDateTime
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool IsIn(Month month) => !month.IsEmptyOrUnknown() && date.Month == (int)month;
 
-        /// <summary>Returns true if the date is in the specified year, otherwise false.</summary>
+        /// <summary>Returns <see langword="true" /> if the date is in the specified year, otherwise <see langword="false" />.</summary>
         /// <param name="year">
         /// The <see cref="Year" /> the date should be in.
         /// </param>

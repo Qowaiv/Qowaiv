@@ -449,14 +449,14 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     [Pure]
     public LocalDateTime AddMilliseconds(double value) => new(m_Value.AddMilliseconds(value));
 
-    /// <summary>Returns true if the local date time is in the specified month, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the local date time is in the specified month, otherwise <see langword="false" />.</summary>
     /// <param name="month">
     /// The <see cref="Qowaiv.Month" /> the date should be in.
     /// </param>
     [Pure]
     public bool IsIn(Month month) => month.IsKnown && Month == (int)month;
 
-    /// <summary>Returns true if the local date time is in the specified year, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the local date time is in the specified year, otherwise <see langword="false" />.</summary>
     /// <param name="year">
     /// The <see cref="Qowaiv.Year" /> the date should be in.
     /// </param>
@@ -547,7 +547,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out LocalDateTime result)
         => TryParse(s, provider, DateTimeStyles.None, out result);
@@ -570,7 +570,7 @@ public readonly partial struct LocalDateTime : IXmlSerializable, IFormattable, I
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, DateTimeStyles styles, out LocalDateTime result)
     {

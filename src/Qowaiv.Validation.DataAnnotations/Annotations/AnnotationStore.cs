@@ -40,7 +40,7 @@ internal sealed class AnnotationStore
     /// <summary>Gets the annotations that apply to all items of the enumerable type.</summary>
     /// <remarks>
     /// That is only the case for a sealed item type. Otherwise (or without
-    /// annotations), null is returned, and the items are resolved per item.
+    /// annotations), <see langword="null" /> is returned, and the items are resolved per item.
     /// The outcome is stored, as resolving the item type allocates.
     /// </remarks>
     [Pure]

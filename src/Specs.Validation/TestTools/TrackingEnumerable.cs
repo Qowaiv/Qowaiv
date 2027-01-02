@@ -6,7 +6,7 @@ internal sealed class TrackingEnumerable(params int[] items) : IEnumerable<int>
 {
     private readonly int[] items = items;
 
-    /// <summary>The number of times <see cref="IEnumerator.MoveNext"/> returned true.</summary>
+    /// <summary>The number of times <see cref="IEnumerator.MoveNext"/> returned <see langword="true" />.</summary>
     public int Fetched { get; private set; }
 
     /// <summary>Indicates whether the enumerator has been disposed.</summary>

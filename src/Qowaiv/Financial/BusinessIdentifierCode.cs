@@ -119,7 +119,7 @@ public readonly partial struct BusinessIdentifierCode : IXmlSerializable, IForma
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out BusinessIdentifierCode result)
     {

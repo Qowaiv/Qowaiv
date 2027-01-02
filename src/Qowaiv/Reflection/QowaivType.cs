@@ -5,11 +5,11 @@ public static partial class QowaivType
 {
     extension(Type type)
     {
-        /// <summary>Returns true if the object is null-able, otherwise false.</summary>
+        /// <summary>Returns <see langword="true" /> if the object is null-able, otherwise <see langword="false" />.</summary>
         [Pure]
         public bool IsNullable => Nullable.GetUnderlyingType(type) is not null;
 
-        /// <summary>Returns true if the object type is a number.</summary>
+        /// <summary>Returns <see langword="true" /> if the object type is a number.</summary>
         [Pure]
         public bool IsNumeric
         {
@@ -21,7 +21,7 @@ public static partial class QowaivType
         }
 
 #if NET10_0_OR_GREATER
-        /// <summary>Returns true if the object type is a date (of any kind).</summary>
+        /// <summary>Returns <see langword="true" /> if the object type is a date (of any kind).</summary>
         /// <remarks>
         /// Tests on the types:
         /// * <see cref="DateTime" />
@@ -33,7 +33,7 @@ public static partial class QowaivType
         /// * <see cref="YearMonth" />.
         /// </remarks>
 #else
-        /// <summary>Returns true if the object type is a date (of any kind).</summary>
+        /// <summary>Returns <see langword="true" /> if the object type is a date (of any kind).</summary>
         /// <remarks>
         /// Tests on the types:
         /// * <see cref="DateTime" />
@@ -53,7 +53,7 @@ public static partial class QowaivType
             => Nullable.GetUnderlyingType(type) ?? type;
     }
 
-    /// <summary>Returns true if the value is null or equal to the default value.</summary>
+    /// <summary>Returns <see langword="true" /> if the value is <see langword="null" /> or equal to the default value.</summary>
     [Pure]
     public static bool IsNullOrDefaultValue(object? value)
         => value is null || value.Equals(Activator.CreateInstance(value.GetType()));

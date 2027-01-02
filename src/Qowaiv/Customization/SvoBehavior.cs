@@ -24,7 +24,7 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     /// <summary>If specified, it defines what string input is considered to be a valid Single Value Object.</summary>
     public virtual Regex? Pattern => null;
 
-    /// <summary>Returns true when the input string is considered the unknown state of the Single Value Object.</summary>
+    /// <summary>Returns <see langword="true" /> when the input string is considered the unknown state of the Single Value Object.</summary>
     /// <param name="str">
     /// The input string to validate.
     /// </param>
@@ -174,7 +174,7 @@ public abstract class SvoBehavior : TypeConverter, IComparer<string>
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Pure]
     public bool TryParse(string? str, IFormatProvider? formatProvider, out string? validated)

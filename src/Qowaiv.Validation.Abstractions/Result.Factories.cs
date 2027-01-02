@@ -11,7 +11,7 @@ public partial class Result
         where TModel : notnull
             => For(value, messages).Async();
 
-    /// <summary>Creates a valid null <see cref="Result{TModel}"/>.</summary>
+    /// <summary>Creates a valid <see langword="null" /> <see cref="Result{TModel}"/>.</summary>
     [Pure]
     public static Result<TModel> Null<TModel>(params IEnumerable<IValidationMessage> messages)
         => new(ValidationMessages.New(messages));

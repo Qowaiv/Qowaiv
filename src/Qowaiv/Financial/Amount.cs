@@ -216,7 +216,7 @@ public readonly partial struct Amount : IXmlSerializable, IFormattable, IEquatab
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out Amount result)
         => TryParse(s, NumberStyles.Currency, provider, out result);
@@ -237,7 +237,7 @@ public readonly partial struct Amount : IXmlSerializable, IFormattable, IEquatab
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, NumberStyles style, IFormatProvider? provider, out Amount result)
     {

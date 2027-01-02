@@ -5,7 +5,7 @@ namespace Qowaiv;
 /// </summary>
 public interface IEmpty
 {
-    /// <summary>False if the SVO is empty, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the SVO is empty, otherwise <see langword="true" />.</summary>
     bool HasValue { get; }
 }
 

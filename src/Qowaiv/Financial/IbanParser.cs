@@ -11,7 +11,7 @@ internal static class IbanParser
 
     /// <summary>Parses a string representing an <see cref="InternationalBankAccountNumber" />.</summary>
     /// <returns>
-    /// A normalized (uppercased without markup) string, or null for invalid input.
+    /// A normalized (uppercased without markup) string, or <see langword="null" /> for invalid input.
     /// </returns>
     /// <remarks>
     /// This method is optimized for speed, hence some nesting, and inlining.

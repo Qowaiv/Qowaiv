@@ -5,7 +5,7 @@ internal static class QowaivInt32
 {
     extension(int num)
     {
-        /// <summary>Returns true if the number is in the specified range.</summary>
+        /// <summary>Returns <see langword="true" /> if the number is in the specified range.</summary>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool IsInRange(int low, int max) => num >= low && num <= max;

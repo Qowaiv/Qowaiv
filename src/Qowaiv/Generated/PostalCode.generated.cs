@@ -25,26 +25,26 @@ public partial struct PostalCode : IEmpty<PostalCode>
     /// <summary>Represents an empty/not set postal code.</summary>
     public static PostalCode Empty => default;
 
-    /// <summary>False if the postal code is empty, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the postal code is empty, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool HasValue => m_Value != default;
 
-    /// <summary>Returns true if the postal code is empty, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the postal code is empty, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmpty() => !HasValue;
 }
 
 public partial struct PostalCode : IUnknown<PostalCode>
 {
-    /// <summary>False if the postal code is empty or unknown, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the postal code is empty or unknown, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool IsKnown => m_Value != default && m_Value != Unknown.m_Value;
 
-    /// <summary>Returns true if the postal code is unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the postal code is unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsUnknown() => m_Value == Unknown.m_Value;
 
-    /// <summary>Returns true if the postal code is empty or unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the postal code is empty or unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmptyOrUnknown() => IsEmpty() || IsUnknown();
 }
@@ -58,7 +58,7 @@ public partial struct PostalCode : IEquatable<PostalCode>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is PostalCode other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other postal code are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other postal code are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="PostalCode" /> to compare with.</param>
     [Pure]
     public bool Equals(PostalCode other) => m_Value == other.m_Value;
@@ -67,12 +67,12 @@ public partial struct PostalCode : IEquatable<PostalCode>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(PostalCode left, PostalCode right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(PostalCode left, PostalCode right) => !(left == right);
@@ -130,7 +130,7 @@ public partial struct PostalCode : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the postal code.</summary>
     /// <remarks>
-    /// Returns null as no schema is required.
+    /// Returns <see langword="null" /> as no schema is required.
     /// </remarks>
     [Pure]
     XmlSchema? IXmlSerializable.GetSchema() => (XmlSchema?)null;
@@ -231,7 +231,7 @@ public partial struct PostalCode
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out PostalCode result) => TryParse(s, null, out result);

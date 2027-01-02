@@ -117,8 +117,8 @@ public sealed partial class Result<TModel> : Result
     /// The action to invoke.
     /// </param>
     /// <param name="continueOnCapturedContext">
-    /// true to attempt to marshal the continuation back to the original context captured;
-    /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+    /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+    /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
     /// </param>
     /// <typeparam name="TOut">
     /// The type of the new result value.
@@ -151,8 +151,8 @@ public sealed partial class Result<TModel> : Result
     /// The action to invoke.
     /// </param>
     /// <param name="continueOnCapturedContext">
-    /// true to attempt to marshal the continuation back to the original context captured;
-    /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+    /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+    /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
     /// </param>
     /// <returns>
     /// A result with the merged messages.
@@ -184,8 +184,8 @@ public sealed partial class Result<TModel> : Result
     /// The update to apply on a successfully invoked action.
     /// </param>
     /// <param name="continueOnCapturedContext">
-    /// true to attempt to marshal the continuation back to the original context captured;
-    /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+    /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+    /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
     /// </param>
     /// <typeparam name="TOut">
     /// The type of the new result value.
@@ -219,8 +219,8 @@ public sealed partial class Result<TModel> : Result
     /// The update to apply on a successfully invoked action.
     /// </param>
     /// <param name="continueOnCapturedContext">
-    /// true to attempt to marshal the continuation back to the original context captured;
-    /// otherwise, false. See <see cref="Task.ConfigureAwait(bool)"/>.
+    /// <see langword="true" /> to attempt to marshal the continuation back to the original context captured;
+    /// otherwise, <see langword="false" />. See <see cref="Task.ConfigureAwait(bool)"/>.
     /// </param>
     /// <typeparam name="TOut">
     /// The type of the new result value.
@@ -249,7 +249,7 @@ public sealed partial class Result<TModel> : Result
         return Execute();
     }
 
-    /// <summary>Throws <see cref="NoValue"/> exception when valid with null value.</summary>
+    /// <summary>Throws <see cref="NoValue"/> exception when valid with <see langword="null" /> value.</summary>
     [Pure]
     internal Result<TModel> NotNull()
        => IsValid && Value is null ? throw NoValue.For<TModel>() : this;

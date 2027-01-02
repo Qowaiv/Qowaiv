@@ -22,7 +22,7 @@ public static class QowaivEnumerable
         /// The average of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="InvalidOperationException">
         /// source contains no elements.
@@ -58,11 +58,11 @@ public static class QowaivEnumerable
         /// A transform function to apply to each element.
         /// </param>
         /// <returns>
-        /// The average of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The average of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Amount? Average(Func<TSource, Amount?> selector)
@@ -102,7 +102,7 @@ public static class QowaivEnumerable
         /// The average of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="InvalidOperationException">
         /// source contains no elements.
@@ -137,11 +137,11 @@ public static class QowaivEnumerable
         /// A transform function to apply to each element.
         /// </param>
         /// <returns>
-        /// The average of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The average of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="CurrencyMismatchException">
         /// not all money elements have the same currency.
@@ -178,7 +178,7 @@ public static class QowaivEnumerable
         /// The average of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="InvalidOperationException">
         /// source contains no elements.
@@ -214,11 +214,11 @@ public static class QowaivEnumerable
         /// A transform function to apply to each element.
         /// </param>
         /// <returns>
-        /// The average of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The average of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Percentage? Average(Func<TSource, Percentage?> selector)
@@ -255,7 +255,7 @@ public static class QowaivEnumerable
         /// The sum of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Amount Sum(Func<TSource, Amount> selector)
@@ -284,11 +284,11 @@ public static class QowaivEnumerable
         /// A transform function to apply to each element.
         /// </param>
         /// <returns>
-        /// The sum of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The sum of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Amount? Sum(Func<TSource, Amount?> selector)
@@ -326,7 +326,7 @@ public static class QowaivEnumerable
         /// The sum of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="CurrencyMismatchException">
         /// not all money elements have the same currency.
@@ -369,11 +369,11 @@ public static class QowaivEnumerable
         /// A transform function to apply to each element.
         /// </param>
         /// <returns>
-        /// The sum of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The sum of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="CurrencyMismatchException">
         /// not all money elements have the same currency.
@@ -426,7 +426,7 @@ public static class QowaivEnumerable
         /// The sum of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Percentage Sum(Func<TSource, Percentage> selector)
@@ -455,11 +455,11 @@ public static class QowaivEnumerable
         /// A transform function to apply to each element.
         /// </param>
         /// <returns>
-        /// The sum of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The sum of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Percentage? Sum(Func<TSource, Percentage?> selector)
@@ -494,7 +494,7 @@ public static class QowaivEnumerable
         /// The average of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="InvalidOperationException">
         /// source contains no elements.
@@ -525,7 +525,7 @@ public static class QowaivEnumerable
         /// The sum of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Amount Sum()
@@ -549,11 +549,11 @@ public static class QowaivEnumerable
     {
         /// <summary>Computes the average of a sequence of nullable <see cref="Amount" /> values.</summary>
         /// <returns>
-        /// The average of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The average of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Amount? Average()
@@ -582,11 +582,11 @@ public static class QowaivEnumerable
 
         /// <summary>Computes the sum of a sequence of nullable <see cref="Amount" /> values.</summary>
         /// <returns>
-        /// The sum of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The sum of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Amount? Sum()
@@ -619,7 +619,7 @@ public static class QowaivEnumerable
         /// The average of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="InvalidOperationException">
         /// source contains no elements.
@@ -651,7 +651,7 @@ public static class QowaivEnumerable
         /// The sum of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="CurrencyMismatchException">
         /// not all money elements have the same currency.
@@ -689,11 +689,11 @@ public static class QowaivEnumerable
     {
         /// <summary>Computes the average of a sequence of nullable <see cref="Money" /> values.</summary>
         /// <returns>
-        /// The average of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The average of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="CurrencyMismatchException">
         /// not all money elements have the same currency.
@@ -721,11 +721,11 @@ public static class QowaivEnumerable
 
         /// <summary>Computes the sum of a sequence of nullable <see cref="Money" /> values.</summary>
         /// <returns>
-        /// The sum of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The sum of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="CurrencyMismatchException">
         /// not all money elements have the same currency.
@@ -780,7 +780,7 @@ public static class QowaivEnumerable
         /// The average of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         /// <exception cref="InvalidOperationException">
         /// source contains no elements.
@@ -811,7 +811,7 @@ public static class QowaivEnumerable
         /// The sum of the sequence of values.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Percentage Sum()
@@ -835,11 +835,11 @@ public static class QowaivEnumerable
     {
         /// <summary>Computes the average of a sequence of nullable <see cref="Percentage" /> values.</summary>
         /// <returns>
-        /// The average of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The average of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Percentage? Average()
@@ -867,11 +867,11 @@ public static class QowaivEnumerable
 
         /// <summary>Computes the sum of a sequence of nullable <see cref="Percentage" /> values.</summary>
         /// <returns>
-        /// The sum of the sequence of values, or null if the source sequence is empty
-        /// or contains only values that are null.
+        /// The sum of the sequence of values, or <see langword="null" /> if the source sequence is empty
+        /// or contains only values that are <see langword="null" />.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// source or selector is null.
+        /// source or selector is <see langword="null" />.
         /// </exception>
         [Pure]
         public Percentage? Sum()

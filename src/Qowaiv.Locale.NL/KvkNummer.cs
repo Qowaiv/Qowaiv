@@ -79,7 +79,7 @@ public readonly partial struct KvkNummer : IXmlSerializable, IFormattable, IEqua
     /// <summary>Casts a <see cref="string" /> to a KvK-nummer.</summary>
     public static explicit operator KvkNummer(string str) => Parse(str, CultureInfo.CurrentCulture);
 
-    /// <summary>Casts the KvK-nummer to a nullable <see cref="int" />; null when not known.</summary>
+    /// <summary>Casts the KvK-nummer to a nullable <see cref="int" />; <see langword="null" /> when not known.</summary>
     public static explicit operator int?(KvkNummer val) => val.IsKnown ? val.m_Value : null;
 
     /// <summary>Casts a nullable <see cref="int" /> to a KvK-nummer.</summary>
@@ -98,7 +98,7 @@ public readonly partial struct KvkNummer : IXmlSerializable, IFormattable, IEqua
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Pure]
     public static bool TryParse(string? s, IFormatProvider? provider, out KvkNummer result)
@@ -124,7 +124,7 @@ public readonly partial struct KvkNummer : IXmlSerializable, IFormattable, IEqua
     /// A number describing a KvK-nummer.
     /// </param>
     /// <returns>
-    /// The created KvK-nummer, or null if <paramref name="val"/> is not a valid KvK-nummer.
+    /// The created KvK-nummer, or <see langword="null" /> if <paramref name="val"/> is not a valid KvK-nummer.
     /// </returns>
     [Pure]
     public static KvkNummer? TryCreate(int? val) => val switch
@@ -160,7 +160,7 @@ public readonly partial struct KvkNummer : ISpanParsable<KvkNummer>, ISpanFormat
     /// destination.
     /// </param>
     /// <returns>
-    /// true if the formatting was successful; otherwise, false.
+    /// <see langword="true" /> if the formatting was successful; otherwise, <see langword="false" />.
     /// </returns>
     public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
     {
@@ -226,7 +226,7 @@ public readonly partial struct KvkNummer : ISpanParsable<KvkNummer>, ISpanFormat
     /// undefined value on failure.
     /// </param>
     /// <returns>
-    /// true if s was successfully parsed; otherwise, false.
+    /// <see langword="true" /> if s was successfully parsed; otherwise, <see langword="false" />.
     /// </returns>
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out KvkNummer result)
     {

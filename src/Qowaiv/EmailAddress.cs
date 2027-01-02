@@ -48,7 +48,7 @@ public readonly partial struct EmailAddress : IXmlSerializable, IFormattable, IE
         && !domain.Contains('.')
         && domain[^1] is not ']';
 
-    /// <summary>True if the domain part of the Email Address is an IP-address.</summary>
+    /// <summary><see langword="true" /> if the domain part of the Email Address is an IP-address.</summary>
     /// <remarks>
     /// As IP-Addresses are normalized by the <see cref="Email.Parser" /> it
     /// can simply be checked by checking the last character of the string
@@ -162,7 +162,7 @@ public readonly partial struct EmailAddress : IXmlSerializable, IFormattable, IE
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out EmailAddress result)
     {

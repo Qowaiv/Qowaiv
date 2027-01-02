@@ -25,26 +25,26 @@ public partial struct KvkNummer : IEmpty<KvkNummer>
     /// <summary>Represents an empty/not set KvK-nummer.</summary>
     public static KvkNummer Empty => default;
 
-    /// <summary>False if the KvK-nummer is empty, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the KvK-nummer is empty, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool HasValue => m_Value != default;
 
-    /// <summary>Returns true if the KvK-nummer is empty, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the KvK-nummer is empty, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmpty() => !HasValue;
 }
 
 public partial struct KvkNummer : IUnknown<KvkNummer>
 {
-    /// <summary>False if the KvK-nummer is empty or unknown, otherwise true.</summary>
+    /// <summary><see langword="false" /> if the KvK-nummer is empty or unknown, otherwise <see langword="true" />.</summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     public bool IsKnown => m_Value != default && m_Value != Unknown.m_Value;
 
-    /// <summary>Returns true if the KvK-nummer is unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the KvK-nummer is unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsUnknown() => m_Value == Unknown.m_Value;
 
-    /// <summary>Returns true if the KvK-nummer is empty or unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the KvK-nummer is empty or unknown, otherwise <see langword="false" />.</summary>
     [Pure]
     public bool IsEmptyOrUnknown() => IsEmpty() || IsUnknown();
 }
@@ -58,7 +58,7 @@ public partial struct KvkNummer : IEquatable<KvkNummer>
     [Pure]
     public override bool Equals([NotNullWhen(true)] object? obj) => obj is KvkNummer other && Equals(other);
 
-    /// <summary>Returns true if this instance and the other KvK-nummer are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if this instance and the other KvK-nummer are equal, otherwise <see langword="false" />.</summary>
     /// <param name="other">The <see cref="KvkNummer" /> to compare with.</param>
     [Pure]
     public bool Equals(KvkNummer other) => m_Value == other.m_Value;
@@ -67,12 +67,12 @@ public partial struct KvkNummer : IEquatable<KvkNummer>
     [Pure]
     public override int GetHashCode() => Hash.Code(m_Value);
 
-    /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator ==(KvkNummer left, KvkNummer right) => left.Equals(right);
 
-    /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand</param>
     public static bool operator !=(KvkNummer left, KvkNummer right) => !(left == right);
@@ -130,7 +130,7 @@ public partial struct KvkNummer : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the KvK-nummer.</summary>
     /// <remarks>
-    /// Returns null as no schema is required.
+    /// Returns <see langword="null" /> as no schema is required.
     /// </remarks>
     [Pure]
     XmlSchema? IXmlSerializable.GetSchema() => (XmlSchema?)null;
@@ -231,7 +231,7 @@ public partial struct KvkNummer
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Impure]
     public static bool TryParse(string? s, out KvkNummer result) => TryParse(s, null, out result);

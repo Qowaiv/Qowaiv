@@ -97,7 +97,7 @@ public readonly partial struct CasRegistryNumber : IXmlSerializable, IFormattabl
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Pure]
     public static bool TryParse(string? s, IFormatProvider? provider, out CasRegistryNumber result)
@@ -130,7 +130,7 @@ public readonly partial struct CasRegistryNumber : IXmlSerializable, IFormattabl
     /// The result of the creation.
     /// </param>
     /// <returns>
-    /// True if a CAS Registry Number was created successfully, otherwise false.
+    /// <see langword="true" /> if a CAS Registry Number was created successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryCreate(long val, out CasRegistryNumber result)
     {

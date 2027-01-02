@@ -70,7 +70,7 @@ partial struct @Svo
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [global::System.Diagnostics.Contracts.Pure]
     public static bool TryParse(string? s, out @Svo result) => TryParse(s, null, out result);
@@ -88,7 +88,7 @@ partial struct @Svo
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [global::System.Diagnostics.Contracts.Pure]
     public static bool TryParse(string? s, global::System.IFormatProvider? provider, out @Svo result)

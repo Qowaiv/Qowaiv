@@ -61,7 +61,7 @@ public readonly partial struct Country : IXmlSerializable, IFormattable, IEquata
     /// </returns>
     public int IsoNumericCode => Data.Iso;
 
-    /// <summary>True if the country is a sovereign state, otherwise false.</summary>
+    /// <summary><see langword="true" /> if the country is a sovereign state, otherwise <see langword="false" />.</summary>
     public bool IsIndependent => Data.Independent;
 
     /// <summary>Gets the country calling code as defined by ITU-T.</summary>
@@ -70,18 +70,18 @@ public readonly partial struct Country : IXmlSerializable, IFormattable, IEquata
     /// </remarks>
     public string CallingCode => GetResourceString("_CallingCode", CultureInfo.InvariantCulture);
 
-    /// <summary>Gets true if the RegionInfo equivalent of this country exists, otherwise false.</summary>
+    /// <summary>Gets <see langword="true" /> if the RegionInfo equivalent of this country exists, otherwise <see langword="false" />.</summary>
     public bool RegionInfoExists => Data.RegionInfo is not null;
 
     /// <summary>Gets the start date from witch the country exists.</summary>
     public Date StartDate => Data.StartDate;
 
-    /// <summary>If the country does not exist anymore, the end date is given, otherwise null.</summary>
+    /// <summary>If the country does not exist anymore, the end date is given, otherwise <see langword="null" />.</summary>
     public Date? EndDate => Data.EndDate;
 
     private CountryData Data => CountryData.All[this];
 
-    /// <summary>Returns true if the country has a postal code system.</summary>
+    /// <summary>Returns <see langword="true" /> if the country has a postal code system.</summary>
     [Pure]
     public bool HasPostalCodeSystem() => PostalCodeCountryInfo.GetInstance(this).HasPostalCode;
 
@@ -95,7 +95,7 @@ public readonly partial struct Country : IXmlSerializable, IFormattable, IEquata
     [Pure]
     public string GetDisplayName(CultureInfo? culture) => GetResourceString("_DisplayName", culture);
 
-    /// <summary>Returns true if the country exists at the given date, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the country exists at the given date, otherwise <see langword="false" />.</summary>
     /// <param name="measurement">
     /// The date of existence.
     /// </param>
@@ -210,7 +210,7 @@ public readonly partial struct Country : IXmlSerializable, IFormattable, IEquata
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out Country result)
     {

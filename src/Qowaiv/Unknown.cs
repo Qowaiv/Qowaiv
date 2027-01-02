@@ -13,14 +13,14 @@ namespace Qowaiv;
 /// </remarks>
 public readonly partial struct Unknown : IEquatable<Unknown>
 {
-    /// <summary>Returns true if the string represents unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the string represents unknown, otherwise <see langword="false" />.</summary>
     /// <param name="val">
     /// The string value to test.
     /// </param>
     [Pure]
     public static bool IsUnknown(string? val) => TryParse(val, null, out _);
 
-    /// <summary>Returns true if the string represents unknown, otherwise false.</summary>
+    /// <summary>Returns <see langword="true" /> if the string represents unknown, otherwise <see langword="false" />.</summary>
     /// <param name="val">
     /// The string value to test.
     /// </param>
@@ -35,7 +35,7 @@ public readonly partial struct Unknown : IEquatable<Unknown>
     /// The type that could have an unknown value.
     /// </param>
     /// <returns>
-    /// null, if not defined, otherwise the unknown value for a type.
+    /// <see langword="null" />, if not defined, otherwise the unknown value for a type.
     /// </returns>
     /// <exception cref="ArgumentException">
     /// if type is not a value type.
@@ -159,7 +159,7 @@ public readonly partial struct Unknown : IParsable<Unknown>
     /// The parse result.
     /// </param>
     /// <returns>
-    /// <c>true</c> if <paramref name="s" /> was successfully parsed; otherwise, <c>false</c>.
+    /// <c><see langword="true" /></c> if <paramref name="s" /> was successfully parsed; otherwise, <c><see langword="false" /></c>.
     /// </returns>
     public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, out Unknown result)
         => TryParse(s.AsSpan(), provider, out result);
@@ -201,7 +201,7 @@ public readonly partial struct Unknown : ISpanParsable<Unknown>
     /// The parse result.
     /// </param>
     /// <returns>
-    /// <c>true</c> if <paramref name="s" /> was successfully parsed; otherwise, <c>false</c>.
+    /// <c><see langword="true" /></c> if <paramref name="s" /> was successfully parsed; otherwise, <c><see langword="false" /></c>.
     /// </returns>
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out Unknown result)
     {

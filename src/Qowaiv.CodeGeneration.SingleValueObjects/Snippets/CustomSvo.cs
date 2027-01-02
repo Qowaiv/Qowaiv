@@ -36,11 +36,11 @@ namespace @Namespace
         [global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]
         private readonly string? m_Value;
 
-        /// <summary>Returns true if the Single Value Object is set.</summary>
+        /// <summary>Returns <see langword="true" /> if the Single Value Object is set.</summary>
         [global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]
         public bool HasValue { get { return m_Value is { }; } }
 
-        /// <summary>False if theSingle Value Object is empty or unknown, otherwise false.</summary>
+        /// <summary><see langword="false" /> if the Single Value Object is empty or unknown, otherwise <see langword="true" />.</summary>
         [global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]
         public bool IsKnown { get { return m_Value is { } && m_Value != "\uFFFF"; } }
 
@@ -83,7 +83,7 @@ namespace @Namespace
             return obj is @Svo other && Equals(other);
         }
 
-        /// <summary>Returns true if this instance and the other Single Value Object are equal, otherwise false.</summary>
+        /// <summary>Returns <see langword="true" /> if this instance and the other Single Value Object are equal, otherwise <see langword="false" />.</summary>
         /// <param name="other">The <see cref="@Svo" /> to compare with.</param>
         [global::System.Diagnostics.Contracts.Pure]
         public bool Equals(@Svo other) { return m_Value == other.m_Value; }
@@ -92,12 +92,12 @@ namespace @Namespace
         [global::System.Diagnostics.Contracts.Pure]
         public override int GetHashCode() { return global::Qowaiv.Hashing.Hash.Code(m_Value); }
 
-        /// <summary>Returns true if the left and right operand are equal, otherwise false.</summary>
+        /// <summary>Returns <see langword="true" /> if the left and right operand are equal, otherwise <see langword="false" />.</summary>
         /// <param name="left">The left operand.</param>
         /// <param name="right">The right operand.</param>
         public static bool operator ==(@Svo left, @Svo right) { return left.Equals(right); }
 
-        /// <summary>Returns true if the left and right operand are not equal, otherwise false.</summary>
+        /// <summary>Returns <see langword="true" /> if the left and right operand are not equal, otherwise <see langword="false" />.</summary>
         /// <param name="left">The left operand.</param>
         /// <param name="right">The right operand.</param>
         public static bool operator !=(@Svo left, @Svo right) { return !(left == right); }
@@ -147,7 +147,7 @@ namespace @Namespace
 
         /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the Single Value Object.</summary>
         /// <remarks>
-        /// Returns null as no schema is required.
+        /// Returns <see langword="null" /> as no schema is required.
         /// </remarks>
         [global::System.Diagnostics.Contracts.Pure]
         global::System.Xml.Schema.XmlSchema? global::System.Xml.Serialization.IXmlSerializable.GetSchema()
@@ -287,7 +287,7 @@ namespace @Namespace
         /// The result of the parsing.
         /// </param>
         /// <returns>
-        /// True if the string was converted successfully, otherwise false.
+        /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
         /// </returns>
         [global::System.Diagnostics.Contracts.Pure]
         public static bool TryParse(string? s, out @Svo result)
@@ -308,7 +308,7 @@ namespace @Namespace
         /// The result of the parsing.
         /// </param>
         /// <returns>
-        /// True if the string was converted successfully, otherwise false.
+        /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
         /// </returns>
         [global::System.Diagnostics.Contracts.Pure]
         public static bool TryParse(string? s, global::System.IFormatProvider? provider, out @Svo result)

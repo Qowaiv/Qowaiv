@@ -68,7 +68,7 @@ public readonly partial struct KadastraleGemeente : IXmlSerializable, IFormattab
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     [Pure]
     public static bool TryParse(string? s, IFormatProvider? provider, out KadastraleGemeente result)
@@ -100,7 +100,7 @@ public readonly partial struct KadastraleGemeente : ISpanParsable<KadastraleGeme
     /// destination.
     /// </param>
     /// <returns>
-    /// true if the formatting was successful; otherwise, false.
+    /// <see langword="true" /> if the formatting was successful; otherwise, <see langword="false" />.
     /// </returns>
     public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
     {
@@ -133,7 +133,7 @@ public readonly partial struct KadastraleGemeente : ISpanParsable<KadastraleGeme
     /// undefined value on failure.
     /// </param>
     /// <returs>
-    /// true if s was successfully parsed; otherwise, false.
+    /// <see langword="true" /> if s was successfully parsed; otherwise, <see langword="false" />.
     /// </returs>
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out KadastraleGemeente result)
     {

@@ -405,7 +405,7 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
     /// The result of the parsing.
     /// </param>
     /// <returns>
-    /// True if the string was converted successfully, otherwise false.
+    /// <see langword="true" /> if the string was converted successfully, otherwise <see langword="false" />.
     /// </returns>
     public static bool TryParse(string? s, IFormatProvider? provider, out DateSpan result)
     {
@@ -449,7 +449,7 @@ public readonly partial struct DateSpan : IXmlSerializable, IFormattable, IEquat
             ? throw new ArgumentOutOfRangeException(QowaivMessages.ArgumentOutOfRangeException_DateSpan, (Exception?)null)
             : AsUInt64(months, days);
 
-    /// <summary>Returns true if the combination of months and days can not be processed.</summary>
+    /// <summary>Returns <see langword="true" /> if the combination of months and days can not be processed.</summary>
     [Pure]
     private static bool IsOutOfRange(long months, long days, double totalDays)
         => days is < -MaxDays or > +MaxDays

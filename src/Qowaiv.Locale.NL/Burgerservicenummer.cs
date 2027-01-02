@@ -126,7 +126,7 @@ public readonly partial struct Burgerservicenummer : IXmlSerializable, IFormatta
     /// The number describing a Burgerservicenummer.
     /// </param>
     /// <returns>
-    /// A Burgerservicenummer when valid, otherwise null.
+    /// A Burgerservicenummer when valid, otherwise <see langword="null" />.
     /// </returns>
     [Pure]
     public static Burgerservicenummer? TryCreate(long value)

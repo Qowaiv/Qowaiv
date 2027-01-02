@@ -65,7 +65,7 @@ public readonly struct CryptographicSeed : IEquatable<CryptographicSeed>, IEmpty
     [Pure]
     public override string ToString() => m_Value is null ? string.Empty : "*****";
 
-    /// <summary>Converts the cryptographic seed to a JSON null node.</summary>
+    /// <summary>Converts the cryptographic seed to a JSON <see langword="null" /> node.</summary>
     /// <remarks>
     /// To prevent unintended exposure.
     /// </remarks>

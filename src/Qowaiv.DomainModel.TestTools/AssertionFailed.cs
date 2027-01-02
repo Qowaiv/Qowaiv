@@ -21,7 +21,7 @@ public class AssertionFailed : Exception
     /// The error message that explains the reason for this exception.
     /// </param>
     /// <param name="innerException">
-    /// The exception that is the cause of the current exception, or a null reference
+    /// The exception that is the cause of the current exception, or a <see langword="null" /> reference
     ///  if no inner exception is specified.
     /// </param>
     [ExcludeFromCodeCoverage/* Justification = "Required for inheritance only." */]

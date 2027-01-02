@@ -147,7 +147,7 @@ namespace @Namespace
 
         /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the Single Value Object.</summary>
         /// <remarks>
-        /// Returns null as no schema is required.
+        /// Returns <see langword="null" /> as no schema is required.
         /// </remarks>
         [global::System.Diagnostics.Contracts.Pure]
         global::System.Xml.Schema.XmlSchema? global::System.Xml.Serialization.IXmlSerializable.GetSchema()

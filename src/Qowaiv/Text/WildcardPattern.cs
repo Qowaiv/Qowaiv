@@ -20,7 +20,7 @@ public class WildcardPattern
     /// The pattern to match on.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// pattern is null.
+    /// pattern is <see langword="null" />.
     /// </exception>
     /// <exception cref="ArgumentException">
     /// pattern is empty or invalid.
@@ -39,7 +39,7 @@ public class WildcardPattern
     /// The type of comparison.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// pattern is null.
+    /// pattern is <see langword="null" />.
     /// </exception>
     /// <exception cref="ArgumentException">
     /// pattern is empty or invalid.
@@ -114,7 +114,7 @@ public class WildcardPattern
     /// true if the wildcard pattern finds a match; otherwise, false.
     /// </returns>
     /// <exception cref="ArgumentNullException">
-    /// input is null.
+    /// input is <see langword="null" />.
     /// </exception>
     [Pure]
     public bool IsMatch(string input)
@@ -134,7 +134,7 @@ public class WildcardPattern
     /// true if the wildcard pattern finds a match; otherwise, false.
     /// </returns>
     /// <exception cref="ArgumentNullException">
-    /// input is null.
+    /// input is <see langword="null" />.
     /// </exception>
     [Pure]
     public static bool IsMatch(string pattern, string input)
@@ -157,7 +157,7 @@ public class WildcardPattern
     /// true if the wildcard pattern finds a match; otherwise, false.
     /// </returns>
     /// <exception cref="ArgumentNullException">
-    /// input is null.
+    /// input is <see langword="null" />.
     /// </exception>
     [Pure]
     public static bool IsMatch(string pattern, string input, WildcardPatternOptions options, StringComparison comparisonType)

@@ -100,7 +100,7 @@ public sealed record OpenApiDataType
         .And(Enum ?? []);
 
     /// <summary>
-    /// Creates an <see cref="OpenApiDataType" /> based on a type, null if not
+    /// Creates an <see cref="OpenApiDataType" /> based on a type, <see langword="null" /> if not
     /// decorated with a <see cref="OpenApiDataTypeAttribute" />.
     /// </summary>
     /// <param name="type">

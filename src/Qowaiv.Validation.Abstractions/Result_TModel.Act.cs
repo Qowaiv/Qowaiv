@@ -249,7 +249,7 @@ public sealed partial class Result<TModel> : Result
         return Execute();
     }
 
-    /// <summary>Throws <see cref="NoValue"/> exception when valid with null value.</summary>
+    /// <summary>Throws <see cref="NoValue"/> exception when valid with <see langword="null" /> value.</summary>
     [Pure]
     internal Result<TModel> NotNull()
        => IsValid && Value is null ? throw NoValue.For<TModel>() : this;

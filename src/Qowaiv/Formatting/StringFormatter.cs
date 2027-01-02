@@ -40,7 +40,7 @@ public static class StringFormatter
     /// The format string.
     /// </param>
     /// <param name="formatProvider">
-    /// The format provider, if null <see cref="CultureInfo.CurrentCulture" /> is used.
+    /// The format provider, if <see langword="null" /> <see cref="CultureInfo.CurrentCulture" /> is used.
     /// </param>
     /// <param name="tokens">
     /// An dictionary with character based tokens.

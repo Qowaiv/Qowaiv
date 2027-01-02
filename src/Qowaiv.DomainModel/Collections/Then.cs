@@ -27,14 +27,14 @@ public sealed class Then : IReadOnlyCollection<object>
     /// The item(s) to add.
     /// </param>
     /// <remarks>
-    /// Null, and null items are ignored.
+    /// <see langword="null" />, and <see langword="null" /> items are ignored.
     /// </remarks>
     [Pure]
     public ImmutableCollection Add(object? item) => new(Items.Add(item));
 
     /// <summary>Creates a new <see cref="ImmutableCollection"/> with the added items.</summary>
     /// <remarks>
-    /// Null, and null items are ignored.
+    /// <see langword="null" />, and <see langword="null" /> items are ignored.
     /// </remarks>
     [Pure]
     public ImmutableCollection AddRange(params object?[]? items) => Add(items);
@@ -63,7 +63,7 @@ public sealed class Then : IReadOnlyCollection<object>
     /// The type of the event to add.
     /// </typeparam>
     /// <remarks>
-    /// Null, and null items are ignored.
+    /// <see langword="null" />, and <see langword="null" /> items are ignored.
     /// </remarks>
     [Pure]
     public ImmutableCollection Else<TElseItem>(Func<TElseItem> item) where TElseItem : class

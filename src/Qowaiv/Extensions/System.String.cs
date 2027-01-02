@@ -15,7 +15,7 @@ public static class QowaivString
         /// The uppercase equivalent of the current string.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// str is null or the provider is null.
+        /// str is <see langword="null" /> or the provider is <see langword="null" />.
         /// </exception>
         [Pure]
         public string ToUpper(IFormatProvider provider)
@@ -35,7 +35,7 @@ public static class QowaivString
         /// The specified string converted to title case.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// str is null or the provider is null.
+        /// str is <see langword="null" /> or the provider is <see langword="null" />.
         /// </exception>
         [Pure]
         public string ToTitleCase(IFormatProvider provider)

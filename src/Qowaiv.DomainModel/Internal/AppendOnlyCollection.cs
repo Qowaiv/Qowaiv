@@ -29,7 +29,7 @@ internal readonly struct AppendOnlyCollection : IReadOnlyCollection<object>
     /// The item(s) to add.
     /// </param>
     /// <remarks>
-    /// Null, and null items are ignored.
+    /// <see langword="null" />, and <see langword="null" /> items are ignored.
     /// </remarks>
     [Pure]
     public AppendOnlyCollection Add(object? item) => item switch

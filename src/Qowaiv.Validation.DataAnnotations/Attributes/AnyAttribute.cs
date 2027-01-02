@@ -14,7 +14,7 @@ public class AnyAttribute : RequiredAttribute
         ErrorMessageResourceName = nameof(QowaivValidationMessages.MandatoryAttribute_ValidationError);
     }
 
-    /// <summary>Returns true if the value is not null and the collection
+    /// <summary>Returns true if the value is not <see langword="null" /> and the collection
     /// has any item, otherwise false.
     /// </summary>
     [Pure]

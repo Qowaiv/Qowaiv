@@ -27,7 +27,7 @@ public sealed class MandatoryAttribute : RequiredAttribute
             ? null
             : ValidationMessage.Error(FormatErrorMessage(validationContext.DisplayName), validationContext.MemberNames());
 
-    /// <summary>Returns true if the value is not null and value types are
+    /// <summary>Returns true if the value is not <see langword="null" /> and value types are
     /// not equal to their default value, otherwise false.
     /// </summary>
     /// <remarks>

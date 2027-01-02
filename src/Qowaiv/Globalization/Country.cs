@@ -76,7 +76,7 @@ public readonly partial struct Country : IXmlSerializable, IFormattable, IEquata
     /// <summary>Gets the start date from witch the country exists.</summary>
     public Date StartDate => Data.StartDate;
 
-    /// <summary>If the country does not exist anymore, the end date is given, otherwise null.</summary>
+    /// <summary>If the country does not exist anymore, the end date is given, otherwise <see langword="null" />.</summary>
     public Date? EndDate => Data.EndDate;
 
     private CountryData Data => CountryData.All[this];

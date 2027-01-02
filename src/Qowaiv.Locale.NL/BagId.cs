@@ -130,7 +130,7 @@ public readonly partial struct BagId : IXmlSerializable, IFormattable, IEquatabl
     /// The number describing a BAG-identificatienummer.
     /// </param>
     /// <returns>
-    /// The created BAG-identificatienummer, or null if <paramref name="value"/> is not valid.
+    /// The created BAG-identificatienummer, or <see langword="null" /> if <paramref name="value"/> is not valid.
     /// </returns>
     [Pure]
     public static BagId? TryCreate(long value)

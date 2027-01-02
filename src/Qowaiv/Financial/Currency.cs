@@ -63,7 +63,7 @@ public readonly partial struct Currency : IXmlSerializable, IFormattable, IForma
     /// <summary>Gets the start date from witch the currency exists.</summary>
     public Date StartDate => m_Value == default ? Date.MinValue : (Date)XmlConvert.ToDateTime(GetResourceString("_StartDate", CultureInfo.InvariantCulture), "yyyy-MM-dd");
 
-    /// <summary>If the currency does not exist anymore, the end date is given, otherwise null.</summary>
+    /// <summary>If the currency does not exist anymore, the end date is given, otherwise <see langword="null" />.</summary>
     public Date? EndDate
     {
         get

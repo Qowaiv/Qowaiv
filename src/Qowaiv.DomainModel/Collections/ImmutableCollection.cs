@@ -2,7 +2,7 @@ namespace Qowaiv.DomainModel.Collections;
 
 /// <summary>Represents an immutable collection.</summary>
 /// <remarks>
-/// As a design choice, adding null is ignored. Also <see cref="IEnumerable"/>s
+/// As a design choice, adding <see langword="null" /> is ignored. Also <see cref="IEnumerable"/>s
 /// are added as collections, expect for <see cref="string"/>.
 /// </remarks>
 [DebuggerDisplay("Count = {Count}")]
@@ -26,7 +26,7 @@ public sealed class ImmutableCollection : IReadOnlyCollection<object>
     /// The item(s) to add.
     /// </param>
     /// <remarks>
-    /// Null, and null items are ignored.
+    /// <see langword="null" />, and <see langword="null" /> items are ignored.
     /// </remarks>
     [Pure]
     public ImmutableCollection Add(object? item)
@@ -34,7 +34,7 @@ public sealed class ImmutableCollection : IReadOnlyCollection<object>
 
     /// <summary>Creates a new <see cref="ImmutableCollection"/> with the added items.</summary>
     /// <remarks>
-    /// Null, and null items are ignored.
+    /// <see langword="null" />, and <see langword="null" /> items are ignored.
     /// </remarks>
     [Pure]
     public ImmutableCollection AddRange(params object?[]? items) => Add(items);

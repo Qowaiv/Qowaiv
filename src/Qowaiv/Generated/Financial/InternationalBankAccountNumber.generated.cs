@@ -130,7 +130,7 @@ public partial struct InternationalBankAccountNumber : IXmlSerializable
 {
     /// <summary>Gets the <see href="XmlSchema" /> to XML (de)serialize the IBAN.</summary>
     /// <remarks>
-    /// Returns null as no schema is required.
+    /// Returns <see langword="null" /> as no schema is required.
     /// </remarks>
     [Pure]
     XmlSchema? IXmlSerializable.GetSchema() => (XmlSchema?)null;

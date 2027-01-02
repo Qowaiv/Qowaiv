@@ -25,7 +25,7 @@ public static class Base64
     /// True if the string is a Base64 string, otherwise false.
     /// </returns>
     /// <remarks>
-    /// If the conversion fails,  bytes is an empty byte array, not null.
+    /// If the conversion fails,  bytes is an empty byte array, not <see langword="null" />.
     /// </remarks>
     public static bool TryGetBytes(string? s, out byte[] bytes)
     {

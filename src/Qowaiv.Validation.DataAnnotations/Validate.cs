@@ -120,7 +120,7 @@ internal static class Validate
         }
     }
 
-    /// <summary>Gets the annotations to recurse into, or null if no recursion is applicable.</summary>
+    /// <summary>Gets the annotations to recurse into, or <see langword="null" /> if no recursion is applicable.</summary>
     [Pure]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static TypeAnnotations? RecursionOf(MemberAnnotations member, object value)

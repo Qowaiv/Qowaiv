@@ -42,7 +42,7 @@ public sealed class ThreadDomain
     /// The creator function.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// If the type or the creator is null.
+    /// If the type or the creator is <see langword="null" />.
     /// </exception>
     /// <exception cref="NotSupportedException">
     /// If the type is generic, or has no converter, or a convertor that can not

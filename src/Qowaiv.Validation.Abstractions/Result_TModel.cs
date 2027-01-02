@@ -21,8 +21,8 @@ public sealed partial class Result<TModel> : Result
 
     /// <summary>Gets the value related to result.</summary>
     /// <remarks>
-    /// Although the value can be null (<see cref="Result.Null{T}(IEnumerable{IValidationMessage})"/>
-    /// in normal flows however, the value is not null when valid.
+    /// Although the value can be <see langword="null" /> (<see cref="Result.<see langword="null" />{T}(IEnumerable{IValidationMessage})"/>
+    /// in normal flows however, the value is not <see langword="null" /> when valid.
     /// </remarks>
     [Pure]
     public TModel Value => IsValid

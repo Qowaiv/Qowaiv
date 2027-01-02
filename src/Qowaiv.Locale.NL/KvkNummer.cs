@@ -79,7 +79,7 @@ public readonly partial struct KvkNummer : IXmlSerializable, IFormattable, IEqua
     /// <summary>Casts a <see cref="string" /> to a KvK-nummer.</summary>
     public static explicit operator KvkNummer(string str) => Parse(str, CultureInfo.CurrentCulture);
 
-    /// <summary>Casts the KvK-nummer to a nullable <see cref="int" />; null when not known.</summary>
+    /// <summary>Casts the KvK-nummer to a nullable <see cref="int" />; <see langword="null" /> when not known.</summary>
     public static explicit operator int?(KvkNummer val) => val.IsKnown ? val.m_Value : null;
 
     /// <summary>Casts a nullable <see cref="int" /> to a KvK-nummer.</summary>
@@ -124,7 +124,7 @@ public readonly partial struct KvkNummer : IXmlSerializable, IFormattable, IEqua
     /// A number describing a KvK-nummer.
     /// </param>
     /// <returns>
-    /// The created KvK-nummer, or null if <paramref name="val"/> is not a valid KvK-nummer.
+    /// The created KvK-nummer, or <see langword="null" /> if <paramref name="val"/> is not a valid KvK-nummer.
     /// </returns>
     [Pure]
     public static KvkNummer? TryCreate(int? val) => val switch

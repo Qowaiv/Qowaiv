@@ -83,7 +83,7 @@ public readonly struct EventBuffer<TId> : IReadOnlyCollection<object>, ICollecti
     /// The event(s) to add.
     /// </param>
     /// <remarks>
-    /// Null, and null items are ignored.
+    /// <see langword="null" />, and <see langword="null" /> items are ignored.
     /// </remarks>
     [Pure]
     public EventBuffer<TId> Add(object @event)

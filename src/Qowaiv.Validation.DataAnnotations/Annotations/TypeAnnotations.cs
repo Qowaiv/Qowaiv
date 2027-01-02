@@ -29,10 +29,10 @@ internal sealed class TypeAnnotations(AnnotationChecks checks, MemberAnnotations
     /// The type to get the annotations from.
     /// </param>
     /// <exception cref="ArgumentNullException">
-    /// When the type is null.
+    /// When the type is <see langword="null" />.
     /// </exception>
     /// <returns>
-    /// The annotations of the type or null if the type lacks annotations.
+    /// The annotations of the type or <see langword="null" /> if the type lacks annotations.
     /// </returns>
     [Pure]
     internal static TypeAnnotations? Get(Type type)
@@ -43,7 +43,7 @@ internal sealed class TypeAnnotations(AnnotationChecks checks, MemberAnnotations
     /// The enumerable type to get the annotations of its items from.
     /// </param>
     /// <returns>
-    /// The annotations of the items, or null if the items lack annotations,
+    /// The annotations of the items, or <see langword="null" /> if the items lack annotations,
     /// or have to be resolved per item.
     /// </returns>
     [Pure]

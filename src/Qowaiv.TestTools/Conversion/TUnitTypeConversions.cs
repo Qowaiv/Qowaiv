@@ -8,7 +8,7 @@ public static class TUnitTypeConversions
 {
     /// <summary>Gets the TUnit.Core.ArgumentsAttribute type.</summary>
     /// <remarks>
-    /// Is null if TUnit could not be loaded.
+    /// Is <see langword="null" /> if TUnit could not be loaded.
     /// </remarks>
     public static Type? ArgumentsAttributeType => lazyArgumentsAttributeType.Value;
 

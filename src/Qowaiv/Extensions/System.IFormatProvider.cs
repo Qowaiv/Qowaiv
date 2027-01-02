@@ -11,7 +11,7 @@ public static class QowaivIFormatProvider
         /// <summary>Returns an object that provides formatting services for the specified type.</summary>
         /// <returns>
         /// An instance of the object specified by formatType, if the System.IFormatProvider
-        /// implementation can supply that type of object; otherwise, null.
+        /// implementation can supply that type of object; otherwise, <see langword="null" />.
         /// </returns>
         [Pure]
         public TFormat? GetFormat()

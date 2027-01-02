@@ -26,7 +26,7 @@ public sealed class If
     /// <summary>Creates a new <see cref="ImmutableCollection"/> with the added item(s)
     /// if the condition is met.</summary>
     /// <remarks>
-    /// Null, and null items are ignored.
+    /// <see langword="null" />, and <see langword="null" /> items are ignored.
     /// </remarks>
     [Pure]
     public Then Then(Func<object> item) => State switch

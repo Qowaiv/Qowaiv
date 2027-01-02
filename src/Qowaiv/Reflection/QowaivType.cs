@@ -53,7 +53,7 @@ public static partial class QowaivType
             => Nullable.GetUnderlyingType(type) ?? type;
     }
 
-    /// <summary>Returns true if the value is null or equal to the default value.</summary>
+    /// <summary>Returns true if the value is <see langword="null" /> or equal to the default value.</summary>
     [Pure]
     public static bool IsNullOrDefaultValue(object? value)
         => value is null || value.Equals(Activator.CreateInstance(value.GetType()));

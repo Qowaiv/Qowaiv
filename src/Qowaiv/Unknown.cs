@@ -35,7 +35,7 @@ public readonly partial struct Unknown : IEquatable<Unknown>
     /// The type that could have an unknown value.
     /// </param>
     /// <returns>
-    /// null, if not defined, otherwise the unknown value for a type.
+    /// <see langword="null" />, if not defined, otherwise the unknown value for a type.
     /// </returns>
     /// <exception cref="ArgumentException">
     /// if type is not a value type.

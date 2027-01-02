@@ -111,7 +111,7 @@ public readonly partial struct Rsin : IXmlSerializable, IFormattable, IEquatable
     /// The number describing an RSIN.
     /// </param>
     /// <returns>
-    /// An RSIN when valid, otherwise null.
+    /// An RSIN when valid, otherwise <see langword="null" />.
     /// </returns>
     [Pure]
     public static Rsin? TryCreate(long value)

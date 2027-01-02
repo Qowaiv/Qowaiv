@@ -521,6 +521,14 @@ public class Can_create
         }
     }
 
+    [Test]
+    [Arguments(18, 0, "2008-06-15", "2026-06-15")]
+    [Arguments(33, 365, "1990-06-15", "2024-06-14")]
+    [Arguments(19, 0, "2004-02-29", "2023-02-28")]
+    [Arguments(20, 0, "2004-02-29", "2024-02-29")]
+    public void Age_for_reference_Date_in_leap_years(int years, int days, Date date, Date reference)
+        => DateSpan.Age(date, reference).Should().Be(new DateSpan(years, 0, days));
+
 #if NET10_0_OR_GREATER
 
     [Test]
@@ -532,6 +540,14 @@ public class Can_create
             age.Should().Be(new DateSpan(years: 2, months: 0, days: 121));
         }
     }
+
+    [Test]
+    [Arguments(18, 0, "2008-06-15", "2026-06-15")]
+    [Arguments(33, 365, "1990-06-15", "2024-06-14")]
+    [Arguments(19, 0, "2004-02-29", "2023-02-28")]
+    [Arguments(20, 0, "2004-02-29", "2024-02-29")]
+    public void Age_for_reference_DateOnly_in_leap_years(int years, int days, DateOnly date, DateOnly reference)
+        => DateSpan.Age(date, reference).Should().Be(new DateSpan(years, 0, days));
 
     [Test]
     public void Age_for_reference_Date()
@@ -598,15 +614,45 @@ public class Can_subtract
     [Arguments(+15, +14, "2018-06-10", "2017-02-27", DateSpanSettings.Default)]
     [Arguments(+15, +11, "2018-06-10", "2017-02-27", DateSpanSettings.DaysFirst)]
     [Arguments(+24, +119, "2019-10-08", "2017-06-11", DateSpanSettings.WithoutMonths)]
-    [Arguments(+36, +120, "2020-10-08", "2017-06-11", DateSpanSettings.WithoutMonths)]
+    [Arguments(+36, +119, "2020-10-08", "2017-06-11", DateSpanSettings.WithoutMonths)]
     [Arguments(+12, +331, "2019-05-08", "2017-06-11", DateSpanSettings.WithoutMonths)]
     [Arguments(+24, +332, "2020-05-08", "2017-06-11", DateSpanSettings.WithoutMonths)]
+    [Arguments(+36, +119, "2020-10-08", "2017-06-11", DateSpanSettings.WithoutMonths | DateSpanSettings.DaysFirst)]
+    [Arguments(+24, +331, "2020-05-08", "2017-06-11", DateSpanSettings.WithoutMonths | DateSpanSettings.DaysFirst)]
+    [Arguments(+1, +1, "2023-03-01", "2023-01-31", DateSpanSettings.Default)]
     [Arguments(-11, -30, "2017-06-11", "2018-06-10", DateSpanSettings.Default)]
     [Arguments(-12, +01, "2017-06-11", "2018-06-10", DateSpanSettings.MixedSigns)]
     public void two_Dates_based_on_settings(int months, int days, Date d1, Date d2, DateSpanSettings settings)
     {
         var expected = new DateSpan(0, months, days);
         DateSpan.Subtract(d1, d2, settings).Should().Be(expected);
+    }
+
+    [Test]
+    public void Default_has_no_mixed_signs_and_round_trips()
+    {
+        var dates = new[]
+        {
+            new Date(2016, 02, 29), new Date(2017, 01, 31), new Date(2017, 02, 28),
+            new Date(2019, 05, 08), new Date(2020, 02, 29), new Date(2020, 05, 08),
+            new Date(2020, 10, 08), new Date(2023, 01, 31), new Date(2023, 03, 01),
+            new Date(2024, 02, 29), new Date(2024, 06, 14), new Date(2024, 06, 15),
+            new Date(2026, 06, 15),
+        };
+
+        foreach (var min in dates)
+        {
+            foreach (var max in dates.Where(d => d >= min))
+            {
+                foreach (var settings in new[] { DateSpanSettings.Default, DateSpanSettings.WithoutMonths })
+                {
+                    var span = DateSpan.Subtract(max, min, settings);
+                    span.TotalMonths.Should().BeGreaterThanOrEqualTo(0);
+                    span.Days.Should().BeGreaterThanOrEqualTo(0);
+                    min.Add(span).Should().Be(max);
+                }
+            }
+        }
     }
 
 #if NET10_0_OR_GREATER
@@ -623,9 +669,12 @@ public class Can_subtract
     [Arguments(+15, +14, "2018-06-10", "2017-02-27", DateSpanSettings.Default)]
     [Arguments(+15, +11, "2018-06-10", "2017-02-27", DateSpanSettings.DaysFirst)]
     [Arguments(+24, +119, "2019-10-08", "2017-06-11", DateSpanSettings.WithoutMonths)]
-    [Arguments(+36, +120, "2020-10-08", "2017-06-11", DateSpanSettings.WithoutMonths)]
+    [Arguments(+36, +119, "2020-10-08", "2017-06-11", DateSpanSettings.WithoutMonths)]
     [Arguments(+12, +331, "2019-05-08", "2017-06-11", DateSpanSettings.WithoutMonths)]
     [Arguments(+24, +332, "2020-05-08", "2017-06-11", DateSpanSettings.WithoutMonths)]
+    [Arguments(+36, +119, "2020-10-08", "2017-06-11", DateSpanSettings.WithoutMonths | DateSpanSettings.DaysFirst)]
+    [Arguments(+24, +331, "2020-05-08", "2017-06-11", DateSpanSettings.WithoutMonths | DateSpanSettings.DaysFirst)]
+    [Arguments(+1, +1, "2023-03-01", "2023-01-31", DateSpanSettings.Default)]
     [Arguments(-11, -30, "2017-06-11", "2018-06-10", DateSpanSettings.Default)]
     [Arguments(-12, +01, "2017-06-11", "2018-06-10", DateSpanSettings.MixedSigns)]
     public void two_DateOnlys_based_on_settings(int months, int days, Date d1, Date d2, DateSpanSettings settings)

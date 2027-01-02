@@ -90,14 +90,16 @@ public sealed class CodeSnippet : Code
                 match = m;
                 var exec = match.Groups["exec"].Value is { Length: > 0 };
 
-                if (exec && unexpected(mode)) throw ParseError.Line(
-                    lineNr,
-                    line,
-                    mode == Mode.None ? $"Unexpected {startsWith}." : $"Unexpected {startsWith} after #{mode}");
-
-                return exec;
+                return exec && unexpected(mode)
+                    ? throw Unexpected()
+                    : exec;
             }
             else throw ParseError.Line(lineNr, line, "invalid pattern");
+
+            ParseError Unexpected() => ParseError.Line(
+                lineNr,
+                line,
+                mode == Mode.None ? $"Unexpected {startsWith}." : $"Unexpected {startsWith} after #{mode}");
         }
     }
 

@@ -7,7 +7,8 @@ namespace @Namespace
 #if NET10_0_OR_GREATER
     [global::System.Text.Json.Serialization.JsonConverter(typeof(SvoJsonConverter))]
 #endif
-    public readonly partial struct @Svo
+[global::System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "S1210", Justification = "Being sortable is enough.")]
+public readonly partial struct @Svo
         : global::System.Xml.Serialization.IXmlSerializable
         , global::System.IFormattable
         , global::System.IEquatable<@Svo>

@@ -17,11 +17,11 @@ public sealed class AddTrailingZerosToDates() : CodeFix(Rule.UseLeadingZerosToDe
         }
     }
 
-    private static async Task<Document> Change(ArgumentSyntax arg, int count, ChangeDocumentContext context)
+    private static Task<Document> Change(ArgumentSyntax arg, int count, ChangeDocumentContext context)
     {
         var literal = arg.Expression.Cast<LiteralExpressionSyntax>();
         var token = Literal(new string('0', count) + literal.Token.Text, (int)literal.Token.Value!);
         var updated = literal.WithToken(token);
-        return await context.ReplaceNode(literal, updated);
+        return context.ReplaceNode(literal, updated);
     }
 }

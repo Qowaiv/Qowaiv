@@ -4,7 +4,6 @@ namespace Specs_Generated;
 /// <summary>Simple 'smart' enum.</summary>
 [OpenApiDataType(description: "ABC enum", type: "string", example: "C", format: "ABC")]
 [Svo<Behavior>]
-[System.Diagnostics.CodeAnalysis.SuppressMessage("Minor Code Smell", "S1210:\"Equals\" and the comparison operators should be overridden when implementing \"IComparable\"", Justification = "Sorting is sufficient")]
 public readonly partial struct AbcEnum : IEnumerated<AbcEnum>
 {
     /// <inheritdoc />

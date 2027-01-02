@@ -45,7 +45,8 @@
     <ToBeReleased>
       <![CDATA[
 v1.*
-- custom SVOs can be defined in the global namespace.
+- Custom SVOs can be defined in the global namespace.
+- Custom SVOs suppress S1210 (requires comparision operators to be impelemented).
       ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

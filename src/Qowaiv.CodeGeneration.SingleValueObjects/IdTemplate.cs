@@ -2,6 +2,7 @@ using Qowaiv.CodeGeneration.Syntax;
 
 namespace Qowaiv.CodeGeneration.SingleValueObjects;
 
+/// <summary>A template for generating ID-based single value objects.</summary>
 public sealed class IdTemplate(IdParameters parameters) : Code
 {
     private static readonly CodeSnippet Snippet

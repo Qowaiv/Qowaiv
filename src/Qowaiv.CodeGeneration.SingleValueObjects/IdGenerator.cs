@@ -3,6 +3,7 @@ using System.Threading;
 
 namespace Qowaiv.CodeGeneration.SingleValueObjects;
 
+/// <summary>A generator for creating ID-based single value objects.</summary>
 [Generator]
 [ExcludeFromCodeCoverage/* Tested by the code it generates */]
 public sealed class IdGenerator : BaseGenerator<IdParameters>
